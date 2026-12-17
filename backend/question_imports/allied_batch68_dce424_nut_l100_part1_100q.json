@@ -1,0 +1,2622 @@
+{
+  "DCE-424": [
+    {
+      "text": "Which standard five-chapter sequence organizes a completed quantitative Field Epidemiology dissertation?",
+      "rationale": "A standard empirical dissertation progresses logically from Introduction, Literature Review, and Methodology to Results, followed by Discussion, Conclusions, and Recommendations.",
+      "choices": [
+        {
+          "text": "Introduction, Literature Review, Methods, Results, Discussion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Abstract, Discussion, Budget, Methods, Title Page",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Methods, Recommendations, Introduction, Tables, Cover",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Results, Literature Review, Title, Appendix, Methods",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should Chapter Four (Results) differ in tone and content from Chapter Five (Discussion) in an epidemiology dissertation?",
+      "rationale": "Chapter Four presents objective statistical findings, tables, and figures neutrally without interpretation, whereas Chapter Five interprets what the findings mean, compares them with prior literature, and discusses strengths and limitations.",
+      "choices": [
+        {
+          "text": "Both chapters repeat identical paragraphs word for word",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Results presents objective findings; Discussion interprets meaning",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Results critiques prior authors; Discussion lists raw p-values",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discussion introduces brand-new unanalyzed survey variables",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does transparently acknowledging methodological limitations (such as cross-sectional design or potential recall bias) in Chapter Five strengthen a dissertation?",
+      "rationale": "Candid appraisal shows examiners rigorous epidemiological judgment, prevents overclaiming causality, and guides how future longitudinal studies can overcome those constraints.",
+      "choices": [
+        {
+          "text": "Automatically exempts the student from oral defense questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Invalidates all statistically significant regression tables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Demonstrates scientific rigor & prevents overclaiming causality",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proves the study data were fabricated during fieldwork",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What characterizes strong, actionable 'Recommendations' at the end of a Field Epidemiology dissertation?",
+      "rationale": "Recommendations must flow directly from the study's specific empirical findings, naming clear target actors (e.g., DHMT, GHS, District Assembly), concrete actions, and realistic implementation steps.",
+      "choices": [
+        {
+          "text": "Broad generic slogans unrelated to any measured study variable",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Requests for international funding without specifying activities",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Criticism of examiners for asking methodological questions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Linked directly to findings with named actors & clear actions",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under standard academic referencing rules (Vancouver or APA), what consistency check must be verified before submitting a dissertation?",
+      "rationale": "Every single source cited inside the text must appear accurately in the Reference List (and vice versa), citing primary peer-reviewed articles rather than copying unverified secondary citations.",
+      "choices": [
+        {
+          "text": "1-to-1 match between in-text citations and reference list",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Citing Wikipedia summaries instead of WHO technical guidelines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Omitting publication years and journal names for brevity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Listing fifty unread textbooks to inflate bibliography length",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practice upholds academic integrity and prevents plagiarism when synthesizing prior studies in Chapter Two (Literature Review)?",
+      "rationale": "Synthesizing concepts in your own original phrasing with immediate in-text attribution, and placing exact verbatim phrases inside quotation marks with page numbers.",
+      "choices": [
+        {
+          "text": "Copying paragraphs verbatim while changing two adjectives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Paraphrasing in original words with prompt citation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Translating foreign articles without crediting the authors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reusing a classmate's methodology chapter with new dates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When preparing a 12-minute oral dissertation defense slide deck, which visual design principle maximizes examiner comprehension?",
+      "rationale": "Limit slides to concise bullet phrases and high-clarity charts/tables (10–12 slides total) so examiners listen to your spoken mastery rather than reading dense walls of text.",
+      "choices": [
+        {
+          "text": "Pasting full dissertation paragraphs onto forty crowded slides",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reading every word off the screen with your back turned",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Concise bullet phrases & clear charts across ~10-12 slides",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Omitting confidence intervals from multivariable model tables",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an oral defense, an examiner asks for a subgroup cross-tabulation you did not run in your analysis. How should you respond?",
+      "rationale": "Acknowledge clearly and honestly that that specific subgroup analysis was not performed, state what related variable your study did examine, and note it as a valuable direction for secondary analysis.",
+      "choices": [
+        {
+          "text": "Remain completely silent until the panel moves on",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Invent plausible percentages quickly to appear confident",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Argue with the examiner that the question is irrelevant",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acknowledge honestly, share related data & note next steps",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a 'Policy Brief' written for a District Health Management Team (DHMT) differ from a peer-reviewed journal manuscript?",
+      "rationale": "A policy brief is a short (1–2 page), plain-language executive summary highlighting local burden, key visual findings, and immediate cost-effective district actions rather than dense statistical theory.",
+      "choices": [
+        {
+          "text": "1-2 page plain-language brief focused on immediate local action",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Raw uncleaned Excel spreadsheets emailed without summary",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Twenty-page technical paper filled with regression equations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confidential document restricted strictly to university libraries",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is holding a feedback dissemination session with participating health facilities and community leaders an ethical obligation after dissertation defense?",
+      "rationale": "Sharing plain-language results back with the communities and frontline staff who contributed data honors reciprocity and enables immediate local quality improvements.",
+      "choices": [
+        {
+          "text": "Transfers academic degree ownership to the health facility",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Honors reciprocity & empowers local quality improvement",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces formal Institutional Review Board ethical clearance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows participants to edit statistical p-values retroactively",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-111": [
+    {
+      "text": "Which physiological buffer system plays the primary role in maintaining human arterial blood pH tightly between 7.35 and 7.45?",
+      "rationale": "The carbonic acid–bicarbonate buffer system ($\text{H}_2\text{CO}_3 / \text{HCO}_3^-$) works rapidly with respiratory $\text{CO}_2$ exhalation and renal $\text{HCO}_3^-$ regulation to stabilize extracellular pH.",
+      "choices": [
+        {
+          "text": "Hydrochloric acid-pepsin gastric buffer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carbonic acid-bicarbonate buffer system",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Insoluble calcium oxalate bone buffer",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dietary triglyceride-glycerol ester buffer",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A nutrition lab technician dissolves 18.0 g of anhydrous glucose ($\text{MW} = 180\text{ g/mol}$) in distilled water to prepare exactly 500 mL of solution. What is the molarity?",
+      "rationale": "Moles of glucose = $18.0\text{ g} / 180\text{ g/mol} = 0.10\text{ mol}$; volume = $0.50\text{ L}$; Molarity = $0.10\text{ mol} / 0.50\text{ L} = 0.20\text{ M}$.",
+      "choices": [
+        {
+          "text": "2.00 M (moles per liter)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.02 M (moles per liter)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.20 M (moles per liter)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "1.80 M (moles per liter)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What happens to human red blood cells placed into a markedly hypertonic saline solution?",
+      "rationale": "Water moves by osmosis out of the erythrocytes down its water-potential gradient into the concentrated external solution, causing the cells to shrink and shrivel (crenation).",
+      "choices": [
+        {
+          "text": "Water rushes into cells causing osmotic hemolysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cells divide rapidly via mitotic proliferation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hemoglobin precipitates into solid crystals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Water exits cells by osmosis causing crenation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which intermolecular force gives liquid water its high specific heat capacity and polarity to dissolve electrolytes and hydrophilic vitamins?",
+      "rationale": "Extensive hydrogen bonding between partially positive hydrogen atoms and partially negative oxygen atoms of adjacent water molecules.",
+      "choices": [
+        {
+          "text": "Intermolecular hydrogen bonding between water molecules",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nonpolar covalent disulfide bridges between oxygens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hydrophobic van der Waals repulsion forces",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Metallic electron-sea bonding in liquid water",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the 'amphipathic' molecular structure of bile salts and phospholipids enable intestinal fat digestion?",
+      "rationale": "Possessing both a hydrophilic polar face and a hydrophobic nonpolar face allows them to surround lipid droplets and form water-soluble mixed micelles for pancreatic lipase action.",
+      "choices": [
+        {
+          "text": "High acidity hydrolyzes triglycerides without enzymes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hydrophilic & hydrophobic regions form mixed micelles",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Magnetic charges repel water from the brush border",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Covalent peptide bonds cleave fatty acids directly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In cellular nutrient oxidation, what chemical change occurs when $\text{NAD}^+$ is converted to $\text{NADH} + \text{H}^+$ during glycolysis and the Krebs cycle?",
+      "rationale": "$\text{NAD}^+$ gains two electrons and a proton (reduction) while the nutrient substrate loses electrons/hydrogen (oxidation), transferring reducing equivalents to the electron transport chain.",
+      "choices": [
+        {
+          "text": "Glucose gains electrons to form elemental carbon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "NAD+ is oxidized by losing protons to molecular oxygen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "NAD+ is reduced by gaining electrons from oxidized substrate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "ATP is hydrolyzed directly into inorganic nitrogen",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are naturally occurring cis-unsaturated vegetable oils liquid at room temperature, whereas industrial trans fats and saturated fats are solid?",
+      "rationale": "Cis double bonds create a rigid ~30-degree bend in the hydrocarbon chain that prevents tight molecular packing, lowering van der Waals attractions and melting point.",
+      "choices": [
+        {
+          "text": "Cis fatty acids contain extra ionic sodium atoms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Saturated fats dissolve completely in cold water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trans fatty acids have shorter two-carbon backbones",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cis double bonds kink chains & prevent tight packing",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do phytic acid (in unfermented whole grains/legumes) and oxalic acid (in spinach/cocoyam leaves) reduce dietary iron, zinc, and calcium absorption?",
+      "rationale": "Their negatively charged phosphate or carboxylate groups bind divalent metal cations ($\text{Fe}^{2+}, \text{Zn}^{2+}, \text{Ca}^{2+}$) into insoluble chelate complexes that pass unabsorbed in stool.",
+      "choices": [
+        {
+          "text": "Form insoluble chelate complexes with divalent minerals",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Destroy intestinal brush-border digestive enzymes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Convert dietary minerals into volatile gases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accelerate gastric emptying within five minutes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the First Law of Thermodynamics (Conservation of Energy) govern human body weight regulation?",
+      "rationale": "Chemical bond energy ingested in food cannot be created or destroyed—energy exceeding basal metabolism, thermogenesis, and physical work is stored primarily as adipose triglycerides.",
+      "choices": [
+        {
+          "text": "Dietary fiber supplies nine kilocalories per gram",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excess ingested chemical energy is stored as body fat",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Physical exercise creates energy from atmospheric nitrogen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Human cells destroy excess calories into nothingness",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which colloidal dispersion system characterizes fresh whole cow's milk versus churned dairy butter?",
+      "rationale": "Whole milk is an oil-in-water emulsion (fat globules dispersed in aqueous whey stabilized by casein/phospholipids), whereas butter is a water-in-oil emulsion.",
+      "choices": [
+        {
+          "text": "Milk is water-in-oil emulsion; butter is oil-in-water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Milk is a true gas solution; butter is a dry powder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Milk is oil-in-water emulsion; butter is water-in-oil",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both are pure ionic crystal suspensions in water",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-112": [
+    {
+      "text": "Using standard Atwater physiological fuel factors, calculate the total kilocalories provided by a meal containing 65 g carbohydrate, 20 g protein, and 15 g fat.",
+      "rationale": "$(65 \\times 4) + (20 \\times 4) + (15 \\times 9) = 260 + 80 + 135 = 475\\text{ kcal}$.",
+      "choices": [
+        {
+          "text": "550 kcal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "400 kcal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "475 kcal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "610 kcal",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Glycemic Load' (GL) improve upon 'Glycemic Index' (GI) when counseling a patient with Type 2 diabetes on traditional Ghanaian meals?",
+      "rationale": "While GI measures blood-glucose response to a fixed 50 g carbohydrate test portion, GL ($[GI \\times \\text{grams carbohydrate per serving}] / 100$) reflects the actual glycemic impact of a real-world portion size.",
+      "choices": [
+        {
+          "text": "Measures only the total protein content of a meal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces fasting blood glucose laboratory testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignores fiber and cooking method effects completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accounts for actual carbohydrate grams in a real serving",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which physiological benefits distinguish viscous 'soluble fiber' (oats, beans, okra, pectin) from 'insoluble fiber' (wheat bran, cellulose)?",
+      "rationale": "Soluble fiber forms viscous gels that slow glucose absorption and bind intestinal bile acids to lower serum LDL cholesterol, whereas insoluble fiber adds fecal bulk and speeds colonic transit.",
+      "choices": [
+        {
+          "text": "Slows glucose absorption & lowers LDL via bile binding",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Accelerates rapid postprandial blood sugar spikes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Provides nine kilocalories per gram upon digestion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases fecal bulk exclusively without affecting lipids",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A hospitalized surgical patient consumes 50 g of dietary protein ($50 / 6.25 = 8.0\\text{ g}$ nitrogen) in 24 hours while total nitrogen excretion is $13.5\\text{ g}$. Calculate and interpret Nitrogen Balance.",
+      "rationale": "$\\text{Nitrogen Balance} = 8.0 - 13.5 = -5.5\\text{ g/day}$ (Negative Nitrogen Balance), indicating net catabolic breakdown of endogenous body protein requiring increased protein/energy support.",
+      "choices": [
+        {
+          "text": "+5.5 g/day (positive balance: rapid muscle growth)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "-5.5 g/day (negative balance: net tissue catabolism)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "-21.5 g/day (excessive dietary protein toxicity)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.0 g/day (equilibrium: healthy adult maintenance)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does pairing maize or rice with cowpeas, Bambara beans, or groundnuts improve dietary protein quality in plant-based Ghanaian diets?",
+      "rationale": "Cereals are limiting in lysine but rich in sulfur amino acids (methionine), whereas legumes are rich in lysine but limiting in methionine—complementing each other to supply all essential amino acids.",
+      "choices": [
+        {
+          "text": "Combining both eliminates need for dietary vitamins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Legumes convert cereal starch into omega-3 fats",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complementary limiting amino acids (lysine & methionine)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cereals neutralize all dietary phytates automatically",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which essential polyunsaturated fatty acid serves as the direct dietary omega-3 precursor for synthesizing EPA and DHA needed for infant brain and retinal development?",
+      "rationale": "Alpha-linolenic acid (ALA, 18:3 n-3), found in flaxseed, walnuts, soy, and leafy greens, serves as the essential parent omega-3 fatty acid.",
+      "choices": [
+        {
+          "text": "Oleic acid (18:1 n-9 monounsaturated)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Palmitic acid (16:0 saturated fat)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stearic acid (18:0 saturated fat)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alpha-linolenic acid (ALA, 18:3 n-3)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which plasma lipoprotein class transports newly absorbed dietary triglycerides from intestinal enterocytes through the lymphatic lacteals into systemic circulation?",
+      "rationale": "Chylomicrons carry exogenous dietary lipids from the gut mucosa to peripheral adipose and muscle tissues before returning as chylomicron remnants to the liver.",
+      "choices": [
+        {
+          "text": "Chylomicrons",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Low-Density Lipoprotein (LDL)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Free serum albumin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-Density Lipoprotein (HDL)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which body composition component is the single strongest physiological determinant of an adult's Basal Metabolic Rate (BMR)?",
+      "rationale": "Fat-free mass (metabolically active lean skeletal muscle, liver, brain, heart, and kidneys), which accounts for the majority of resting cellular ATP turnover.",
+      "choices": [
+        {
+          "text": "Total daily dietary water volume consumed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fat-free mass (lean muscle & vital organs)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dietary vitamin C intake in milligrams",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Subcutaneous white adipose fat thickness",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which macronutrient requires the highest 'Thermic Effect of Food' (TEF—20% to 30% of its ingested energy expended in digestion, deamination, and protein synthesis)?",
+      "rationale": "Dietary protein (20–30% TEF), compared with 5–10% for carbohydrates and 0–3% for dietary fats.",
+      "choices": [
+        {
+          "text": "Dietary triglycerides (25-35% of ingested energy)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dietary soluble fiber (50% of ingested energy)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dietary protein (20-30% of ingested energy)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Simple refined sucrose (30-40% of ingested energy)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What biochemical mechanism causes abdominal bloating, cramps, and osmotic diarrhea after drinking fresh milk in adults with primary lactose intolerance?",
+      "rationale": "Declining intestinal brush-border lactase leaves unhydrolyzed lactose in the gut lumen, drawing water osmotically and undergoing colonic bacterial fermentation into gas and organic acids.",
+      "choices": [
+        {
+          "text": "IgE-mediated anaphylactic mast-cell histamine release",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Autoimmune villous atrophy triggered by milk casein",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excess pancreatic amylase hypersecretion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low brush-border lactase leads to osmotic & bacterial fermentation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-113": [
+    {
+      "text": "How can traditional intra-household food distribution rules—where adult men receive the largest share of meat, fish, and eggs while women and children eat mostly starchy staples—affect community health?",
+      "rationale": "They predispose pregnant/lactating women and rapidly growing toddlers to iron-deficiency anemia, zinc deficiency, and protein-energy malnutrition despite adequate household food availability.",
+      "choices": [
+        {
+          "text": "Eliminates micronutrient deficiencies across households",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protects toddlers from excessive dietary cholesterol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases exclusive breastfeeding duration automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Predisposes women & young children to protein & iron deficits",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a pregnant client reports avoiding eggs and snails due to traditional family taboos, what is the most culturally respectful and effective dietetic response?",
+      "rationale": "Validate her desire to protect her baby without ridiculing her beliefs, and negotiate culturally acceptable, affordable nutrient equivalents such as fish, beans, groundnuts, and dark green leaves.",
+      "choices": [
+        {
+          "text": "Respect beliefs & negotiate acceptable protein/iron equivalents",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore protein needs until after delivery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Insist she eat raw eggs immediately or leave clinic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mock her elders' traditions in front of the clinic",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Passim and Bennett's cultural food classification model, what role do 'Core Foods' (such as maize, yam, cassava, rice, or millet) play in a population's diet?",
+      "rationale": "Core foods are universal, daily, emotionally valued staples providing the primary calorie base, typically paired with 'secondary' legumes/fish/vegetables and occasional 'peripheral' foods.",
+      "choices": [
+        {
+          "text": "Imported vitamin supplements prescribed by hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Daily foundational staples supplying the primary energy base",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Taboo foods strictly forbidden to pregnant women",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rare ceremonial luxury foods eaten once per decade",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What characterizes the 'Nutrition Transition' currently accelerating in urban centers like Accra, Kumasi, and Sunyani?",
+      "rationale": "A shift away from traditional fiber-rich unrefined grains, tubers, and active physical labor toward energy-dense ultra-processed foods, sugary beverages, fried fast foods, and sedentary work—driving obesity alongside stunting.",
+      "choices": [
+        {
+          "text": "Complete return to subsistence foraging & zero obesity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Universal elimination of iron-deficiency anemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shift toward ultra-processed foods & sedentarism driving NCDs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replacement of all commercial foods with home gardens",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do 'prestige food' perceptions—viewing imported polished rice or sugary sodas as modern status symbols while stigmatizing millet, sorghum, or Bambara beans—harm nutrition?",
+      "rationale": "Replacing nutrient-dense indigenous grains and legumes with refined high-glycemic or empty-calorie foods lowers micronutrient and fiber intake while raising household food expenditure.",
+      "choices": [
+        {
+          "text": "Lowers household expenditure on imported groceries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces risk of adult Type 2 diabetes and hypertension",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases dietary fiber and iron intake across youth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces nutrient-dense local foods with refined low-nutrient items",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must hospital dietitians and catering managers accommodate religious dietary laws (such as Halal preparation or vegetarian preferences)?",
+      "rationale": "Respecting religious dietary rules upholds patient dignity, prevents inpatient meal rejection and hospital-acquired malnutrition, and builds therapeutic trust.",
+      "choices": [
+        {
+          "text": "Upholds dignity & prevents inpatient meal rejection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces medical nutrition therapy with fasting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for therapeutic sodium restrictions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces hospital food preparation hygiene standards",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is the traditional practice of giving newborns 'prelacteal feeds' (plain water, glucose water, or herbal teas before breastmilk) strongly discouraged?",
+      "rationale": "Prelacteal liquids introduce enteric pathogens, displace immune-rich colostrum, and reduce early suckling needed to stimulate maternal prolactin and milk supply.",
+      "choices": [
+        {
+          "text": "Accelerates closure of the infant's gut mucosa safely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Introduces pathogens, displaces colostrum & delays milk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents neonatal physiological jaundice completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Provides essential iron stores for the first six months",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In household food security assessments (such as the Coping Strategies Index), what do behaviors like skipping adult meals, reducing portion sizes, and buying cheaper less-preferred staples signify?",
+      "rationale": "Behavioral coping adaptations to acute or chronic household food insecurity—serving as early warning indicators before clinical wasting appears.",
+      "choices": [
+        {
+          "text": "High household disposable income and dietary diversity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete elimination of seasonal agricultural lean periods",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Early behavioral warning signs of household food insecurity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Voluntary intermittent fasting for athletic fitness",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are informal street-food vendors and chop-bar operators critical partners in urban Ghanaian nutrition and food-safety programs?",
+      "rationale": "They supply affordable daily meals to millions of workers, schoolchildren, and students, making vendor hygiene training, iodized salt use, and healthy oil practices high-impact public health levers.",
+      "choices": [
+        {
+          "text": "Serve exclusively wealthy tourists in five-star hotels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Operate completely outside public health regulations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminate need for household kitchens nationwide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supply daily meals to millions, offering high-impact leverage",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Before writing a therapeutic meal plan for a low-income patient with hypertension and diabetes, which socio-behavioral assessment is essential first?",
+      "rationale": "Assess the household's actual food budget, cooking fuel/storage facilities, work schedule, meal-decision makers, and culturally familiar foods so the plan is realistic and sustainable.",
+      "choices": [
+        {
+          "text": "Assess budget, cooking setup, decision-makers & food habits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exclude family cooks from all counseling sessions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hand over a printed European calorie chart silently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prescribe imported salmon, quinoa & olive oil immediately",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-114": [
+    {
+      "text": "A nutrition survey classifies household food security into four ordered categories: 'Food Secure, Mildly Insecure, Moderately Insecure, Severely Insecure'. Which measurement scale is this?",
+      "rationale": "Ordinal scale—categories follow a meaningful rank order of severity, but the numerical intervals between adjacent categories are not guaranteed to be equal.",
+      "choices": [
+        {
+          "text": "Ordinal scale",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Continuous ratio scale",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Interval scale with arbitrary zero",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nominal scale",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a normal (Gaussian) reference distribution of child Height-for-Age, approximately what percentage of healthy reference children fall below a Z-score of $-2.0\\text{ SD}$?",
+      "rationale": "By properties of the standard normal curve, 95.4% lie within $\\pm 2\\text{ SD}$, leaving roughly 2.3% in the lower tail below $-2.0\\text{ SD}$ (the WHO threshold defining stunting).",
+      "choices": [
+        {
+          "text": "Exactly 0.01% of the reference population",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Approximately 2.3% of the reference population",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exactly 50.0% of the reference population",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Approximately 16.0% of the reference population",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a rural community, the probability of a child having anemia is $0.40$ and the probability of stunting is $0.25$. Assuming statistical independence, what is the probability a randomly selected child has BOTH conditions?",
+      "rationale": "By the multiplication rule for independent events, $P(A \\cap B) = P(A) \\times P(B) = 0.40 \\times 0.25 = 0.10$ ($10\\%$).",
+      "choices": [
+        {
+          "text": "0.01 (1.0%)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.65 (65.0%)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.10 (10.0%)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "0.15 (15.0%)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Daily dietary Vitamin A intake ($\\mu\text{g RAE}$) measured by 24-hour recall across 120 adults is heavily right-skewed with extreme liver-intake outliers. Which test best compares median intake between rural and urban groups?",
+      "rationale": "The non-parametric Mann-Whitney U (Wilcoxon rank-sum) test compares distributions/medians of two independent skewed groups without assuming normality.",
+      "choices": [
+        {
+          "text": "Pearson linear correlation coefficient r",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Paired two-sample Student t-test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "One-sample Z-test against a known mean",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mann-Whitney U (Wilcoxon rank-sum) test",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When calculating sample size ($n = Z^2 p(1-p)/d^2$) to estimate district stunting prevalence where no prior local survey exists, why do biostatisticians plug in $p = 0.50$?",
+      "rationale": "The product $p(1-p)$ reaches its mathematical maximum ($0.50 \\times 0.50 = 0.25$) at $p = 0.50$, yielding the largest conservative sample size so precision is guaranteed regardless of true prevalence.",
+      "choices": [
+        {
+          "text": "Maximizes p(1-p) to yield a conservative sample size",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Assumes exactly half of all children are hospitalized",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for random household selection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces the required sample size to thirty households",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a randomized nutrition trial testing a new micronutrient powder, setting significance level $\\alpha = 0.05$ controls which specific statistical error?",
+      "rationale": "Type I Error—capping at 5% the probability of falsely rejecting a true null hypothesis (concluding the powder improves hemoglobin when it actually has no true effect).",
+      "choices": [
+        {
+          "text": "Type II Error (missing a genuine clinical benefit)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Type I Error (false-positive conclusion of efficacy)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Participant dropout during six-month follow-up",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measurement bias from uncalibrated weighing scales",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A linear regression of newborn birth weight ($Y$, in grams) on maternal third-trimester hemoglobin ($X$, in g/dL) gives $Y = 1,950 + 115X$ ($p < 0.001$). What does the slope $+115$ mean?",
+      "rationale": "For every $1.0\\text{ g/dL}$ higher maternal hemoglobin concentration, mean newborn birth weight increases by $115\\text{ grams}$ on average.",
+      "choices": [
+        {
+          "text": "Maternal hemoglobin rises by 115 g/dL per pregnancy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every newborn weighs exactly 115 grams above 1,950 g",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Each 1 g/dL higher maternal Hb predicts +115 g birth weight",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "115% of birth weight variance is explained by iron",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A cross-sectional survey finds a strong positive correlation ($r = +0.68, p < 0.001$) between household television ownership and child Weight-for-Height Z-score. Correct epidemiological conclusion?",
+      "rationale": "Correlation does not establish direct causation—household socioeconomic wealth confounds the relationship by enabling both television purchase and higher food security.",
+      "choices": [
+        {
+          "text": "Watching television directly increases child muscle mass",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distributing free televisions will cure child wasting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The correlation is invalid because r is below 0.90",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confounded by household wealth; does not prove causation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'Stratified Random Sampling' used when surveying dietary diversity across a district containing both urban commercial wards and remote farming sub-districts?",
+      "rationale": "Dividing the sampling frame into homogeneous strata (urban vs rural) before random sampling guarantees proportional representation of every subgroup and improves precision.",
+      "choices": [
+        {
+          "text": "Guarantees proportional representation of urban & rural strata",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need to calculate sampling weights or margins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows enumerators to interview only easily reached homes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces structured questionnaires with informal focus groups",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When screening children aged 6–59 months for Severe Acute Malnutrition in communities, why are both MUAC (<11.5 cm) AND bilateral pitting edema checked together?",
+      "rationale": "MUAC sensitively captures severe wasting, while checking bilateral pitting edema catches kwashiorkor cases whose arm circumference may still read above 11.5 cm—maximizing overall screening sensitivity.",
+      "choices": [
+        {
+          "text": "Eliminates need for outpatient therapeutic food",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Catches both wasted (<11.5 cm) & edematous kwashiorkor cases",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Doubles the workload to slow down clinic queues",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces weight-for-height Z-scores in all hospitals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-115": [
+    {
+      "text": "Why must women of reproductive age take $400\\ \\mu\\text{g}$ of Folic Acid daily starting at least 1 month BEFORE conception through the first 12 weeks of pregnancy?",
+      "rationale": "Embryonic neural tube closure completes by Day 28 after conception—often before a woman realizes she is pregnant—so pre-existing folate sufficiency is essential to prevent spina bifida and anencephaly.",
+      "choices": [
+        {
+          "text": "Folate stimulates postpartum oxytocin milk ejection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Neural tube closes by Day 28 post-conception",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Maternal iron stores deplete only after week thirty",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Folic acid prevents third-trimester gestational diabetes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary physiological purpose of daily Iron-Folic Acid (60 mg elemental iron + 400 $\\mu$g folic acid) supplementation throughout pregnancy in Ghana?",
+      "rationale": "Supporting the ~30–50% expansion in maternal blood volume and red cell mass, building fetal hepatic iron stores for infancy, and reducing maternal anemia, preterm delivery, and low birth weight.",
+      "choices": [
+        {
+          "text": "Eliminates need for intermittent malaria prophylaxis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all dietary protein requirements in pregnancy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supports maternal blood expansion, fetal stores & birth weight",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents pregnancy-induced hypertension and preeclampsia",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to Institute of Medicine (IOM) gestational weight gain guidelines, how does recommended total weight gain differ for an underweight woman ($\text{BMI} < 18.5$) versus an obese woman ($\text{BMI} \\ge 30$)?",
+      "rationale": "An underweight woman should gain more weight ($12.5\\text{–}18.0\\text{ kg}$) to prevent fetal growth restriction, whereas an obese woman requires smaller controlled gain ($5.0\\text{–}9.0\\text{ kg}$) to lower macrosomia and preeclampsia risks.",
+      "choices": [
+        {
+          "text": "All women regardless of BMI should gain exactly 15 kg",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Obese women must gain 20-25 kg for healthy delivery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Underweight women should lose weight in first trimester",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Underweight needs 12.5-18 kg; obese needs 5-9 kg",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Approximately how much additional daily dietary energy is recommended for a healthy breastfeeding mother during the first 6 months of exclusive lactation?",
+      "rationale": "Roughly $+500\\text{ kcal/day}$ above pre-pregnancy needs (reflecting ~670 kcal/day secreted in ~750–800 mL of breastmilk minus ~170 kcal/day mobilized from maternal pregnancy fat stores).",
+      "choices": [
+        {
+          "text": "Approximately +500 kcal/day above pre-pregnancy intake",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Zero extra calories because breastmilk contains no fat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Approximately +1,800 kcal/day above adult baseline",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Approximately +50 kcal/day during first six months",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Colostrum' produced during the first 2 to 4 days after birth differ nutritionally and immunologically from mature breastmilk?",
+      "rationale": "Colostrum is concentrated in secretory IgA, lactoferrin, leukocytes, protein, and Vitamin A/carotenoids while lower in fat and lactose—providing vital mucosal immunity and gentle laxative meconium clearance.",
+      "choices": [
+        {
+          "text": "Higher in fat and calories than mature hindmilk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Richer in sIgA, protein & Vitamin A; lower in fat/lactose",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Identical in composition to diluted cow's milk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Completely devoid of antibodies and white blood cells",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a breastfeeding mother allow her infant to finish feeding on the FIRST breast before offering the second breast?",
+      "rationale": "Milk fat concentration rises steadily from watery lactose-rich 'foremilk' to calorie-dense 'hindmilk' as the breast empties; switching too early fills the baby with foremilk and reduces calorie intake.",
+      "choices": [
+        {
+          "text": "Eliminates need for burping after feeding",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents the second breast from producing any milk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ensures infant receives calorie-dense fat-rich hindmilk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces total daily maternal prolactin secretion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which two pituitary hormones regulate lactation, and how does severe maternal pain or anxiety acutely disrupt breastfeeding?",
+      "rationale": "Prolactin stimulates alveolar milk synthesis, while Oxytocin triggers myoepithelial milk ejection ('let-down'); acute pain or stress releases adrenaline, which inhibits oxytocin-mediated let-down.",
+      "choices": [
+        {
+          "text": "Oxytocin synthesizes milk; stress blocks prolactin permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Estrogen stimulates let-down; progesterone blocks sucking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Insulin drives milk ejection; cortisol increases milk volume",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prolactin synthesizes milk; stress inhibits oxytocin let-down",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must safe, nutrient-dense complementary foods be introduced at exactly 6 months (180 days) alongside continued breastfeeding?",
+      "rationale": "At 6 months, infant energy, iron, and zinc requirements outgrow breastmilk alone while gastrointestinal enzymes and oral-motor swallowing skills mature for mashed/semi-solid foods.",
+      "choices": [
+        {
+          "text": "Energy, iron & zinc needs exceed breastmilk alone at 6 mo",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Breastmilk turns nutritionally toxic after six months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Solid foods replace breastmilk completely by 7 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Infants lose their sucking reflex permanently at 6 months",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which feeding behavior exemplifies 'Responsive Feeding' during complementary feeding of a 9-month-old infant?",
+      "rationale": "Sitting with the child, making eye contact, talking encouragingly, pacing spoonfuls to the child's hunger/fullness cues, and never force-feeding when the child turns away full.",
+      "choices": [
+        {
+          "text": "Forcing spoons into a crying child's mouth to finish bowls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pacing feeds to child's hunger/satiety cues without force",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Distracting the child with mobile phones while shoveling food",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving the toddler unattended with adult family plates",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is feeding natural honey strictly contraindicated for infants under 12 months of age?",
+      "rationale": "Honey can contain dormant Clostridium botulinum spores that germinate in the immature infant intestine and release botulinum neurotoxin causing flaccid paralysis (infant botulism).",
+      "choices": [
+        {
+          "text": "Honey induces permanent cow's milk protein allergy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Natural bee enzymes digest infant intestinal villi",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Risk of Clostridium botulinum spores causing infant botulism",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High fructose content causes immediate liver cirrhosis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-121": [
+    {
+      "text": "How do Insulin and Glucagon coordinately regulate hepatic glycogen metabolism between the postprandial (fed) and overnight fasting states?",
+      "rationale": "Postprandial insulin activates glycogen synthase and inhibits glycogen phosphorylase (storing glucose as glycogen), whereas fasting glucagon activates glycogen phosphorylase to release free glucose into blood.",
+      "choices": [
+        {
+          "text": "Glucagon increases GLUT4 glucose uptake into adipocytes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both hormones stimulate muscle protein breakdown equally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Insulin stimulates glycogenesis; glucagon drives glycogenolysis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Insulin triggers glycogenolysis; glucagon drives lipogenesis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which enzyme catalyzes the committed rate-limiting step of glycolysis and is allosterically inhibited by high cellular ATP and citrate?",
+      "rationale": "Phosphofructokinase-1 (PFK-1), which phosphorylates fructose-6-phosphate to fructose-1,6-bisphosphate when cellular energy (AMP) is needed.",
+      "choices": [
+        {
+          "text": "Hormone-sensitive lipase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pyruvate carboxylase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glucose-6-phosphatase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Phosphofructokinase-1 (PFK-1)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can liver glycogen maintain blood glucose during an overnight fast, whereas skeletal muscle glycogen cannot be exported into the bloodstream?",
+      "rationale": "Hepatocytes express Glucose-6-Phosphatase to dephosphorylate glucose-6-phosphate into free glucose, whereas skeletal muscle lacks this enzyme and uses glycogen solely for local glycolysis.",
+      "choices": [
+        {
+          "text": "Muscle lacks Glucose-6-Phosphatase to release free glucose",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Muscle glycogen converts directly into fatty acids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Muscle cells contain zero glycogen storage granules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skeletal muscle membrane blocks all insulin binding",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What metabolic exchange occurs between contracting skeletal muscle and the liver in the 'Cori Cycle'?",
+      "rationale": "Anaerobic glycolysis in exercising muscle converts glucose to lactate, which travels via blood to the liver to be reconverted via gluconeogenesis back into glucose for muscle reuse.",
+      "choices": [
+        {
+          "text": "Adipose glycerol travels to brain for glycogen synthesis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Muscle lactate travels to liver for gluconeogenesis to glucose",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Liver ketones travel to red blood cells for glycolysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Muscle amino acids convert directly into biliary cholesterol",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which biochemical shuttle transports long-chain fatty acyl-CoA molecules across the impermeable inner mitochondrial membrane for beta-oxidation?",
+      "rationale": "The Carnitine Shuttle (Carnitine Palmitoyltransferase I and II), which is inhibited by malonyl-CoA during active fatty acid synthesis to prevent futile cycling.",
+      "choices": [
+        {
+          "text": "Sodium-potassium ATPase pump",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Citrate-pyruvate shuttle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carnitine shuttle (CPT-I and CPT-II)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Malate-aspartate shuttle",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does hepatic 'Ketogenesis' accelerate markedly during prolonged starvation or untreated Type 1 diabetes mellitus?",
+      "rationale": "Intense adipose lipolysis floods the liver with acetyl-CoA while oxaloacetate is drained for gluconeogenesis, diverting excess acetyl-CoA into acetoacetate and beta-hydroxybutyrate to fuel brain and heart.",
+      "choices": [
+        {
+          "text": "High insulin levels force hepatic glucose into ketones",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skeletal muscle exports triglycerides to the kidneys",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dietary fiber ferments directly into beta-hydroxybutyrate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excess acetyl-CoA & depleted oxaloacetate form ketone bodies",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which two essential biosynthetic products are generated by the cytosolic Pentose Phosphate Pathway (Hexose Monophosphate Shunt)?",
+      "rationale": "NADPH (required for reductive fatty acid/steroid synthesis and maintaining reduced glutathione in RBCs) and ribose-5-phosphate (required for DNA/RNA nucleotide synthesis).",
+      "choices": [
+        {
+          "text": "NADPH for reductive synthesis/antioxidants & ribose-5-phosphate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ketone bodies & muscle creatine phosphate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "FADH2 for oxidative phosphorylation & urea nitrogen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Free dietary glucose & bile salt cholesterol esters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Pyridoxal Phosphate (PLP), the active coenzyme form of Vitamin B6, is indispensable for which class of amino acid reactions?",
+      "rationale": "Transamination (ALT/AST amino-group transfer), decarboxylation (forming serotonin, GABA, dopamine, histamine), and delta-aminolevulinate synthase in heme synthesis.",
+      "choices": [
+        {
+          "text": "Hydroxylation of proline in collagen cross-linking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Amino acid transamination, decarboxylation & heme synthesis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Carboxylation of clotting factors II, VII, IX, and X",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mitochondrial electron transfer at Complex IV",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does severe Thiamine (Vitamin B1) deficiency impair cellular ATP generation and cause dry/wet beriberi or Wernicke encephalopathy?",
+      "rationale": "Lack of Thiamine Pyrophosphate (TPP) blocks Pyruvate Dehydrogenase and Alpha-Ketoglutarate Dehydrogenase, halting aerobic carbohydrate entry into the Krebs cycle in neurons and cardiac myocytes.",
+      "choices": [
+        {
+          "text": "Accelerates excessive renal excretion of calcium",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inhibits pancreatic lipase digestion of dietary fats",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blocks pyruvate & alpha-ketoglutarate dehydrogenases",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Destroys gastric parietal cells secreting intrinsic factor",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the biochemical 'Folate–Vitamin B12 Methyl Trap', and why is giving folic acid alone to a B12-deficient patient dangerous?",
+      "rationale": "Without Vitamin B12-dependent methionine synthase, folate becomes trapped as unusable N5-methyl-THF; high-dose folic acid corrects the megaloblastic anemia but allows irreversible B12-deficiency spinal cord demyelination to progress.",
+      "choices": [
+        {
+          "text": "Both vitamins compete for absorption in the proximal stomach",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin B12 converts dietary folate into toxic oxalates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Folic acid destroys remaining intrinsic factor in the stomach",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Folates trap as methyl-THF; folate masks anemia while nerve damage worsens",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-122": [
+    {
+      "text": "What physicochemical change occurs during 'Starch Gelatinization' when yam, rice, or cassava dough is heated in water above ~65–75 C?",
+      "rationale": "Heat disrupts intermolecular hydrogen bonds in starch granules, allowing water penetration, irreversible granule swelling, viscosity thickening, and rapid access for human amylase enzymes.",
+      "choices": [
+        {
+          "text": "Proteins cross-link into insoluble rubbery disulfide gels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Amylose evaporates completely into steam vapor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Starch crystals harden into indigestible cellulose fibers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Water enters granules causing swelling, thickening & digestibility",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does cooling cooked rice, yam, or kenkey overnight alter starch structure ('Retrogradation') and postprandial blood glucose?",
+      "rationale": "Amylose and amylopectin chains realign into tightly packed crystalline networks (Resistant Starch Type 3) that resist small-intestinal amylase, lowering the glycemic spike and feeding colonic microbiota.",
+      "choices": [
+        {
+          "text": "Forms crystalline Resistant Starch (RS3) lowering glycemic spike",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Increases simple free glucose concentration tenfold",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Destroys all dietary minerals and B-vitamins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts starch into saturated trans fatty acids",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the 'Maillard Reaction' during roasting of groundnuts or baking bread differ from 'Enzymatic Browning' on freshly sliced yam or plantain?",
+      "rationale": "The Maillard reaction is non-enzymatic heat-driven browning between reducing sugars and amino groups (creating roasted flavor while reducing lysine bioavailability), whereas enzymatic browning is catalyzed by polyphenol oxidase upon oxygen exposure.",
+      "choices": [
+        {
+          "text": "Both are caused by bacterial spoilage in unwashed bowls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maillard: heat reaction of sugars & amino groups; enzymatic: polyphenol oxidase",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Maillard: occurs only in freezing water; enzymatic: requires 200 C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enzymatic browning increases lysine bioavailability in bread",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does moist-heat cooking denature food proteins in eggs, fish, and legumes to improve nutritional value?",
+      "rationale": "Heat unfolds native 3D protein folding without breaking peptide bonds, exposing peptide chains to gastric/pancreatic proteases and inactivating raw anti-nutrients like avidin and trypsin inhibitors.",
+      "choices": [
+        {
+          "text": "Converts essential lysine into indigestible dietary fiber",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cleaves all amino acids into volatile ammonia gas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unfolds 3D structure for protease access & kills anti-nutrients",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Increases raw egg-white avidin binding to biotin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must dried red kidney beans or soybeans be soaked and boiled vigorously at 100 C rather than cooked slowly in a low-temperature (80 C) slow cooker?",
+      "rationale": "Raw beans contain toxic phytohemagglutinin (lectins) and trypsin inhibitors; simmering at 80 C fails to denature lectins (actually increasing hemagglutinating toxicity fivefold), whereas vigorous boiling destroys them.",
+      "choices": [
+        {
+          "text": "Slow cooking evaporates all essential amino acids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Boiling at 100 C increases phytic acid content tenfold",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low heat turns bean starch into cyanide glycosides",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vigorous 100 C boiling destroys toxic lectins; 80 C worsens toxicity",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary food-science purpose of 'blanching' green leafy vegetables or okro briefly in boiling water/steam prior to freezing or solar drying?",
+      "rationale": "Inactivating endogenous oxidative enzymes (polyphenol oxidase, peroxidase, lipoxygenase) that would otherwise cause browning, off-flavors, and Vitamin C loss during storage.",
+      "choices": [
+        {
+          "text": "Inactivates spoilage enzymes preserving color, flavor & vitamins",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Increases water activity to accelerate mold growth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sterilizes vegetables completely against all bacterial spores",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removes all dietary fiber and calcium from leaves",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which chemical process causes 'Oxidative Rancidity' in stored vegetable oils and groundnut paste, and how is it prevented?",
+      "rationale": "Free-radical autoxidation attacks unsaturated fatty acid double bonds forming off-flavor peroxides and aldehydes; prevented by antioxidants (tocopherols/Vitamin E), opaque airtight containers, and cool storage.",
+      "choices": [
+        {
+          "text": "Sublimation of saturated fats into water vapor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Free-radical attack on unsaturated double bonds; halted by antioxidants",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Enzymatic hydrolysis of starch into maltose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bacterial fermentation of sucrose into lactic acid",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'Water Activity' ($a_w$) predict microbial food spoilage far more accurately than total percentage moisture content?",
+      "rationale": "$a_w$ (0.0 to 1.0) measures unbound 'free' water available for microbial metabolism and enzyme reactions; binding water with salt, sugar, or drying below $a_w < 0.60$ prevents all microbial growth.",
+      "choices": [
+        {
+          "text": "Calculates exact kilocalories per hundred grams of food",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures total mineral ash remaining after incineration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures unbound free water available for microbial growth",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Determines color pigment stability under sunlight",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does natural lactic acid fermentation improve the safety and nutritional quality of traditional Ghanaian foods like kenkey, banku, and gari?",
+      "rationale": "Lactic acid bacteria lower pH below 4.2 to inhibit enteric pathogens, activate endogenous phytases to boost iron/zinc absorption, and help hydrolyze toxic cyanogenic glycosides in cassava.",
+      "choices": [
+        {
+          "text": "Eliminates all B-vitamins and beneficial probiotics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases water activity to promote mold aflatoxins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Raises food pH above 9.0 to sterilize spores",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lowers pH to inhibit pathogens & degrades phytates/cyanide",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do improved smoking kilns (such as the Chorkor or Ahotor oven) improve both food preservation and consumer safety when smoking fish in Ghana?",
+      "rationale": "Controlled dehydration, salt, and wood-smoke phenols inhibit microbial spoilage while separated combustion chambers reduce toxic polycyclic aromatic hydrocarbon (PAH) deposition on fish.",
+      "choices": [
+        {
+          "text": "Preserves fish while lowering toxic PAH smoke residues",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for gutting or washing fresh fish",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uses chemical formalin to keep fish moist indefinitely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases water activity above 0.95 for softer texture",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-123": [
+    {
+      "text": "How does the 'Estimated Average Requirement' (EAR) differ from the 'Recommended Dietary Allowance' (RDA) in population vs individual nutrition work?",
+      "rationale": "EAR meets the nutrient needs of 50% of healthy individuals in a group (used to evaluate population inadequacy prevalence), whereas RDA ($EAR + 2\\text{ SD}$) covers 97–98% of healthy individuals (used as an individual intake target).",
+      "choices": [
+        {
+          "text": "EAR covers 50% (group assessment); RDA covers 97-98% (individuals)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both measure maximum toxic upper limits for supplements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "RDA applies solely to hospitalized ICU patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "EAR covers 99% of individuals; RDA covers only 25%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When is an 'Adequate Intake' (AI) value established instead of an RDA by nutrition expert panels?",
+      "rationale": "When scientific dose-response data are insufficient to calculate an EAR and RDA, so AI is estimated from observed average intakes of apparently healthy populations (such as breastfed infants 0–6 months).",
+      "choices": [
+        {
+          "text": "When toxicity occurs at every measurable intake",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "When evidence is insufficient to establish an EAR/RDA",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only for synthetic pharmaceutical prescription drugs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Whenever a nutrient has zero biological function",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does the 'Tolerable Upper Intake Level' (UL) signify when counseling patients taking high-dose over-the-counter vitamin or mineral supplements?",
+      "rationale": "The highest average daily nutrient intake from food, fortified products, and supplements likely to pose no risk of adverse toxicity; chronic intake above the UL increases harm.",
+      "choices": [
+        {
+          "text": "Minimum daily dose needed to prevent deficiency disease",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Optimal target dose every healthy adult should take daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Highest daily intake likely safe before toxicity risk rises",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Maximum calories allowed in a weight-loss diet",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the standard Acceptable Macronutrient Distribution Ranges (AMDR) for carbohydrates, fats, and proteins as a percentage of total daily energy for adults?",
+      "rationale": "Carbohydrates: 45–65% of energy; Fats: 20–35% of energy; Proteins: 10–35% of energy.",
+      "choices": [
+        {
+          "text": "Carbs 10-20%, Fats 60-75%, Proteins 5-10%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carbs 75-90%, Fats 5-10%, Proteins 5-10%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carbs 33%, Fats 33%, Proteins 34% exact",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carbs 45-65%, Fats 20-35%, Proteins 10-35%",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which food choice best illustrates high 'Nutrient Density'?",
+      "rationale": "Steamed kontomire (cocoyam leaves) with smoked herrings and cowpeas—delivering high concentrations of iron, calcium, Vitamin A, folate, and protein per kilocalorie compared to sugary carbonated soda.",
+      "choices": [
+        {
+          "text": "High micronutrients & protein per kilocalorie (e.g., kontomire & fish)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High refined sugar and energy with zero vitamins (soda)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distilled water containing zero energy or electrolytes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pure vegetable frying oil with 900 kcal per 100 g",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary goal of Ghana's National Food-Based Dietary Guidelines (FBDGs)?",
+      "rationale": "Translating technical nutrient requirements into practical, culturally familiar food-group recommendations and healthy lifestyle habits understandable by everyday families and community educators.",
+      "choices": [
+        {
+          "text": "Replaces medical prescriptions for acute infections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Translates nutrient science into practical local food guidance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lists biochemical enzyme equations for hospital labs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restricts all citizens to imported clinical formulas",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When calculating nutrient intake from a cooked Ghanaian stew using Food Composition Tables, why must analysts apply 'Edible Portion' and 'Cooking Retention' factors?",
+      "rationale": "Raw food tables include inedible bones/peels (edible portion <1.0) and heat/water-soluble losses during boiling (retention factor <1.0), so raw weights overestimate actual ingested nutrients without adjustment.",
+      "choices": [
+        {
+          "text": "Eliminates need to weigh food portions accurately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inflates reported micronutrient intake intentionally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Corrects for inedible waste & cooking vitamin losses",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Converts grams of protein into milliliters of blood",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a single 24-Hour Dietary Recall valid for estimating the MEAN intake of a large population group, yet inadequate for diagnosing an individual's habitual nutrient inadequacy?",
+      "rationale": "Large sample sizes average out random day-to-day variation for group means, whereas high within-person day-to-day dietary variability requires multiple non-consecutive recalls to estimate an individual's usual intake.",
+      "choices": [
+        {
+          "text": "24-hour recalls cannot record traditional Ghanaian soups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Single recalls require seven days of laboratory blood tests",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Interviewers forget to ask about evening meals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Within-person day-to-day variation distorts single-day individual intake",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In large nutritional epidemiology cohort studies, what is the primary strength of a 'Food Frequency Questionnaire' (FFQ)?",
+      "rationale": "Capturing habitual long-term dietary patterns over months or a year efficiently and inexpensively to rank participants into low, medium, and high intake quantiles.",
+      "choices": [
+        {
+          "text": "Captures long-term habitual diet to rank intake quantiles",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates all participant recall and social desirability bias",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures exact milligram sodium intake on a single Tuesday",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces anthropometric weight and height measurements",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Although the 'Weighed Food Record' (WFR) is the gold standard for quantifying current intake, what is its main behavioral limitation?",
+      "rationale": "Respondent burden is high and participants may alter their normal eating habits ('reactivity bias'—eating simpler or healthier foods) because they must weigh every item.",
+      "choices": [
+        {
+          "text": "Cannot measure home-cooked mixed stews or soups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High burden & reactivity bias altering normal eating",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Requires zero participant literacy or scale calibration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Underestimates energy intake by exactly ninety percent",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-124": [
+    {
+      "text": "A mentally competent adult patient with end-stage renal disease refuses a proposed nasogastric feeding tube after full explanation of risks and benefits. Which ethical principle governs the dietitian's respect for this decision?",
+      "rationale": "Autonomy—recognizing a competent adult's moral and legal right to self-determination over bodily interventions once properly informed.",
+      "choices": [
+        {
+          "text": "Distributive justice (rationing hospital feeding tubes)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Autonomy (respecting informed self-determination)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Paternalism (forcing feeding against patient wishes)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Therapeutic privilege (hiding diagnosis from patient)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which action violates the ethical duty of 'Non-Maleficence' (first, do no harm) in dietetic practice?",
+      "rationale": "Recommending unvalidated extreme fasting or toxic megadose Vitamin A supplements to a pregnant woman, or initiating aggressive parenteral calories in severe malnutrition without electrolyte monitoring.",
+      "choices": [
+        {
+          "text": "Referring a complex diabetic patient to an endocrinologist",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Screening malnourished children with MUAC tape",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prescribing toxic megadoses or unsafe refeeding calories",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Counseling families on balanced local food groups",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Beneficence' guide a clinical dietitian counseling a newly diagnosed hypertensive market trader in Berekum?",
+      "rationale": "Acting actively in the client's best interest by tailoring practical, affordable DASH-style meal modifications using local foods and spices rather than handing out an unaffordable generic diet sheet.",
+      "choices": [
+        {
+          "text": "Selling expensive unapproved herbal weight-loss teas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refusing follow-up visits unless cash tips are paid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blaming the client publicly for elevated blood pressure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tailoring practical, affordable local meal plans for client health",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Within a multidisciplinary hospital care team, how should a dietitian handle a diabetic patient experiencing recurrent nocturnal hypoglycemia on evening insulin?",
+      "rationale": "Optimize carbohydrate distribution and bedtime snack timing while communicating promptly with the prescribing physician/pharmacist to adjust insulin dosing safely within professional scope.",
+      "choices": [
+        {
+          "text": "Adjust meal timing & collaborate with prescriber on insulin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unilaterally rewrite the doctor's insulin prescription order",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore the hypoglycemia because insulin is not food",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Advise the patient to stop taking all insulin abruptly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under the WHO International Code of Marketing of Breast-milk Substitutes and Ghana's Breastfeeding Promotion Regulations (L.I. 1667), how must health workers handle infant formula company gifts or samples?",
+      "rationale": "Strictly refuse free formula samples, branded pens/calendars, or promotional sponsorships to prevent commercial conflicts of interest that undermine exclusive breastfeeding.",
+      "choices": [
+        {
+          "text": "Accept paid speaking fees from formula manufacturers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refuse all formula samples, branded gifts & sponsorships",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Display infant formula posters inside antenatal clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distribute free starter formula tins to every new mother",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is strict confidentiality of nutrition records—including HIV/TB nutritional support status, eating disorders, and weight logs—legally and ethically mandatory?",
+      "rationale": "Protecting sensitive health information preserves patient trust, prevents community stigma, and complies with professional codes and Ghana's Data Protection Act (Act 843).",
+      "choices": [
+        {
+          "text": "Eliminates need for written informed consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows researchers to publish patient names freely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protects trust, prevents stigma & obeys Act 843",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces paper storage costs in outpatient clinics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which counseling question best applies 'Open-Ended Inquiry' during a 24-hour dietary assessment?",
+      "rationale": "'Walk me through everything you ate and drank from the moment you woke up yesterday until you went to sleep'—inviting detailed, non-defensive recall rather than leading yes/no answers.",
+      "choices": [
+        {
+          "text": "'Did you eat healthy vegetables yesterday, yes or no?'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'Why do you keep eating unhealthy fried foods daily?'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'You surely don't add extra salt to your soup, right?'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "'Walk me through everything you ate & drank yesterday'",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the 'Teach-Back Method' confirm effective nutrition education before a caregiver leaves a Child Welfare Clinic?",
+      "rationale": "Asking the caregiver kindly to explain or demonstrate in their own words how they will prepare enriched porridge or administer RUTF at home, clarifying any gaps without judgment.",
+      "choices": [
+        {
+          "text": "Asking caregiver to explain preparation in their own words",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Handing over a dense English brochure at the exit door",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Asking 'Did you understand everything I just said?'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quizzing the caregiver on biochemical vitamin structures",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a dietitian frame weight-management counseling to minimize 'Weight Stigma' and sustain long-term behavior change?",
+      "rationale": "Use respectful, person-first language ('person living with obesity'), validate environmental challenges, and focus collaboratively on sustainable eating, activity, and metabolic health goals.",
+      "choices": [
+        {
+          "text": "Blaming weight solely on moral laziness or weak willpower",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Person-first language focusing on sustainable health habits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Shaming body size to motivate rapid crash dieting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Weighing patients loudly in front of crowded waiting rooms",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In clinical nutrition charting using the 'ADIME' note format, what do the four letters represent?",
+      "rationale": "Assessment (anthropometric, biochemical, clinical, dietary data), Diagnosis (PES statement: Problem, Etiology, Signs/Symptoms), Intervention (prescription & counseling), and Monitoring/Evaluation.",
+      "choices": [
+        {
+          "text": "Anthropometry, Dietetics, Immunology, Exercise",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Audit, Documentation, Inspection, Management, Ethics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assessment, Diagnosis, Intervention, Monitoring/Evaluation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Admission, Discharge, Insurance, Medication, Exit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}

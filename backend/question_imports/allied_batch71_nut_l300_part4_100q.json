@@ -1,0 +1,2622 @@
+{
+  "NUT-315": [
+    {
+      "text": "Which evidence-based dietary and lifestyle modifications reduce lower esophageal sphincter relaxation and acid reflux in Gastroesophageal Reflux Disease (GERD)?",
+      "rationale": "Eating smaller, more frequent meals, avoiding lying down within 2–3 hours after eating, elevating the head of the bed, achieving healthy weight, and limiting high-fat fried foods, caffeine, peppermint, and alcohol.",
+      "choices": [
+        {
+          "text": "Consuming peppermint tea and dark chocolate after every meal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eating one large spicy meal at midnight with carbonated soda",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Small frequent meals, upright posture post-meal & limiting high-fat foods",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Drinking three glasses of whole milk right before lying flat",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are traditional 'Sippy diets' (hourly whole milk and cream) no longer prescribed for Peptic Ulcer Disease (PUD)?",
+      "rationale": "While milk temporarily buffers gastric acid, its calcium and protein strongly stimulate gastrin release and rebound acid hypersecretion 1–2 hours later, worsening mucosal irritation.",
+      "choices": [
+        {
+          "text": "Milk permanently neutralizes all gastric parietal cell receptors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dairy fat coats ulcers and cures Helicobacter pylori infection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Whole milk causes immediate osmotic perforation of the duodenum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Milk calcium and protein trigger rebound gastrin acid secretion",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cereal grains must be strictly eliminated for life in a patient with biopsy-confirmed Celiac Disease?",
+      "rationale": "Wheat, barley, and rye (and cross-contaminated oats)—whose gluten/prolamin proteins trigger T-cell-mediated autoimmune villous atrophy and malabsorption in the proximal small intestine.",
+      "choices": [
+        {
+          "text": "Wheat, barley, and rye (gluten-containing grains)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cassava, yam, cocoyam, and green plantain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cowpeas, soybeans, Bambara beans, and groundnuts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maize, millet, sorghum, and white rice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Following extensive surgical resection of the terminal ileum (>100 cm) in Crohn's disease, which two specific nutritional complications require lifelong monitoring and replacement?",
+      "rationale": "Vitamin B12 deficiency (loss of ileal intrinsic-factor receptor sites) and bile-salt malabsorption causing steatorrhea, fat-soluble vitamin deficits, and calcium-oxalate kidney stones.",
+      "choices": [
+        {
+          "text": "Autoimmune destruction of pancreatic beta cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin B12 malabsorption & bile-salt steatorrhea/oxalate stones",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rapid gastric dumping of iron into the portal vein",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive hepatic glycogen synthesis & hypervitaminosis C",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why has modern hepatology abandoned severe dietary protein restriction (<0.5 g/kg/day) in patients with compensated or episodic Hepatic Encephalopathy?",
+      "rationale": "Strict protein restriction accelerates skeletal muscle catabolism—and since muscle detoxifies ammonia via glutamine synthetase, muscle wasting actually worsens hyperammonemia; provide 1.2–1.5 g/kg/day emphasizing plant and dairy proteins.",
+      "choices": [
+        {
+          "text": "Dietary protein converts directly into bilirubin in the colon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-fat fasting cures portal hypertension within 48 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protein restriction wastes muscle that detoxifies ammonia; give 1.2-1.5 g/kg",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Liver cirrhosis eliminates all human essential amino acid needs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary nutritional goal of advising a late-evening complex-carbohydrate and protein snack (around 9:00–10:00 PM) for a patient with decompensated liver cirrhosis?",
+      "rationale": "Because cirrhotic livers store minimal glycogen, an overnight fast rapidly triggers accelerated gluconeogenesis from muscle protein; a bedtime snack shortens the fasting window and preserves lean body mass.",
+      "choices": [
+        {
+          "text": "Stimulates biliary cholesterol gallstone dissolution overnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Induces deep hypoglycemic sleep to rest hepatic enzymes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces daily lactulose therapy for bowel movements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shortens overnight fasting to prevent accelerated muscle breakdown",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How is postprandial 'Dumping Syndrome' managed nutritionally in a patient after partial gastrectomy?",
+      "rationale": "Small, frequent dry meals rich in protein and soluble fiber, avoiding simple concentrated sugars (which draw fluid hyperosmotically into the jejunum), and drinking liquids 30–60 minutes after meals rather than with food.",
+      "choices": [
+        {
+          "text": "Small dry protein/fiber meals, low simple sugars & delayed fluids",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lying flat immediately after drinking sweetened tea",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating all dietary protein and fats for six months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Large sugary fruit juices washed down with hot meals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which dietary modification controls symptoms in adults diagnosed with Irritable Bowel Syndrome (IBS) via a structured three-phase elimination and reintroduction protocol?",
+      "rationale": "A short-term Low-FODMAP diet (reducing fermentable oligo-, di-, monosaccharides and polyols) for 2–6 weeks followed by systematic reintroduction to identify individual trigger thresholds without long-term microbiome depletion.",
+      "choices": [
+        {
+          "text": "High-dose sorbitol and raw onion supplementation daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Short-term Low-FODMAP elimination followed by systematic reintroduction",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lifelong strict gluten-free and dairy-free fasting diet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete elimination of water and soluble dietary fiber",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Type 1 Diabetes Mellitus managed with basal-bolus insulin, how does 'Insulin-to-Carbohydrate Ratio' (ICR) counting improve glycemic control and dietary flexibility?",
+      "rationale": "Matching rapid-acting mealtime bolus insulin units directly to the grams of available carbohydrate eaten (e.g., 1 unit per 15 g carb) prevents postprandial hyperglycemia while allowing flexible portion sizes.",
+      "choices": [
+        {
+          "text": "Eliminates need for basal long-acting insulin injections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows unlimited refined sugar without blood glucose checks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Matches mealtime rapid insulin units to actual carbohydrate grams",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces HbA1c monitoring with urine ketone strips",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is Soluble Fiber (e.g., oats, beans, psyllium, okra) emphasized in Medical Nutrition Therapy for Type 2 Diabetes?",
+      "rationale": "Viscous soluble fiber delays gastric emptying and slows small-intestinal glucose diffusion, blunting postprandial blood glucose excursions and improving peripheral insulin sensitivity.",
+      "choices": [
+        {
+          "text": "Blocks renal glucose reabsorption in proximal tubules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stimulates rapid pancreatic glucagon secretion after meals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts dietary starch into indigestible cellulose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delays gastric emptying & blunts postprandial glucose spikes",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-316": [
+    {
+      "text": "Which enzyme in adipose tissue capillaries is activated by Insulin (via apoC-II on chylomicrons and VLDL) to hydrolyze circulating triglycerides for fatty acid uptake and storage?",
+      "rationale": "Lipoprotein Lipase (LPL)—whereas during fasting, low insulin and elevated catecholamines activate intracellular Hormone-Sensitive Lipase (HSL) to mobilize stored triglycerides.",
+      "choices": [
+        {
+          "text": "Lecithin-cholesterol acyltransferase (LCAT)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hormone-Sensitive Lipase (HSL)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pancreatic colipase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lipoprotein Lipase (LPL)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is oxaloacetate availability critical for running the Citric Acid (Krebs) Cycle during intense fatty acid beta-oxidation?",
+      "rationale": "Each 2-carbon acetyl-CoA produced by beta-oxidation must condense with 4-carbon oxaloacetate via citrate synthase to enter the Krebs cycle; when carbohydrate/pyruvate is scarce, oxaloacetate is diverted to gluconeogenesis, shunting acetyl-CoA into ketogenesis.",
+      "choices": [
+        {
+          "text": "Acetyl-CoA requires oxaloacetate condensation to enter Krebs cycle",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Oxaloacetate directly transports oxygen into mitochondria",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Oxaloacetate inhibits electron transport at Complex I",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fatty acids synthesize oxaloacetate in human hepatocytes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the hepatic 'Urea Cycle', which two nitrogen donors supply the two amino groups incorporated into each non-toxic urea molecule excreted by the kidneys?",
+      "rationale": "One nitrogen comes from free ammonium ion ($\text{NH}_4^+$ via carbamoyl phosphate) and the second comes from the amino acid Aspartate.",
+      "choices": [
+        {
+          "text": "Glutamine and dietary uric acid",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Free ammonium ion (NH4+) and Aspartate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Creatinine and biliary bilirubin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nitric oxide and plasma albumin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which metabolic adaptation allows the human brain to survive prolonged starvation (>2–3 weeks) without rapidly exhausting all skeletal muscle protein?",
+      "rationale": "The brain adapts to derive up to 60–70% of its energy from ketone bodies (beta-hydroxybutyrate and acetoacetate), dramatically reducing hepatic gluconeogenesis demand and sparing muscle amino acids.",
+      "choices": [
+        {
+          "text": "Brain switches to direct beta-oxidation of long-chain fatty acids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Kidneys excrete zero nitrogen during prolonged fasting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Brain shifts to oxidizing ketone bodies, sparing muscle protein",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Skeletal muscle synthesizes essential amino acids from nitrogen gas",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Reverse Cholesterol Transport' mediated by High-Density Lipoprotein (HDL) protect arterial walls against atherosclerosis?",
+      "rationale": "Nascent HDL picks up excess free cholesterol from peripheral macrophages via ABCA1 transporters, esterifies it via LCAT, and delivers cholesteryl esters back to the liver (via SR-B1 or CETP) for biliary excretion.",
+      "choices": [
+        {
+          "text": "Oxidizes LDL particles inside subendothelial macrophages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts biliary bile salts into circulating VLDL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delivers dietary triglycerides from gut to coronary arteries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Extracts excess peripheral cholesterol & returns it to liver for excretion",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does ethanol metabolism in the liver cause fasting hypoglycemia and hepatic steatosis ('fatty liver') when consumed without food?",
+      "rationale": "Alcohol dehydrogenase and aldehyde dehydrogenase generate massive excess cytosolic and mitochondrial NADH; the high NADH/NAD+ ratio blocks gluconeogenesis (converting pyruvate to lactate and oxaloacetate to malate) and inhibits fatty acid beta-oxidation.",
+      "choices": [
+        {
+          "text": "Excess NADH/NAD+ ratio blocks gluconeogenesis & beta-oxidation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acetaldehyde converts dietary fiber into triglycerides",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alcohol accelerates hepatic glycogen synthesis tenfold",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ethanol directly stimulates pancreatic insulin hypersecretion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which key regulatory enzyme of cholesterol biosynthesis is competitively inhibited by Statin medications (such as atorvastatin and rosuvastatin)?",
+      "rationale": "HMG-CoA Reductase—lowering hepatocyte intracellular cholesterol, which upregulates hepatic LDL receptors to clear circulating LDL cholesterol from plasma.",
+      "choices": [
+        {
+          "text": "Glucose-6-Phosphate Dehydrogenase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HMG-CoA Reductase",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acetyl-CoA Carboxylase",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pyruvate Kinase",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Brown Adipose Tissue' (BAT) generate heat ('non-shivering thermogenesis') in newborns and cold-adapted adults?",
+      "rationale": "Uncoupling Protein-1 (UCP1 / thermogenin) allows protons to leak back across the inner mitochondrial membrane without passing through ATP synthase, dissipating proton-motive gradient energy directly as heat.",
+      "choices": [
+        {
+          "text": "Anaerobic fermentation of lactate raises core temperature",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rapid involuntary skeletal muscle contractions burn glycogen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "UCP1 uncouples proton gradient from ATP synthesis to release heat",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hydrolysis of subcutaneous collagen fibers generates warmth",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which single-carbon carrier coenzyme system transfers methyl, methylene, and formyl groups for purine, thymidylate (DNA), and methionine synthesis?",
+      "rationale": "Tetrahydrofolate (THF, derived from dietary folate) working in concert with Vitamin B12 (cobalamin) and S-adenosylmethionine (SAM).",
+      "choices": [
+        {
+          "text": "Biotin (Vitamin B7) carboxylase carrier",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coenzyme Q10 (ubiquinone) lipid carrier",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pantothenic acid acyl carrier protein",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tetrahydrofolate (THF) with Vitamin B12 and SAM",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'Glutamine' classified as a 'conditionally essential' amino acid during severe burns, major trauma, or sepsis?",
+      "rationale": "Although normally synthesized endogenously, hypermetabolic consumption by rapidly dividing enterocytes, lymphocytes, and renal ammoniagenesis exceeds endogenous synthesis capacity.",
+      "choices": [
+        {
+          "text": "Rapid gut & immune cell demand exceeds endogenous synthesis in stress",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Human liver completely lacks enzymes to synthesize glutamine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dietary protein contains zero glutamine residues",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glutamine cannot be absorbed across a healthy small intestine",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-317": [
+    {
+      "text": "How does 'High-Temperature Short-Time' (HTST) pasteurization (72 C for 15 seconds) preserve fresh milk compared to Ultra-High Temperature (UHT, 135–140 C for 2–4 seconds) processing?",
+      "rationale": "HTST destroys all vegetative pathogens (Mycobacterium bovis, Brucella, Salmonella) while keeping refrigerated shelf life ~2–3 weeks and fresh flavor, whereas UHT achieves commercial sterility for 6–9 months ambient shelf life in aseptic cartons.",
+      "choices": [
+        {
+          "text": "HTST kills vegetative pathogens (chilled); UHT sterilizes for ambient storage",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "HTST freezes milk crystals; UHT evaporates all water into powder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "HTST removes all calcium; UHT destroys 100% of milk protein",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both require continuous deep freezing below -20 C",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which food preservation principle underlies 'Hurdle Technology' used in modern food manufacturing?",
+      "rationale": "Combining multiple mild sub-lethal preservation barriers simultaneously (e.g., slight pH reduction + reduced water activity + mild heat + refrigerated storage) so microorganisms cannot overcome all hurdles together, preserving sensory quality and nutrients.",
+      "choices": [
+        {
+          "text": "Applies extreme 200 C heat for five hours to every food",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combines multiple mild barriers (pH, aw, chill) to halt microbes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates all packaging so foods dry naturally in open air",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Relies exclusively on adding high doses of synthetic antibiotics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'Freeze-Drying' (Lyophilization—freezing food then sublimating ice under high vacuum) preserve heat-sensitive vitamins, aroma, and porous rehydration structure better than hot-air sun drying?",
+      "rationale": "Water transitions directly from solid ice to vapor at low temperature without liquid shrinkage or thermal degradation, yielding shelf-stable products with minimal nutrient loss.",
+      "choices": [
+        {
+          "text": "Chemical preservatives replace all moisture inside cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-pressure boiling cooks starches into hard glass",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low-temperature ice sublimation avoids heat damage & shrinkage",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ultraviolet radiation sterilizes food at 150 C",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'Slow Freezing' in a domestic chest freezer inferior to 'Rapid Blast Freezing' (-35 C to -40 C) for preserving the texture of fresh fish, meat, and fruits?",
+      "rationale": "Slow freezing forms large extracellular ice crystals that puncture cell membranes, causing heavy 'drip loss' of water-soluble vitamins/proteins and mushy texture upon thawing, whereas rapid freezing forms tiny non-destructive micro-crystals.",
+      "choices": [
+        {
+          "text": "Rapid freezing boils surface water before cooling begins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slow freezing increases microbial growth for six months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rapid freezing converts unsaturated fats into trans fats",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slow freezing grows large ice crystals that rupture cell membranes",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do weak organic acid preservatives like 'Sodium Benzoate' and 'Potassium Sorbate' inhibit yeasts and molds in fruit juices and bakery goods?",
+      "rationale": "In acidic foods (pH <4.5), undissociated acid molecules diffuse across microbial cell membranes and dissociate inside the neutral cytoplasm, acidifying the cell and exhausting ATP proton pumps.",
+      "choices": [
+        {
+          "text": "Undissociated acid enters cells & disrupts intracellular pH/ATP",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "They raise juice pH above 9.0 to dissolve mold spores",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They oxidize all vitamins into toxic free radicals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "They physically coat bottle caps with impermeable wax",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary nutritional impact of 'Milling and Polishing' whole brown rice or whole wheat into refined white rice or white flour?",
+      "rationale": "Removing the outer bran and germ strips away ~70–85% of B-vitamins (thiamine, niacin, B6), Vitamin E, iron, zinc, magnesium, and insoluble dietary fiber, leaving predominantly starchy endosperm.",
+      "choices": [
+        {
+          "text": "Doubles protein bioavailability and calcium content",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strips bran/germ, removing 70-85% of B-vitamins, minerals & fiber",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates all glycemic carbohydrate load from the grain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Concentrates essential omega-3 fatty acids in the white grain",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Parboiling' rough paddy rice before milling improve the nutritional quality of milled white rice?",
+      "rationale": "Soaking, steaming, and drying paddy rice drives water-soluble B-vitamins and minerals from the bran inward into the starchy endosperm and gelatinizes starch, reducing breakage and nutrient loss during polishing.",
+      "choices": [
+        {
+          "text": "Increases phytic acid content tenfold in cooked rice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removes all dietary starch leaving pure rice protein",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drives water-soluble B-vitamins & minerals from bran into endosperm",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for cooking rice in water at home",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Modified Atmosphere Packaging' (MAP) used for fresh-cut vegetables, bakery items, and chilled meats?",
+      "rationale": "Replacing ambient air inside barrier packaging with tailored gas mixtures (typically reduced O2 and elevated CO2 and N2) to slow aerobic spoilage bacteria, respiration, and lipid oxidation.",
+      "choices": [
+        {
+          "text": "Removes all packaging labels to allow light exposure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Heats sealed plastic bags to 150 C inside supermarket shelves",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Injects liquid chlorine directly onto fresh salad leaves",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces package air with low-O2 / high-CO2/N2 gas mix to slow spoilage",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'Food Irradiation' (controlled ionizing gamma or electron-beam treatment, marked with the Radura symbol) approved by WHO/FAO for spices, grains, and tubers?",
+      "rationale": "It inactivates foodborne pathogens, insect pests, and tuber sprouting without significantly raising food temperature ('cold pasteurization') or making food radioactive.",
+      "choices": [
+        {
+          "text": "Kills pathogens/insects & prevents sprouting without making food radioactive",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces basic handwashing and clean water in kitchens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cooks raw meat completely into ready-to-eat stew",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adds synthetic radioactive minerals to fortify grains",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which quality-assurance test verifies whether milk pasteurization was achieved properly by checking inactivation of a heat-labile endogenous milk enzyme?",
+      "rationale": "The Alkaline Phosphatase Test—alkaline phosphatase is destroyed at the exact time-temperature threshold required to kill Coxiella burnetii and Mycobacterium bovis, so a negative test confirms effective pasteurization.",
+      "choices": [
+        {
+          "text": "Kjeldahl total nitrogen digestion test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Alkaline phosphatase test (negative confirms proper heat)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Soxhlet ether lipid extraction test",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Iodine starch blue-black color test",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-318": [
+    {
+      "text": "Which metabolic energy system predominates during an explosive 6-second 60-meter sprint or single maximal weightlifting attempt?",
+      "rationale": "The immediate ATP–Phosphocreatine (ATP-PCr / phosphagen) system—regenerating ATP anaerobically within milliseconds without requiring oxygen or producing lactate.",
+      "choices": [
+        {
+          "text": "Aerobic beta-oxidation of adipose triglycerides",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ATP-Phosphocreatine (ATP-PCr) anaerobic system",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hepatic amino acid gluconeogenesis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ketone body oxidation in slow-twitch fibers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'Glycogen Supercompensation' (Carbohydrate Loading: 8–10 g carb/kg/day for 36–48 hours before competition) enhance endurance performance in events lasting >90 minutes?",
+      "rationale": "Maximizing skeletal muscle and liver glycogen stores delays 'hitting the wall' (glycogen depletion hypoglycemia and fatigue) and sustains higher race pace late in endurance events.",
+      "choices": [
+        {
+          "text": "Eliminates all sweat electrolyte losses during hot races",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases VO2 max by fifty percent overnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maximizes muscle/liver glycogen to delay late-race fatigue",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Converts muscle glycogen directly into extra red blood cells",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "For a 70 kg competitive footballer or track athlete in heavy daily training, what is the evidence-based daily dietary protein recommendation to optimize muscle repair and adaptation?",
+      "rationale": "Approximately 1.4 to 2.0 g/kg body weight per day (~98–140 g/day), distributed evenly across 3–4 meals (~0.3–0.4 g/kg per meal containing ~2.5–3 g leucine) rather than all in one evening meal.",
+      "choices": [
+        {
+          "text": "0.4 g/kg/day eaten exclusively after midnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero dietary protein on rest days to protect kidneys",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5.0 g/kg/day using raw egg whites without carbohydrates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1.4-2.0 g/kg/day distributed evenly across 3-4 meals",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Relative Energy Deficiency in Sport' (RED-S, formerly Female Athlete Triad), and why does it endanger young athletes?",
+      "rationale": "Chronic Low Energy Availability (intake minus exercise energy expenditure <30 kcal/kg fat-free mass/day) suppresses hypothalamic-pituitary hormones—causing menstrual dysfunction/low testosterone, stress fractures, impaired immunity, and declining performance.",
+      "choices": [
+        {
+          "text": "Low energy availability causing endocrine, bone & performance decline",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive calorie intake causing rapid athletic obesity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High dietary iron intake causing muscle cramps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overhydration with pure water during short sprints",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which dietary supplement has the strongest scientific consensus for safely improving repeated high-intensity sprint and resistance-training power output by increasing intramuscular phosphocreatine stores?",
+      "rationale": "Creatine Monohydrate (3–5 g/day maintenance)—enhancing rapid ATP resynthesis between intense bouts.",
+      "choices": [
+        {
+          "text": "Branched-chain amino acids without energy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Creatine Monohydrate (3-5 g/day)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High-dose Vitamin E megadoses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unregulated ephedra herbal stimulants",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are endurance female distance runners particularly vulnerable to non-anemic iron depletion and iron-deficiency anemia?",
+      "rationale": "Foot-strike hemolysis, gastrointestinal micro-bleeding, sweat iron losses, menstrual bleeding, and post-exercise hepcidin elevation (which blocks gut iron absorption for 3–6 hours after hard runs) deplete iron stores.",
+      "choices": [
+        {
+          "text": "Excessive dietary red meat intake during training camps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete absence of transferrin in athletic plasma",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Foot-strike hemolysis, GI/sweat/menstrual losses & post-run hepcidin",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Conversion of hemoglobin into muscle myoglobin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What should an athlete eat 3 to 4 hours before a major morning match or race to top up hepatic glycogen without causing gastrointestinal cramping?",
+      "rationale": "A familiar, easily digested meal high in carbohydrate (1–4 g/kg), moderate in lean protein, and low in fat and insoluble fiber (e.g., rice or oats with boiled egg/fish and ripe banana).",
+      "choices": [
+        {
+          "text": "Three cans of high-fat creamy milkshake ten minutes pre-race",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strict 24-hour water-only fast until kickoff whistle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Large greasy fried pork stew with heavy beans and cabbage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-carbohydrate, moderate-protein, low-fat/low-fiber familiar meal",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During rapid post-exercise recovery when an athlete has <8 hours before a second tournament match, how much carbohydrate should be consumed per hour for the first 4 hours?",
+      "rationale": "1.0 to 1.2 g carbohydrate/kg body weight per hour, starting immediately post-exercise when muscle GLUT4 transporters and glycogen synthase activity peak.",
+      "choices": [
+        {
+          "text": "1.0-1.2 g carbohydrate/kg/hour starting immediately",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Pure olive oil shots without any carbohydrate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "100 g insoluble wheat bran mixed in cold water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.1 g carbohydrate/kg/hour after waiting six hours",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do excessive antioxidant megadoses (e.g., 1,000 mg Vitamin C + 400 IU Vitamin E daily) potentially blunt endurance training adaptations?",
+      "rationale": "Transient exercise-induced reactive oxygen species (ROS) act as essential physiological signaling molecules triggering mitochondrial biogenesis and endogenous antioxidant enzyme upregulation; megadoses blunt that adaptive signal.",
+      "choices": [
+        {
+          "text": "Converts muscle glycogen into subcutaneous fat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blunts beneficial ROS signaling for mitochondrial adaptation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates oxygen binding to hemoglobin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Causes immediate rhabdomyolysis and kidney failure",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Dietary Nitrate (naturally abundant in beetroot juice and dark leafy greens) enhance endurance exercise economy?",
+      "rationale": "Oral bacteria reduce nitrate (NO3-) to nitrite (NO2-), which is converted to Nitric Oxide (NO) in hypoxic working muscles—improving vasodilation, mitochondrial efficiency, and reducing the oxygen cost of submaximal exercise.",
+      "choices": [
+        {
+          "text": "Blocks lactic acid clearance to prolong muscle burn",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases resting heart rate by forty beats per minute",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts to Nitric Oxide, improving blood flow & O2 efficiency",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces dietary carbohydrates during marathon races",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-319": [
+    {
+      "text": "When transitioning a patient recovering from Diabetic Ketoacidosis (DKA) off intravenous insulin infusion onto subcutaneous basal-bolus insulin, what timing rule prevents rebound ketoacidosis?",
+      "rationale": "Administer the first subcutaneous basal insulin dose 1 to 2 hours BEFORE stopping the intravenous insulin drip—because IV regular insulin has a half-life of only ~5–10 minutes, and stopping it abruptly leaves the patient completely without insulin.",
+      "choices": [
+        {
+          "text": "Wait 24 hours after stopping IV drip to check blood glucose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stop IV insulin four hours before giving subcutaneous insulin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Give subcutaneous basal insulin 1-2 hours before stopping IV drip",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Feed high-sugar juice while discontinuing all insulin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In hospitalized patients with 'Cardiac Cachexia' due to advanced heart failure, which nutritional strategy preserves lean mass without precipitating acute pulmonary edema?",
+      "rationale": "Energy-dense, nutrient-dense small frequent meals (~1.3–1.5x resting energy expenditure, 1.2–1.5 g/kg protein) using concentrated low-volume oral supplements (2.0 kcal/mL) alongside moderate sodium (~2,000 mg/day) and individualized fluid limits.",
+      "choices": [
+        {
+          "text": "Large volumes of dilute clear broth four liters daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strict 800-kcal starvation diet to unload cardiac work",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unlimited salted canned meats and high-sodium broths",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Concentrated low-volume high-calorie/protein meals & sodium control",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must enteral or parenteral nutrition be initiated cautiously and monitored closely in patients with severe 'Short Bowel Syndrome' (<100 cm remaining jejunum/ileum without colon)?",
+      "rationale": "Massive loss of absorptive surface triggers profuse secretory/osmotic diarrhea, dehydration, hypomagnesemia, zinc loss, and D-lactic acidosis—requiring isotonic oral rehydration solutions, small frequent meals, and early parenteral fluid/electrolyte support while gut adaptation occurs.",
+      "choices": [
+        {
+          "text": "High output losses require isotonic ORS, small meals & parenteral support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Large bolus high-sugar feeds cure short bowel within two days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating all sodium from fluids improves jejunal absorption",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drinking gallons of plain tap water slows jejunal output",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which clinical sign on ward examination specifically differentiates 'Kwashiorkor / Hypoalbuminemic Edema' from 'Chronic Venous Insufficiency' or unilateral DVT?",
+      "rationale": "Bilateral, symmetrical, dependent pitting edema (affecting both feet/ankles/shins equally, or periorbital/sacral areas in bedridden patients) often accompanied by flaky-paint dermatosis, hair depigmentation, and hepatomegaly.",
+      "choices": [
+        {
+          "text": "Non-pitting woody peau-d'orange lymphatic swelling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bilateral symmetrical pitting edema with skin/hair changes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unilateral hot red swollen calf with positive Homan sign",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Localized swelling strictly around one mosquito bite",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During multidisciplinary discharge planning for a newly diagnosed adult with Type 2 diabetes and hypertension returning to a rural household, which three 'Survival Skills' must be verified before discharge?",
+      "rationale": "1. Recognizing and treating hypoglycemia (Rule of 15: 15 g fast carbs, recheck in 15 min); 2. Consistent meal timing and staple portion control; and 3. Medication/insulin adherence and follow-up clinic schedule.",
+      "choices": [
+        {
+          "text": "Memorizing every biochemical enzyme in glycolysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Performing home intravenous blood gas analysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypoglycemia Rule of 15, staple portioning & medication schedule",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Calculating Krebs cycle ATP yield from fatty acids",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Permissive Underfeeding / Trophic Feeding' (10–20 mL/hr enteral formula) protect the gut during the first 3–5 days of critical illness in ICU?",
+      "rationale": "Low-volume luminal nutrients nourish enterocytes, maintain mucosal tight junctions, preserve gut-associated lymphoid tissue (GALT), and prevent bacterial translocation without causing feeding intolerance or metabolic overload.",
+      "choices": [
+        {
+          "text": "Provides 4,000 kcal/day to accelerate rapid weight gain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces intravenous vasopressors during septic shock",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for mechanical ventilation in respiratory failure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preserves gut mucosal barrier & GALT without metabolic overload",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is monitoring serum 'Magnesium' alongside Potassium and Phosphorus essential in patients with chronic alcohol use disorder or prolonged diuretic therapy?",
+      "rationale": "Hypomagnesemia impairs renal potassium conservation (causing refractory hypokalemia that will not correct until magnesium is repleted) and inhibits parathyroid hormone release (causing hypocalcemia).",
+      "choices": [
+        {
+          "text": "Refractory hypokalemia & hypocalcemia persist until Mg is corrected",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High magnesium causes immediate hepatic cirrhosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serum magnesium accurately measures total body iron stores",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Magnesium blocks renal excretion of dietary glucose",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When counseling a patient with 'Gastroparesis' (delayed gastric emptying, common in longstanding diabetes), which food modifications accelerate stomach emptying and reduce early satiety/vomiting?",
+      "rationale": "Small, frequent low-fat, low-fiber meals (since fat and insoluble fiber markedly slow gastric emptying), emphasizing well-cooked/pureed foods and liquid nutrition supplements if solids trigger nausea.",
+      "choices": [
+        {
+          "text": "Large high-fat fried meals with raw fibrous salads",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Small frequent low-fat, low-fiber meals & liquid calories",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eating one giant meal at bedtime before lying down",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chewing raw unpeeled sugar cane stalks after dinner",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the 'Rule of 15' taught to insulin-treated diabetic patients for managing mild-to-moderate conscious hypoglycemia (blood glucose <3.9 mmol/L or <70 mg/dL)?",
+      "rationale": "Consume 15 grams of fast-acting simple carbohydrate (e.g., 120 mL fruit juice, 3–4 glucose tablets, or 1 tablespoon sugar/honey), wait 15 minutes, recheck blood glucose, and repeat if still <3.9 mmol/L followed by a protein/starch snack.",
+      "choices": [
+        {
+          "text": "Eat a high-fat chocolate bar and sleep for four hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drink 15 glasses of plain unsweetened water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Take 15 g fast carbs, recheck in 15 min & repeat if still <3.9 mmol/L",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inject 15 units of rapid-acting insulin immediately",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must clinical dietitians review a patient's medication chart daily during inpatient rounds?",
+      "rationale": "Medications frequently alter appetite, taste, GI motility (opioid constipation, antibiotic diarrhea), electrolytes (diuretics, amphotericin), blood glucose (corticosteroids), and nutrient absorption.",
+      "choices": [
+        {
+          "text": "Patients never experience drug-induced nausea in hospitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dietitians dispense intravenous chemotherapy on wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Medication lists replace anthropometric height measurements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drugs directly alter appetite, motility, electrolytes & glucose",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-321": [
+    {
+      "text": "Under the KDIGO 2024 Clinical Practice Guideline for Chronic Kidney Disease (CKD Stages 3–5, NOT on dialysis), what is the recommended daily dietary protein intake for metabolically stable adults?",
+      "rationale": "0.8 g/kg body weight per day (avoiding high protein intakes >1.3 g/kg/day to reduce glomerular hyperfiltration, uremic toxin accumulation, and progression risk, while preventing protein-energy wasting).",
+      "choices": [
+        {
+          "text": "0.2 g/kg/day near-zero protein starvation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1.8 g/kg/day exclusively from organ meats",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2.5 g/kg/day high-protein ketogenic diet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "0.8 g/kg/day (avoiding >1.3 g/kg/day)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do dietary protein requirements INCREASE markedly (to 1.0–1.2 g/kg/day or higher) once a Stage 5 CKD patient initiates maintenance Hemodialysis or Peritoneal Dialysis?",
+      "rationale": "Dialysis clears accumulated uremic toxins while simultaneously removing amino acids and peptides (6–12 g per hemodialysis session, plus dialysate albumin losses in peritoneal dialysis), creating high catabolic protein losses.",
+      "choices": [
+        {
+          "text": "Dialysis removes amino acids/protein while clearing uremic toxins",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dialysis restores 100% of native kidney filtration function",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dialysis patients absorb zero dietary carbohydrates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High protein prevents potassium from entering blood",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are 'inorganic phosphate additives' in processed foods (colas, processed meats, baking powders, instant noodles) far more dangerous in CKD than natural organic phosphorus in beans or nuts?",
+      "rationale": "Inorganic phosphate salts are >90% bioavailable and rapidly absorbed in the gut, whereas plant-based organic phytate phosphorus is only 20–40% bioavailable in humans.",
+      "choices": [
+        {
+          "text": "Plant phosphorus causes immediate acute metabolic alkalosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inorganic phosphate additives are >90% absorbed vs 20-40% in plants",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inorganic phosphorus binds potassium to prevent arrhythmias",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Natural beans contain ten times more phosphorus than colas",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which practical culinary technique helps a hyperkalemic CKD patient safely include traditional root tubers (yam, cocoyam, cassava, potato) in their diet?",
+      "rationale": "Peeling, dicing into small thin pieces, soaking in abundant water, and boiling in a large volume of fresh water—then discarding the cooking water ('leaching'), which removes 40–60% of water-soluble potassium.",
+      "choices": [
+        {
+          "text": "Drink the concentrated vegetable boiling broth as soup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Roast unpeeled tubers whole over charcoal embers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Peel, dice small, soak & boil in abundant water, discarding broth",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fry thick tuber slices in salted palm oil without soaking",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In 'CKD–Mineral and Bone Disorder' (CKD-MBD), how does failing renal function trigger secondary hyperparathyroidism and renal osteodystrophy?",
+      "rationale": "Reduced phosphate excretion causes hyperphosphatemia, while loss of renal 1-alpha-hydroxylase lowers active calcitriol (1,25-dihydroxyvitamin D), causing hypocalcemia—both strongly stimulating Parathyroid Hormone (PTH) to resorb bone.",
+      "choices": [
+        {
+          "text": "High urinary calcium loss strengthens cortical bone density",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive renal vitamin D synthesis causes bone hypermineralization",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low serum phosphate stimulates thyroid calcitonin release",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hyperphosphatemia & low active calcitriol drive secondary high PTH",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How must 'Phosphate Binders' (calcium carbonate, calcium acetate, sevelamer) be taken to effectively lower serum phosphorus in dialysis patients?",
+      "rationale": "Swallowed WITH meals and snacks (within 10–15 minutes of eating) so they bind dietary phosphorus directly inside the gastrointestinal lumen before absorption—taking them on an empty stomach renders them useless.",
+      "choices": [
+        {
+          "text": "Taken directly WITH meals/snacks to bind food phosphorus in gut",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Taken at midnight on an empty stomach with plain water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Injected intravenously during the last hour of hemodialysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Swallowed once weekly before fasting blood tests",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How is daily fluid allowance typically calculated for an oliguric/anuric hemodialysis patient to prevent excessive Interdialytic Weight Gain (IDWG >3–4% dry weight)?",
+      "rationale": "Previous 24-hour urine output PLUS 500 to 1,000 mL per day (accounting for insensible losses), alongside strict sodium restriction (<2,000 mg/day) to control thirst.",
+      "choices": [
+        {
+          "text": "Zero fluids on non-dialysis days regardless of urine output",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "24-hour urine output plus 500-1,000 mL/day with sodium control",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unlimited fluids up to 5 liters daily to flush kidneys",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exactly 3,500 mL daily for every dialysis patient",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must patients receiving 'Continuous Ambulatory Peritoneal Dialysis' (CAPD) account for dextrose in peritoneal dialysate when planning daily calories?",
+      "rationale": "Patients absorb roughly 60–70% of the glucose/dextrose instilled in dialysate exchanges (contributing ~300–600 kcal/day), which must be factored into total energy targets to prevent unwanted weight gain and hypertriglyceridemia.",
+      "choices": [
+        {
+          "text": "CAPD patients cannot absorb oral carbohydrates from food",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Peritoneal dialysate removes 1,500 kcal of fat every hour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dialysate glucose absorption supplies ~300-600 kcal/day",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dialysate protein adds 80 g of amino acids into blood daily",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which classic Nephrotic Syndrome triad requires careful moderate protein (~0.8–1.0 g/kg/day), strict sodium restriction, and dyslipidemia management?",
+      "rationale": "Heavy proteinuria (>3.5 g/day), hypoalbuminemia, and generalized edema (accompanied by hyperlipidemia).",
+      "choices": [
+        {
+          "text": "Hematuria, hypertension & acute kidney stones",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Polyuria, hypernatremia & severe dehydration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hyperkalemia, metabolic alkalosis & hypoglycemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Heavy proteinuria (>3.5 g/day), hypoalbuminemia & generalized edema",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'Protein-Energy Wasting' (PEW) the strongest nutritional predictor of mortality in maintenance hemodialysis patients?",
+      "rationale": "Uremic anorexia, chronic inflammation, metabolic acidosis, dialysis amino acid losses, and overly restrictive renal diets erode skeletal muscle and visceral protein stores, driving infection and cardiovascular death.",
+      "choices": [
+        {
+          "text": "Inflammation, acidosis & dialysis losses erode muscle & survival",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High serum albumin causes fatal blood clotting in dialyzers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Weight gain in dialysis patients always reflects fat toxicity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive muscle mass blocks dialysis vascular access fistulas",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-322": [
+    {
+      "text": "What is the primary operational advantage of using a '3-Week or 4-Week Cycle Menu' in a regional hospital or university boarding hall?",
+      "rationale": "Reduces repetitive menu boredom for long-stay patients/students while standardizing seasonal purchasing, forecasting exact ingredient quantities, and streamlining staff production schedules.",
+      "choices": [
+        {
+          "text": "Prevents meal monotony while standardizing purchasing & forecasting",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for food storage inventory records",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forces cooks to invent brand-new recipes every single morning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serves identical meals every Monday through Sunday",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In food-service financial management, if a hospital kitchen's monthly food purchases consumed equal GHS 45,000 and total catering revenue/budget value is GHS 125,000, what is the Food Cost Percentage?",
+      "rationale": "$\\text{Food Cost }\\% = (\\text{Cost of Food Used} / \\text{Total Sales or Budget}) \\times 100 = (45,000 / 125,000) \\times 100 = 36.0\\%$.",
+      "choices": [
+        {
+          "text": "45.0%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "36.0%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "64.0%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "27.8%",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must commercial kitchen floor plans follow a strict 'Forward-Flow / One-Way Workflow' from receiving dock to storage, preparation, cooking, tray assembly, and dishwashing?",
+      "rationale": "Prevents physical cross-over between dirty incoming crates/soiled ward dishes and clean prepared meals, eliminating cross-contamination and bottlenecks.",
+      "choices": [
+        {
+          "text": "Eliminates need for separate handwashing sinks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases walking distance for kitchen porters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents cross-contamination between dirty & clean zones",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allows raw garbage bins to sit next to plated desserts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What details must be written into a formal 'Purchase Specification' when ordering fresh beef, frozen fish, or rice from institutional suppliers?",
+      "rationale": "Exact item name, grade/quality standard, cut/size, packaging type, delivery temperature (<=4 C chilled or <=-18 C frozen), allowable fat/trim percentage, and rejection criteria upon inspection.",
+      "choices": [
+        {
+          "text": "Verbal agreement to accept whatever arrives at any price",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Requesting lowest-cost expired items to save budget",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supplier's personal phone number and favorite color only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Grade, cut/size, packaging, delivery temperature & rejection rules",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During 'Receiving Inspection' at a hospital kitchen dock, a supplier delivers frozen chicken thighs with ice crystals inside the carton and a surface temperature of +6 C. Correct receiving action?",
+      "rationale": "Reject the delivery immediately and log the temperature/quality breach—partially thawed and refrozen poultry indicates cold-chain failure and bacterial growth risk.",
+      "choices": [
+        {
+          "text": "Reject the delivery immediately & document cold-chain breach",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rinse the chicken in warm water and store on top shelf",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cook the thawed chicken immediately without logging",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accept the chicken and refreeze it quickly in the freezer",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a 'Centralized Tray Assembly System' differ from a 'Decentralized Ward Pantry System' in hospital patient meal delivery?",
+      "rationale": "In centralized systems, individual patient trays are plated on a single main kitchen belt under direct dietitian/supervisor quality check and sent in insulated carts, whereas decentralized systems send bulk food pans to ward pantries for plating.",
+      "choices": [
+        {
+          "text": "Both systems serve identical unlabelled food to every bed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Centralized plates trays in main kitchen; decentralized plates on wards",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Centralized cooks food on hospital roofs; decentralized uses restaurants",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Decentralized eliminates all ward nursing involvement",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'Three-Compartment Sink' manual dishwashing required to follow the exact sequence: Scrape -> Wash (hot detergent >=45 C) -> Rinse (clean warm water) -> Sanitize (chemical or >=77 C water) -> Air Dry?",
+      "rationale": "Detergent removes grease/food soil that would otherwise inactivate chemical sanitizers, rinsing removes soap residue, sanitizing kills remaining pathogens, and air-drying avoids recontamination from damp cloth towels.",
+      "choices": [
+        {
+          "text": "Saves water by skipping the clean-water rinse compartment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows drying plates quickly with shared apron cloths",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Removes soil/soap before sanitizing & avoids dirty towel drying",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sanitizes greasy plates directly without washing first",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Just-In-Time' (JIT) / 'Batch Cooking' in institutional vegetable and staple preparation?",
+      "rationale": "Cooking smaller batches sequentially closer to service time rather than boiling huge pots hours early—maximizing heat-labile Vitamin C/folate retention, bright color, crisp texture, and hot serving temperature.",
+      "choices": [
+        {
+          "text": "Holds boiled greens on steam tables for six hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serves raw unblanched root tubers to save electricity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prepares all weekly vegetables on Monday morning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cooks smaller batches near service to preserve vitamins & texture",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which safety color-coding standard for cutting boards prevents cross-contamination in professional institutional kitchens?",
+      "rationale": "Dedicated color-coded boards—such as Red for raw meat, Yellow for raw poultry, Blue for raw fish, Green for washed fruits/vegetables, Brown for root vegetables, and White for bakery/dairy.",
+      "choices": [
+        {
+          "text": "Color-coded boards separating raw meats, poultry, fish & produce",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Painting boards black so stains cannot be seen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Using one large wooden board for all foods all day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Washing cutting boards once per week on Sundays",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Menu Engineering' (classifying menu items into Stars, Plowhorses, Puzzles, and Dogs) help food-service managers optimize menus?",
+      "rationale": "Evaluating each dish by both popularity (customer/patient acceptance) and contribution margin/cost efficiency guides retaining high-value favorites, repricing/reformulating costly items, and dropping unpopular costly dishes.",
+      "choices": [
+        {
+          "text": "Eliminates all vegetables because they cost money",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Balances popularity & cost/margin to optimize menu mix",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Serves only the cheapest boiled starch every day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignores patient satisfaction and plate waste completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-323": [
+    {
+      "text": "In hot, humid West African climates (such as afternoon football matches in Accra, Kumasi, or Sunyani), why does high ambient humidity dramatically impair athletic thermoregulation?",
+      "rationale": "Sweat evaporation is the primary cooling mechanism during exercise; high atmospheric water vapor pressure reduces the vapor gradient, preventing sweat from evaporating so sweat drips off uselessly while core temperature rises.",
+      "choices": [
+        {
+          "text": "Humidity accelerates radiation heat loss from skin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High humidity blocks sweat evaporation, the main cooling route",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High humidity increases atmospheric oxygen concentration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Athletes stop producing sweat entirely in humid weather",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How much body-weight loss from acute sweat dehydration during exercise measurably impairs aerobic endurance, cognitive decision-making, and thermoregulation?",
+      "rationale": "Loss of as little as 2% or more of pre-exercise body weight (e.g., 1.4 kg in a 70 kg athlete) reduces plasma volume, elevates heart rate, and degrades physical and mental performance.",
+      "choices": [
+        {
+          "text": "0.1% of pre-exercise body weight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": ">=15% of pre-exercise body weight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": ">=2% of pre-exercise body weight",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dehydration improves endurance up to 10% loss",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Exercise-Associated Hyponatremia' (EAH), and which dangerous hydration mistake causes it during prolonged marathons or triathlons?",
+      "rationale": "Potentially fatal dilutional hyponatremia (serum Na+ <135 mmol/L causing cerebral edema) caused by drinking excessive volumes of plain, sodium-free water faster than sweat and renal excretion rates.",
+      "choices": [
+        {
+          "text": "Eating salted groundnuts before an afternoon match",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Consuming isotonic sports drinks containing 500 mg/L sodium",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sweating minimally during a 10-minute cool-weather walk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overdrinking plain sodium-free water during prolonged events",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do athletes calculate their individual 'Sweat Rate' (L/hour) during a 1-hour training session?",
+      "rationale": "$\\text{Sweat Rate} = (\\text{Pre-exercise Weight} - \\text{Post-exercise Weight}) + \\text{Fluid Consumed} - \\text{Urine Produced}$, divided by exercise duration in hours.",
+      "choices": [
+        {
+          "text": "(Pre-weight - Post-weight + Fluid intake - Urine) / hours",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Post-weight minus Pre-weight divided by heart rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urine volume multiplied by resting blood pressure",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total calories burned divided by ambient temperature",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What optimal composition of an 'Isotonic Sports Drink' maximizes intestinal fluid absorption and exogenous carbohydrate oxidation during continuous endurance exercise lasting >60–90 minutes?",
+      "rationale": "6% to 8% carbohydrate concentration (60–80 g/L using multiple transportable sugars like glucose + fructose) plus 20–30 mmol/L (460–690 mg/L) sodium—stimulating SGLT1 co-transport of glucose, sodium, and water.",
+      "choices": [
+        {
+          "text": "Distilled zero-sodium water with 10% olive oil",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "6-8% carbohydrate plus 460-690 mg/L sodium",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "25% pure sucrose syrup with zero electrolytes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypertonic salted seawater with 50% fructose",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How much fluid and sodium should an athlete consume during the 4–6 hours AFTER intense sweating exercise to achieve complete rehydration?",
+      "rationale": "Consume 1.25 to 1.5 liters (125–150%) of fluid for every 1.0 kg of body weight lost (accounting for ongoing obligatory urine losses) paired with sodium-containing meals or electrolyte drinks to retain fluid.",
+      "choices": [
+        {
+          "text": "Exactly 0.5 L plain distilled water per kg weight lost",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restrict fluids for four hours to allow kidneys to rest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1.25-1.5 L fluid per kg weight lost paired with dietary sodium",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Drink five liters of plain water within fifteen minutes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What pre-exercise hydration protocol (ACSM guidelines) ensures an athlete starts competition euhydrated without bladder discomfort?",
+      "rationale": "Slowly drink 5 to 7 mL/kg body weight (~350–500 mL) at least 4 hours before exercise; if urine remains dark or absent at 2 hours pre-event, drink an additional 3–5 mL/kg.",
+      "choices": [
+        {
+          "text": "Avoid all fluids for 12 hours before match kickoff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chug 3 liters of ice water five minutes before starting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Drink strong diuretic energy drinks right at the start line",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5-7 mL/kg at least 4 hours pre-event (+3-5 mL/kg at 2h if needed)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which early clinical symptoms distinguish 'Exertional Heat Exhaustion' from life-threatening 'Exertional Heat Stroke' (EHS)?",
+      "rationale": "Heat stroke is defined by core temperature >40.0 C (104 F) WITH central nervous system dysfunction (confusion, ataxia, irritability, collapse, coma)—requiring immediate whole-body cold-water immersion ('cool first, transport second').",
+      "choices": [
+        {
+          "text": "Core temp >40 C PLUS CNS dysfunction (confusion/collapse)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cool pale skin with core temperature of 36.8 C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild calf muscle cramping with normal mental alertness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thirst after finishing a 30-minute indoor gym session",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 10–14 days of structured 'Heat Acclimatization' improve athletic safety and performance in tropical climates?",
+      "rationale": "Expands plasma volume, lowers exercising heart rate and core temperature, triggers earlier sweat onset at higher sweat rates, and reduces sweat sodium concentration (via aldosterone-mediated sweat-duct sodium reabsorption).",
+      "choices": [
+        {
+          "text": "Eliminates need for fluid intake during two-hour matches",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Expands plasma volume, starts sweating earlier & conserves sweat sodium",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stops sweating completely to preserve body water stores",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases resting metabolic rate by fifty percent",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is simple morning 'Urine Color' (pale straw yellow vs dark apple-juice amber) combined with first-morning body weight a practical daily hydration monitoring tool for teams?",
+      "rationale": "In the absence of B-vitamin supplements or medications, pale straw-colored urine and stable waking weight reliably reflect euhydration, whereas dark concentrated urine plus >1% acute morning weight drop signals hypohydration.",
+      "choices": [
+        {
+          "text": "Clear colorless urine proves severe life-threatening dehydration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urine color accurately measures muscle protein synthesis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pale straw urine & stable waking weight reliably track hydration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dark brown urine indicates optimal glycogen supercompensation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-324": [
+    {
+      "text": "During a hospital dietetic practicum rotation, what is the proper professional etiquette when a student intern spots a potential medication-nutrient interaction on a ward patient's chart?",
+      "rationale": "Verify the finding with the supervising clinical dietitian first, document an objective ADIME recommendation, and communicate respectfully with the ward physician/pharmacist rather than contradicting staff in front of the patient.",
+      "choices": [
+        {
+          "text": "Tell the patient loudly that the doctor prescribed wrong drugs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore the interaction because students cannot speak on rounds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Verify with supervisor & communicate respectfully with care team",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cross out the physician's medication order on the chart",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a Child Welfare Clinic (CWC) community practicum, a mother's child's Weight-for-Age curve has remained completely flat (horizontal) for two consecutive monthly visits despite staying inside the green band. Appropriate action?",
+      "rationale": "Recognize growth faltering immediately—a flat curve signals inadequate weight gain; conduct a focused IYCF/illness inquiry, demonstrate practical food enrichment, and schedule a 2-week follow-up rather than waiting until the curve drops into red.",
+      "choices": [
+        {
+          "text": "Stop plotting monthly weights until child turns two",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Admit child immediately to inpatient Stabilization Centre",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reassure mother everything is fine because line is still green",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treat flat curve as early growth faltering: counsel & review in 2 weeks",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When leading a live cooking demonstration of enriched 'tom brown' or soya-fortified porridge for caregivers at a CHPS compound, which pedagogical approach ensures home adoption?",
+      "rationale": "Use locally available market ingredients, standard household spoons/cups (not lab scales), invite mothers to participate hands-on in roasting/mixing, and let caregivers and toddlers taste the finished dish together.",
+      "choices": [
+        {
+          "text": "Use local market foods, household measures & hands-on caregiver participation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lecture silently from a textbook without cooking anything",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Demonstrate with imported blenders and foreign ingredients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Keep the finished porridge locked away from caregivers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is writing structured 'Reflective Practice Journals' (What happened -> So what did I learn -> Now what will I do differently) required during clinical and community practicum placements?",
+      "rationale": "Structured reflection bridges theoretical classroom knowledge with real-world patient complexities, builds clinical self-awareness, and strengthens ethical decision-making.",
+      "choices": [
+        {
+          "text": "Allows students to criticize hospital staff anonymously",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Connects classroom theory to clinical reality & builds self-awareness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Serves solely as a daily attendance sign-in sheet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all official patient ADIME medical chart notes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a household nutrition home visit in a rural community, which observation checklist items reveal critical environmental determinants of child undernutrition?",
+      "rationale": "Safe drinking-water storage (covered narrow-neck vessels), handwashing station with soap/ash near latrine, clean food-preparation surfaces, presence of iodized salt, and household garden/livestock resources.",
+      "choices": [
+        {
+          "text": "Brand of television and sofa fabric inside the living room",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exact GPS altitude of the household compound roof",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Water storage, handwashing setup, clean prep area & iodized salt",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Number of university degrees held by extended relatives",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should a dietetic intern prepare a 'Clinical Case Study Presentation' for grand rounds or practicum defense?",
+      "rationale": "De-identify all patient personal details, present pertinent history, ABCD assessment, prioritized PES diagnoses, evidence-based MNT interventions, follow-up M&E trends, and critical reflection on challenges/outcomes.",
+      "choices": [
+        {
+          "text": "Full patient name, phone number, home address & raw lab printouts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "General textbook chapter summary without any real patient data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thirty slides of copied hospital administrative policies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "De-identified patient data, ABCD, PES, MNT & M&E outcome trends",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When screening pregnant women at an Antenatal Clinic (ANC) practicum site, which maternal MUAC cutoff in Ghana flags acute maternal undernutrition requiring targeted nutrition support?",
+      "rationale": "Maternal MUAC <23.0 cm (with <21.0 cm indicating severe maternal wasting), linked to increased risk of intrauterine growth restriction and low birth weight.",
+      "choices": [
+        {
+          "text": "Maternal MUAC <23.0 cm (<21.0 cm severe)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Maternal MUAC <35.0 cm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maternal MUAC <11.5 cm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maternal MUAC >28.0 cm",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is checking 'hemoglobin color scale' or point-of-care HemoCue results alongside dietary iron/folate adherence and malaria prophylaxis essential during ANC practicum rotations?",
+      "rationale": "Anemia in pregnancy in Ghana is multifactorial (iron/folate deficit, malaria hemolysis, hookworm); effective nutrition counseling pairs IFA adherence and heme/non-heme+Vitamin C diet with IPTp-SP and bed-net use.",
+      "choices": [
+        {
+          "text": "Allows stopping iron tablets once hemoglobin reaches 9.0 g/dL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Addresses multifactorial causes: diet, IFA, malaria & deworming",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Proves hemoglobin is controlled solely by drinking water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all antenatal blood pressure and urine checks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What protects patient privacy when practicum students collect ward data for logbooks or case reports?",
+      "rationale": "Using anonymized study codes (e.g., 'Case 04'), never photographing patients or identifiable charts on personal phones, and keeping field notebooks locked away.",
+      "choices": [
+        {
+          "text": "Posting ward photos on student WhatsApp groups for advice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Writing full patient names and NHIS numbers in open notebooks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anonymized codes, zero personal phone photos & secure notebooks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sharing patient HIV status with community volunteers",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does interprofessional shadowing (observing nurses, pharmacists, lab scientists, and disease control officers during practicum) benefit a future nutritionist/dietitian?",
+      "rationale": "Builds mutual respect, clarifies referral pathways, reveals how lab assays and drug regimens interact with nutrition care, and strengthens coordinated patient-centered teamwork.",
+      "choices": [
+        {
+          "text": "Replaces formal university clinical examinations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Trains nutritionists to perform emergency appendectomies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for specialized dietetic consultations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clarifies referral pathways & strengthens coordinated teamwork",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-325": [
+    {
+      "text": "Which dietary pattern—rich in fruits, vegetables, whole grains, legumes, nuts, fish, and low-fat dairy while limiting sodium, red/processed meats, and added sugars—is proven to lower systolic blood pressure by 8–14 mmHg?",
+      "rationale": "The DASH (Dietary Approaches to Stop Hypertension) eating pattern—supplying high potassium, magnesium, calcium, and fiber that promote natriuresis and vascular relaxation.",
+      "choices": [
+        {
+          "text": "Strict carnivore high-sodium animal-fat diet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-sugar fruit-juice fasting cleanse",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero-carbohydrate ketogenic bacon-and-butter diet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "DASH (Dietary Approaches to Stop Hypertension) diet",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Medical Nutrition Therapy for 'Dyslipidemia' (elevated LDL cholesterol), which dietary change produces the largest direct reduction in hepatic LDL receptor downregulation and serum LDL-C?",
+      "rationale": "Replacing industrial trans fats and saturated fats (palm kernel oil, coconut oil, fatty meats, butter) with polyunsaturated and monounsaturated fats (groundnut, soybean, olive, sunflower oils, avocado, fatty fish) plus viscous soluble fiber and plant sterols.",
+      "choices": [
+        {
+          "text": "Replacing saturated/trans fats with unsaturated fats & soluble fiber",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Consuming extra coconut oil and fried pastries daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing fish and beans with processed sausages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating all dietary fiber and plant oils completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are patients with severe Chronic Obstructive Pulmonary Disease (COPD) and hypercapnia advised to avoid excessive total calorie overfeeding while maintaining adequate protein (1.2–1.5 g/kg)?",
+      "rationale": "Overfeeding total calories—especially excess carbohydrate—raises the Respiratory Quotient (RQ = 1.0 vs 0.7 for fat), increasing CO2 production and ventilatory workload in failing lungs, whereas adequate protein preserves diaphragmatic respiratory muscle strength.",
+      "choices": [
+        {
+          "text": "COPD patients require 5,000 kcal/day to expand alveoli",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excess calorie overfeeding raises CO2 production & breathing work",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Dietary protein converts directly into inhaled oxygen",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-carbohydrate loading cures chronic emphysema",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do practical meal modifications help a patient with advanced COPD overcome dyspnea and early satiety during eating?",
+      "rationale": "Rest before meals, use bronchodilators prior to eating, eat 5–6 small energy- and protein-dense soft meals requiring minimal chewing effort, and drink liquids between rather than during meals.",
+      "choices": [
+        {
+          "text": "Fasting all day until late evening dinner",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Three large chewy meals eaten rapidly while breathless",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pre-meal rest, 5-6 small soft nutrient-dense meals & separate fluids",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Drinking two liters of carbonated soda with dinner",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During active cancer chemotherapy or head-and-neck radiotherapy, how should a dietitian manage painful 'Oral Mucositis' and 'Xerostomia' (dry mouth)?",
+      "rationale": "Provide soft, moist, lukewarm/cool pureed or gravy-moistened nutrient-dense foods, frequent sips of water/saline-baking soda mouth rinses, and avoid acidic citrus/tomatoes, spicy pepper, rough crunchy crusts, and alcohol.",
+      "choices": [
+        {
+          "text": "Hot spicy pepper soup with dry toasted crackers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strict dry fasting until mouth ulcers heal completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acidic lemon juice rinses and salted roasted nuts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Soft moist lukewarm foods, frequent sips & avoid spicy/acidic/crunchy items",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can patients experiencing chemotherapy-induced 'Dysgeusia' (metallic taste aversion to red meat) maintain adequate protein intake?",
+      "rationale": "Switch to cold or room-temperature alternative proteins (eggs, fish, beans, groundnut paste, yogurt/milk), marinate meats in sweet/herb sauces, use plastic utensils instead of metal, and rinse mouth before meals.",
+      "choices": [
+        {
+          "text": "Use eggs, fish, beans/dairy, cold foods & plastic utensils",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminate all protein foods until chemotherapy finishes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Force large portions of hot boiled beef three times daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cook all meals in unlined iron pots for extra flavor",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the primary goal of Medical Nutrition Therapy during active curative or palliative oncology treatment?",
+      "rationale": "Prevent or reverse treatment-related malnutrition, preserve lean skeletal muscle mass (which reduces chemotherapy dose-limiting toxicity and surgical complications), manage treatment side effects, and optimize quality of life.",
+      "choices": [
+        {
+          "text": "Cure metastatic cancer solely with high-dose vitamin pills",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preserve lean muscle, reduce treatment toxicity & support quality of life",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Enforce strict rapid weight loss in underweight patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Starve the patient completely to shrink tumor blood vessels",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In patients with 'Heart Failure' (NYHA Class III–IV), why is routine daily morning weighing (after voiding, before breakfast, in similar clothing) taught alongside sodium restriction?",
+      "rationale": "A sudden weight gain of >=1 kg (2 lbs) overnight or >=2 kg (4–5 lbs) in a week signals acute fluid retention early, enabling timely diuretic/fluid adjustment before hospitalization for acute pulmonary edema.",
+      "choices": [
+        {
+          "text": "Replaces blood pressure and heart rate monitoring",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracks daily dietary fiber fermentation efficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Detects acute fluid retention early before pulmonary edema",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Measures overnight skeletal muscle hypertrophy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which dietary omega-3 fatty acids (EPA and DHA, abundant in mackerel, sardines, salmon, and herrings) reduce cardiovascular mortality and severe hypertriglyceridemia?",
+      "rationale": "Eicosapentaenoic acid (EPA) and Docosahexaenoic acid (DHA)—which lower hepatic VLDL triglyceride synthesis, reduce platelet aggregation, stabilize myocardial membranes against arrhythmias, and dampen vascular inflammation.",
+      "choices": [
+        {
+          "text": "Short-chain acetic and butyric acids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Industrial elaidic trans fatty acids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lauric and myristic saturated fatty acids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "EPA and DHA from oily marine fish",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are 'Plant Sterols and Stanols' (2 g/day in fortified spreads, nuts, seeds, and legumes) effective adjuncts for lowering LDL cholesterol?",
+      "rationale": "Structurally similar to cholesterol, plant sterols compete with dietary and biliary cholesterol for incorporation into intestinal mixed micelles, reducing intestinal cholesterol absorption by 30–40%.",
+      "choices": [
+        {
+          "text": "Compete with cholesterol in gut micelles, cutting absorption 30-40%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Destroy hepatic HMG-CoA reductase permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Convert circulating LDL directly into urinary bile",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dissolve calcified coronary plaques within one week",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}

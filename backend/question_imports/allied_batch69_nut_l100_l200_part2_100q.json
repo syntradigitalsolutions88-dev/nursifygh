@@ -1,0 +1,2622 @@
+{
+  "NUT-125": [
+    {
+      "text": "When measuring linear stature of an 18-month-old child at a Child Welfare Clinic, which measurement posture and correction rule apply?",
+      "rationale": "Children under 24 months (or <87 cm) must be measured lying down (recumbent length) on an infantometer; if measured standing by mistake, add 0.7 cm to convert height to length.",
+      "choices": [
+        {
+          "text": "Standing height; subtract 2.5 cm if measured lying",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Seated crown-rump height without footwear removal",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recumbent length; add 0.7 cm if measured standing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Supine tape measurement over flexed knee joints",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'Unintentional Weight Loss Percentage' (>5% in 1 month or >10% in 6 months) a critical malnutrition indicator even in an adult whose current BMI is 26 kg/m2?",
+      "rationale": "Rapid involuntary weight loss reflects acute catabolic depletion of lean body mass and functional reserve that static BMI misses in previously overweight or obese patients.",
+      "choices": [
+        {
+          "text": "Eliminates need for biochemical albumin checks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proves the patient has resolved all fluid retention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Indicates healthy metabolic adaptation to fasting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Detects acute lean-mass catabolism masked by higher BMI",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key advantage of Mid-Upper Arm Circumference (MUAC) over Weight-for-Height Z-score (WHZ) in community malnutrition screening?",
+      "rationale": "MUAC requires only an inexpensive color-coded tape, is virtually independent of age between 6 and 59 months, avoids calibrating heavy scales, and strongly predicts mortality risk.",
+      "choices": [
+        {
+          "text": "Simple color tape, age-independent (6-59 mo) & mortality-linked",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Requires dual-energy X-ray absorptiometry calibration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distinguishes iron deficiency from folate deficiency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures visceral liver fat thickness directly in millimeters",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is serum prealbumin (transthyretin, half-life ~2 days) more sensitive to acute short-term nutritional changes than serum albumin (half-life ~20 days), yet unreliable during acute sepsis?",
+      "rationale": "Its short 2-day half-life reflects recent protein synthesis quickly, but like albumin it is a negative acute-phase reactant suppressed by inflammatory cytokines (IL-6) during infection/trauma.",
+      "choices": [
+        {
+          "text": "Synthesized exclusively by skeletal muscle myocytes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Short 2-day half-life, but suppressed by acute inflammation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "20-day half-life unaffected by hepatic disease or sepsis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Elevated markedly during severe protein starvation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the ABCD framework of comprehensive nutritional assessment, what does 'Clinical Assessment' specifically evaluate?",
+      "rationale": "Targeted physical examination for visible signs of nutrient deficiencies or excesses—such as conjunctival pallor, angular stomatitis, Bitot's spots, goiter, edema, and temporal muscle wasting.",
+      "choices": [
+        {
+          "text": "Serum ferritin, transferrin saturation & retinol levels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Skinfold caliper triceps and subscapular thickness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Physical signs like pallor, Bitot's spots, goiter & edema",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "24-hour quantitative household food weighing logs",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'Waist Circumference' (>94 cm in men, >80 cm in women) measured alongside Body Mass Index (BMI) when assessing cardiometabolic risk?",
+      "rationale": "BMI cannot distinguish muscularity from adiposity or fat distribution, whereas waist circumference specifically quantifies metabolically active visceral abdominal fat driving insulin resistance.",
+      "choices": [
+        {
+          "text": "Calculates basal metabolic rate without age or sex",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures lower-limb skeletal muscle hydration status",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces fasting blood glucose and lipid profiles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quantifies visceral abdominal fat linked to insulin resistance",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When assessing an elderly bedridden patient with severe kyphosis who cannot stand upright, how do dietitians estimate stature for BMI and energy calculations?",
+      "rationale": "Measure Knee Height (heel to anterior thigh at 90-degree knee flexion) or Demi-Span (sternal notch to middle fingertip) and apply validated age- and sex-specific regression equations.",
+      "choices": [
+        {
+          "text": "Measure knee height or demi-span with validated equations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Weigh the patient twice and divide by waist girth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Use standard 170 cm reference height for every adult",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guess height visually from hospital bed frame length",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which clinical sign on oral and facial inspection strongly suggests Riboflavin (Vitamin B2) or Pyridoxine (Vitamin B6) deficiency?",
+      "rationale": "Angular stomatitis (fissures at mouth corners), cheilosis (cracked dry lips), and magenta-colored glossitis.",
+      "choices": [
+        {
+          "text": "Bilateral pitting pedal edema with hepatomegaly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Angular stomatitis, cheilosis & magenta glossitis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Corkscrew hairs with perifollicular hemorrhages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chalky white Bitot's spots on bulbar conjunctiva",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Subjective Global Assessment (SGA) of hospitalized patients, which five history and physical domains determine nutritional status rating (A, B, or C)?",
+      "rationale": "Weight change pattern, dietary intake change, persistent gastrointestinal symptoms, functional capacity/mobility, and physical exam of subcutaneous fat loss, muscle wasting, and edema.",
+      "choices": [
+        {
+          "text": "Serum sodium, potassium, chloride, urea & creatinine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Household income, education level, occupation & tribe",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Weight change, intake, GI symptoms, function & physical exam",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blood pressure, pulse rate, respiratory rate & temperature",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must weighing scales at Child Welfare Clinics be tared/zeroed daily with a known standard test weight before clinic sessions begin?",
+      "rationale": "Uncalibrated scales introduce systematic measurement error that misclassifies growth faltering, alters weight-for-age Z-scores, and leads to incorrect RUTF or medication dosing.",
+      "choices": [
+        {
+          "text": "Adjusts automatically for heavy wet diapers and shoes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces battery consumption in digital floor scales",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need to record child age on growth charts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents systematic weight bias & RUTF/drug dosing errors",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-211": [
+    {
+      "text": "During community malnutrition screening of children aged 6–59 months, which MUAC range defines Moderate Acute Malnutrition (MAM, yellow zone)?",
+      "rationale": "MUAC >=11.5 cm and <12.5 cm (115 mm to 124 mm) without bilateral pitting edema classifies Moderate Acute Malnutrition (MAM).",
+      "choices": [
+        {
+          "text": "Less than 11.5 cm with bilateral pitting edema",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "12.5 cm to 13.5 cm with normal appetite",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Less than 9.0 cm during first week of life",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "11.5 cm to <12.5 cm without pitting edema",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A 14-month-old child has MUAC 11.0 cm, bilateral pitting edema (+), high fever (39.2 C), fast breathing, and fails the RUTF appetite test. Where must this child be referred?",
+      "rationale": "Inpatient Stabilization Centre (SC)—any SAM child with medical complications, grade +++ edema, or failed appetite test requires inpatient stabilization before outpatient RUTF.",
+      "choices": [
+        {
+          "text": "Inpatient Stabilization Centre (SC) for urgent medical care",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Outpatient Therapeutic Programme (OTP) for weekly RUTF",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Home counseling with routine multivitamin syrup only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supplementary Feeding Programme (SFP) for corn-soy blend",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are the four core operational components of the Community-based Management of Acute Malnutrition (CMAM) model?",
+      "rationale": "Community Outreach and Mobilization, Outpatient Therapeutic Programme (OTP) for uncomplicated SAM, Stabilization Centre (SC) for complicated SAM, and Supplementary Feeding Programme (SFP) for MAM.",
+      "choices": [
+        {
+          "text": "ICU surgery, dialysis, chemotherapy & radiotherapy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Community outreach, OTP, Stabilization Centre & SFP",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "School feeding, agricultural loans, irrigation & export",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital catering, laundry, billing & mortuary",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is conducting an 'Appetite Test' with a sachet of Ready-to-Use Therapeutic Food (RUTF) mandatory before enrolling a SAM child into Outpatient Therapeutic Care?",
+      "rationale": "Loss of appetite is the single most sensitive clinical marker of underlying metabolic disturbance or occult infection requiring inpatient stabilization rather than home RUTF.",
+      "choices": [
+        {
+          "text": "Tests whether the mother knows how to open foil packets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures exact serum albumin concentration indirectly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Poor appetite signals occult infection/metabolic instability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces temperature, pulse, and respiratory rate checks",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which routine systematic medications are administered to every uncomplicated SAM child upon admission to an Outpatient Therapeutic Programme (OTP)?",
+      "rationale": "Broad-spectrum oral antibiotic (amoxicillin for 7 days to treat silent small-bowel bacterial overgrowth), single-dose Vitamin A (if not given in past month and no edema), measles vaccine (if >=9 mo and unvaccinated), and deworming (albendazole/mebendazole at Week 2).",
+      "choices": [
+        {
+          "text": "Daily oral iron tablets, aspirin & loop diuretics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-dose quinine, laxatives & herbal purgatives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intravenous vancomycin, insulin & corticosteroids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "7-day amoxicillin, Vitamin A, measles shot & Week-2 deworming",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Growth Monitoring and Promotion' (GMP) at monthly Child Welfare Clinics prevent severe malnutrition before wasting occurs?",
+      "rationale": "Plotting serial monthly weights on the Child Health Record curve detects early growth flattening ('faltering') immediately, triggering timely caregiver counseling before severe deficits develop.",
+      "choices": [
+        {
+          "text": "Detects early growth flattening for prompt caregiver counseling",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Distributes free cash grants to every attending mother",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces childhood Pentavalent and Measles vaccinations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diagnoses congenital heart defects via weight curves alone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does Ready-to-Use Therapeutic Food (RUTF, such as Plumpy'Nut) resist bacterial contamination at room temperature in rural homes without refrigeration?",
+      "rationale": "RUTF is a lipid-based paste with extremely low water activity (aw <0.30) and zero added water, preventing bacterial proliferation even after opening.",
+      "choices": [
+        {
+          "text": "Contains high concentrations of boiling vinegar and bleach",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Extremely low water activity without added water blocks bacteria",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sterilized by daily sunlight exposure on metal roofs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refrigerates itself chemically upon foil tearing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What critical hydration advice must nurses give mothers feeding RUTF to a child at home?",
+      "rationale": "Offer plenty of clean, safe boiled/treated drinking water alongside RUTF because the concentrated, low-moisture paste creates high renal solute load and thirst.",
+      "choices": [
+        {
+          "text": "Stop breastfeeding while the child consumes RUTF",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mix RUTF into unboiled river water to thin the paste",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Offer plenty of clean safe drinking water alongside RUTF",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Restrict all fluids for two hours after eating RUTF",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which anthropometric discharge criterion confirms nutritional recovery for a child admitted to OTP based on MUAC <11.5 cm?",
+      "rationale": "Achieving MUAC >=12.5 cm for at least two consecutive weekly/biweekly visits AND complete absence of bilateral pitting edema with clinical well-being.",
+      "choices": [
+        {
+          "text": "Completion of three RUTF sachets regardless of weight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disappearance of fever after 24 hours of amoxicillin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Single MUAC reading of 11.6 cm on Day 7",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MUAC >=12.5 cm for two consecutive visits & zero edema",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are Mother-to-Mother Support Groups and Community Health Volunteers central to high CMAM program coverage?",
+      "rationale": "Active peer screening in villages finds malnourished children early before life-threatening complications arise and reduces stigma and travel default.",
+      "choices": [
+        {
+          "text": "Early village case-finding reduces complications & default",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Volunteers prescribe intravenous antibiotics in homes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces district hospital pediatricians completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for RUTF supply chain forecasting",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-212": [
+    {
+      "text": "Within what timeframe after birth should 'Early Initiation of Breastfeeding' occur under WHO/UNICEF/GHS IYCF guidelines?",
+      "rationale": "Within the first 1 hour of birth via immediate skin-to-skin contact, stimulating oxytocin release, uterine contraction, newborn thermoregulation, and colostrum intake.",
+      "choices": [
+        {
+          "text": "Within the first 1 hour of birth",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "After giving glucose water for the first 6 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only after full bath and umbilical cord separation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "After 24 hours once maternal milk turns white",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under the Ten Steps to Successful Breastfeeding (Baby-Friendly Hospital Initiative), what does 'Rooming-In' require?",
+      "rationale": "Keeping mother and newborn together in the same room 24 hours a day from birth so the mother recognizes early hunger cues and feeds on demand.",
+      "choices": [
+        {
+          "text": "Keeping babies in a central nursery overnight for maternal rest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mother and baby stay together 24 hours a day",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Giving pacifiers between feeds to soothe crying",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scheduling strict 4-hour timed feeds by hospital clock",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which minimum daily meal frequency is recommended for a breastfed infant aged 6–8 months versus a breastfed child aged 9–23 months?",
+      "rationale": "2 to 3 meals per day at 6–8 months, increasing to 3 to 4 meals per day at 9–23 months (plus 1–2 nutritious snacks as desired).",
+      "choices": [
+        {
+          "text": "5 full adult meals daily starting at 4 months",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "1 meal at 6-8 mo; 2 meals at 9-23 mo",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "2-3 meals at 6-8 mo; 3-4 meals at 9-23 mo",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exclusive liquids until 12 months then 2 meals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How can a Ghanaian mother enrich plain fermented maize koko for her 8-month-old infant to overcome low energy and nutrient density?",
+      "rationale": "Prepare thick porridge that stays on a spoon (not watery gruel) and enrich it with groundnut paste, soybean/cowpea flour, mashed fish powder, palm oil, and mashed dark green leaves.",
+      "choices": [
+        {
+          "text": "Add white table sugar and salt without protein foods",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dilute koko with extra water so it flows from a bottle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strain out all solid particles through a fine cloth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Make thick porridge enriched with soy/groundnut, fish & oil",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which eight food groups define the WHO/UNICEF 'Minimum Dietary Diversity' (MDD) indicator for children aged 6–23 months (requiring >=5 groups daily)?",
+      "rationale": "1. Breastmilk; 2. Grains, roots & tubers; 3. Legumes & nuts; 4. Dairy products; 5. Flesh foods (meat/fish/poultry/organ); 6. Eggs; 7. Vitamin-A-rich fruits & vegetables; 8. Other fruits & vegetables.",
+      "choices": [
+        {
+          "text": "Breastmilk, grains/roots, legumes, dairy, flesh, eggs, Vit-A & other produce",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Rice, yam, plantain, cassava, maize, millet, sorghum & oats",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antibiotics, iron syrup, ORS, zinc, Vitamin A, RUTF, milk & water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Water, sugar, salt, palm oil, biscuits, tea, soda & candy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the current WHO/GHS Infant and Young Child Feeding recommendation for an HIV-exposed infant whose mother is virally suppressed on lifelong Antiretroviral Therapy (ART)?",
+      "rationale": "Exclusive breastfeeding for the first 6 months, introduction of safe complementary foods at 6 months, and continued breastfeeding up to 12–24 months while mother remains adherent on ART.",
+      "choices": [
+        {
+          "text": "Stopping maternal ART during the breastfeeding period",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exclusive breastfeeding 6 mo & continued to 12-24 mo on ART",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Complete avoidance of all breastmilk from birth universally",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mixed feeding with formula and breastmilk in Month 1",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is feeding infants with a 'cup and spoon' strongly preferred over a 'feeding bottle with artificial teat' when expressed breastmilk or replacement milk is needed?",
+      "rationale": "Open cups and spoons are easy to clean thoroughly with soap and water (avoiding bacterial biofilm inside narrow bottle nipples) and prevent 'nipple confusion' that disrupts breast latch.",
+      "choices": [
+        {
+          "text": "Allows infants to feed unattended while lying flat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need to wash utensils between feeds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Easier to sanitize & prevents nipple confusion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Delivers double the volume of milk per swallow",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should an infant aged 6–23 months be fed during and for 2 weeks AFTER an episode of acute diarrhea or malaria?",
+      "rationale": "Continue breastfeeding more frequently, offer small frequent soft appetizing meals during illness, and provide ONE extra meal daily for at least 2 weeks during convalescence for catch-up growth.",
+      "choices": [
+        {
+          "text": "Feed only thin salted rice water for ten days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withhold all solid foods until stools normalize completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cut meal frequency in half to rest the digestive tract",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increase breastfeeding & give 1 extra daily meal for 2 weeks",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How long can freshly expressed breastmilk be stored safely at warm tropical room temperature (~25–28 C) versus in a clean refrigerator (+4 C)?",
+      "rationale": "Up to 4 hours at warm room temperature (covered in a clean container) and up to 4 days in the main body of a refrigerator at +4 C.",
+      "choices": [
+        {
+          "text": "Up to 4 hours at room temp; up to 4 days at +4 C",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "7 days unrefrigerated in open plastic cups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Up to 48 hours at room temp; 6 months at +4 C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Only 15 minutes at room temp; 12 hours at +4 C",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are sugary commercial beverages, sweet biscuits, and salty packaged snacks discouraged for infants and toddlers under 2 years?",
+      "rationale": "They displace nutrient-dense meals in tiny infant stomachs, promote early dental caries, and establish lifelong preferences for hyper-palatable ultra-processed foods.",
+      "choices": [
+        {
+          "text": "Accelerate rapid linear bone lengthening excessively",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Displace nutrient-dense foods & build unhealthy taste habits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cause immediate acute liver failure in toddlers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contain high doses of natural iron that block zinc",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-213": [
+    {
+      "text": "Where does the vast majority of enzymatic digestion and active nutrient absorption occur along the human gastrointestinal tract?",
+      "rationale": "The small intestine (duodenum, jejunum, and ileum), whose circular folds, villi, and brush-border microvilli expand absorptive surface area roughly 600-fold.",
+      "choices": [
+        {
+          "text": "Ascending and transverse colon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Small intestine (duodenum, jejunum & ileum)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stomach fundus and pyloric antrum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Esophagus and oropharynx",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which gastric secretion is indispensable for absorbing dietary Vitamin B12 (cobalamin) in the terminal ileum?",
+      "rationale": "Intrinsic Factor—a glycoprotein secreted by gastric parietal cells that binds cobalamin and enables receptor-mediated endocytosis in the distal ileum.",
+      "choices": [
+        {
+          "text": "Bile salts secreted by the gallbladder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pepsinogen from gastric chief cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intrinsic Factor from gastric parietal cells",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lingual lipase from sublingual salivary glands",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Vitamin C (ascorbic acid) consumed in the same meal dramatically enhance non-heme iron absorption from beans, cereals, and leafy greens?",
+      "rationale": "Ascorbic acid reduces poorly soluble ferric iron (Fe3+) to soluble ferrous iron (Fe2+) in the duodenal lumen and forms absorbable iron-ascorbate chelates resistant to phytate inhibition.",
+      "choices": [
+        {
+          "text": "Cleaves heme rings out of plant chlorophyll molecules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts non-heme iron directly into ferritin in stomach",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stimulates pancreatic secretion of intrinsic factor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces Fe3+ to soluble Fe2+ & prevents phytate binding",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are fat-soluble vitamins (A, D, E, and K) far more likely than water-soluble vitamins (B-complex and C) to cause hypervitaminosis toxicity when taken in high supplements?",
+      "rationale": "Fat-soluble vitamins are absorbed with dietary lipids into chylomicrons and stored long-term in liver and adipose tissue rather than being excreted rapidly in urine.",
+      "choices": [
+        {
+          "text": "Stored in liver and adipose tissue rather than excreted in urine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Provide nine kilocalories per milligram when oxidized",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Synthesized continuously by intestinal bacteria in excess",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Absorbed directly across the oral mucosa into brain",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which trace mineral functions as a structural and catalytic cofactor for over 300 metalloenzymes—including carbonic anhydrase, alkaline phosphatase, and DNA/RNA polymerases—and is given for 10–14 days in acute childhood diarrhea?",
+      "rationale": "Zinc—essential for mucosal epithelial repair, immune cell proliferation, taste acuity, and linear growth.",
+      "choices": [
+        {
+          "text": "Chromium",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zinc",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Molybdenum",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fluoride",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Vitamin K enable normal blood coagulation in hepatocytes?",
+      "rationale": "Acting as an essential cofactor for gamma-glutamyl carboxylase to carboxylate glutamate residues on clotting factors II (prothrombin), VII, IX, and X (plus proteins C and S) so they bind calcium and platelet phospholipids.",
+      "choices": [
+        {
+          "text": "Polymerizes soluble fibrinogen directly into fibrin mesh",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stimulates bone marrow megakaryocyte platelet release",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Carboxylates clotting factors II, VII, IX & X to bind calcium",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Inhibits hepatic synthesis of antithrombin III",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which classic clinical triad characterizes Pellagra caused by severe Niacin (Vitamin B3) and tryptophan deficiency in maize-dependent populations?",
+      "rationale": "Dermatitis (bilateral photosensitive Casal's necklace rash), Diarrhea, and Dementia (progressing to Death if untreated).",
+      "choices": [
+        {
+          "text": "Bowed legs, rachitic rosary, and craniotabes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Night blindness, Bitot's spots, and Xerophthalmia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gingival bleeding, petechiae, and corkscrew hairs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dermatitis, Diarrhea, and Dementia",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does chronic cholestatic liver disease, biliary obstruction, or severe pancreatic insufficiency lead to steatorrhea and bleeding tendencies?",
+      "rationale": "Lack of bile salts or pancreatic lipase impairs triglyceride micelle formation and fat-soluble vitamin (especially Vitamin K) absorption, causing fatty stools and prolonged prothrombin time.",
+      "choices": [
+        {
+          "text": "Impaired lipid micelle digestion & Vitamin K malabsorption",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Autoimmune destruction of red blood cell membranes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive gastric hydrochloric acid destroying platelets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hyperabsorption of dietary fiber in the terminal ileum",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Parathyroid Hormone (PTH) respond when serum ionized calcium drops below normal?",
+      "rationale": "PTH stimulates osteoclast bone resorption, enhances renal distal tubular calcium reabsorption, and activates renal 1-alpha-hydroxylase to produce active calcitriol for gut calcium absorption.",
+      "choices": [
+        {
+          "text": "Blocks intestinal absorption of dietary phosphate & calcium",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mobilizes bone calcium, reduces renal loss & activates Vitamin D",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Increases urinary calcium excretion to restore balance",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stimulates thyroid calcitonin to deposit calcium in bone",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which trace mineral is an integral component of Glutathione Peroxidase (protecting cell membranes from peroxide damage) and Iodothyronine Deiodinase (converting T4 to active T3 thyroid hormone)?",
+      "rationale": "Selenium—working synergistically with Vitamin E in antioxidant defense and with iodine in thyroid hormone activation.",
+      "choices": [
+        {
+          "text": "Cobalt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Selenium",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Manganese",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-214": [
+    {
+      "text": "Which six core principles define a sound, health-promoting meal plan?",
+      "rationale": "Adequacy (meeting all essential nutrient/energy needs), Balance (proportional food groups), Calorie (energy) control, Nutrient density, Moderation (limiting excess salt/sugar/saturated fat), and Variety.",
+      "choices": [
+        {
+          "text": "Monotony, Fasting, Salting, Frying, Refining, Sweetening",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Expensive, Imported, High-protein, Low-carb, Liquid, Raw",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Adequacy, Balance, Calorie control, Nutrient density, Moderation, Variety",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Portionless, Unscheduled, Sugary, Fatty, Processed, Uniform",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the 'Healthy Eating Plate' visual model guide balanced meal portioning for adults?",
+      "rationale": "Fill half (50%) of the plate with non-starchy vegetables and fruits, one-quarter (25%) with whole grains or minimally processed starchy staples, and one-quarter (25%) with healthy protein foods (fish, beans, poultry, nuts).",
+      "choices": [
+        {
+          "text": "Half fried meats, quarter pastries & quarter sugary drinks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Three-quarters polished white rice & quarter palm oil",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Full plate of starchy tubers with a pinch of table salt",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Half vegetables/fruits, quarter whole grains, quarter protein",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Using Ghana's traditional Four-Star Diet framework for family meal planning, which four food groups combine in a single balanced meal?",
+      "rationale": "1. Staples (grains/roots/tubers); 2. Legumes/nuts/seeds; 3. Animal-source foods (fish, eggs, meat, dairy); and 4. Vitamin-rich fruits and dark green/orange vegetables.",
+      "choices": [
+        {
+          "text": "Staples, legumes/nuts, animal-source foods & fruits/vegetables",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only cassava, yam, cocoyam & ripe plantain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Water, salt, bouillon cubes & chili pepper",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refined sugars, hydrogenated fats, sodas & white bread",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When planning meals for a hypertensive client on a tight household budget, how can a dietitian boost flavor while cutting sodium below 2,000 mg/day?",
+      "rationale": "Replace salty bouillon cubes and cured salted fish with natural aromatics—fresh ginger, garlic, onions, dawadawa (fermented locust beans), prekese, tomatoes, and herbs.",
+      "choices": [
+        {
+          "text": "Soak fresh fish in concentrated brine before frying",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Season with garlic, ginger, onions, dawadawa & herbs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Double the number of commercial seasoning cubes in stew",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Add extra table salt at the dining table for taste",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is planning 'small, frequent, nutrient-dense meals and snacks' (5–6 times daily) essential for frail older adults or convalescing tuberculosis patients?",
+      "rationale": "Early satiety, reduced gastric capacity, and fatigue prevent finishing large plates, so smaller energy- and protein-dense meals meet total daily targets without overwhelming appetite.",
+      "choices": [
+        {
+          "text": "Slows gastrointestinal transit to induce constipation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduces total daily protein intake to protect kidneys",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overcomes early satiety & low appetite to meet daily needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for hydration between meals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do food 'Exchange Lists' empower patients with diabetes mellitus to maintain consistent carbohydrate intake across varied Ghanaian meals?",
+      "rationale": "Foods within the Starch/Staple group (e.g., 1/3 cup cooked rice, 1 small slice boiled yam, or 1/2 medium kenkey ball) supply roughly equal grams of carbohydrate (~15 g), allowing safe substitution without blood-glucose swings.",
+      "choices": [
+        {
+          "text": "Eliminate all traditional Ghanaian foods from the diet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Permit unlimited sugar intake whenever insulin is injected",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Require weighing every grain of rice on a lab scale",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allow swapping equal-carbohydrate staples without glucose spikes",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which sensory and aesthetic contrasts should a menu planner vary across courses so institutional or therapeutic meals remain appetizing?",
+      "rationale": "Vary color (dark greens, orange carrots/palm, white rice), texture (crisp vegetables vs tender stew), flavor (mild vs tangy), temperature, and shape.",
+      "choices": [
+        {
+          "text": "Color, texture, flavor, temperature & food shape",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Serving all beige mashed foods at identical temperature",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Repeating the exact same stew seven days a week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Overcooking all green vegetables until dull olive-grey",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should healthy unsaturated plant oils (such as groundnut, soybean, or olive oil) or small amounts of red palm oil be included in vegetable-rich meals?",
+      "rationale": "Dietary lipids are required to form intestinal mixed micelles for absorbing fat-soluble provitamin A carotenoids, Vitamin E, and Vitamin K from leafy and orange vegetables.",
+      "choices": [
+        {
+          "text": "Eliminates all water-soluble B-vitamins during cooking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enables micellar absorption of fat-soluble vitamins A, E & K",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Neutralizes dietary fiber so it digests into glucose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents gastric acid secretion in the stomach",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When planning packed school lunches for primary schoolchildren, which combination sustains morning concentration and prevents mid-morning hypoglycemia?",
+      "rationale": "Complex carbohydrate + lean protein + fruit/vegetable + safe water (e.g., waakye/beans with boiled egg, tomato-onion relish, and an orange) rather than sugary biscuits and carbonated drinks.",
+      "choices": [
+        {
+          "text": "Skipping breakfast and lunch until evening dinner",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sweetened carbonated soda with frosted cream biscuits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complex carb, lean protein, fruit/veg & safe water",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Plain white sugar candy with fried dough chips",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What dietary modification is appropriate when planning meals for a pregnant woman experiencing first-trimester nausea and vomiting ('morning sickness')?",
+      "rationale": "Small, frequent dry carbohydrate snacks (roasted corn, crackers, dry toast) before rising, separating liquids from solid meals by 30 minutes, avoiding greasy/strong odors, and ginger tea.",
+      "choices": [
+        {
+          "text": "Three large high-fat fried meals with fizzy sodas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strict 24-hour water and food fasting until nausea stops",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-dose castor oil and spicy pepper soup at dawn",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Small frequent dry snacks, separate fluids & avoid greasy odors",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-215": [
+    {
+      "text": "How does the 'Vicious Cycle of Malnutrition and Infection' operate in young children?",
+      "rationale": "Malnutrition impairs mucosal barriers and cell-mediated immunity, increasing infection frequency and severity; infection simultaneously causes anorexia, nutrient malabsorption, fever hypermetabolism, and catabolic losses that worsen malnutrition.",
+      "choices": [
+        {
+          "text": "Malnutrition boosts antibody titers against all bacteria",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both processes occur independently without interaction",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Infections permanently cure underlying protein-energy deficits",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Malnutrition weakens immunity; infection worsens nutrient loss",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which lymphoid organ undergoes dramatic atrophy ('nutritional thymectomy') during severe protein-energy malnutrition, severely depleting circulating T-lymphocytes?",
+      "rationale": "The Thymus gland—causing profound impairment of cell-mediated immunity, delayed-type hypersensitivity skin reactions, and susceptibility to tuberculosis, measles, and fungal sepsis.",
+      "choices": [
+        {
+          "text": "Thymus gland (depleting mature T-lymphocytes)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Adrenal medulla (stopping adrenaline secretion)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Thyroid gland (halting basal metabolic rate)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pineal gland (abolishing circadian melatonin)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can a severely malnourished child harbor life-threatening Gram-negative bacteremia or pneumonia WITHOUT presenting with high fever or elevated white blood cell count?",
+      "rationale": "Energy depletion and blunted hypothalamic cytokine signaling impair thermogenesis and leukocytosis, so hypothermia (<35.5 C) or lethargy—not fever—often signals severe sepsis.",
+      "choices": [
+        {
+          "text": "Gram-negative bacteria produce no endotoxins in children",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blunted cytokine/thermogenic response masks fever; look for hypothermia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "White blood cells multiply tenfold during starvation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Malnourished children are completely immune to bacterial sepsis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During an acute febrile infection, approximately how much does Basal Metabolic Rate (BMR) increase for every 1 C rise in body temperature above 37 C?",
+      "rationale": "BMR increases by roughly 10% to 13% per 1 C elevation in core body temperature, substantially raising energy and protein requirements.",
+      "choices": [
+        {
+          "text": "BMR decreases by 25% during high fever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Approximately 0.5% per 1 C temperature rise",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Approximately 10% to 13% per 1 C temperature rise",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Body temperature has zero effect on energy expenditure",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does systemic inflammation (Elevated CRP / IL-6) alter hepatic protein synthesis during the 'Acute-Phase Response'?",
+      "rationale": "The liver upregulates positive acute-phase proteins (C-reactive protein, ferritin, fibrinogen, hepcidin) while downregulating negative acute-phase transport proteins (albumin, prealbumin, retinol-binding protein, transferrin).",
+      "choices": [
+        {
+          "text": "Lowers serum ferritin to zero during bacterial sepsis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Halts all hepatic protein synthesis completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases serum albumin and prealbumin threefold",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Raises CRP/ferritin/hepcidin; lowers albumin, RBP & transferrin",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does elevated hepatic 'Hepcidin' during chronic infection or malaria cause 'Anemia of Inflammation' (anemia of chronic disease)?",
+      "rationale": "Hepcidin degrades ferroportin iron exporters on enterocytes and macrophages, trapping iron inside storage cells so serum iron drops and developing red blood cells become iron-starved despite adequate body stores.",
+      "choices": [
+        {
+          "text": "Blocks ferroportin, trapping iron inside macrophages & gut cells",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Destroys mature red blood cells inside splenic capillaries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accelerates urinary excretion of intact hemoglobin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inhibits intestinal absorption of Vitamin B12 and folate",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Vitamin A deficiency compromise innate respiratory and gastrointestinal mucosal immunity?",
+      "rationale": "It causes squamous metaplasia with loss of ciliated respiratory epithelium and mucus-secreting goblet cells, allowing bacteria and viruses to invade damaged mucosal surfaces easily.",
+      "choices": [
+        {
+          "text": "Eliminates all circulating neutrophils from bone marrow",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Causes loss of ciliated epithelium & mucus goblet cells",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Neutralizes gastric hydrochloric acid to pH 8.0",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts secretory IgA into inflammatory IgE",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do asymptomatic HIV-infected adults and children require ~10% more daily energy (and symptomatic/opportunistic-infection patients ~20–30% more energy) than HIV-negative peers?",
+      "rationale": "Chronic viral replication, immune activation, fever, and malabsorption elevate resting energy expenditure even before weight loss becomes clinically visible.",
+      "choices": [
+        {
+          "text": "HIV increases basal metabolic rate only during sleep",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antiretroviral drugs destroy dietary carbohydrates in stomach",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chronic immune activation & viral turnover raise resting energy needs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Patients require extra energy solely to digest water",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Zinc deficiency impair both innate and adaptive immune defenses?",
+      "rationale": "Zinc is required for thymulin hormone activity, T-helper 1 (Th1) cytokine balance, natural killer (NK) cell cytotoxicity, neutrophil phagocytosis, and tight-junction mucosal integrity.",
+      "choices": [
+        {
+          "text": "Blocks renal excretion of uric acid crystals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Destroys splenic red blood cell recycling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Causes excessive mast-cell IgE release against all foods",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Impairs thymulin, Th1 T-cells, NK cells & mucosal integrity",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must serum ferritin and serum retinol measurements be interpreted alongside inflammatory biomarkers (CRP and AGP) in population micronutrient surveys?",
+      "rationale": "Acute-phase inflammation artificially elevates ferritin (masking iron deficiency) and lowers retinol-binding protein/retinol (overestimating Vitamin A deficiency) unless adjusted for CRP/AGP.",
+      "choices": [
+        {
+          "text": "Inflammation falsely raises ferritin & lowers serum retinol",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ferritin drops to zero during acute malaria fever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inflammation has zero effect on blood micronutrient proteins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "CRP and AGP measure dietary calorie intake directly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-216": [
+    {
+      "text": "What dietary counseling is essential for a cardiac patient stabilized on the oral anticoagulant Warfarin?",
+      "rationale": "Maintain a CONSISTENT daily intake of Vitamin K-rich dark green leafy vegetables (kontomire, spinach, ayoyo, cabbage) rather than banning them or fluctuating wildly, because sudden Vitamin K surges antagonize Warfarin and risk thrombosis.",
+      "choices": [
+        {
+          "text": "Keep daily Vitamin K green-vegetable intake consistent",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eat huge amounts of kontomire on weekends only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Take high-dose Vitamin K supplements every morning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminate all fruits and vegetables permanently",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must patients taking Monoamine Oxidase Inhibitors (MAOIs, such as phenelzine or selegiline) strictly avoid aged cheeses, fermented fish/soy, cured meats, and tap beer?",
+      "rationale": "MAOIs block intestinal monoamine oxidase breakdown of dietary Tyramine; absorbed tyramine triggers massive norepinephrine release, precipitating a potentially fatal Hypertensive Crisis.",
+      "choices": [
+        {
+          "text": "Tyramine causes severe hypoglycemic coma within minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dietary tyramine triggers fatal catecholamine hypertensive crisis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fermented foods induce acute renal tubular acidosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aged cheeses neutralize MAOI antidepressant absorption",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do calcium-rich dairy products, iron supplements, or antacids reduce the clinical efficacy of oral Tetracycline (doxycycline) and Fluoroquinolone (ciprofloxacin) antibiotics?",
+      "rationale": "Divalent/trivalent metal cations (Ca2+, Fe2+, Mg2+, Al3+) chelate these antibiotics in the gut lumen into insoluble complexes that cannot be absorbed; separate administration by at least 2–4 hours.",
+      "choices": [
+        {
+          "text": "Dairy accelerates hepatic clearance of antibiotics tenfold",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Iron converts ciprofloxacin into toxic metabolites",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cations chelate antibiotics into unabsorbable complexes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Calcium destroys bacterial cell walls before antibiotic acts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do patients receiving prolonged Isoniazid (INH) therapy for Tuberculosis require prophylactic Pyridoxine (Vitamin B6, 25–50 mg/day)?",
+      "rationale": "Isoniazid forms inactive hydrazone complexes with pyridoxal phosphate and increases renal Vitamin B6 excretion, causing dose-dependent peripheral neuropathy (numbness/tingling in hands and feet).",
+      "choices": [
+        {
+          "text": "Prevents orange-red discoloration of urine and tears",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enhances rifampicin absorption across the gastric wall",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for liver function enzyme monitoring",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents INH-induced Vitamin B6 depletion & peripheral neuropathy",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Grapefruit (and grapefruit juice) cause dangerous toxicity with statins (simvastatin, atorvastatin), calcium-channel blockers (felodipine), and cyclosporine?",
+      "rationale": "Furanocoumarins irreversibly inhibit intestinal cytochrome P450 3A4 (CYP3A4) enzymes, blocking first-pass drug metabolism and causing dramatic spikes in systemic blood drug levels.",
+      "choices": [
+        {
+          "text": "Inhibits intestinal CYP3A4, spiking systemic drug levels",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Accelerates renal excretion so drugs lose all efficacy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chelates statins into insoluble fecal precipitates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Triggers immediate IgE anaphylaxis in all cardiac patients",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should meal protein timing be adjusted for a Parkinson's disease patient experiencing motor fluctuations on oral Levodopa/Carbidopa?",
+      "rationale": "Large neutral amino acids from high-protein meals compete with levodopa for intestinal and blood-brain-barrier transport; take levodopa 30–60 minutes before meals or redistribute main protein intake to the evening meal.",
+      "choices": [
+        {
+          "text": "Eliminate all dietary protein permanently from the diet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Take levodopa 30-60 min pre-meal or shift protein to dinner",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Double levodopa doses whenever meat is eaten",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Swallow levodopa tablets with high-protein whey shakes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is taking oral iron supplements on an empty stomach (or with orange juice) preferred over taking them with black tea, coffee, or milk?",
+      "rationale": "Tannins/polyphenols in tea and coffee plus calcium/casein in milk strongly inhibit non-heme iron absorption, whereas Vitamin C in citrus juice enhances ferrous iron uptake.",
+      "choices": [
+        {
+          "text": "Coffee destroys elemental iron atoms in the stomach",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Milk converts iron into toxic liver hemosiderin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tea polyphenols & milk calcium block iron; Vitamin C boosts it",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tea accelerates small-intestinal transit to ten minutes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must patients taking Potassium-Sparing Diuretics (spironolactone) or ACE Inhibitors (lisinopril, enalapril) be cautioned against potassium-chloride salt substitutes?",
+      "rationale": "Both drug classes reduce renal potassium excretion; adding concentrated potassium-chloride salt substitutes can precipitate life-threatening hyperkalemia and cardiac arrhythmias.",
+      "choices": [
+        {
+          "text": "Causes severe hypokalemic muscle paralysis immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deactivates blood-pressure-lowering action of lisinopril",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Induces acute dehydration and hypernatremia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Risks life-threatening hyperkalemia & cardiac arrhythmias",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does long-term Metformin therapy in Type 2 diabetes warrant periodic screening and supplementation of Vitamin B12?",
+      "rationale": "Metformin interferes with calcium-dependent membrane uptake of the intrinsic factor–Vitamin B12 complex in the terminal ileum, predisposing long-term users to B12 deficiency anemia and neuropathy.",
+      "choices": [
+        {
+          "text": "Impairs calcium-dependent ileal IF-B12 complex absorption",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Destroys gastric parietal cells permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accelerates biliary excretion of folate and iron",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts Vitamin B12 into inactive cyanocobalamin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How must continuous nasogastric tube feeding be managed when administering oral Phenytoin suspension to prevent sub-therapeutic seizures?",
+      "rationale": "Hold enteral tube feeding for 1–2 hours before and 1–2 hours after phenytoin administration (flushing tube with water) because enteral proteins and calcium bind phenytoin and slash absorption by up to 70%.",
+      "choices": [
+        {
+          "text": "Switch to high-calcium milk formula during seizures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pause tube feeds 1-2 hours before & after phenytoin dosing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Double the tube-feeding rate during phenytoin dosing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mix phenytoin directly inside the enteral formula bag",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-217": [
+    {
+      "text": "A hospital kitchen recipe yields 40 portions of groundnut soup using 3.2 kg of groundnut paste. How much groundnut paste is required to scale the recipe accurately for 250 patients?",
+      "rationale": "Conversion Factor = $250 / 40 = 6.25$; Scaled quantity = $3.2\\text{ kg} \\times 6.25 = 20.0\\text{ kg}$ of groundnut paste.",
+      "choices": [
+        {
+          "text": "25.0 kg of groundnut paste",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "20.0 kg of groundnut paste",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "16.0 kg of groundnut paste",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "12.8 kg of groundnut paste",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A catering manager buys 20 kg of fresh whole tilapia ('As Purchased', AP weight). After scaling, gutting, and filleting, 13 kg of clean fish ('Edible Portion', EP weight) remains. Calculate the Yield Percentage.",
+      "rationale": "$\\text{Yield } \\% = (\\text{EP Weight} / \\text{AP Weight}) \\times 100 = (13 / 20) \\times 100 = 65.0\\%$.",
+      "choices": [
+        {
+          "text": "153.8% yield",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "70.0% yield",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "65.0% yield",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "35.0% yield",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Using the same 65.0% edible yield factor for whole tilapia, how many kilograms of whole raw tilapia (AP) must be purchased to serve 130 patients a 100 g cooked/edible fish portion ($13.0\\text{ kg}$ EP needed)?",
+      "rationale": "$\\text{AP Weight Needed} = \\text{EP Needed} / \\text{Yield Fraction} = 13.0\\text{ kg} / 0.65 = 20.0\\text{ kg}$ AP weight.",
+      "choices": [
+        {
+          "text": "26.0 kg As Purchased (AP) weight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "13.0 kg As Purchased (AP) weight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "8.45 kg As Purchased (AP) weight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "20.0 kg As Purchased (AP) weight",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are 'Standardized Recipes'—specifying exact ingredient weights, preparation steps, cooking temperatures, pan sizes, and portion scoops—indispensable in hospital therapeutic catering?",
+      "rationale": "They guarantee consistent therapeutic nutrient content (exact sodium, protein, and kilocalories per serving), predictable food cost control, and uniform quality regardless of which cook is on shift.",
+      "choices": [
+        {
+          "text": "Guarantees consistent therapeutic nutrients, cost & quality",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need to train kitchen staff on hygiene",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases food waste during tray assembly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows cooks to guess spice and salt amounts freely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Portion Control' using standardized ladles, dishers (scoops), and portion scales protect both clinical outcomes and hospital budgets?",
+      "rationale": "Prevents under-serving (which causes patient malnutrition and dissatisfaction) and over-serving (which exceeds diabetic/renal nutrient limits and causes ingredient run-outs before the last ward tray).",
+      "choices": [
+        {
+          "text": "Slows tray line service to waste patient meal times",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents patient under/over-dosing & ingredient run-outs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for therapeutic diet prescriptions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases plate waste in surgical wards",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In institutional food service, what distinguishes 'Cook-Chill' food production from conventional 'Cook-Serve' systems?",
+      "rationale": "In Cook-Chill, food is cooked in bulk, rapidly blast-chilled to <=3 C within 90 minutes, stored cold for up to 3–5 days, and rethermalized to >=74 C near service—smoothing kitchen labor peaks.",
+      "choices": [
+        {
+          "text": "Cooking individual patient meals one plate at a time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serving raw unheated ingredients directly to wards",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bulk cooking, rapid blast-chilling <=3 C & later reheating",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Holding hot food at 40 C overnight before breakfast",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of conducting regular 'Plate Waste Audits' on hospital inpatient wards?",
+      "rationale": "Measuring uneaten food returned on patient trays identifies unpalatable menu items, inappropriate texture/portion sizes, or anorexia requiring oral nutrition supplements.",
+      "choices": [
+        {
+          "text": "Eliminates need for dietitian ward rounds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Penalizes sick patients financially for leaving food",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Recycles returned ward leftovers into next-day soup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Identifies poor intake, menu flaws & supplement needs",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which food-safety holding rule applies to hot soups and stews held on a hospital cafeteria or ward steam table before serving?",
+      "rationale": "Maintain internal food temperature at or above 60 C (140 F) with a calibrated probe thermometer, stir periodically for even heat, and discard hot leftovers held over 4 hours.",
+      "choices": [
+        {
+          "text": "Hold at >=60 C, check with probe & discard after 4 hours",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cover pots tightly and leave off heat for 8 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Top up old stew pots with fresh hot stew all week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hold at lukewarm 37 C so patients do not burn tongues",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must commercial kitchens store raw poultry/meat on the BOTTOM shelf of walk-in refrigerators below ready-to-eat salads and cooked foods?",
+      "rationale": "Prevents raw meat juices containing Salmonella or Campylobacter from dripping downward onto ready-to-eat foods that will not be cooked again.",
+      "choices": [
+        {
+          "text": "Makes inventory counting faster for storekeepers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents raw meat drips contaminating ready-to-eat foods",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Keeps raw meat warmer than ready-to-eat desserts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Saves refrigerator compressor electricity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'First-In, First-Out' (FIFO) dry-store rotation prevent financial loss and foodborne hazards in institutional catering?",
+      "rationale": "Placing newly delivered stock behind older stock ensures earlier-expiring grains, oils, and canned goods are used first before spoilage, weevil infestation, or rancidity occurs.",
+      "choices": [
+        {
+          "text": "Keeps newest deliveries at the front for rapid use",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need to check expiration dates on cans",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Uses older stock first to prevent spoilage & expiry waste",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allows storing chemicals next to bags of rice",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-218": [
+    {
+      "text": "Why do adolescent girls aged 10–19 years have a dual surge in iron requirements compared to pre-pubertal children?",
+      "rationale": "Rapid expansion of blood volume and lean muscle mass during the pubertal growth spurt coincides with ongoing monthly menstrual iron losses following menarche.",
+      "choices": [
+        {
+          "text": "Complete cessation of red blood cell production",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High urinary iron excretion caused by bone growth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rapid blood/muscle growth spurt plus menstrual iron loss",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Decreased intestinal iron absorption during puberty",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is achieving optimal Calcium (1,300 mg/day) and Vitamin D intake plus weight-bearing physical activity during adolescence critical for lifelong skeletal health?",
+      "rationale": "Roughly 40–45% of adult Peak Bone Mass is accrued during the adolescent growth spurt; maximizing peak bone mass before age 25–30 delays osteoporosis and fractures decades later.",
+      "choices": [
+        {
+          "text": "Closes epiphyseal growth plates prematurely at age 12",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for dietary protein in adulthood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents acute iron-deficiency anemia during menses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maximizes peak bone mass accrual to prevent late osteoporosis",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Ghana's Girls' Iron-Folate Tablet Supplementation (GIFTS) program combat adolescent anemia in junior and senior high schools?",
+      "rationale": "Administering weekly Iron and Folic Acid (IFA) tablets (60 mg elemental iron + 2,800 µg folic acid) under teacher/health-worker supervision alongside nutrition and WASH education.",
+      "choices": [
+        {
+          "text": "Weekly supervised IFA tablets plus nutrition education",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Daily high-dose intravenous iron infusions in classrooms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replacing school lunches with vitamin water only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Testing hemoglobin daily before every school lesson",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What behavioral feeding strategy helps parents manage normal 'food neophobia' and picky eating in preschool children aged 2–5 years without creating mealtime battles?",
+      "rationale": "Division of Responsibility—parents offer varied nutritious foods at regular meal/snack times while the child decides whether and how much to eat, offering rejected new foods repeatedly (8–15 exposures) without pressure.",
+      "choices": [
+        {
+          "text": "Forcing the child to sit at the table for three hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Repeated neutral exposure without force; child decides amount",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cooking separate sugary junk meals whenever child refuses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bribing the child with sweets for finishing every bite",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do older adults (aged >=65 years) require fewer total daily calories yet EQUAL or HIGHER protein density (1.0–1.2 g/kg/day) compared to younger adults?",
+      "rationale": "Declining lean muscle mass and physical activity reduce basal energy expenditure, while age-related 'anabolic resistance' requires higher per-meal protein (25–30 g leucine-rich protein) to prevent sarcopenia.",
+      "choices": [
+        {
+          "text": "Aging increases basal metabolic rate by thirty percent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Older adults absorb 100% of carbohydrates into muscle",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lower energy need from lower BMR, but higher protein to fight sarcopenia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Older kidneys require 3.0 g/kg protein to filter water",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are older adults at heightened risk of silent dehydration even when water is available?",
+      "rationale": "Aging blunts hypothalamic thirst perception and reduces renal urine-concentrating ability, while mobility limitations or fear of incontinence lead many elders to restrict fluid intake voluntarily.",
+      "choices": [
+        {
+          "text": "Inability of small intestine to absorb plain water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive sweat gland hyperactivity in cool rooms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High basal metabolic water loss from rapid growth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blunted thirst sensation, reduced renal concentration & fluid restriction",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are older adults prone to Vitamin B12 deficiency even when consuming adequate meat, fish, and eggs?",
+      "rationale": "Atrophic gastritis (affecting 10–30% of older adults) reduces gastric hydrochloric acid and pepsin needed to cleave food-bound Vitamin B12 from dietary proteins, whereas synthetic crystalline B12 in fortified foods/supplements remains absorbable.",
+      "choices": [
+        {
+          "text": "Atrophic gastritis lowers stomach acid needed to release food B12",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Older livers excrete all Vitamin B12 within 24 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intestinal villi disappear completely after age sixty",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dietary fiber destroys intrinsic factor in older adults",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Sarcopenic Obesity' threaten physical independence and metabolic health in sedentary older adults?",
+      "rationale": "Progressive loss of skeletal muscle mass and strength (sarcopenia) masked by simultaneous accumulation of visceral adipose fat increases falls, frailty, insulin resistance, and disability despite normal or high BMI.",
+      "choices": [
+        {
+          "text": "Temporary fluid retention after salty meals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low muscle mass/strength combined with excess fat drives falls & frailty",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Severe underweight wasting with zero body fat stores",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rapid muscle hypertrophy causing excessive weight gain",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which dietary and lifestyle modifications help prevent chronic constipation commonly experienced by older adults?",
+      "rationale": "Gradually increasing dietary fiber (25–30 g/day from whole grains, legumes, fruits, vegetables), maintaining adequate fluid intake (1.5–2.0 L/day), and regular daily walking/movement.",
+      "choices": [
+        {
+          "text": "Restricting fluid intake to under 500 mL per day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Daily stimulant laxative abuse with low-fiber white bread",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gradual fiber increase, adequate fluids & daily physical movement",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminating all fruits and vegetables from meals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is screening school-age children for Iodine, Iron, and Vitamin A sufficiency linked directly to national educational attainment?",
+      "rationale": "Even mild-to-moderate iron and iodine deficits impair attention span, working memory, cognitive processing speed, and school attendance, limiting learning outcomes.",
+      "choices": [
+        {
+          "text": "Micronutrients replace textbooks and qualified teachers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dietary supplements raise IQ by fifty points overnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin A increases visual acuity to see through walls",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Iron & iodine deficits directly impair attention, memory & learning",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-221": [
+    {
+      "text": "Under Sphere Humanitarian Minimum Standards for evaluating CMAM / Severe Acute Malnutrition programs, what are the target benchmarks for Cure Rate, Death Rate, and Defaulter Rate?",
+      "rationale": "Cure (recovery) rate >75%, Mortality (death) rate <10%, and Defaulter rate <15%.",
+      "choices": [
+        {
+          "text": "Cure >60%, Death <15%, Defaulter <25%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cure >95%, Death <1%, Defaulter <2%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cure >50%, Death <25%, Defaulter <30%",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cure >75%, Death <10%, Defaulter <15%",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In CMAM program coverage assessment using SQUEAC or SLEAC surveys, what is the Sphere minimum acceptable geographical/treatment coverage target in rural settings?",
+      "rationale": "At least 50% treatment coverage in rural areas (and >70% in urban or displaced camp settings).",
+      "choices": [
+        {
+          "text": ">=50% in rural settings (>70% in urban/camp settings)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": ">=95% within one week of opening a clinic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exactly 10% across all rural farming districts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "25% regardless of setting or distance",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How is 'Point Coverage' distinguished from 'Period Coverage' when evaluating a CMAM program via SQUEAC?",
+      "rationale": "Point coverage measures the proportion of current active SAM cases in the community enrolled in treatment ($C_{in} / [C_{in} + C_{out}]$), whereas period coverage also includes recovering children still in the program ($[C_{in} + R_{in}] / [C_{in} + C_{out} + R_{in}]$).",
+      "choices": [
+        {
+          "text": "Point measures hospital beds; period measures RUTF boxes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Point counts active cases only; period includes recovering cases",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both divide total district population by clinic staff",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Period coverage excludes all children currently on RUTF",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which specific diagnostic signs qualify a child aged 6–59 months for Severe Acute Malnutrition (SAM) admission under WHO/GHS CMAM protocols?",
+      "rationale": "Weight-for-Height/Length Z-score (WHZ) <-3 SD, OR Mid-Upper Arm Circumference (MUAC) <11.5 cm, OR presence of bilateral pitting edema (+, ++, or +++).",
+      "choices": [
+        {
+          "text": "Weight-for-Age <-1 SD OR mild conjunctival pallor",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "MUAC 12.8 cm with uncomplicated malaria fever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "WHZ <-3 SD, OR MUAC <11.5 cm, OR bilateral pitting edema",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Height-for-Age <-2 SD without wasting or edema",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During inpatient Stabilization Centre (SC) care for complicated SAM, how does feeding transition from Phase 1 (Stabilization) to Transition Phase and Phase 2 (Rehabilitation)?",
+      "rationale": "Start with cautious 2–3 hourly F-75 (~100 kcal/kg/day) in Stabilization; once appetite returns and edema/sepsis subside, replace F-75 with equal volume of F-100 or RUTF in Transition before increasing energy to 150–220 kcal/kg/day in Rehabilitation.",
+      "choices": [
+        {
+          "text": "Immediate F-100 (220 kcal/kg) on Hour 1 -> F-75 at discharge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Standard ORS plus cow's milk throughout all three phases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intravenous 50% dextrose for 7 days -> adult family rice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "F-75 (100 kcal/kg) -> Transition F-100/RUTF -> Rehab (150-220 kcal/kg)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is standard WHO Low-Osmolarity ORS (75 mmol/L sodium) contraindicated for rehydrating a severely malnourished child with watery diarrhea (unless cholera is confirmed)?",
+      "rationale": "SAM children have high intracellular sodium, depleted potassium/magnesium, and fragile hearts; standard ORS triggers sodium overload and fatal heart failure—use ReSoMal (45 mmol/L sodium, 40 mmol/L potassium) slowly instead.",
+      "choices": [
+        {
+          "text": "Standard ORS causes sodium overload & heart failure; use ReSoMal",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Standard ORS contains zero glucose for intestinal transport",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SAM children never develop dehydration from diarrhea",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "ReSoMal contains high doses of intravenous antibiotics",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How much Ready-to-Use Therapeutic Food (RUTF, ~500 kcal per 92 g sachet) is prescribed daily for a 7.0 kg child in Outpatient Therapeutic Care (target ~175–200 kcal/kg/day)?",
+      "rationale": "$7.0\\text{ kg} \\times 185\\text{ kcal/kg} \\approx 1,300\\text{ kcal/day}$, which equals approximately 2.5 sachets per day (18 sachets per weekly visit).",
+      "choices": [
+        {
+          "text": "6.0 sachets/day (~42 sachets/week)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Approximately 2.5 sachets/day (~18 sachets/week)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exactly 0.5 sachet/day (~3.5 sachets/week)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "10 sachets/day mixed into adult family soup",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which common caregiver practice ('sharing RUTF among healthy siblings or selling sachets') causes stagnant weight gain in OTP, and how do teams prevent it?",
+      "rationale": "Sharing RUTF as family food cuts the malnourished child's therapeutic dose; counseling caregivers that RUTF is a 'medical treatment specifically for the sick child' and linking poor households to social/food support curbs sharing.",
+      "choices": [
+        {
+          "text": "Mix bitter quinine powder into every RUTF sachet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discharge the child immediately and ban mother from clinic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Counsel RUTF is medicine for sick child & link social support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Reduce the child's weekly RUTF ration by half",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How are infants under 6 months of age with Severe Acute Malnutrition managed under updated WHO/CMAM guidelines?",
+      "rationale": "Prioritize restoring effective exclusive breastfeeding using the Supplementary Suckling Technique (SST) with diluted F-100 (or F-75 if edematous), maternal nutrition/mental-health support, and antibiotics—never give RUTF paste under 6 months.",
+      "choices": [
+        {
+          "text": "Feed standard peanut-based RUTF sachets three times daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wean abruptly onto commercial cow's milk powder",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Treat solely with intravenous fluids for six weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Restore exclusive breastfeeding via Supplementary Suckling & maternal care",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is linking CMAM recovery discharges to Infant and Young Child Feeding (IYCF) groups, kitchen gardens, and livelihoods vital to prevent relapse?",
+      "rationale": "Returning a recovered child to the exact same household food insecurity, unsafe water, and poor feeding habits without follow-up support leads to high post-discharge relapse rates.",
+      "choices": [
+        {
+          "text": "Addresses underlying household drivers to prevent relapse",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all national immunization schedules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for clinic growth monitoring",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees permanent immunity against malaria",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2622 @@
+{
+  "NUT-326": [
+    {
+      "text": "How do chronic Proton Pump Inhibitors (such as omeprazole) and H2-receptor antagonists impair micronutrient absorption in long-term users?",
+      "rationale": "Sustained suppression of gastric hydrochloric acid impairs peptic cleavage of food-bound Vitamin B12 and reduces solubilization/absorption of non-heme iron, calcium carbonate, and magnesium.",
+      "choices": [
+        {
+          "text": "Suppress gastric acid needed for B12, iron, calcium & magnesium uptake",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Chelate water-soluble folate and thiamine into insoluble stool salts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accelerate pancreatic lipase secretion causing fat-soluble vitamin loss",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stimulate hepatic CYP450 enzymes to degrade circulating Vitamin D",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which electrolyte and nutrient abnormalities require proactive monitoring in patients taking high-dose Loop Diuretics (furosemide) for heart failure?",
+      "rationale": "Loop diuretics inhibit the Na+-K+-2Cl- cotransporter in the thick ascending limb, driving heavy urinary wasting of potassium, magnesium, calcium, sodium, and water-soluble thiamine (Vitamin B1).",
+      "choices": [
+        {
+          "text": "Excessive hepatic retention of iron, copper, and zinc",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Urinary wasting of potassium, magnesium, calcium & thiamine",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Intestinal malabsorption of dietary starch and triglycerides",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe hyperkalemia, hypercalcemia & fat-soluble vitamin toxicity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does Cholestyramine (a bile-acid sequestrant resin used for hypercholesterolemia or bile-acid diarrhea) affect nutrient absorption?",
+      "rationale": "By binding bile acids in the intestinal lumen to prevent enterohepatic recirculation, cholestyramine impairs micelle formation and reduces absorption of fat-soluble vitamins (A, D, E, K) and folic acid.",
+      "choices": [
+        {
+          "text": "Enhances intestinal uptake of dietary cholesterol and triglycerides",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blocks renal tubular reabsorption of sodium and potassium",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Binds intestinal bile acids, reducing fat-soluble vitamins & folate",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Increases gastric acidity causing duodenal mucosal ulceration",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must oral Efavirenz or Tenofovir/Dolutegravir antiretroviral regimens be paired with targeted nutritional counseling in Ghana?",
+      "rationale": "Dolutegravir is associated with clinically significant weight gain and central adiposity (requiring diet/activity monitoring), while efavirenz taken with high-fat meals spikes drug absorption and neuropsychiatric side effects.",
+      "choices": [
+        {
+          "text": "All antiretrovirals must be dissolved inside whole cow's milk",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Antiretrovirals completely block small-intestinal protein digestion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tenofovir causes acute Vitamin C toxicity when taken with fruit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dolutegravir promotes weight gain; high-fat meals spike efavirenz levels",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which metabolic side effects of prolonged systemic Corticosteroid therapy (prednisolone, dexamethasone) require structured Medical Nutrition Therapy?",
+      "rationale": "Corticosteroids induce insulin resistance/hyperglycemia, skeletal muscle protein catabolism, visceral fat redistribution, sodium/fluid retention, potassium loss, and decreased intestinal calcium absorption (osteoporosis risk).",
+      "choices": [
+        {
+          "text": "Hyperglycemia, muscle catabolism, fluid retention & bone calcium loss",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Severe iron overload, hyperkalemia & rapid muscle hypertrophy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete suppression of appetite with rapid fat malabsorption",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Profound hypoglycemia, hypotension & excessive bone mineralization",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does St. John's Wort (Hypericum perforatum) interact dangerously with immunosuppressants (cyclosporine), warfarin, oral contraceptives, and antiretrovirals?",
+      "rationale": "St. John's Wort potently induces hepatic and intestinal CYP3A4 enzymes and P-glycoprotein efflux transporters, accelerating drug clearance and causing sub-therapeutic plasma levels or organ rejection.",
+      "choices": [
+        {
+          "text": "Chelates prescription tablets into insoluble fecal precipitates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Induces CYP3A4 & P-glycoprotein, causing sub-therapeutic drug failure",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Triggers immediate IgE-mediated anaphylactic bronchospasm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inhibits renal excretion causing fatal drug overdose toxicity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should patients prescribed oral Methotrexate (for rheumatoid arthritis or psoriasis) receive routine Folic Acid supplementation on non-methotrexate days?",
+      "rationale": "Methotrexate competitively inhibits dihydrofolate reductase; supplemental folic acid prevents stomatitis, megaloblastic anemia, GI mucositis, and hepatotoxicity without reducing anti-inflammatory efficacy.",
+      "choices": [
+        {
+          "text": "Blocks renal uric acid crystallization during joint flares",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all dietary protein and Vitamin B12 requirements",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents mucositis, anemia & liver toxicity from folate antagonism",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Enhances methotrexate absorption across the gastric mucosa",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does dietary high-fat meal intake alter the bioavailability of the antifungal Griseofulvin or the anti-malarial Artemether-Lumefantrine?",
+      "rationale": "Both drugs are highly lipophilic; consuming them with a fat-containing meal (such as groundnut soup, milk, or oiled porridge) stimulates bile secretion and increases intestinal absorption several-fold.",
+      "choices": [
+        {
+          "text": "Fatty meals accelerate renal excretion within thirty minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lipids bind lumefantrine permanently into unabsorbable stool",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dietary fat destroys the active drug ring before absorption",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dietary fat stimulates bile salts, boosting lipophilic drug absorption",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which food-drug interaction occurs when a patient taking oral Lithium carbonate for bipolar disorder abruptly adopts a strict low-sodium crash diet or becomes dehydrated?",
+      "rationale": "Renal proximal tubules reabsorb lithium alongside sodium; sudden sodium depletion or dehydration increases compensatory renal lithium reabsorption, precipitating dangerous lithium neurotoxicity.",
+      "choices": [
+        {
+          "text": "Sodium depletion boosts renal lithium reabsorption, causing toxicity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Low sodium accelerates lithium clearance, triggering manic relapse",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dehydration converts lithium carbonate into insoluble kidney stones",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dietary sodium chelates lithium inside the stomach lumen",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are patients on prolonged broad-spectrum Cephalosporin or Clindamycin antibiotics at risk of Vitamin K deficiency and antibiotic-associated diarrhea?",
+      "rationale": "Broad-spectrum antibiotics eradicate commensal gut microbiota that synthesize menaquinone (Vitamin K2) and ferment fiber into protective short-chain fatty acids, predisposing to hypoprothrombinemia and C. difficile overgrowth.",
+      "choices": [
+        {
+          "text": "Causes excessive intestinal absorption of dietary oxalate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Depletes gut microbiota synthesizing Vitamin K2 & protective SCFAs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Directly inhibits hepatic gamma-glutamyl carboxylase enzymes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Blocks pancreatic amylase and brush-border lactase secretion",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-327": [
+    {
+      "text": "Under Ghana's Health Professions Regulatory Bodies Act, 2013 (Act 857), which statutory council regulates the training, licensure, CPD renewal, and professional discipline of Dietitians and Nutritionists?",
+      "rationale": "The Allied Health Professions Council (AHPC), which maintains the official register and enforces ethical and clinical practice standards across Ghana.",
+      "choices": [
+        {
+          "text": "Nursing and Midwifery Council (NMC)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allied Health Professions Council (AHPC)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Medical and Dental Council (MDC)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Pharmacy Council of Ghana",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which four legal elements must a plaintiff prove in a civil claim of 'Professional Negligence / Malpractice' against a healthcare practitioner?",
+      "rationale": "1. Duty of care owed to the patient; 2. Breach of the accepted professional standard of care; 3. Causation linking the breach directly to harm; and 4. Quantifiable injury or damages suffered.",
+      "choices": [
+        {
+          "text": "Written complaint, media publication, fine & license suspension",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High hospital bill, long waiting time, rude tone & stress",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Duty of care, breach of standard, causation & actual damages",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Intentional malice, criminal arrest, confession & prison term",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When an adult patient in ICU lacks decision-making capacity due to coma or severe encephalopathy, how is 'Informed Consent' obtained for placing a percutaneous endoscopic gastrostomy (PEG) tube?",
+      "rationale": "Consult the patient's documented advance directive if available, or obtain informed consent from the legally recognized surrogate/next-of-kin after explaining benefits, risks, burdens, and alternatives.",
+      "choices": [
+        {
+          "text": "Ask the hospital cleaning supervisor to sign the surgical form",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Wait until the patient wakes up regardless of clinical urgency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proceed without informing family because nutrition is routine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Obtain surrogate/next-of-kin consent or follow advance directive",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In end-of-life palliative care for a terminally ill patient with metastatic cancer actively dying, how do clinical ethics guidelines view withholding or withdrawing artificial nutrition and hydration (ANH)?",
+      "rationale": "Medically administered enteral or parenteral nutrition is a medical treatment rather than basic comfort food; when burdens (fluid overload, aspiration, tube discomfort) outweigh benefits in dying patients, withholding/withdrawing ANH is ethically permissible.",
+      "choices": [
+        {
+          "text": "ANH is a medical treatment permissible to forgo when burdens exceed benefit",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tube feeding is legally mandatory until cardiac arrest in every case",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stopping parenteral nutrition constitutes intentional criminal homicide",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Patients must be force-fed orally even when unconscious and aspirating",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which action by a registered dietitian constitutes an unethical 'Conflict of Interest'?",
+      "rationale": "Prescribing a specific commercial oral nutrition supplement brand exclusively because the distributor pays the dietitian a secret commission per tin sold, rather than choosing based on clinical merit and patient affordability.",
+      "choices": [
+        {
+          "text": "Reporting an adverse supplement reaction to the Food and Drugs Authority",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accepting secret vendor commissions to prescribe specific supplement brands",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Comparing unit prices of local foods to save patient money",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Referring a patient to a colleague when going on annual leave",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does the legal doctrine 'If it wasn't documented, it wasn't done' govern clinical ADIME charting in hospital practice?",
+      "rationale": "Accurate, contemporaneous medical records provide the primary legal evidence of assessment, clinical reasoning, informed counseling, and multidisciplinary communication during audits or malpractice inquiries.",
+      "choices": [
+        {
+          "text": "Allows hospital accountants to double patient consultation fees",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for follow-up outpatient clinic appointments",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Provides primary legal proof of care delivered during audits/inquiries",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces verbal communication with bedside nurses and doctors",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines 'Scope of Practice' for a licensed nutritionist or dietitian?",
+      "rationale": "The specific clinical, community, and food-service competencies authorized by statutory licensure, education, and demonstrated competence—requiring referral when a patient needs medical diagnosis, surgery, or drug prescribing.",
+      "choices": [
+        {
+          "text": "Independently prescribing intravenous antibiotics and insulin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Diagnosing psychiatric disorders without medical evaluation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Performing any hospital procedure whenever staff are busy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Activities authorized by statutory licensure, training & competence",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's Data Protection Act, 2012 (Act 843), under which narrow exception may a dietitian disclose identifiable patient health information without explicit patient consent?",
+      "rationale": "When strictly required by statutory law/court order, mandatory public health notifiable disease reporting, or urgent protection of vital life interests where the patient cannot consent.",
+      "choices": [
+        {
+          "text": "Court order, mandatory public health reporting or urgent life protection",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Whenever a curious relative calls the ward asking for gossip",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Whenever a commercial supplement salesman requests client lists",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "When posting interesting clinical cases on personal social media",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Distributive Justice' apply when a district hospital nutrition unit faces a temporary shortage of specialized pediatric enteral formulas?",
+      "rationale": "Allocating scarce supplies transparently according to objective clinical severity and need (triage criteria) rather than social status, wealth, or personal favoritism.",
+      "choices": [
+        {
+          "text": "Locking remaining supplies away until they expire unused",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allocating scarce supplies by objective clinical severity & need",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Distributing tins randomly to whichever visitor arrives first",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reserving all remaining tins exclusively for wealthy VIP patients",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is obtaining separate written informed consent mandatory before enrolling hospital outpatients into a clinical nutrition research study?",
+      "rationale": "Clinical care aims solely at the individual patient's benefit, whereas research tests generalizable hypotheses involving extra procedures or randomization—requiring explicit voluntary authorization free from coercion.",
+      "choices": [
+        {
+          "text": "Hospital admission automatically enrolls every patient in trials",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Written consent exempts researchers from ethical board review",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Research involves experimental aims requiring distinct voluntary consent",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Patients lose standard clinical care if they decline research",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-328": [
+    {
+      "text": "Why is 'Indirect Calorimetry' (measuring oxygen consumption VO2 and carbon dioxide production VCO2 via metabolic cart) considered the gold standard for determining energy needs in critically ill ICU patients?",
+      "rationale": "Severe trauma, burns, sepsis, sedation, and mechanical ventilation create unpredictable metabolic swings that cause predictive equations (Harris-Benedict, Mifflin-St Jeor) to under- or overestimate true energy expenditure by 30–50%.",
+      "choices": [
+        {
+          "text": "Calculates exact serum albumin and prealbumin concentrations",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Estimates body fat percentage without weighing the patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures actual gas-exchange REE amid unpredictable ICU metabolic swings",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces arterial blood gas and ventilator pressure monitoring",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under current ASPEN/SCCM critical care nutrition guidelines, how should 'Gastric Residual Volumes' (GRVs) be managed in mechanically ventilated patients receiving continuous enteral nutrition?",
+      "rationale": "Avoid routine GRV checking in asymptomatic patients, and do NOT hold enteral feeding for GRVs below 500 mL unless accompanied by overt signs of intolerance (vomiting, abdominal distension, severe pain, or hemodynamic instability).",
+      "choices": [
+        {
+          "text": "Stop tube feeding immediately whenever GRV exceeds 50 mL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discard all aspirated gastric fluid and fast patient for 24 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Check gastric residuals every thirty minutes around the clock",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Do not hold feeds for GRV <500 mL without overt intolerance signs",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When transitioning a recovering surgical patient from Total Parenteral Nutrition (TPN) onto Enteral Tube Feeding (EN), what rule prevents both nutrient gaps and overfeeding?",
+      "rationale": "Initiate enteral feeding at a low trophic rate (10–20 mL/hr) while continuing TPN, advance EN gradually as GI tolerance is confirmed, and taper/discontinue TPN once enteral intake consistently supplies >=60–75% of target energy/protein.",
+      "choices": [
+        {
+          "text": "Start low EN, advance as tolerated & stop TPN once EN hits 60-75%",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Run 100% full-rate TPN and 100% full-rate EN together for a week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stop TPN abruptly 24 hours before starting first enteral drop",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Switch directly from central TPN to dry solid food immediately",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In obese critically ill ICU patients (BMI >30 kg/m2), what evidence-based 'Hypocaloric, High-Protein' feeding strategy preserves lean mass while preventing metabolic complications?",
+      "rationale": "Provide 65–70% of measured energy expenditure (or 11–14 kcal/kg actual body weight) paired with high protein (2.0–2.5 g/kg ideal body weight/day) to mobilize fat stores while protecting skeletal muscle.",
+      "choices": [
+        {
+          "text": "4,000 kcal/day high-carbohydrate load with minimal protein",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "65-70% of energy needs paired with high protein (2.0-2.5 g/kg IBW)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Strict zero-calorie water fasting for fourteen consecutive days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Standard 35 kcal/kg actual body weight with 0.6 g/kg protein",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which bedside functional assessment—using a calibrated handheld dynamometer—rapidly detects early muscle-strength gains or decline in hospitalized surgical and medical patients?",
+      "rationale": "Handgrip Strength (HGS)—which responds faster to nutritional repletion and catabolism than static anthropometric circumferences or BMI.",
+      "choices": [
+        {
+          "text": "Triceps skinfold caliper thickness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Supine knee-to-heel bone length",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Handgrip Strength (HGS) dynamometry",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Waist-to-hip circumference ratio",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does early enteral nutrition (initiated within 24–48 hours of ICU admission in hemodynamically stable patients) reduce infectious complications compared to delayed feeding?",
+      "rationale": "Luminal nutrients preserve intestinal villous height, stimulate secretory IgA and mucin production, prevent gut-derived bacterial translocation, and attenuate hypermetabolic stress.",
+      "choices": [
+        {
+          "text": "Eliminates need for sterile central venous line dressing changes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces systemic broad-spectrum intravenous antibiotics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sterilizes pulmonary alveoli against ventilator pneumonia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maintains gut mucosal barrier, sIgA & prevents bacterial translocation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When using 'Adjusted Body Weight' vs 'Ideal Body Weight' in predictive equations for a patient with severe edema or ascites, which weight must always be used?",
+      "rationale": "Estimated 'Dry Weight' (pre-admission baseline weight or post-paracentesis/diuresis weight)—because calculating calories or protein on excess extracellular fluid artificially inflates prescriptions.",
+      "choices": [
+        {
+          "text": "Estimated dry weight (excluding excess edema/ascitic fluid)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Admission weight multiplied by serum sodium level",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Current swollen admission weight plus twenty percent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Double the ideal body weight for height",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During multidisciplinary ICU ward rounds, a ventilated trauma patient receiving continuous Propofol sedation (1.5% lipid emulsion at 20 mL/hr) develops hypertriglyceridemia (TG 520 mg/dL). What nutrition adjustment is required?",
+      "rationale": "Account for the 1.1 kcal/mL lipid calories supplied by propofol (~528 kcal/day), reduce or omit IV lipid emulsions in parenteral nutrition, and coordinate with intensivists to consider an alternative non-lipid sedative.",
+      "choices": [
+        {
+          "text": "Ignore serum triglycerides until levels exceed 2,000 mg/dL",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deduct propofol's 1.1 kcal/mL lipid load & cut IV nutrition lipids",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Stop all protein infusions while increasing dextrose to 600 g/day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Double the intravenous soybean lipid infusion rate immediately",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What structured handoff framework (such as SBAR: Situation, Background, Assessment, Recommendation) improves clarity when a dietitian escalates an urgent clinical concern to a ward physician?",
+      "rationale": "State the concise Situation, relevant clinical Background, objective Assessment data (labs, intake, weight trend), and a clear actionable Recommendation.",
+      "choices": [
+        {
+          "text": "Symptoms, Billing, Admission, and Discharge",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Screening, Budget, Audit, and Research",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Situation, Background, Assessment, and Recommendation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Starvation, Bolus, Aspiration, and Refeeding",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is post-discharge outpatient nutrition follow-up within 2–4 weeks critical for patients recovering from prolonged ICU stays ('Post-Intensive Care Syndrome')?",
+      "rationale": "ICU survivors suffer profound muscle wasting, dysphagia, taste changes, and poor appetite that persist for months; structured protein/calorie rehabilitation and physical therapy restore functional independence.",
+      "choices": [
+        {
+          "text": "Replaces primary care physician wound-healing checks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows stopping all prescribed chronic medications immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enforces strict weight-loss calorie restriction post-ICU",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rebuilds lost ICU skeletal muscle & resolves lingering dysphagia/anorexia",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-411": [
+    {
+      "text": "When is 'Post-Pyloric' (nasoduodenal or nasojejunal) enteral tube access preferred over standard gastric (nasogastric) feeding?",
+      "rationale": "In patients with severe gastroparesis, gastric outlet obstruction, acute severe pancreatitis with gastric intolerance, or high aspiration risk despite prokinetic medications.",
+      "choices": [
+        {
+          "text": "Patients with normal swallowing who refuse hospital meals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Every routine short-term tube feed lasting under three days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Whenever blenderized thick home foods are infused by gravity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severe gastroparesis, gastric outlet block or refractory aspiration",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which enteral access device is indicated when tube feeding is anticipated to last longer than 4 to 6 weeks in a patient with a functional GI tract?",
+      "rationale": "Percutaneous Endoscopic Gastrostomy (PEG) or surgically placed gastrostomy/jejunostomy tube—avoiding nasal pressure necrosis, sinusitis, and accidental tube dislodgement.",
+      "choices": [
+        {
+          "text": "Percutaneous Endoscopic Gastrostomy (PEG) tube",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Subclavian tunneled hemodialysis catheter",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Peripheral forearm intravenous cannula",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Standard wide-bore polyvinyl nasogastric tube",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the maximum safe osmolarity limit for 'Peripheral Parenteral Nutrition' (PPN) infused through a peripheral vein to prevent painful chemical thrombophlebitis?",
+      "rationale": "Approximately 850 to 900 mOsm/L—requiring dilute dextrose (<=10%) and amino acid solutions; higher osmolarities (>900 mOsm/L) require central venous access (CVC/PICC) terminating in the superior vena cava.",
+      "choices": [
+        {
+          "text": "<=2,500 mOsm/L via any small dorsal hand vein",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "<=850-900 mOsm/L (higher requires central venous access)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Unlimited osmolarity provided lipid emulsion is omitted",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "<=300 mOsm/L using pure 50% hypertonic dextrose",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the maximum recommended Glucose Infusion Rate (GIR) for adult Total Parenteral Nutrition (TPN) to avoid hyperglycemia, hepatic steatosis, and excess CO2 production?",
+      "rationale": "Approximately 4 to 5 mg/kg/minute (roughly 5–7 g/kg/day); exceeding hepatic glucose oxidation capacity converts excess dextrose into liver fat and raises respiratory CO2 load.",
+      "choices": [
+        {
+          "text": "0.5 mg/kg/minute (~0.7 g/kg/day)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "15 to 20 mg/kg/minute (~25 g/kg/day)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "4 to 5 mg/kg/minute (~5-7 g/kg/day)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "50 mg/kg/minute regardless of blood glucose",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does an 'Elemental / Semi-Elemental (Hydrolyzed)' enteral formula differ from a standard 'Polymeric' formula?",
+      "rationale": "Semi-elemental formulas contain pre-digested di-/tripeptides and Medium-Chain Triglycerides (MCTs, absorbed directly into portal blood without bile/pancreatic lipase), suited for severe malabsorption or exocrine pancreatic insufficiency.",
+      "choices": [
+        {
+          "text": "Must be infused exclusively into a central subclavian vein",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Is always lower in osmolarity and cheaper than standard formulas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contains intact whole beef proteins and raw insoluble wheat bran",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contains hydrolyzed peptides & MCT oil for severe malabsorption",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are Medium-Chain Triglycerides (MCTs, C6–C12 fatty acids) included in enteral formulas for patients with chylothorax, lymphatic obstruction, or severe fat malabsorption?",
+      "rationale": "MCTs do not require bile salts, pancreatic lipase, or chylomicron packaging—diffusing directly across enterocytes into portal venous blood rather than intestinal lymphatics.",
+      "choices": [
+        {
+          "text": "Absorbed directly into portal blood bypassing bile & lymphatics",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Supply essential omega-3 and omega-6 polyunsaturated fatty acids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slow gastric emptying to prevent postprandial dumping",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contain twelve kilocalories per gram of oxidized lipid",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the single most critical nursing and pharmacy bundle practice for preventing 'Central Line-Associated Bloodstream Infection' (CLABSI) in patients on Total Parenteral Nutrition?",
+      "rationale": "Dedicating a single central catheter lumen exclusively to sterile TPN infusion (never drawing blood or infusing drugs through it), strict aseptic hand/hub scrubbing, and replacing tubing every 24 hours.",
+      "choices": [
+        {
+          "text": "Adding oral multivitamin syrups directly into the TPN bag",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dedicated sterile TPN lumen, strict hub asepsis & 24h tubing change",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Drawing daily routine blood samples from the TPN line",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hanging a single TPN bag for five consecutive days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can abrupt discontinuation of high-concentration dextrose Total Parenteral Nutrition trigger 'Rebound Hypoglycemia', and how is it prevented?",
+      "rationale": "High endogenous insulin secretion stimulated by continuous hypertonic dextrose persists briefly after sudden cessation; taper TPN rate down over 1–2 hours (or hang 10% dextrose IV) before stopping.",
+      "choices": [
+        {
+          "text": "Rebound hypoglycemia occurs only if lipid emulsion is omitted",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sudden TPN stop causes acute hyperosmolar coma from dehydration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Persistent high insulin causes hypoglycemia; taper rate or hang D10W",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Abrupt cessation triggers immediate hepatic ketone toxicity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Cyclic Parenteral Nutrition' (infusing daily TPN over 12–16 hours overnight instead of 24 hours continuously) benefit long-term home PN patients?",
+      "rationale": "Frees the patient from the infusion pump during daytime activities and gives the liver a daily insulin-free fasting window that reduces Parenteral Nutrition-Associated Liver Disease (PNALD / cholestasis).",
+      "choices": [
+        {
+          "text": "Doubles total daily energy infusion without raising volume",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for central venous catheter site care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents all catheter-related bloodstream infections",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Frees daytime mobility & gives liver a fasting rest to cut cholestasis",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the maximum safe hang-time at room temperature for a closed 'Ready-to-Hang' commercial enteral nutrition system versus an 'Open' decanted/reconstituted powder formula?",
+      "rationale": "Closed ready-to-hang systems may hang up to 24–48 hours per manufacturer guidelines, whereas open decanted or reconstituted powder formulas must hang no longer than 4 to 8 hours to prevent bacterial overgrowth.",
+      "choices": [
+        {
+          "text": "Closed system: 24-48 hours; Open/reconstituted powder: 4-8 hours",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Open powder formulas never support bacterial growth",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both systems can hang safely for seven full days at 30 C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Closed system: 4 hours; Open powder formula: 72 hours",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-412": [
+    {
+      "text": "Which four foundational pillars define 'Food and Nutrition Security' according to the FAO World Food Summit framework?",
+      "rationale": "1. Food Availability (sufficient production/supply); 2. Food Access (economic and physical ability to acquire food); 3. Food Utilization (adequate diet, clean water, sanitation & health enabling nutrient absorption); and 4. Stability across seasons/shocks.",
+      "choices": [
+        {
+          "text": "Availability, Access, Utilization, and Stability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Production, Exportation, Taxation, and Storage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calories, Protein, Vitamins, and Minerals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Farming, Fishing, Cooking, and Marketing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Nutrition-Sensitive Agriculture' differ from 'Nutrition-Specific Interventions'?",
+      "rationale": "Nutrition-specific programs directly treat/prevent malnutrition (IFA tablets, CMAM, IYCF counseling), whereas nutrition-sensitive agriculture addresses underlying determinants—promoting biofortified crops, small-livestock/poultry, post-harvest storage, and women's income empowerment.",
+      "choices": [
+        {
+          "text": "Focuses solely on exporting cash crops like cocoa and timber",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Targets underlying farm diversity, storage & women's income vs direct treatment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all hospital therapeutic feeding units with tractors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Applies synthetic fertilizers to imported canned foods",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the 'Household Dietary Diversity Score' (HDDS), and what does a low HDDS indicate in food-security assessments?",
+      "rationale": "A simple count of the number of distinct food groups (out of 12) consumed by a household over the preceding 24 hours—serving as a validated proxy for household economic food access and diet quality.",
+      "choices": [
+        {
+          "text": "Total kilocalories consumed by one adult male in a week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Percentage of household income spent on rent and electricity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Count of food groups eaten in 24h proxying economic food access",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Laboratory serum concentration of twelve trace minerals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do seasonal 'Lean / Hungry Periods' (pre-harvest months in northern Ghana) drive acute spikes in childhood wasting and maternal undernutrition?",
+      "rationale": "Granary stocks from the previous harvest run out while market grain prices peak and heavy farm labor demand coincides with rainy-season malaria and diarrhea surges.",
+      "choices": [
+        {
+          "text": "Excessive harvest surpluses causing grain spoilage in homes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cold winter temperatures increasing basal metabolic rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Complete closure of all rural markets during harvest",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Depleted granaries, peak food prices & rainy-season illness surge",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do 'Social Protection / Cash Transfer' programs (such as Ghana's LEAP — Livelihood Empowerment Against Poverty) improve child nutrition outcomes when paired with behavior change communication ('Cash Plus')?",
+      "rationale": "Regular predictable cash enables poor households to purchase nutrient-dense eggs, fish, beans, and vegetables and access healthcare without selling productive assets, while BCC guides nutrition-smart spending.",
+      "choices": [
+        {
+          "text": "Boosts purchasing power for nutrient-dense foods & health access",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for childhood vaccinations and growth checks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forces families to spend cash exclusively on imported sodas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces agricultural farming across all rural districts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is reducing 'Post-Harvest Losses' (through hermetic PICS storage bags, improved silos, and solar dryers) a high-return food security policy in sub-Saharan Africa?",
+      "rationale": "Up to 20–40% of harvested grains, legumes, and perishable produce is lost to weevils, rodents, molds, and rot; hermetically sealed triple-layer bags suffocate insects without toxic chemical pesticides and prevent aflatoxin growth.",
+      "choices": [
+        {
+          "text": "Replaces planting seeds during the next rainy season",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Saves 20-40% of harvest from pests/molds without chemical toxins",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Doubles the weight of harvested maize automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases moisture inside grain bags to encourage germination",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What role does the 'Integrated Food Security Phase Classification' (IPC, Phases 1 to 5) play in humanitarian and national food policy?",
+      "rationale": "Provides a standardized, evidence-based global scale (from Phase 1 Minimal to Phase 3 Crisis, Phase 4 Emergency, and Phase 5 Famine) to classify severity and trigger timely early humanitarian and government action.",
+      "choices": [
+        {
+          "text": "A tax bracket table for agricultural export companies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A laboratory grading system for commercial wheat flour",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Standardized 5-phase severity scale triggering timely policy response",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A clinical scoring tool for adult ICU parenteral nutrition",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is empowering women smallholder farmers (with land tenure, credit, extension services, and time-saving technologies) central to household nutrition security?",
+      "rationale": "Evidence consistently shows that income and resources controlled by women are disproportionately invested in household food quality, child healthcare, and education compared to male-controlled income.",
+      "choices": [
+        {
+          "text": "Men are legally prohibited from purchasing family groceries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for male involvement in child nutrition",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Women farmers require fifty percent fewer daily calories",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Women invest controlled income disproportionately in child food & health",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do strategic 'National Buffer Grain Reserves' stabilize food access during droughts or global supply shocks?",
+      "rationale": "Purchasing surplus grain during peak harvest to support farmer prices and releasing stocks at affordable prices during shortages dampens extreme price spikes that otherwise price poor households out of staple foods.",
+      "choices": [
+        {
+          "text": "Dampens extreme food price spikes during droughts or supply shocks",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Exports all domestic maize so local markets run empty",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces private retail markets permanently year-round",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Forces consumers to eat only one grain every month",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Hidden Hunger' in public health nutrition policy?",
+      "rationale": "Chronic deficiency of essential vitamins and minerals (iron, iodine, Vitamin A, zinc, folate) occurring even when total dietary calorie intake appears adequate—impairing immunity, cognition, and productivity without visible hunger pangs.",
+      "choices": [
+        {
+          "text": "Acute starvation caused by famine and empty stomachs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Micronutrient deficiencies despite adequate total calorie intake",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Undiagnosed anorexia nervosa in competitive athletes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intentional fasting practiced during religious holidays",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-413": [
+    {
+      "text": "Which six criteria define a 'SMART' indicator in a Nutrition Programme Monitoring & Evaluation plan?",
+      "rationale": "Specific, Measurable, Achievable, Relevant, and Time-bound (e.g., 'Increase exclusive breastfeeding among infants 0–5 months in District Y from 48% to 65% by December 2027').",
+      "choices": [
+        {
+          "text": "Simple, Manual, Approximate, Rapid, and Theoretical",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Specific, Measurable, Achievable, Relevant, and Time-bound",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Seasonal, Monetary, Administrative, Regional, and Technical",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Subjective, Minimal, Anonymous, Random, and Temporary",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In an M&E framework, classify these indicators: (A) Number of CHOs trained in IYCF counseling; (B) Percentage of mothers practicing early breastfeeding initiation within 1 hour; (C) Under-5 stunting prevalence.",
+      "rationale": "Trained staff count is an Output indicator; early breastfeeding behavior adoption is an Outcome indicator; and population stunting reduction is a long-term Impact indicator.",
+      "choices": [
+        {
+          "text": "A: Impact; B: Output; C: Input",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All three are baseline budget inputs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A: Output; B: Outcome; C: Impact",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "A: Outcome; B: Impact; C: Process",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Lot Quality Assurance Sampling' (LQAS) help district nutrition managers monitor sub-district program coverage quickly and affordably?",
+      "rationale": "Sampling a small random sample (typically n = 19) per supervision area against a decision rule threshold accurately classifies whether each sub-district has achieved the target coverage or needs immediate corrective support.",
+      "choices": [
+        {
+          "text": "Estimates exact sub-district prevalence to within 0.1% precision",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all routine facility registers with satellite photos",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Requires interviewing 10,000 households in every single village",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Small sample (n=19) per zone rapidly flags low-performing sub-districts",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a 'Theory of Change' (ToC) more comprehensive than a simple linear Logframe when designing complex multi-sectoral nutrition programs?",
+      "rationale": "A Theory of Change maps the causal pathways, intermediate preconditions, contextual assumptions, and feedback loops explaining HOW and WHY interventions lead to impact, making hidden assumptions explicit and testable.",
+      "choices": [
+        {
+          "text": "Maps causal pathways & explicit assumptions explaining how change happens",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lists only itemized travel fuel receipts and staff salaries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for baseline or endline quantitative surveys",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees program success regardless of implementation quality",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Routine Data Quality Assessment' (RDQA) in district DHIMS2 nutrition reporting?",
+      "rationale": "A structured audit verifying accuracy, completeness, timeliness, consistency, and integrity of reported facility nutrition data against primary source tally sheets and registers.",
+      "choices": [
+        {
+          "text": "Replaces physical weighing scales with mobile phone apps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Audits accuracy, completeness & timeliness against primary registers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Estimates missing values by copying neighboring district totals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Deletes low-performing clinics from national summary charts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should nutrition program evaluations include 'Process Evaluation' alongside outcome measurements?",
+      "rationale": "If endline stunting or anemia fails to improve, process evaluation distinguishes 'Theory Failure' (intervention itself was ineffective) from 'Implementation Failure' (RUTF/IFA was out of stock or counseling was never delivered).",
+      "choices": [
+        {
+          "text": "Focuses exclusively on auditing external donor bank accounts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures strictly the final biochemical blood ferritin levels",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distinguishes intervention theory failure from poor delivery execution",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces ethical review approval prior to data collection",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are 'Unintended Consequences / Balancing Indicators' in nutrition program M&E?",
+      "rationale": "Metrics tracked to ensure an intervention does not cause collateral harm—for example, monitoring whether distributing energy-dense lipid supplements increases maternal/child overweight or displaces continued breastfeeding.",
+      "choices": [
+        {
+          "text": "Measures static posture balance on clinic weighing beams",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Balances financial debits and credits in accounting ledgers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates outliers from statistical regression models",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monitors potential collateral harms like overweight or breastmilk displacement",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is calculating 'Cost per Child Recovered' or 'Cost per DALY Averted' valuable during endline evaluation of a CMAM or school feeding program?",
+      "rationale": "Combines effectiveness outcomes with full economic costs (commodities, staff time, logistics) so Ministries of Health and Finance can compare value-for-money and budget realistically for national scale-up.",
+      "choices": [
+        {
+          "text": "Quantifies value-for-money to guide national budget scale-up",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for supply-chain procurement planning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proves clinical treatments require zero financial resources",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces anthropometric recovery criteria at clinic discharge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating a nutrition behavior-change intervention without a randomized control group, why is 'Plausibility Assessment' (triangulating dose-response exposure, intermediate knowledge/practice shifts, and secular trends) used?",
+      "rationale": "Demonstrating that mothers who attended more counseling sessions adopted significantly better feeding practices and had healthier children strengthens causal plausibility when RCTs are impractical.",
+      "choices": [
+        {
+          "text": "Proves absolute mathematical certainty without any data",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dose-response exposure & intermediate shifts strengthen causal inference",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allows ignoring confounding socioeconomic differences",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need to measure dietary practices at endline",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How should M&E findings be packaged for busy district health directors and community leaders to drive rapid uptake?",
+      "rationale": "Visual dashboards, concise 1-page scorecards using traffic-light (green/amber/red) sub-district comparisons, and 3–4 prioritized action recommendations discussed during quarterly review meetings.",
+      "choices": [
+        {
+          "text": "Unanalyzed 500-page raw CSV spreadsheets emailed silently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dense academic statistical formulas without practical meaning",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Traffic-light visual scorecards & 3-4 prioritized action steps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Confidential reports locked away until five years later",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-414": [
+    {
+      "text": "Which elements form the 'PICO' (or 'PEO') framework used to formulate a focused clinical or public health nutrition research question?",
+      "rationale": "Population/Patient, Intervention (or Exposure), Comparison group, and Outcome (plus Timeframe).",
+      "choices": [
+        {
+          "text": "Prevalence, Incidence, Confounding, and Odds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Problem, Instrument, Cost, and Observation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Population, Intervention/Exposure, Comparison, and Outcome",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Protocol, IRB, Consent, and Objective",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In dietary assessment methodology, how do researchers use the 'Goldberg Cutoff' (ratio of reported Energy Intake to estimated Basal Metabolic Rate, EI:BMR) during data cleaning?",
+      "rationale": "To identify implausible energy under-reporting (e.g., EI:BMR <1.10 in weight-stable adults)—allowing sensitivity analyses so severe dietary under-reporting does not bias diet-disease associations.",
+      "choices": [
+        {
+          "text": "Determines maximum safe vitamin dosage in clinical trials",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures gold-standard doubly labeled water isotope decay",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calculates exact basal metabolic rate from blood glucose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Flags implausible dietary energy under-reporting (low EI:BMR)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a survey questionnaire translated from English into Twi, Ewe, Dagbani, or Ga undergo independent 'Back-Translation' before pretesting?",
+      "rationale": "Having a second blinded translator render the local-language version back into English exposes subtle semantic shifts in food terms, portion sizes, or frequency scales before fieldwork begins.",
+      "choices": [
+        {
+          "text": "Exposes subtle semantic shifts in food & portion terms",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces informed consent signatures with verbal recordings",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Doubles the page length of the ethical review application",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need to train bilingual field enumerators",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Social Desirability Bias' distort self-reported dietary intake surveys, and how can interviewers minimize it?",
+      "rationale": "Respondents over-report perceived 'healthy' foods (fruits, vegetables) and under-report 'unhealthy' foods (alcohol, sugary snacks, fried foods) to impress interviewers; minimized using neutral non-judgmental probing and validated multi-pass recalls.",
+      "choices": [
+        {
+          "text": "Enumerators skip remote households during rainy weather",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Over-reporting healthy & hiding unhealthy foods; curbed by neutral probing",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Respondents forget their own age and biological sex",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Electronic scales systematically add two kilograms to weights",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the 'USDA Automated Multiple-Pass Method' (AMPM) used in 24-hour dietary recalls?",
+      "rationale": "A structured 5-step interview sequence (quick uninterrupted list -> forgotten-foods probe -> time/occasion -> detailed description & portion size using food models -> final review) that markedly reduces memory omissions.",
+      "choices": [
+        {
+          "text": "Five consecutive days of weighed laboratory food combustion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Automated blood test measuring five plasma micronutrients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "5-step structured recall probing reducing forgotten-food omissions",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Five-question rapid screening tool for hospital admission",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When comparing dietary intake across individuals of vastly different body sizes and physical activity levels in an observational study, why must nutrient intakes be 'Energy-Adjusted'?",
+      "rationale": "Larger, more active people eat more total food and thus higher absolute amounts of almost every nutrient; energy adjustment isolates dietary composition quality independent of total caloric intake.",
+      "choices": [
+        {
+          "text": "Eliminates need to measure participant height or weight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts kilocalories directly into grams of dietary fiber",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases total sample size by fifty percent automatically",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolates diet composition quality from total body-size calorie intake",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is obtaining approval from an accredited Institutional Review Board / Ethics Review Committee (such as GHS Ethics Review Committee) mandatory BEFORE recruiting a single human participant?",
+      "rationale": "Independent ethical review verifies scientific validity, favorable risk-benefit balance, voluntary informed consent, privacy protections, and fair participant selection, protecting human rights and enabling journal publication.",
+      "choices": [
+        {
+          "text": "Safeguards participant rights, safety & enables publication",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces statistical data cleaning after survey completion",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows researchers to skip hospital administrative permission",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Provides automatic funding for field transport and printing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In a Randomized Controlled Trial (RCT) testing a new fortified complementary porridge vs standard porridge in infants, what does 'Allocation Concealment' prevent?",
+      "rationale": "Preventing recruiters from knowing which group the next eligible infant will enter (via sealed opaque envelopes or central randomization), eliminating selection bias during enrollment.",
+      "choices": [
+        {
+          "text": "Eliminates need for parental written informed consent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents enrollment selection bias by hiding upcoming group assignment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Hides laboratory test results from the data analyst forever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees zero infants drop out during six-month follow-up",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Intention-to-Treat' (ITT) analysis in a nutrition randomized trial, and why is it the gold-standard primary analysis?",
+      "rationale": "Analyzing all participants strictly within the groups to which they were originally randomized regardless of adherence or dropout—preserving baseline randomization balance and reflecting real-world effectiveness.",
+      "choices": [
+        {
+          "text": "Moves non-adherent intervention subjects into the control arm",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Analyzes only participants who achieved the desired outcome",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Analyzes participants by original randomized group, preserving balance",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Excludes all participants who missed more than two doses",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a nutrition research protocol specify 'Quality Control' procedures for anthropometric equipment and enumerator standardization?",
+      "rationale": "Conducting Technical Error of Measurement (TEM) standardization exercises and daily scale calibration ensures inter- and intra-observer reliability so real biological changes are not masked by measurement noise.",
+      "choices": [
+        {
+          "text": "Reduces the number of questions in the consent form",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows enumerators to estimate child height visually",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for statistical confidence intervals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ensures inter/intra-observer reliability & minimizes measurement noise",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-415": [
+    {
+      "text": "Why do patients with major thermal Burns (>20–30% Total Body Surface Area) exhibit the highest resting metabolic rates and nitrogen losses seen in clinical medicine?",
+      "rationale": "Massive catecholamine, cortisol, and inflammatory cytokine surges drive severe hypermetabolism (up to 1.5–2.0x basal needs), intense skeletal muscle proteolysis, insulin resistance, and evaporative heat/protein exudate losses through burned skin.",
+      "choices": [
+        {
+          "text": "Complete cessation of basal cellular ATP turnover",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Zero urinary nitrogen excretion during wound healing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive insulin sensitivity causing rapid fat storage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Extreme catecholamine/cytokine hypermetabolism & skin exudate losses",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the foundational Medical Nutrition Therapy for a newborn diagnosed on screening with classic 'Phenylketonuria' (PKU — phenylalanine hydroxylase deficiency)?",
+      "rationale": "Lifelong strict restriction of natural high-protein foods (meat, fish, eggs, dairy, legumes, nuts) and aspartame, paired with specialized Phenylalanine-free medical amino-acid formula and measured low-protein foods to prevent irreversible intellectual disability.",
+      "choices": [
+        {
+          "text": "Lifelong low-phenylalanine diet plus Phe-free medical formula",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High-dose intravenous glucose with zero amino acids",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strict avoidance of dietary galactose and lactose sugars",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-protein ketogenic diet rich in eggs, fish, and dairy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which foods must be strictly eliminated for life in an infant diagnosed with classic 'Galactosemia' (galactose-1-phosphate uridyltransferase deficiency) to prevent neonatal liver failure, cataracts, and sepsis?",
+      "rationale": "All breastmilk, cow's milk, and lactose/galactose-containing dairy products—substituting immediately with soy-protein or elemental lactose-free infant formula.",
+      "choices": [
+        {
+          "text": "All citrus fruits, tomatoes, and green leafy vegetables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All breastmilk and mammalian dairy products (use soy/elemental formula)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "All dietary fats and medium-chain triglycerides",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "All gluten-containing wheat, barley, and rye cereals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why has modern clinical nutrition shifted from prolonged 'NPO / bowel rest' to early enteral nutrition (within 24–48 hours) in patients with Moderate-to-Severe Acute Pancreatitis?",
+      "rationale": "Early enteral feeding (gastric or jejunal) preserves gut mucosal integrity, reduces bacterial translocation and infected pancreatic necrosis, and lowers mortality compared to prolonged NPO or routine TPN.",
+      "choices": [
+        {
+          "text": "Provides zero calories so the pancreas sleeps for weeks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stimulates maximum pancreatic enzyme autodigestion safely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preserves gut barrier & lowers infected pancreatic necrosis/mortality",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates gallstones without surgical or endoscopic care",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How must 'Pancreatic Enzyme Replacement Therapy' (PERT — pancrelipase capsules) be administered in patients with Chronic Pancreatitis or Cystic Fibrosis?",
+      "rationale": "Swallowed WITH the first bites of every meal and fat/protein-containing snack (never crushed/chewed if enteric-coated, and never taken hours before or after eating) so enzymes mix intimately with chyme in the duodenum.",
+      "choices": [
+        {
+          "text": "Chewed thoroughly and dissolved in hot alkaline tea",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Taken only on days when watery steatorrhea occurs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Taken once daily at bedtime on an empty stomach",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Taken with first bites of every meal/snack, swallowing microspheres whole",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why do children and adults with 'Cystic Fibrosis' require 110% to 200% of normal daily energy needs, high protein, unrestricted healthy fats, and water-miscible fat-soluble vitamins (ADEK)?",
+      "rationale": "Chronic pulmonary infection work of breathing, pancreatic exocrine maldigestion, and hepatobiliary disease elevate energy expenditure and fecal nutrient losses; maintaining higher BMI directly correlates with preserved lung function (FEV1).",
+      "choices": [
+        {
+          "text": "High breathing work & malabsorption; higher BMI preserves lung function",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cystic fibrosis lowers resting metabolic rate by forty percent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fat-soluble vitamins accumulate to toxic levels without enzymes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Strict low-fat starvation diets cure bronchial mucus plugging",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In 'HIV-Associated Lipodystrophy' (peripheral subcutaneous lipoatrophy paired with visceral/dorsocervical fat accumulation, insulin resistance, and dyslipidemia), what MNT approach is recommended?",
+      "rationale": "Mediterranean/DASH-style eating emphasizing whole grains, soluble fiber, omega-3 fatty fish, unsaturated plant oils, and regular aerobic plus resistance exercise to improve insulin sensitivity and lipid profiles without worsening peripheral wasting.",
+      "choices": [
+        {
+          "text": "Extreme starvation dieting to eliminate visceral fat rapidly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-fiber unsaturated-fat diet plus aerobic & resistance exercise",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Complete cessation of all antiretroviral medications",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-saturated-fat coconut oil and sugary beverage loading",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is early enteral glutamine and arginine supplementation avoided in critically ill patients with 'Severe Septic Shock and Multi-Organ Failure'?",
+      "rationale": "In unstable septic shock, supplemental arginine can donate nitric oxide that worsens refractory vasodilation/hypotension, and high-dose glutamine has been linked to higher mortality in multi-organ failure.",
+      "choices": [
+        {
+          "text": "Septic patients absorb 100% of amino acids through intact skin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Glutamine and arginine cause immediate acute hypoglycemia",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Arginine NO worsens septic hypotension; high glutamine raises MOF risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both amino acids solidify inside intravenous plastic tubing",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which nutritional complications commonly develop in patients with 'Systemic Sclerosis (Scleroderma)' affecting the gastrointestinal tract?",
+      "rationale": "Esophageal dysmotility/severe reflux, gastroparesis, small intestinal bacterial overgrowth (SIBO), and malabsorption—requiring small soft moist meals, upright posture, prokinetics, and micronutrient/MCT support.",
+      "choices": [
+        {
+          "text": "Increased intestinal villous length causing hypervitaminosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Spontaneous resolution of dysphagia with dry crunchy foods",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive gastric acid hypersecretion with rapid weight gain",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Esophageal dysmotility, gastroparesis, SIBO & malabsorption",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What dietary modification reduces painful vaso-occlusive crises and supports red blood cell turnover in children and adults with 'Sickle Cell Disease'?",
+      "rationale": "Generous daily hydration (preventing erythrocyte sickling triggered by dehydration), daily Folic Acid supplementation (1–5 mg/day for accelerated bone-marrow erythropoiesis), high energy/protein density, and zinc/Vitamin D sufficiency.",
+      "choices": [
+        {
+          "text": "Generous hydration, daily folic acid & energy/protein/zinc support",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Strict fluid restriction to prevent red blood cell swelling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-dose daily elemental iron tablets for every patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low-calorie fasting diets to slow bone marrow activity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-416": [
+    {
+      "text": "How do therapeutic milk formulas 'F-75' and 'F-100' differ in energy, protein, and osmolarity for inpatient Severe Acute Malnutrition management?",
+      "rationale": "F-75 supplies 75 kcal and 0.9 g protein per 100 mL with low sodium and low osmolarity (~330–413 mOsm/L) for safe metabolic stabilization, whereas F-100 supplies 100 kcal and 2.9 g protein per 100 mL for rapid catch-up tissue rebuilding.",
+      "choices": [
+        {
+          "text": "F-75: 75 kcal/0.9g protein (stabilization); F-100: 100 kcal/2.9g (rehab)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Both are identical in protein and calories, differing only in color",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "F-75: 200 kcal/10g protein; F-100: 50 kcal/0.5g protein",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "F-75 is high-sodium cow's milk; F-100 is plain sugar water",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When formulating a hospital 'Blenderized Tube Feeding' (BTF) from local whole foods (such as well-cooked rice, egg/fish, vegetable oil, and strained vegetables) where commercial formulas are unaffordable, what two technical hazards must be controlled?",
+      "rationale": "Microbial contamination (strict sanitation, rapid cooling, <=2–4 hour hang time) and tube occlusion/inaccurate nutrient density (thorough blending/straining to smooth viscosity and standardized gram recipes).",
+      "choices": [
+        {
+          "text": "High risk of Vitamin C toxicity from boiled white rice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bacterial contamination (<=2-4h hang) & tube clogging/nutrient precision",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Immediate osmotic shock from plain distilled water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive synthetic preservatives and artificial blue food dyes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How are 'Modular Enteral Products' (protein powders, glucose polymers, or MCT oil liquids) used in clinical therapeutic formulation?",
+      "rationale": "Added individually to standard formulas or oral foods/drinks to customize specific macronutrient density (e.g., boosting protein in burns/dialysis without increasing fluid volume or electrolytes).",
+      "choices": [
+        {
+          "text": "Sterilize contaminated hospital kitchen blenders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replace all micronutrients and water in long-term TPN",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Customize single macronutrients without altering fluid/electrolytes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Thicken clear liquids for patients with severe dysphagia",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What characterizes a 'Renal-Specific Enteral Formula' designed for oliguric Stage 5 CKD or acute kidney injury patients?",
+      "rationale": "Calorically dense (1.8–2.0 kcal/mL to minimize fluid volume) with reduced potassium, phosphorus, and magnesium, and tailored protein (lower for non-dialysis vs higher for dialysis patients).",
+      "choices": [
+        {
+          "text": "Zero protein paired with 50% pure potassium chloride",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High-volume dilute broth containing 4,000 mg phosphorus/L",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypocaloric (0.5 kcal/mL) with very high potassium and sodium",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calorically dense (1.8-2.0 kcal/mL) & low in K+, phosphorus & Mg2+",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the biochemical rationale behind 'Hepatic-Specific Enteral Formulas' enriched in Branched-Chain Amino Acids (BCAAs: leucine, isoleucine, valine) and lower in Aromatic Amino Acids (AAAs)?",
+      "rationale": "In advanced cirrhosis, peripheral muscle catabolism depletes BCAAs while failing liver clearance elevates AAAs (phenylalanine, tyrosine, tryptophan), which cross the blood-brain barrier to form false neurotransmitters; reserved for refractory hepatic encephalopathy.",
+      "choices": [
+        {
+          "text": "Corrects low BCAA:AAA ratio driving false neurotransmitters in refractory HE",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blocks all intestinal ammonia production without lactulose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces standard polymeric formulas in every liver patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Directly regenerates cirrhotic hepatic bile ducts within days",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are concentrated '2.0 kcal/mL High-Energy Oral Nutrition Supplements (ONS)' prescribed between meals rather than WITH meals for malnourished oncology or COPD patients?",
+      "rationale": "Taking ONS 1–2 hours between meals (or at bedtime) maximizes total daily energy/protein intake without triggering early satiety that would displace regular plate meals.",
+      "choices": [
+        {
+          "text": "Prevents chemical reactions between supplement vitamins and food",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Maximizes total daily intake without displacing regular meals",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for chewing solid foods permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Accelerates gastric emptying to cause osmotic diarrhea",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What defines a 'Clear Liquid Diet' versus a 'Full Liquid Diet' in progressive postoperative hospital diet advancement?",
+      "rationale": "Clear liquids consist of transparent, residue-free fluids at room/body temperature (water, clear broth, apple juice, tea), whereas full liquids include opaque milk-based drinks, strained cream soups, custard, and liquid supplements.",
+      "choices": [
+        {
+          "text": "Clear: pureed meats and mashed yam; Full: regular fried rice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both provide identical 2,500 kcal and 90 g protein daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear: transparent residue-free fluids; Full: milk, strained soups & ONS",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Full liquid diets forbid all dairy and liquid supplements",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must 'Immunonutrition Formulas' (enriched with arginine, omega-3 fatty acids, and nucleotides) be initiated 5–7 days PRE-OPERATIVELY in major elective GI/head-and-neck cancer surgery?",
+      "rationale": "Incorporating omega-3 fatty acids into leukocyte membranes and priming T-cell/mucosal immune pathways requires several days of preoperative loading to reduce postoperative infectious complications and hospital length of stay.",
+      "choices": [
+        {
+          "text": "Eliminates need for postoperative wound dressing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces surgical anesthesia and sterile operating theaters",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents blood loss during major abdominal tumor resection",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Requires 5-7 days preoperative priming to cut postoperative infections",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which dietary modification defines a 'Low-Residue / Low-Fiber Diet' (<10 g fiber/day) prescribed temporarily before colonoscopy or during acute diverticulitis/bowel stricture flares?",
+      "rationale": "Restricting whole grains, raw fruits/vegetables, nuts, seeds, legumes, and tough fibrous meats to minimize fecal stool volume and mechanical bowel irritation.",
+      "choices": [
+        {
+          "text": "Restricts whole grains, raw produce, nuts & legumes to cut stool bulk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Emphasizes raw wheat bran, unpeeled beans, and popcorn daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Doubles insoluble cellulose intake to stretch strictures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates all fluids and refined white rice/bread",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do commercial 'Food Thickeners' (xanthan-gum vs modified cornstarch powders) improve swallowing safety in dysphagic patients?",
+      "rationale": "They increase fluid viscosity systematically (to IDDSI Levels 1–4), slowing bolus transit speed through the pharynx so delayed airway closure completes before liquid reaches the laryngeal vestibule; xanthan gum resists salivary amylase thinning better than starch.",
+      "choices": [
+        {
+          "text": "Numbs pharyngeal sensory nerves to abolish cough reflex",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Slows pharyngeal bolus flow for airway closure; xanthan resists amylase",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Adds 1,000 kilocalories per teaspoon to plain water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases liquid flow speed to wash food rapidly past trachea",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-417": [
+    {
+      "text": "In Willett's 'Residual Method' for energy adjustment in nutritional epidemiology, how is a nutrient variable transformed before entering a disease regression model?",
+      "rationale": "The nutrient intake is regressed on total energy intake, and the vertical residuals (differences between observed nutrient intake and intake predicted by total calories) are added to the population mean nutrient intake—isolating nutrient composition uncorrelated with total energy.",
+      "choices": [
+        {
+          "text": "Divides nutrient intake by participant age in years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Regresses nutrient on total calories & uses residuals plus mean",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Multiplies nutrient grams by body mass index squared",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excludes all participants consuming above 2,000 kcal/day",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does random 'Within-Person Day-to-Day Variation' in dietary intake affect regression slopes when correlating usual diet with chronic disease risk ('Regression Dilution / Attenuation Bias')?",
+      "rationale": "Random measurement error in quantifying habitual individual intake widens the variance of the exposure distribution, attenuating (flattening) the observed relative risk or regression slope toward the null (1.0).",
+      "choices": [
+        {
+          "text": "Artificially inflates weak associations into massive false positives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reverses protective nutrients into apparent carcinogens",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Attenuates (flattens) observed diet-disease relative risks toward 1.0",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates confounding by smoking and physical activity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which objective 'Recovery Biomarkers' provide unbiased validation of self-reported energy and protein intake in free-living humans?",
+      "rationale": "Doubly Labeled Water ($2\text{H}_2^{18}\text{O}$) for validating total energy expenditure/intake in weight-stable adults, and 24-hour urinary nitrogen excretion (multiplied by 6.25 / 0.81) for validating dietary protein intake.",
+      "choices": [
+        {
+          "text": "Fasting serum glucose for energy & serum albumin for protein",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "24-hour dietary recall for energy & FFQ for protein",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Body mass index for energy & hemoglobin for protein",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Doubly labeled water for energy & 24-hr urinary nitrogen for protein",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can 'Ecological Studies' (e.g., correlating national per-capita sugar sales with national diabetes prevalence across 40 countries) NOT prove individual-level causal relationships?",
+      "rationale": "The 'Ecological Fallacy'—group-level aggregate correlations may reflect national wealth, urbanization, or age structure rather than whether the specific individuals consuming high sugar are the ones developing diabetes.",
+      "choices": [
+        {
+          "text": "Ecological fallacy: country averages cannot prove individual causation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cross-country data always overestimate sample sizes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ecological studies require twenty years of individual follow-up",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "National food balance sheets measure individual blood glucose",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Reverse Causation' bias cross-sectional or retrospective case-control nutritional epidemiology studies?",
+      "rationale": "Individuals diagnosed with hypertension, diabetes, or early symptoms often change their diets (e.g., switching to diet soda or oats) AFTER diagnosis, creating a spurious positive association between healthy foods or diet drinks and disease.",
+      "choices": [
+        {
+          "text": "Randomization fails to balance baseline age across groups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Post-diagnosis diet changes create spurious food-disease links",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Prospective cohorts measure diet decades before disease onset",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Laboratory assays degrade stored frozen serum samples",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key analytical advantage of studying 'A Posteriori Dietary Patterns' (via Principal Component Analysis / Factor Analysis) alongside single-nutrient analyses?",
+      "rationale": "People eat complex meals containing synergistic and collinear nutrients; dietary pattern analysis captures overall real-world eating behavior (e.g., 'Traditional Plant-Rich' vs 'Western Processed') and cumulative nutrient interactions.",
+      "choices": [
+        {
+          "text": "Measures genetic polymorphisms without blood sampling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Isolates a single synthetic vitamin molecule in pure form",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Captures real-world whole-diet synergy & collinear food combinations",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need to collect any dietary intake questionnaires",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is a 'Case-Cohort' or 'Nested Case-Control' design preferred over analyzing stored blood biomarkers across an entire 50,000-person prospective cohort?",
+      "rationale": "Assaying expensive nutritional biomarkers (plasma carotenoids, fatty-acid profiles, metabolomics) only in incident cases and a representative sub-cohort/matched controls achieves nearly identical statistical power at a fraction of laboratory cost.",
+      "choices": [
+        {
+          "text": "Allows researchers to skip follow-up for disease outcomes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need to collect baseline blood samples at enrollment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Converts observational cohorts into randomized clinical trials",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Preserves prospective validity & power while slashing lab assay costs",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is repeating Food Frequency Questionnaires (FFQs) every 2 to 4 years in long-term cohort studies (calculating 'Cumulative Average Intake') superior to using a single baseline FFQ?",
+      "rationale": "Repeated assessments capture genuine long-term dietary shifts over decades and average out random reporting error, strengthening precision and reducing attenuation bias.",
+      "choices": [
+        {
+          "text": "Captures real long-term diet shifts & reduces measurement error",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allows dropping participants whose diets change over time",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces medical record confirmation of disease endpoints",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Shortens total cohort follow-up duration to six months",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do 'Concentration Biomarkers' (such as plasma beta-carotene, serum 25(OH)D, or erythrocyte EPA/DHA) differ from 'Recovery Biomarkers'?",
+      "rationale": "Concentration biomarkers correlate with dietary intake but are also influenced by individual absorption, metabolism, smoking, BMI, and sunlight—so they cannot directly quantify absolute daily grams consumed.",
+      "choices": [
+        {
+          "text": "Can be calculated solely from a 24-hour food recall",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reflect intake plus metabolism/BMI, not exact absolute grams eaten",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Measure 100% of ingested nutrient excreted in 24-hour urine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Are completely unaffected by genetics, smoking, or inflammation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When evaluating whether an observed diet-disease association in nutritional epidemiology is truly causal, which Bradford Hill criteria carry the strongest weight?",
+      "rationale": "Temporality (diet measured before disease), biological gradient (dose-response), consistency across diverse cohorts, biological plausibility/mechanism, and concordance with randomized controlled trials of intermediate biomarkers.",
+      "choices": [
+        {
+          "text": "Media popularity of the superfood on social networks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Single cross-sectional p-value <0.05 without confounding control",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Temporality, dose-response, consistency, mechanism & RCT alignment",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "High financial cost of the imported dietary supplement",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}

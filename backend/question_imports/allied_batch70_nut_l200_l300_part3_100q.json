@@ -1,0 +1,2622 @@
+{
+  "NUT-222": [
+    {
+      "text": "Why were salt, wheat flour, and refined vegetable oil selected as the mandatory food fortification vehicles in Ghana?",
+      "rationale": "Effective mass fortification vehicles must be centrally processed by a few manufacturers and consumed daily in predictable amounts across all socioeconomic strata without altering taste or color.",
+      "choices": [
+        {
+          "text": "Centrally processed & eaten daily across all income groups",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Expensive luxury imports sold solely in urban pharmacies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Grown exclusively in backyard gardens by rural farmers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Consumed only once per month during ceremonial festivals",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which specific micronutrients are mandated under Ghana Standards Authority specifications for fortifying wheat flour?",
+      "rationale": "Wheat flour in Ghana is fortified with Iron (ferrous fumarate), Zinc, Folic Acid, Vitamin B1 (thiamine), Vitamin B2 (riboflavin), Niacin (B3), Vitamin B12, and Vitamin A.",
+      "choices": [
+        {
+          "text": "Iodine, fluoride, potassium chloride & Vitamin K",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Iron, zinc, folic acid, B1, B2, niacin, B12 & Vitamin A",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Selenium, chromium, biotin & omega-3 fish oil",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Calcium carbonate, sodium benzoate & Vitamin E",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does Ghana's mandatory salt iodization standard use Potassium Iodate (KIO3) rather than Potassium Iodide (KI)?",
+      "rationale": "Potassium iodate is far more chemically stable in hot, humid tropical climates and impure coarse salt, resisting oxidation and sublimation loss during transport and storage.",
+      "choices": [
+        {
+          "text": "Lower financial cost because it contains zero iodine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents salt from dissolving inside boiling soups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Superior stability against heat, humidity & oxidation loss",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sweetens coarse sea salt to mask bitter mineral taste",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the key programmatic difference between 'Mass Fortification' and 'Targeted Fortification'?",
+      "rationale": "Mass fortification adds micronutrients to staple foods eaten by the general public (e.g., iodized salt, fortified oil), whereas targeted fortification enriches foods designed for specific vulnerable subgroups (e.g., infant complementary cereals or micronutrient powders).",
+      "choices": [
+        {
+          "text": "Targeted fortification bans all voluntary consumer purchases",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mass fortification applies strictly to hospital ICU patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mass uses intravenous injections; targeted uses oral tablets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mass covers general staples; targeted serves specific subgroups",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Biofortification' (such as Vitamin A-rich orange-fleshed sweet potato, yellow cassava, or high-iron beans) complement industrial food fortification?",
+      "rationale": "Conventional plant breeding or agronomic mineral fertilization enriches staple crops genetically while growing in the field, reaching rural subsistence households that rely on home-grown harvests rather than commercial packaged foods.",
+      "choices": [
+        {
+          "text": "Breeds nutrient-dense crops reaching rural subsistence farmers",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Sprays synthetic vitamins onto cooked food at markets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Requires industrial wheat mills inside every rural village",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces all soil fertilizers with pharmaceutical capsules",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are Multiple Micronutrient Powders (MNPs / 'Sprinkles') encapsulated in a lipid-based coating before mixing into a young child's warm porridge?",
+      "rationale": "Microencapsulation prevents free iron from reacting with food polyphenols or oxidizing fats, avoiding metallic taste, dark food discoloration, and gastric irritation.",
+      "choices": [
+        {
+          "text": "Replaces clean drinking water in rural households",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents metallic taste, color change & gastric irritation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Kills intestinal worms within thirty minutes of eating",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Turns watery maize porridge into solid fried plantain",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which regulatory quality-control action at ports of entry and domestic factories ensures fortified vegetable oil actually delivers the required Vitamin A (retinyl palmitate)?",
+      "rationale": "Routine quantitative retinyl palmitate testing (iCheck Chroma / HPLC) by the Food and Drugs Authority (FDA) paired with opaque UV-protective packaging to prevent photodegradation.",
+      "choices": [
+        {
+          "text": "Visual inspection of bottle labels without chemical testing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Storing clear plastic oil drums in direct midday sunlight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "FDA quantitative assay testing & opaque UV-safe packaging",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Relying solely on importer verbal assurances at borders",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must caregivers stir Multiple Micronutrient Powder (MNP) into a small portion of semi-solid food AFTER cooking has cooled to eating temperature, rather than boiling it in the pot?",
+      "rationale": "Boiling water destroys heat-sensitive vitamins (Vitamin A, C, folic acid) and melts the lipid encapsulation, exposing free iron that discolors the porridge and causes metallic aftertaste.",
+      "choices": [
+        {
+          "text": "Hot porridge neutralizes calcium into toxic oxalates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cooking converts zinc into volatile sulfur gas",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cold porridge prevents powder particles from dissolving",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Boiling destroys heat-labile vitamins & melts iron coating",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does neural tube defect (NTD) surveillance in maternity wards measure the real-world public health impact of mandatory wheat-flour folic acid fortification?",
+      "rationale": "Tracking declining incidence rates of spina bifida and anencephaly among newborns after fortification rollout provides direct population-level outcome validation.",
+      "choices": [
+        {
+          "text": "Tracks falling spina bifida & anencephaly birth incidence",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Counts number of bread loaves sold in urban bakeries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Monitors dental caries prevalence among primary pupils",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Measures adult blood pressure during market screenings",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must fortification standards carefully balance the fortificant level between the Estimated Average Requirement (EAR) and the Tolerable Upper Intake Level (UL)?",
+      "rationale": "The dose must meaningfully close nutrient gaps in low-intake vulnerable groups without pushing high consumers of the staple food past the chronic toxicity threshold (UL).",
+      "choices": [
+        {
+          "text": "Ensures every citizen receives ten times the daily RDA",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Closes population gaps safely without exceeding upper limits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for dietary diversity across food groups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows manufacturers to skip quality-control lab assays",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-223": [
+    {
+      "text": "What do the six letters of the food-microbiology acronym 'FATTOM' represent as determinants of bacterial growth in food?",
+      "rationale": "Food (nutrients/protein), Acidity (pH 4.6–7.5), Time, Temperature (5 C–60 C danger zone), Oxygen (aerobic/anaerobic), and Moisture (water activity aw >0.85).",
+      "choices": [
+        {
+          "text": "Fat, Additives, Toxins, Transport, Odor, and Packaging",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Food, Acidity, Time, Temperature, Oxygen, and Moisture",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Freezing, Boiling, Canning, Drying, Salting, and Smoking",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fermentation, Aeration, Thawing, Testing, Oil, and Salt",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is low-acid canned food (pH >4.6, such as canned beans, fish, or meat) subjected to pressurized steam retorting at 121 C ('commercial sterilization' / 12D botulinum cook)?",
+      "rationale": "Heat-resistant Clostridium botulinum endospores survive normal boiling at 100 C and can germinate in anaerobic low-acid cans to produce deadly botulinum neurotoxin unless destroyed at 121 C.",
+      "choices": [
+        {
+          "text": "Prevents metal cans from rusting in humid warehouses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for airtight hermetic lid sealing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Destroys heat-resistant Clostridium botulinum spores at 121 C",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Improves flavor of canned beans by caramelizing sugars",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a 'Foodborne Infection' (such as Salmonella enterica or Campylobacter jejuni) differ in onset and mechanism from a 'Foodborne Intoxication' (such as Staphylococcus aureus or Bacillus cereus emetic toxin)?",
+      "rationale": "Foodborne infection requires ingesting live pathogens that colonize/invade the gut over 12–72 hours, whereas intoxication results from ingesting preformed bacterial toxin in food, causing rapid symptoms within 1–6 hours.",
+      "choices": [
+        {
+          "text": "Both always require antibiotics within thirty minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intoxication requires live parasites multiplying in blood",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Infection occurs only in frozen food; intoxication only in boiling soup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Infection: live pathogen colonization (12-72h); intoxication: preformed toxin (1-6h)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which improper food-handling practice commonly causes Bacillus cereus emetic food poisoning in Ghanaian chop bars and student hostels?",
+      "rationale": "Leaving cooked rice or banku at warm ambient room temperature for hours—allowing heat-resistant B. cereus spores to germinate and secrete heat-stable cereulide toxin that survives subsequent reheating.",
+      "choices": [
+        {
+          "text": "Holding cooked rice at warm room temperature for hours",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Washing raw rice thoroughly in clean potable water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Refrigerating leftover rice immediately below 4 C",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Serving freshly steamed rice straight from the boiling pot",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In thermal food processing, what does the 'Decimal Reduction Time' (D-value) measure?",
+      "rationale": "The time (in minutes) required at a specific constant temperature to destroy 90% (one log10 cycle) of a target microbial population.",
+      "choices": [
+        {
+          "text": "Maximum pressure inside a commercial autoclave chamber",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Minutes at a given temperature to kill 90% (1 log) of microbes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Degrees Celsius needed to melt solid vegetable fat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Days before refrigerated milk develops sour lactic odor",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is Listeria monocytogenes a unique cold-chain hazard in ready-to-eat chilled foods (soft cheeses, deli meats, smoked fish) for pregnant women and immunocompromised patients?",
+      "rationale": "Listeria is psychrotrophic—capable of multiplying slowly even at refrigerator temperatures (+2 C to +4 C)—and crosses the placenta to cause miscarriage, stillbirth, or neonatal sepsis.",
+      "choices": [
+        {
+          "text": "Survives boiling at 100 C for more than four hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Grows exclusively in dry roasted groundnuts with aw <0.3",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Multiplies at refrigerator temperatures & crosses the placenta",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Causes mild self-limiting rash only in healthy athletes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which safe thawing method prevents surface bacterial multiplication when defrosting frozen chicken or beef in a hospital kitchen?",
+      "rationale": "Thawing inside a refrigerator at <=4 C on a bottom tray, under cold running potable water (<=21 C) for immediate cooking, or in a microwave followed immediately by cooking—NEVER on a warm kitchen counter.",
+      "choices": [
+        {
+          "text": "Soaking frozen poultry in a bucket of lukewarm water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Partial thawing at room temperature then refreezing raw",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving frozen meat on a sunny outdoor table all day",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Inside refrigerator <=4 C or cold running water, never counter",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Cross-Contamination' occur when a cook slices raw chicken on a wooden cutting board and then uses the same unwashed board and knife to chop fresh tomato salad?",
+      "rationale": "Pathogens (Salmonella, Campylobacter) transfer directly from raw poultry juices onto ready-to-eat vegetables that undergo no final heat-kill step before consumption.",
+      "choices": [
+        {
+          "text": "Raw poultry pathogens transfer onto unheated ready-to-eat salad",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Wooden boards sterilize raw meat juices within five minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tomato acidity neutralizes all bacteria on the knife blade",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Chopping vegetables increases poultry protein digestibility",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why are fecal coliforms and Escherichia coli used as 'Indicator Organisms' in routine food and drinking-water microbiological testing?",
+      "rationale": "Testing for every individual enteric pathogen is slow and costly; detecting E. coli reliably signals recent fecal contamination and potential presence of enteric pathogens.",
+      "choices": [
+        {
+          "text": "Coliforms prove water contains adequate mineral fluoride",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reliably signals recent fecal contamination & pathogen risk",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "E. coli is the only bacterium capable of causing diarrhea",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Indicator tests sterilize contaminated water samples",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the minimum safe internal cooking temperature (measured at the thickest part) required to destroy Salmonella and Campylobacter in whole poultry and stuffed meats?",
+      "rationale": "74 C (165 F) instantaneous internal temperature.",
+      "choices": [
+        {
+          "text": "37 C (98.6 F) matching human body temperature",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "55 C (131 F) for exactly thirty seconds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "74 C (165 F) at the thickest part",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "45 C (113 F) until outer skin turns pale",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-224": [
+    {
+      "text": "In standard Proximate Food Analysis, how does the 'Kjeldahl Method' determine the crude protein content of a formulated complementary food flour?",
+      "rationale": "Digesting the sample in concentrated sulfuric acid converts organic nitrogen into ammonium sulfate, which is distilled and titrated to measure total nitrogen, then multiplied by a food-specific conversion factor (typically 6.25).",
+      "choices": [
+        {
+          "text": "Measures refractive index of dissolved simple sugars",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Incinerates organic matter at 550 C to weigh mineral ash",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quantifies total organic nitrogen & multiplies by factor 6.25",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Extracts neutral triglycerides using boiling petroleum ether",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can unscrupulous food adulterators trick the Kjeldahl protein assay by adding melamine or urea to milk powder?",
+      "rationale": "Kjeldahl measures total elemental nitrogen rather than true peptide bonds, so non-protein nitrogen compounds artificially inflate calculated 'crude protein' readings.",
+      "choices": [
+        {
+          "text": "Urea precipitates fat globules into pure casein curds",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sulfuric acid converts nitrogen directly into glucose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Melamine forms genuine essential amino acids during boiling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Kjeldahl measures total nitrogen rather than true peptide bonds",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which laboratory extraction method quantifies total crude lipid (fat) content in dried groundnut or soybean flour using continuous organic solvent reflux?",
+      "rationale": "Soxhlet extraction—repeatedly cycling hot nonpolar organic solvent (petroleum ether or hexane) through the dried sample to dissolve and gravimetrically weigh extracted lipids.",
+      "choices": [
+        {
+          "text": "Soxhlet solvent extraction",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Kjeldahl sulfuric acid titration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Fehling reducing-sugar precipitation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Muffle furnace dry ashing at 550 C",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'Total Ash' represent after a weighed food sample is incinerated completely in a muffle furnace at 550–600 C?",
+      "rationale": "The total inorganic mineral residue remaining after all water and organic carbon/hydrogen/nitrogen compounds have burned off.",
+      "choices": [
+        {
+          "text": "Residual moisture trapped inside starch granules",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total inorganic mineral content of the food",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Total heat-stable fat-soluble Vitamin E content",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Remaining indigestible insoluble dietary cellulose",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When developing a novel enriched complementary food blend from local maize, soybean, and orange-fleshed sweet potato, which sequential stages govern Food Product Development?",
+      "rationale": "Ideation & market/nutritional gap analysis -> Prototype formulation & nutritional/cost optimization -> Sensory & shelf-life/microbiological testing -> Pilot production & packaging -> Commercial launch & post-market monitoring.",
+      "choices": [
+        {
+          "text": "Skipping sensory trials to save budget before scaling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mass factory distribution first, followed by lab safety checks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ideation, formulation, sensory/shelf-life testing, pilot & launch",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Printing packaging labels before testing ingredient ratios",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does a 'Triangle Test' differ from a '9-Point Hedonic Scale' in sensory evaluation of a newly reformulated low-sodium bouillon cube?",
+      "rationale": "A Triangle Test is a discrimination test (identifying which 1 of 3 coded samples differs from the other 2), whereas a 9-Point Hedonic Scale is an affective acceptance test rating consumer liking from 'dislike extremely' to 'like extremely'.",
+      "choices": [
+        {
+          "text": "Hedonic scales require trained analytical chemists only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Triangle measures shelf-life moisture; Hedonic weighs crude ash",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both are run exclusively by chemical spectrophotometers",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Triangle detects perceptible difference; Hedonic rates consumer liking",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must sensory evaluation panelists receive samples labeled with random three-digit blinding codes (e.g., 482, 719, 156) in randomized serving order?",
+      "rationale": "Random three-digit codes and counterbalanced presentation prevent psychological expectation bias (from letters like A/B or numbers like 1/2) and first-position order effects.",
+      "choices": [
+        {
+          "text": "Prevents label expectation bias & serving-order effects",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for statistical analysis of preference",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tracks batch expiration dates in warehouse inventories",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confuses panelists so all samples receive identical scores",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Accelerated Shelf-Life Testing' (ASLT) estimate how long a packaged fortified cereal will remain safe and palatable in Ghanaian retail shops?",
+      "rationale": "Storing packaged samples under controlled elevated temperature and humidity chambers (e.g., 38 C / 85% RH) and measuring peroxide value, moisture gain, vitamin retention, and sensory quality over weeks to model ambient shelf life via Arrhenius kinetics.",
+      "choices": [
+        {
+          "text": "Opens packages daily in dusty markets to test sales speed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Models ambient shelf life using elevated heat/humidity kinetics",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Freezes samples at -80 C for ten years before selling",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Estimates expiration date solely from package ink color",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is determining 'Moisture Content' by oven drying (105 C to constant weight) essential before comparing nutrient values across different flour formulations?",
+      "rationale": "Expressing protein, fat, and minerals on a standardized 'Dry Matter Basis' eliminates distortion caused by varying water content between samples.",
+      "choices": [
+        {
+          "text": "Measures the exact boiling point of vegetable oil",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Quantifies total bacterial colony-forming units",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows fair nutrient comparison on a standardized dry-matter basis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces ash and fiber determinations completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which packaging barrier property is most critical when packaging Vitamin A-fortified vegetable oil or beta-carotene-rich sweet potato flour?",
+      "rationale": "Low oxygen and light (UV) transmission—using opaque, laminated, airtight packaging with nitrogen flushing to prevent photo-oxidation of carotenoids and rancidity.",
+      "choices": [
+        {
+          "text": "Unlined woven jute sacks permeable to humidity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Porous paper wrap allowing continuous air circulation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clear transparent thin plastic exposed to sunlight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High oxygen & UV-light barrier to halt photo-oxidation",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-225": [
+    {
+      "text": "In the Nutrition Care Process (NCP), which component of a PES statement ('Problem related to Etiology as evidenced by Signs/Symptoms') should the dietitian target directly with the nutrition intervention?",
+      "rationale": "The Etiology (root cause)—because resolving or modifying the underlying etiology (e.g., knowledge deficit, chewing difficulty, food insecurity) is what sustainably corrects the nutrition problem and improves signs/symptoms.",
+      "choices": [
+        {
+          "text": "Only the laboratory Signs/Symptoms without addressing cause",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unmodifiable genetic age or biological sex",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The patient's hospital bed number and admission ward",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "The Etiology (root cause driving the nutrition problem)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Evaluate this PES statement: 'Type 2 Diabetes Mellitus related to pancreatic beta-cell failure as evidenced by HbA1c of 9.4%.' Why is this invalid under NCP standards?",
+      "rationale": "'Type 2 Diabetes Mellitus' is a medical diagnosis rather than a nutrition diagnosis; a valid nutrition PES statement identifies a specific nutritional problem resolvable by dietetic care (e.g., 'Excessive carbohydrate intake related to lack of meal-planning education as evidenced by...').",
+      "choices": [
+        {
+          "text": "Uses a medical diagnosis instead of a nutrition diagnosis",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Uses standardized clinical nutrition terminology",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Includes an objective laboratory HbA1c value as evidence",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Links the problem to an underlying physiological etiology",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A critically ill septic patient on high-dose vasopressors (norepinephrine) has cold mottled extremities, rising serum lactate, and mean arterial pressure of 54 mmHg. What is the safest clinical nutrition decision right now?",
+      "rationale": "Defer/hold enteral nutrition until hemodynamic stability is achieved (vasopressors weaning/stable, tissue perfusion restored), because feeding a hypotensive gut risks fatal non-occlusive mesenteric ischemia.",
+      "choices": [
+        {
+          "text": "Administer hypertonic oral glucose solution via straw",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hold enteral feeding until hemodynamic perfusion stabilizes",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Start aggressive bolus tube feeds at 150 mL/hour immediately",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Discharge patient to outpatient weight-loss clinic",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When prioritizing multiple nutrition problems in a patient admitted with both severe dehydration/hyperkalemia and chronic obesity, which clinical principle guides sequencing?",
+      "rationale": "Address acute, life-threatening fluid, electrolyte, and metabolic instabilities FIRST before initiating long-term weight-reduction or chronic lifestyle counseling.",
+      "choices": [
+        {
+          "text": "Counsel exclusively on grocery shopping coupons in ICU",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ignore hyperkalemia until obesity BMI drops below 25",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stabilize acute fluid/electrolyte threats before chronic weight goals",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Start a strict 1,000-kcal weight-loss diet during acute shock",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A dysphagic post-stroke patient coughs repeatedly and develops a wet 'gurgly' voice when sipping thin water. What immediate clinical reasoning step is required?",
+      "rationale": "Suspect silent or overt aspiration; place patient NPO temporarily or switch to Speech-Language Pathologist / IDDSI-recommended thickened liquids and texture-modified diet, upright 90-degree positioning, and swallow evaluation.",
+      "choices": [
+        {
+          "text": "Feed patient lying flat on their back to ease swallowing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Give dry crumbly biscuits to clear throat secretions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encourage rapid drinking of thin water through a straw",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Suspect aspiration; apply IDDSI texture modifications & swallow eval",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must a dietitian cross-check anthropometric weight gain against physical exam findings (ascites, sacral/pedal edema) and fluid balance charts in patients with liver cirrhosis or heart failure?",
+      "rationale": "Rapid weight gain of 2–3 kg over a few days reflects extracellular fluid retention rather than true lean or fat tissue gain, requiring sodium/fluid management rather than cutting protein/calories.",
+      "choices": [
+        {
+          "text": "Separates acute fluid retention from true tissue weight gain",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for diuretic medication monitoring",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Proves the patient has resolved hepatic cirrhosis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Indicates excessive dietary protein muscle hypertrophy",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Bayesian / Iterative Clinical Reasoning' help a dietitian refine a diagnosis when initial diet therapy fails to improve a patient's chronic diarrhea?",
+      "rationale": "Re-evaluating assumptions systematically—testing alternative hypotheses such as celiac disease, bile-acid malabsorption, lactose intolerance, pancreatic exocrine insufficiency, or medication side effects rather than repeating failed advice.",
+      "choices": [
+        {
+          "text": "Abandons follow-up monitoring once initial note is signed",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Systematically tests alternative etiologies when initial plan fails",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Blames the patient for non-compliance without re-assessing",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Doubles the exact same ineffective fiber supplement indefinitely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which clinical red-flag symptoms in an adult presenting with unintentional weight loss warrant immediate medical/oncology referral alongside nutritional support?",
+      "rationale": "Progressive dysphagia (food sticking), persistent painless jaundice, melena/rectal bleeding, persistent nocturnal pain, or palpable abdominal/lymph-node masses.",
+      "choices": [
+        {
+          "text": "Occasional hunger before scheduled evening dinner",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mild seasonal thirst after walking in midday sun",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dysphagia, painless jaundice, GI bleeding or palpable masses",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Desire to fit into smaller tailored wedding clothes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When setting behavioral intervention goals with a patient during clinical decision-making, why is co-creating 1 or 2 'SMART' goals superior to handing over a 15-item restriction list?",
+      "rationale": "Specific, Measurable, Achievable, Relevant, and Time-bound goals chosen collaboratively prevent cognitive overload, build self-efficacy, and yield higher real-world adherence.",
+      "choices": [
+        {
+          "text": "Guarantees complete cure of chronic disease in one week",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for biochemical follow-up monitoring",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Allows the dietitian to finish appointments in two minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents overwhelm & builds self-efficacy for higher adherence",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is 'Confirmation Bias' in clinical dietetic reasoning, and how do practitioners guard against it?",
+      "rationale": "Seeking or interpreting only cues that support an initial hunch (e.g., assuming overweight equals overeating while overlooking hypothyroidism or corticosteroid therapy); guarded by structured comprehensive ABCD assessment.",
+      "choices": [
+        {
+          "text": "Favoring cues fitting an initial hunch; countered by full ABCD audit",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Checking laboratory reference ranges prior to charting",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Confirming blood pressure twice before diagnosing hypertension",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Consulting pharmacy colleagues about drug-nutrient interactions",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-226": [
+    {
+      "text": "How does chronic systemic inflammation driven by TNF-alpha, IL-1beta, and IL-6 in advanced cancer or COPD induce 'Cancer/Disease Cachexia'?",
+      "rationale": "Pro-inflammatory cytokines activate ubiquitin-proteasome skeletal muscle proteolysis, adipose lipolysis, hypothalamic anorexia, and hepatic acute-phase synthesis—causing refractory lean-mass wasting not fully reversed by simple feeding alone.",
+      "choices": [
+        {
+          "text": "Cytokines drive proteolysis, lipolysis & anorexia refractory to food alone",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Tumor cells secrete appetite-stimulating ghrelin continuously",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive insulin secretion converts muscle into adipose fat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Decreased resting metabolic rate causes rapid fluid overload",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which nutrients are directly required for collagen synthesis, fibroblast proliferation, angiogenesis, and epithelialization during surgical or pressure-ulcer wound healing?",
+      "rationale": "High-quality protein/amino acids (especially arginine and glutamine), Vitamin C (prolyl/lysyl hydroxylase cofactor), Zinc (metalloproteinase/DNA synthesis cofactor), and Vitamin A (epithelialization and immune modulation).",
+      "choices": [
+        {
+          "text": "Pure refined sucrose, saturated lard & sodium chloride",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Protein, Vitamin C, Zinc, and Vitamin A",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Alcohol, caffeine, oxalates & phytates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Vitamin D, fluoride, chromium & insoluble wheat bran",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the pathogenesis of 'Atherosclerosis', what cellular event transforms retained oxidized LDL in the arterial intima into fatty-streak 'Foam Cells'?",
+      "rationale": "Infiltrating monocytes differentiate into intimal macrophages that engulf oxidized LDL uncontrollably via scavenger receptors, becoming lipid-laden foam cells that trigger smooth-muscle proliferation and fibrous plaque formation.",
+      "choices": [
+        {
+          "text": "Hepatocytes deposit glycogen directly onto aortic valves",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Red blood cells clot spontaneously inside healthy veins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Macrophages engulf oxidized LDL via scavenger receptors",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Platelets secrete insulin into arterial smooth muscle",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Non-Alcoholic Fatty Liver Disease' (NAFLD / MASLD) progress from simple hepatic steatosis to steatohepatitis (MASH) and cirrhosis?",
+      "rationale": "Excess triglyceride accumulation in hepatocytes sensitizes the liver to oxidative stress, lipid peroxidation, and gut-derived endotoxin inflammation, causing hepatocyte ballooning, stellate-cell collagen fibrosis, and regenerative nodules.",
+      "choices": [
+        {
+          "text": "Vitamin C toxicity destroys hepatic Kupffer cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low blood cholesterol crystallizes inside portal veins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive dietary fiber dissolves hepatic bile ducts",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Steatosis plus oxidative/inflammatory injury drives stellate fibrosis",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which cellular adaptation occurs in the heart muscle of a patient with longstanding untreated systemic hypertension?",
+      "rationale": "Left ventricular myocardial Hypertrophy—an increase in individual cardiomyocyte size and contractile protein synthesis in response to chronic pressure overload.",
+      "choices": [
+        {
+          "text": "Myocardial hypertrophy (enlarged cardiomyocyte size)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Squamous metaplasia of cardiac muscle into skin cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hepatic hyperplasia of red blood cell precursors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coagulative necrosis of healthy skeletal muscle",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does chronic Vitamin C deficiency (Scurvy) cause perifollicular hemorrhages, bleeding gums, and reopening of old healed surgical scars?",
+      "rationale": "Without ascorbic acid as cofactor for prolyl and lysyl hydroxylases, procollagen alpha-chains fail to form stable triple-helix cross-links, weakening capillary basement membranes and connective tissue.",
+      "choices": [
+        {
+          "text": "Autoimmune antibodies attack dental enamel directly",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Defective collagen hydroxylation weakens blood vessels & scars",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Excessive platelet aggregation blocks gingival capillaries",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hypercalcemia calcifies subcutaneous hair follicles",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What distinguishes 'Marasmic Kwashiorkor' pathologically from pure Marasmus?",
+      "rationale": "Marasmic kwashiorkor combines severe muscle and subcutaneous fat wasting (WHZ <-3 SD or MUAC <11.5 cm) WITH bilateral pitting edema, carrying one of the highest mortality risks in pediatric malnutrition.",
+      "choices": [
+        {
+          "text": "Resolves within 24 hours of plain water rehydration",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Affects exclusively elderly adults over eighty years",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Combines severe wasting with bilateral pitting edema",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Presents with obesity and elevated serum albumin",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In chronic iron-deficiency anemia, what classic peripheral blood smear morphology is produced by impaired hemoglobin synthesis?",
+      "rationale": "Microcytic, hypochromic red blood cells (low MCV and low MCH) with increased red cell distribution width (anisocytosis).",
+      "choices": [
+        {
+          "text": "Spherocytes with Heinz body inclusions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Macrocytic ovalocytes with hypersegmented neutrophils",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sickled crescent erythrocytes with Howell-Jolly bodies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Microcytic, hypochromic erythrocytes",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does 'Barrett Esophagus' illustrate pathological 'Metaplasia' driven by chronic gastroesophageal reflux disease (GERD)?",
+      "rationale": "Chronic acid and bile injury reprograms stem cells to replace normal stratified squamous esophageal epithelium with intestinal-type columnar goblet cells—an adaptive shift that carries elevated adenocarcinoma risk.",
+      "choices": [
+        {
+          "text": "Squamous esophageal lining replaced by columnar intestinal cells",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Cardiac muscle cells divide uncontrollably into benign polyps",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Gastric acid digests bone cartilage into fibrous scar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Normal liver cells shrink permanently due to starvation",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does acute pancreatitis trigger severe systemic inflammation, hypocalcemia, and maldigestion?",
+      "rationale": "Premature intra-acinar activation of pancreatic digestive proenzymes (trypsin, lipase, elastase) autodigests pancreatic parenchyma, saponifies peripancreatic fat with calcium, and impairs exocrine nutrient digestion.",
+      "choices": [
+        {
+          "text": "Excessive insulin secretion freezes duodenal peristalsis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Premature intra-pancreatic enzyme activation causes autodigestion",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Gallstones dissolve directly into pancreatic islet beta cells",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "High dietary fiber blocks pancreatic duct sphincter",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-227": [
+    {
+      "text": "Within what timeframe of hospital inpatient admission should validated malnutrition screening (such as NRS-2002 or MUST) be completed?",
+      "rationale": "Within the first 24 to 48 hours of hospital admission so at-risk patients receive timely dietetic assessment and nutrition support before hospital-acquired malnutrition worsens.",
+      "choices": [
+        {
+          "text": "Exclusively in outpatient dermatology clinics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Within 24 to 48 hours of hospital admission",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Only after an inpatient stays longer than thirty days",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "On the morning of hospital discharge after recovery",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which three core parameters are scored in the Malnutrition Universal Screening Tool (MUST) for adult hospital and community patients?",
+      "rationale": "1. Current Body Mass Index (BMI) score; 2. Unplanned weight loss percentage over the past 3–6 months; and 3. Acute disease effect (no nutritional intake for >5 days).",
+      "choices": [
+        {
+          "text": "Waist-to-hip ratio, skinfold thickness, and grip strength",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Daily urine output, pulse rate, and respiratory rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "BMI score, unplanned weight loss %, and acute disease effect",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Serum ferritin, fasting glucose, and blood pressure",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under the International Dysphagia Diet Standardisation Initiative (IDDSI) framework, how are food textures and drink thicknesses standardized globally?",
+      "rationale": "A continuous 8-level scale (Levels 0 to 7)—from Level 0 (Thin drinks) through Level 4 (Pureed food / Extremely thick liquid) up to Level 7 (Regular easy-to-chew/normal foods) verified by simple fork-drip and syringe-flow tests.",
+      "choices": [
+        {
+          "text": "Color-coded wristbands based solely on patient age",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Subjective kitchen guessing without consistency checks",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Two broad categories: 'soft soup' and 'hard meat'",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "8-level scale (0-7) verified by syringe-flow & fork tests",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should routine pre-operative fasting ('NPO after midnight') be minimized under modern Enhanced Recovery After Surgery (ERAS) protocols?",
+      "rationale": "Prolonged fasting worsens surgical stress-induced insulin resistance, catabolic muscle loss, dehydration, and postoperative ileus; ERAS allows clear carbohydrate-rich drinks up to 2 hours before anesthesia in eligible patients.",
+      "choices": [
+        {
+          "text": "Minimizes surgical insulin resistance, dehydration & catabolism",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Increases gastric residual acid volume tenfold",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for sterile surgical instruments",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents surgeons from operating during morning shifts",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How do dietitians estimate daily basal fluid requirements for a stable adult inpatient without heart or renal failure?",
+      "rationale": "Approximately 30 to 35 mL/kg body weight per day (or 1 mL per kcal of energy expended, ~2.0–2.5 L/day), adjusted upward for fever, diarrhea, drains, or burns.",
+      "choices": [
+        {
+          "text": "100 mL/kg/day (~7.0 L/day) for every patient",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Approximately 30-35 mL/kg/day (~2.0-2.5 L/day)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Zero fluids except during intravenous antibiotic doses",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Exactly 5 mL/kg/day (~350 mL total daily)",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When ordering a 'Clear Liquid Diet' for a postoperative patient transitioning back to oral intake, why must it NOT be continued as sole nutrition for more than 24–48 hours?",
+      "rationale": "Clear liquids (water, clear broth, diluted apple juice, plain gelatin) provide minimal calories (<500 kcal/day), virtually zero protein, and inadequate micronutrients—causing rapid iatrogenic starvation if prolonged.",
+      "choices": [
+        {
+          "text": "Induces severe osmotic hyperlipidemia within hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contains excessive insoluble fiber that blocks sutures",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Severely deficient in calories, protein & micronutrients",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Causes dangerous hyperkalemia and fluid overload rapidly",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During inpatient ward rounds, how should a dietitian verify whether a patient prescribed a high-protein, high-calorie diet is actually meeting nutritional targets?",
+      "rationale": "Review nursing intake/output and food-chart percentages consumed at each meal, inspect the bedside tray directly, ask the patient about nausea/pain/dentition barriers, and add oral nutrition supplements if intake stays <50–75% of needs.",
+      "choices": [
+        {
+          "text": "Assume kitchen tray delivery equals 100% consumption",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cancel all meals if the patient skips breakfast once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Check only admission weight without asking about appetite",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Audit meal intake charts, bedside trays & barriers; add ONS if <75%",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What dietary adjustments are prescribed for a 'Low-Microbial (Neutropenic) Food Safety Diet' in patients undergoing intensive chemotherapy or bone-marrow transplant?",
+      "rationale": "Avoid raw/undercooked meats, raw eggs, unpasteurized dairy, unwashed raw salads/fruits, and leftover buffets; emphasize thoroughly cooked hot foods, peeled fresh fruits, and strict hand/utensil hygiene.",
+      "choices": [
+        {
+          "text": "Avoid raw meats/eggs/unpasteurized dairy; serve thoroughly cooked foods",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Store cooked chicken at room temperature for 12 hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Consume unpasteurized fresh milk directly from farms",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eat raw unwashed street salads to stimulate gut immunity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is elevating the head of the bed to 30–45 degrees during and for at least 30–60 minutes after enteral tube feeding mandatory on hospital wards?",
+      "rationale": "Prevents gastroesophageal reflux and pulmonary aspiration of enteral formula, a major cause of ventilator-associated pneumonia.",
+      "choices": [
+        {
+          "text": "Accelerates intestinal absorption of fat-soluble vitamins",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents gastroesophageal reflux & aspiration pneumonia",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need to flush feeding tubes with water",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increases cardiac output to the lower extremities",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the purpose of flushing a nasogastric or gastrostomy feeding tube with 20–30 mL of clean water before and after medication administration and every 4–6 hours during continuous feeding?",
+      "rationale": "Maintains tube patency against formula/medication clogging and contributes toward meeting the patient's daily free-water hydration requirement.",
+      "choices": [
+        {
+          "text": "Sterilizes the stomach against Helicobacter pylori",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Dilutes enteral formula calories by fifty percent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents tube occlusion & supplies free-water hydration",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces intravenous blood transfusions in anemia",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-311": [
+    {
+      "text": "In the four-step Nutrition Care Process (NCP), which step immediately follows 'Nutrition Assessment' and bridges data collection to targeted intervention?",
+      "rationale": "Nutrition Diagnosis—synthesizing assessment findings into standardized PES statements (Problem, Etiology, Signs/Symptoms) using NCPT terminology.",
+      "choices": [
+        {
+          "text": "Community Prevalence Epidemiological Survey",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Hospital Kitchen Inventory Audit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nutrition Diagnosis (standardized PES statement)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Nutrition Discharge & Billing Summary",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Into which three standardized domains are Nutrition Diagnoses organized in the Nutrition Care Process Terminology (NCPT)?",
+      "rationale": "Intake (NI — excessive/inadequate energy, fluid, macronutrient, or bioactive intake), Clinical (NC — functional, biochemical, or weight abnormalities), and Behavioral-Environmental (NB — knowledge, beliefs, physical activity, or food-access barriers).",
+      "choices": [
+        {
+          "text": "Primary, Secondary, and Tertiary Prevention",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cardiology, Nephrology, and Oncology",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Acute, Subacute, and Chronic Palliative",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Intake (NI), Clinical (NC), and Behavioral-Environmental (NB)",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In the 'Monitoring and Evaluation' (M&E) step of ADIME charting, which three distinct sub-steps must be documented at follow-up?",
+      "rationale": "1. Monitor progress (check patient comprehension/adherence); 2. Measure outcomes (collect relevant anthropometric, biochemical, or dietary indicators); and 3. Evaluate outcomes (compare measured values against established reference goals).",
+      "choices": [
+        {
+          "text": "Monitor progress, Measure indicators, and Evaluate against goals",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Admit patient, Order blood tests, and Sign discharge slip",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Screen community, Distribute flyers, and Close clinic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Weigh food, Cook stew, and Serve ward trays",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why must 'Signs and Symptoms' in a PES statement consist of specific, measurable baseline indicators rather than vague phrases like 'poor eating habits'?",
+      "rationale": "Quantified baseline signs/symptoms (e.g., '24-hour recall showing 1,150 kcal/day vs 2,100 kcal target and 6% weight loss in 1 month') serve as the exact objective benchmarks tracked during Monitoring & Evaluation.",
+      "choices": [
+        {
+          "text": "Makes medical charts longer for insurance reimbursement",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Provides objective baseline metrics to evaluate follow-up progress",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Replaces need for physician diagnostic lab orders",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates follow-up clinic appointments completely",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which documentation practice makes clinical ADIME notes legally defensible, clear, and useful to the multidisciplinary medical team?",
+      "rationale": "Concise, objective, timely entries dated and signed with credentials, avoiding subjective judgmental labels ('patient is stubborn/non-compliant') in favor of factual observations ('client reports skipping evening dose due to cost').",
+      "choices": [
+        {
+          "text": "Writing emotional criticisms of the patient's family",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Copying identical notes from three days ago without re-examining",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Objective, factual, dated & signed entries without judgmental labels",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Leaving intervention goals blank until discharge",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a patient's follow-up evaluation shows the initial nutrition diagnosis has been fully resolved (e.g., wound healed and protein intake meets 100% of target), what is the appropriate NCP action?",
+      "rationale": "Document resolution of the PES diagnosis, transition to maintenance/preventive guidance or discharge from active dietetic care, or formulate a new PES statement if a different priority emerges.",
+      "choices": [
+        {
+          "text": "Repeat the exact same acute diagnosis unchanged",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Continue identical high-calorie tube feeds indefinitely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delete the resolved PES note from the medical record",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Document diagnosis resolution & transition to maintenance/discharge",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which assessment data belong specifically in the 'Client History' (CH) domain of Nutrition Assessment?",
+      "rationale": "Personal age/sex/literacy, medical/surgical history, medications/supplements, family disease history, and social/economic living situation (housing, income, food preparation support).",
+      "choices": [
+        {
+          "text": "Medical/medication history, social context & living situation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Serum prealbumin, C-reactive protein, and HbA1c",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Triceps skinfold thickness and mid-arm muscle circumference",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "24-hour recall grams of carbohydrate and sodium",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Into which four broad categories are 'Nutrition Interventions' grouped within the Nutrition Care Process?",
+      "rationale": "1. Food and/or Nutrient Delivery (meals, supplements, enteral/parenteral); 2. Nutrition Education; 3. Nutrition Counseling; and 4. Coordination of Nutrition Care (referrals/team collaboration).",
+      "choices": [
+        {
+          "text": "Surgery, Chemotherapy, Dialysis & Mechanical ventilation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Food/nutrient delivery, Education, Counseling & Care coordination",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Screening, Surveillance, Quarantine & Vaccination",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Budgeting, Procurement, Storage & Waste disposal",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why should a dietitian distinguish 'Nutrition Education' from 'Nutrition Counseling' when documenting interventions?",
+      "rationale": "Education imparts structured knowledge or skills (how to read labels or measure portions), whereas counseling is a collaborative, supportive process addressing ambivalence, motivation, and behavioral barriers to sustain change.",
+      "choices": [
+        {
+          "text": "Education is for doctors only; counseling is for nurses only",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Both terms mean handing out printed pamphlets silently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Education imparts skills/knowledge; counseling builds motivation/change",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Counseling prescribes intravenous parenteral nutrition",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A surgical patient has 'Inadequate energy intake (NI-1.2) related to postoperative nausea and pain as evidenced by consuming <35% of hospital meals for 4 days'. What is the most targeted multi-part intervention?",
+      "rationale": "Collaborate with the medical team to optimize antiemetic and analgesic timing before meals, provide small frequent energy-dense snacks/ONS, and monitor daily tray intake percentages.",
+      "choices": [
+        {
+          "text": "Lecture the patient on long-term cardiovascular cholesterol",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Order a large bulky raw vegetable salad three times daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Withhold all oral fluids until appetite spontaneously doubles",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coordinate pre-meal antiemetics/analgesia + small frequent ONS",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-312": [
+    {
+      "text": "How can Ghanaian farmers and food processors prevent Aflatoxin contamination in harvested maize and groundnuts?",
+      "rationale": "Harvest promptly at maturity, dry kernels rapidly on clean tarpaulins/solar dryers to safe moisture (<12% for maize, <8% for groundnuts), sort out moldy/insect-damaged nuts, and store in ventilated, moisture-proof bags off the floor.",
+      "choices": [
+        {
+          "text": "Storing damp freshly harvested nuts in sealed plastic drums",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Washing moldy groundnuts with cold water and sun-drying once",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Boiling contaminated maize for ten minutes to destroy toxin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Rapid drying (<12%/<8% moisture), sorting & dry raised storage",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does ordinary household boiling or frying fail to eliminate Aflatoxins once Aspergillus molds have produced them in groundnut paste or maize?",
+      "rationale": "Aflatoxins are thermally stable up to ~237–306 C, surviving standard boiling (100 C) and roasting temperatures intact—making pre-harvest/post-harvest prevention and sorting essential.",
+      "choices": [
+        {
+          "text": "Aflatoxins are heat-stable above 237 C & survive cooking",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Boiling converts aflatoxins into stronger botulinum toxin",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mold spores germinate faster inside boiling soup",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aflatoxins dissolve into cooking oil and multiply tenfold",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How is toxic 'Konzo' (irreversible spastic paraparesis of the legs) linked to improperly processed bitter cassava during droughts or food shortages?",
+      "rationale": "Bitter cassava contains high cyanogenic glycosides (linamarin/lotaustralin); skipping traditional soaking, fermentation, grating, and sun-drying leaves residual cyanide that damages upper motor neurons, especially in protein/sulfur-deficient diets.",
+      "choices": [
+        {
+          "text": "Excessive Vitamin A toxicity from eating sweet potatoes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cyanogenic glycosides in under-processed bitter cassava",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mercury poisoning from freshwater tilapia consumption",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lead contamination from ceramic cooking pots",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which processing steps safely detoxify bitter cassava roots into gari or agbelima?",
+      "rationale": "Peeling, grating/crushing (bringing plant linamarase enzyme into contact with linamarin to release volatile hydrogen cyanide gas), fermenting/dewatering in pressed sacks, and roasting/drying.",
+      "choices": [
+        {
+          "text": "Freezing raw cassava overnight then eating uncooked",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Soaking whole roots in salted water for ten minutes",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Peeling, grating, fermenting/pressing & roasting/drying",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Boiling whole unpeeled bitter roots for five minutes",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the international role of the 'Codex Alimentarius Commission' (jointly established by FAO and WHO)?",
+      "rationale": "Developing harmonized, science-based international food standards, maximum residue limits (MRLs) for pesticides/veterinary drugs, contaminant limits, and hygiene codes to protect consumer health and ensure fair food trade.",
+      "choices": [
+        {
+          "text": "Manufactures synthetic food colorings and preservatives",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Enforces criminal prison sentences inside local markets",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Operates retail supermarkets across West African capitals",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sets harmonized science-based international food safety standards",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the 'Acceptable Daily Intake' (ADI) for a food additive or pesticide residue get established by toxicological risk assessment?",
+      "rationale": "By determining the 'No-Observed-Adverse-Effect Level' (NOAEL) in chronic animal toxicity studies and dividing it by a standard 100-fold safety/uncertainty factor (10x for inter-species and 10x for intra-human variability).",
+      "choices": [
+        {
+          "text": "Dividing the animal NOAEL by a 100-fold safety factor",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Multiplying the lethal LD50 dose by ten for adults",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Testing high doses on human volunteers until illness occurs",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Averaging whatever chemical amount factories prefer using",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does 'Scombroid Fish Poisoning' occur within minutes to an hour after eating improperly refrigerated tuna, mackerel, or bonito, mimicking an acute seafood allergy?",
+      "rationale": "Bacterial histidine decarboxylase in unchilled dark-fleshed fish converts free histidine into heat-stable Histamine, causing flushing, headache, palpitations, urticaria, and diarrhea even after thorough cooking.",
+      "choices": [
+        {
+          "text": "Dinoflagellate paralytic saxitoxin accumulated in shellfish",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Bacterial conversion of histidine to heat-stable histamine in warm fish",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Mercury bioaccumulation in deep-sea shark liver",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Anisakis nematode larvae burrowing into gastric mucosa",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which Ghanaian statutory agency regulates food manufacturing, imported packaged foods, food advertising, and market safety under the Public Health Act, 2012 (Act 851)?",
+      "rationale": "The Food and Drugs Authority (FDA Ghana), working alongside the Ghana Standards Authority (GSA) and District Environmental Health Officers.",
+      "choices": [
+        {
+          "text": "Bank of Ghana Banking Supervision Department",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "National Communications Authority (NCA)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Food and Drugs Authority (FDA Ghana)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ghana Highway Authority",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'Fumonisin B1' (produced by Fusarium verticillioides in maize) a major public health concern in maize-staple regions?",
+      "rationale": "Fumonisin disrupts sphingolipid metabolism and is linked to esophageal cancer and neural tube defects (by impairing folate receptor function).",
+      "choices": [
+        {
+          "text": "Induces acute iodine-deficiency goiter overnight",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Destroys red blood cells via autoimmune hemolysis",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Causes immediate acute watery diarrhea within two hours",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Disrupts sphingolipids & linked to esophageal cancer & NTDs",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is chronic low-level 'Lead' exposure (from contaminated spices, flaking paint, or unsafe water pipes) particularly devastating to infants and toddlers?",
+      "rationale": "Children absorb 4–5 times more ingested lead than adults and have a developing blood-brain barrier; lead mimics calcium to disrupt synaptogenesis and permanently lowers IQ and attention.",
+      "choices": [
+        {
+          "text": "High gut absorption & vulnerable brain causes permanent IQ loss",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Children excrete 100% of ingested lead in sweat daily",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lead enhances iron absorption in the small intestine",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Lead causes immediate reversible skin rash without organ harm",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-313": [
+    {
+      "text": "In Motivational Interviewing (MI), what do the four core communication skills of 'OARS' stand for?",
+      "rationale": "Open-ended questions, Affirmations (recognizing client strengths/efforts), Reflective listening, and Summaries.",
+      "choices": [
+        {
+          "text": "Open-ended questions, Affirmations, Reflections, Summaries",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Observation, Assessment, Diagnosis, Evaluation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Orders, Arguments, Reprimands, Solutions",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Objectives, Activities, Resources, Schedules",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A client with newly diagnosed Type 2 diabetes says, 'I know I should cut down on late-night fufu and sugary drinks, but after working at the market all day I'm exhausted and haven't started yet.' Which stage of the Transtheoretical Model (Stages of Change) is this?",
+      "rationale": "Contemplation—the client recognizes the problem and weighs the pros and cons of changing within the next 6 months, but feels ambivalent and has not yet committed to action.",
+      "choices": [
+        {
+          "text": "Maintenance stage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Contemplation stage",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Precontemplation stage",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Action stage",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is the 'Righting Reflex' in nutrition counseling, and why does Motivational Interviewing advise suppressing it?",
+      "rationale": "The clinician's urge to jump in immediately with unsolicited advice, warnings, and arguments when a client expresses ambivalence—which paradoxically triggers client defensiveness and 'sustain talk' defending unhealthy habits.",
+      "choices": [
+        {
+          "text": "Writing prescriptions with the right hand during clinic",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Checking posture alignment during anthropometric height exams",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Unsolicited fixing/arguing that triggers client defensiveness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Correcting laboratory reference ranges on chart forms",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a client expresses resistance ('I can never give up salted fish—food tastes like cardboard without it!'), how does a skilled MI counselor respond using 'Complex Reflection'?",
+      "rationale": "Reflect the underlying feeling and value without arguing—e.g., 'Enjoying flavorful meals is really important to you, and cutting back on salted fish feels like losing the taste you love'—then ask permission to explore seasoning options.",
+      "choices": [
+        {
+          "text": "Ignore their comment and hand over a low-salt rule sheet",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Argue sternly that stroke will paralyze them if they don't stop",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Agree that salt restriction is impossible and end the visit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reflect underlying value empathetically & ask permission to explore",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What does 'Change Talk' (DARN-CAT: Desire, Ability, Reasons, Need, Commitment, Activation, Taking steps) signal during a counseling session?",
+      "rationale": "Client statements voicing their own motivations and arguments for behavior change—the strongest predictor of actual real-world dietary adherence.",
+      "choices": [
+        {
+          "text": "Client voicing their own motivations & steps toward change",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Counselor lecturing for twenty minutes without interruption",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Receptionist scheduling the next hospital billing appointment",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Client repeating medical textbook definitions word for word",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does the 'Ask–Tell–Ask' (Elicit–Provide–Elicit) technique keep nutrition education collaborative rather than top-down lecturing?",
+      "rationale": "1. Ask what the client already knows or wants to learn; 2. Tell/share concise, tailored information in plain language; 3. Ask how that fits their daily life or what they make of it.",
+      "choices": [
+        {
+          "text": "Tell rules -> Tell warnings -> Tell return date",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ask baseline/permission -> Share concise info -> Ask reaction",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Lecture silently -> Hand pamphlet -> Dismiss client",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ask quiz questions -> Grade score -> Assign homework",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which counseling approach best supports a client in the 'Preparation' stage (ready to start reducing sugary drinks within the next 30 days)?",
+      "rationale": "Collaboratively co-design a concrete, small actionable plan—identifying specific triggers, choosing a realistic swap (water with lime or unsweetened sobolo), and anticipating weekend obstacles.",
+      "choices": [
+        {
+          "text": "Spend months debating whether sugar affects blood glucose",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Assume they are already cured and discharge from follow-up",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Co-create a concrete action plan with realistic swaps & barrier prep",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Criticize them for not having started six months earlier",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What is a 'Double-Sided Reflection' used to explore client ambivalence in Motivational Interviewing?",
+      "rationale": "Acknowledging both sides of the client's mixed feelings neutrally—e.g., 'On one hand, you enjoy sharing fried snacks with coworkers at break, and on the other hand, you're worried about your rising blood sugar.'",
+      "choices": [
+        {
+          "text": "Summarizes two unrelated patients in one chart note",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Repeats the exact same question twice in a louder voice",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Compares the client unfavorably to healthier neighbors",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Captures both sustain-talk & change-talk sides neutrally",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When a client in the 'Maintenance' stage experiences a temporary dietary slip during a holiday festival, how should the counselor frame it to prevent full relapse?",
+      "rationale": "Normalize the slip as a temporary learning experience rather than personal failure ('abstinence violation effect'), review what triggered it, affirm past progress, and immediately resume healthy habits.",
+      "choices": [
+        {
+          "text": "Normalize as temporary learning moment & resume plan calmly",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Restart intensive weekly beginner lectures from scratch",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Scold the client for ruining all previous months of effort",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Tell the client that one festival meal invalidates all progress",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is matching counseling strategies to the client's current Stage of Change essential?",
+      "rationale": "Action-oriented meal plans fail when imposed on someone still in Precontemplation or Contemplation, whereas consciousness-raising and ambivalence exploration move them forward smoothly.",
+      "choices": [
+        {
+          "text": "Guarantees every client changes behavior in one 10-minute visit",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Aligns intervention to readiness so action plans don't backfire",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Allows counselors to use one identical script for all patients",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need to assess dietary intake or anthropometry",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ],
+  "NUT-314": [
+    {
+      "text": "What is the 'Double Burden of Malnutrition' (DBM) currently documented across Ghana and many low- and middle-income countries?",
+      "rationale": "The coexistence of undernutrition (childhood stunting, wasting, and micronutrient deficiencies) alongside overweight, obesity, and diet-related non-communicable diseases within the same country, community, household, or even across a single individual's life course.",
+      "choices": [
+        {
+          "text": "Presence of both private and public hospitals in one city",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Coexistence of undernutrition/deficiencies with obesity & NCDs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Importing both rice and wheat flour during the same year",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simultaneous outbreaks of cholera and bacterial meningitis",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "According to Barker's 'Developmental Origins of Health and Disease' (DOHaD / fetal programming) hypothesis, why does fetal/early-life undernutrition raise adult risk of obesity, hypertension, and Type 2 diabetes?",
+      "rationale": "In-utero nutrient restriction programs a 'thrifty phenotype' (fewer nephrons, altered pancreatic beta-cell mass, epigenetic insulin resistance) that becomes maladaptive when exposed later in life to energy-dense diets and sedentary living.",
+      "choices": [
+        {
+          "text": "Fetal undernutrition permanently increases adult basal metabolic rate",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Low-birth-weight babies never develop visceral adipose fat",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Early thrifty metabolic programming clashes with later calorie excess",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Early stunting protects adults against cardiovascular disease",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "What are 'Double-Duty Actions' recommended by the WHO to tackle both undernutrition and overweight/obesity simultaneously without unintended harm?",
+      "rationale": "Integrated interventions that address shared drivers of all forms of malnutrition—such as protecting exclusive breastfeeding, optimizing early complementary feeding, nutritious school meal standards, and maternal nutrition counseling.",
+      "choices": [
+        {
+          "text": "Eliminating growth monitoring in favor of adult gym subsidies",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Distributing sugary high-calorie snacks to stunted schoolchildren",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Focusing national budgets solely on adult bariatric surgery",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Integrated actions addressing shared drivers of under- & overnutrition",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why can poorly designed school or community food-distribution programs unintentionally worsen the Double Burden of Malnutrition?",
+      "rationale": "Providing cheap energy-dense, nutrient-poor refined starches, sugars, and fats boosts calorie weight gain without correcting micronutrient/protein deficits, driving stunted-yet-overweight children.",
+      "choices": [
+        {
+          "text": "Cheap empty-calorie foods drive obesity without fixing micronutrient gaps",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Fresh fruits and legumes cause rapid childhood obesity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Nutrition education increases household food insecurity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clean drinking water slows linear bone growth",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does an 'Obesogenic Food Environment' in rapidly urbanizing towns drive rising adult overweight and hypertension?",
+      "rationale": "Aggressive marketing and dense retail availability of cheap ultra-processed snacks, sugar-sweetened beverages, high-salt fast foods, paired with shrinking safe pedestrian/recreation spaces and higher prices for fresh produce.",
+      "choices": [
+        {
+          "text": "Universal access to affordable fresh fruits and vegetables",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Ubiquitous cheap ultra-processed foods, marketing & low walkability",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Strict taxes on carbonated sugar-sweetened beverages",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Mandatory daily physical education in all workplaces",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which fiscal and regulatory food-environment policies have proven effective globally in curbing population consumption of sugar-sweetened beverages and trans fats?",
+      "rationale": "Excise taxes on sugar-sweetened beverages, mandatory clear front-of-pack warning labels, bans on industrial partially hydrogenated oils (trans fats), and restrictions on junk-food marketing to children.",
+      "choices": [
+        {
+          "text": "Removing ingredient and nutrition panels from packaged goods",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Encouraging unlimited trans fats in bakery margarines",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "SSB excise taxes, front-of-pack labels, trans-fat bans & ad limits",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Subsidizing commercial fast-food franchises near schools",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "In Ghana Demographic and Health Survey (GDHS) trends, which household dyad frequently exemplifies the household-level Double Burden of Malnutrition?",
+      "rationale": "An overweight or obese mother living in the same household with a stunted or anemic young child—reflecting shared reliance on energy-dense, micronutrient-poor staple diets.",
+      "choices": [
+        {
+          "text": "An endurance athlete consuming balanced whole grains",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "A hospitalized adult receiving enteral tube nutrition",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Two identical twins with identical height-for-age Z-scores",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "An overweight/obese mother with a stunted or anemic child",
+          "is_correct": true,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why is 'Food Systems Transformation' (from agricultural production and storage to retail and consumer policy) required rather than relying solely on individual clinic counseling?",
+      "rationale": "Individual willpower cannot overcome structural barriers when nutritious fruits, vegetables, fish, and legumes remain unaffordable or perishable while ultra-processed foods are cheap and ubiquitous.",
+      "choices": [
+        {
+          "text": "Structural affordability & supply shape real-world food choices",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Individual counseling works equally well when healthy food is absent",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Clinical dietitians have no role in hospital patient care",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Agricultural production has zero influence on food prices",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "How does improving maternal pre-pregnancy BMI and gestational nutrition act as an intergenerational break against the Double Burden of Malnutrition?",
+      "rationale": "Preventing both maternal undernutrition (which causes low birth weight and thrifty programming) and maternal obesity/gestational diabetes (which causes fetal macrosomia and lifelong obesity risk) protects the next generation.",
+      "choices": [
+        {
+          "text": "Replaces childhood immunization schedules completely",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Prevents both fetal growth restriction & macrosomia programming",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Guarantees adult height exceeds two meters regardless of genetics",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Eliminates need for infant breastfeeding after birth",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which core national nutrition indicators must a public health nutritionist track jointly to monitor progress on the Double Burden of Malnutrition?",
+      "rationale": "Under-5 stunting, wasting, exclusive breastfeeding, and women/child anemia rates tracked alongside adolescent/adult overweight/obesity prevalence, hypertension, and dietary diversity/ultra-processed intake.",
+      "choices": [
+        {
+          "text": "Exclusively hospital surgical theater utilization rates",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total annual tonnage of imported refined white sugar",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Stunting, wasting, EBF & anemia tracked alongside obesity & NCDs",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Number of private fitness gyms in the capital city",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}
