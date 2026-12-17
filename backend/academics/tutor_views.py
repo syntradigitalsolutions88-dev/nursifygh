@@ -1522,7 +1522,7 @@ class SuperAdminCommandCenterView(APIView):
 
         user_counts = {m[0]: 0 for m in PROG_META}
         pro_user_counts = {m[0]: 0 for m in PROG_META}
-        for u_obj in User.objects.only("program", "has_active_subscription", "is_staff"):
+        for u_obj in User.objects.all():
             if getattr(u_obj, "is_staff", False):
                 continue
             c_code = norm_prog(getattr(u_obj, "program", "RGN"))

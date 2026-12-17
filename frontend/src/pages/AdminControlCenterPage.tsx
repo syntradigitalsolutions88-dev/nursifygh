@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useEffect, useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
+import { useAuth } from "../contexts/AuthContext"
 import AppShell from "../components/shell/AppShell"
 import api from "../api/client"
 import { listCoursePermissionRequests, reviewCoursePermissionRequest, type AdminCoursePermissionRequest } from "../api/admin"
@@ -172,6 +173,26 @@ const DEFAULT_SUMMARY: SummaryMetrics = {
 }
 
 export default function AdminControlCenterPage() {
+    const navigate = useNavigate()
+    const queryClient = useQueryClient()
+    const { setUser } = useAuth()
+    const [switchingTrack, setSwitchingTrack] = useState(false)
+
+    async function switchToStudentTrack(targetProgram: string, targetRoute = "/dashboard") {
+        setSwitchingTrack(true)
+        try {
+            const res = await api.patch("/accounts/me/", { program: targetProgram })
+            if (res?.data) {
+                setUser(res.data)
+            }
+            await queryClient.invalidateQueries()
+            navigate(targetRoute)
+        } catch {
+            navigate(targetRoute)
+        } finally {
+            setSwitchingTrack(false)
+        }
+    }
     const [launchpadAutoRefresh, setLaunchpadAutoRefresh] = useState(true)
     const [copiedAdminLink, setCopiedAdminLink] = useState(false)
     const [deferredInstallPrompt, setDeferredInstallPrompt] = useState<any>(null)
@@ -673,12 +694,22 @@ export default function AdminControlCenterPage() {
                             >
                                 Django ↗
                             </a>
-                            <Link
-                                to="/dashboard"
-                                className="rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-bold text-white"
+                            <button
+                                type="button"
+                                disabled={switchingTrack}
+                                onClick={() => switchToStudentTrack("COMMUNITY", "/dashboard")}
+                                className="rounded-xl border border-emerald-300/40 bg-emerald-500/20 hover:bg-emerald-500/30 px-2.5 py-1.5 text-xs font-bold text-emerald-100 disabled:opacity-50"
                             >
-                                Student View →
-                            </Link>
+                                🩺 N&amp;MC View →
+                            </button>
+                            <button
+                                type="button"
+                                disabled={switchingTrack}
+                                onClick={() => switchToStudentTrack("HIM", "/dashboard")}
+                                className="rounded-xl border border-sky-300/40 bg-sky-500/25 hover:bg-sky-500/35 px-2.5 py-1.5 text-xs font-extrabold text-sky-100 disabled:opacity-50"
+                            >
+                                🔬 Allied Health View →
+                            </button>
                         </div>
                     </div>
 
@@ -832,7 +863,7 @@ export default function AdminControlCenterPage() {
                                         </div>
                                     </div>
                                     <div className="flex flex-wrap gap-1.5 pt-0.5 text-[11px] font-bold">
-                                        <Link to="/dashboard" className="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-white">Student Home ↗</Link>
+                                        <button type="button" onClick={() => switchToStudentTrack("COMMUNITY", "/dashboard")} className="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-white">Open N&amp;MC Home ↗</button>
                                         <Link to="/theory-practical" className="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-white">OSCE &amp; Theory ↗</Link>
                                         <Link to="/careplans" className="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-white">Care Plans ↗</Link>
                                         <Link to="/pharmacology" className="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-white">Partograph/Dose ↗</Link>
@@ -890,7 +921,8 @@ export default function AdminControlCenterPage() {
                                         </div>
                                     </div>
                                     <div className="flex flex-wrap gap-1.5 pt-0.5 text-[11px] font-bold">
-                                        <Link to="/allied-lab" className="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-white">Allied Health Lab ↗</Link>
+                                        <button type="button" onClick={() => switchToStudentTrack("HIM", "/dashboard")} className="rounded-lg bg-sky-400/25 hover:bg-sky-400/35 border border-sky-300/40 px-2.5 py-1 text-sky-100">Open Allied Home ↗</button>
+                                        <button type="button" onClick={() => switchToStudentTrack("HIM", "/allied-lab")} className="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-white">Allied Lab ↗</button>
                                         <Link to="/courses" className="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-white">Allied Courses ↗</Link>
                                         <Link to="/ai-tutor" className="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-white">AI Tutor &amp; Viva ↗</Link>
                                         <Link to="/study-pack" className="rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-white">Study Pack ↗</Link>

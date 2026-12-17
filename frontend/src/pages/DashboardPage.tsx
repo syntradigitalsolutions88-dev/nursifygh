@@ -1,5 +1,6 @@
 import { Link, useNavigate, useSearchParams } from "react-router-dom"
-import { useQuery } from "@tanstack/react-query"
+import { useQuery, useQueryClient } from "@tanstack/react-query"
+import api from "../api/client"
 import { useEffect, useState, useRef } from "react"
 
 import { getDailyReviewQueue, getQuizHistory, listCourses } from "../api/courses"
@@ -52,7 +53,9 @@ function getCountdownText(msLeft: number): string {
 }
 
 export default function DashboardPage() {
-    const { user } = useAuth()
+    const { user, setUser } = useAuth()
+    const queryClient = useQueryClient()
+    const [switchingTrack, setSwitchingTrack] = useState(false)
     const navigate = useNavigate()
     const [searchParams] = useSearchParams()
     const [activeTab, setActiveTab] = useState<DashboardTab>("overview")
@@ -276,6 +279,122 @@ export default function DashboardPage() {
                 )}
 
                 <StudentNotificationInbox />
+
+                {/* Admin-Only Live Track Switcher (Nursing & Midwifery vs. Allied Health & PA) */}
+                {isStaff && (
+                    <div className="rounded-2xl border border-slate-300 bg-slate-900 px-3.5 py-2.5 text-white shadow-xs flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                            <Link
+                                to="/admin-control"
+                                className="rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 px-2.5 py-1 text-xs font-extrabold text-amber-300"
+                            >
+                                ← Admin Hub
+                            </Link>
+                            <button
+                                type="button"
+                                disabled={switchingTrack}
+                                onClick={async () => {
+                                    setSwitchingTrack(true)
+                                    try {
+                                        const res = await api.patch("/accounts/me/", { program: "COMMUNITY" })
+                                        if (res?.data) setUser(res.data)
+                                        await queryClient.invalidateQueries()
+                                    } finally {
+                                        setSwitchingTrack(false)
+                                    }
+                                }}
+                                className={`rounded-xl px-2.5 py-1 text-xs font-extrabold transition ${
+                                    !isAlliedHealth
+                                        ? "bg-emerald-500 text-slate-950"
+                                        : "border border-white/15 bg-white/10 text-slate-200 hover:bg-white/20"
+                                }`}
+                            >
+                                🩺 Nursing &amp; Midwifery
+                            </button>
+                            <button
+                                type="button"
+                                disabled={switchingTrack}
+                                onClick={async () => {
+                                    setSwitchingTrack(true)
+                                    try {
+                                        const res = await api.patch("/accounts/me/", { program: "HIM" })
+                                        if (res?.data) setUser(res.data)
+                                        await queryClient.invalidateQueries()
+                                    } finally {
+                                        setSwitchingTrack(false)
+                                    }
+                                }}
+                                className={`rounded-xl px-2.5 py-1 text-xs font-extrabold transition ${
+                                    isAlliedHealth
+                                        ? "bg-sky-400 text-slate-950"
+                                        : "border border-white/15 bg-white/10 text-slate-200 hover:bg-white/20"
+                                }`}
+                            >
+                                🔬 Allied Health &amp; PA
+                            </button>
+                        </div>
+
+                        <div className="flex items-center gap-1.5">
+                            <select
+                                aria-label="Preview Programme"
+                                disabled={switchingTrack}
+                                value={String(user.program || "").toUpperCase()}
+                                onChange={async (e) => {
+                                    const nextProg = e.target.value
+                                    setSwitchingTrack(true)
+                                    try {
+                                        const res = await api.patch("/accounts/me/", { program: nextProg })
+                                        if (res?.data) setUser(res.data)
+                                        await queryClient.invalidateQueries()
+                                    } finally {
+                                        setSwitchingTrack(false)
+                                    }
+                                }}
+                                className="rounded-xl border border-white/20 bg-slate-800 px-2.5 py-1 text-xs font-bold text-white"
+                            >
+                                <optgroup label="Allied Health & PA (7)">
+                                    <option value="HIM">HIM (Health Info)</option>
+                                    <option value="MLS">MLS (Medical Lab)</option>
+                                    <option value="DCE">DCE (Disease Control)</option>
+                                    <option value="NUT">NUT (Nutrition)</option>
+                                    <option value="HP">HP (Health Promotion)</option>
+                                    <option value="CMH">CMH (Community Mental)</option>
+                                    <option value="PA">PA (Physician Asst.)</option>
+                                </optgroup>
+                                <optgroup label="Nursing & Midwifery (6)">
+                                    <option value="CHN">CHN (Community Health)</option>
+                                    <option value="GENERAL">RGN (General Nursing)</option>
+                                    <option value="MIDWIFERY">RM (Midwifery)</option>
+                                    <option value="PSYCHIATRIC">RPN (Psychiatric)</option>
+                                    <option value="NAC">NAC (Nurse Asst. Clin.)</option>
+                                    <option value="NAP">NAP (Nurse Asst. Prev.)</option>
+                                </optgroup>
+                            </select>
+                            <select
+                                aria-label="Preview Level"
+                                disabled={switchingTrack}
+                                value={Number(user.level || 200)}
+                                onChange={async (e) => {
+                                    const nextLvl = Number(e.target.value)
+                                    setSwitchingTrack(true)
+                                    try {
+                                        const res = await api.patch("/accounts/me/", { level: nextLvl })
+                                        if (res?.data) setUser(res.data)
+                                        await queryClient.invalidateQueries()
+                                    } finally {
+                                        setSwitchingTrack(false)
+                                    }
+                                }}
+                                className="rounded-xl border border-white/20 bg-slate-800 px-2 py-1 text-xs font-bold text-white"
+                            >
+                                <option value={100}>L100</option>
+                                <option value={200}>L200</option>
+                                <option value={300}>L300</option>
+                                <option value={400}>L400</option>
+                            </select>
+                        </div>
+                    </div>
+                )}
 
                 {/* Executive Midnight-Slate Clinical Hero */}
                 <header className="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950 p-6 sm:p-7 text-white shadow-lg relative overflow-hidden">
