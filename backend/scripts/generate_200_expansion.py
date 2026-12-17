@@ -57,13 +57,14 @@ ALL_PROGS = ALLIED_PROGS + NMC_PROGS
 
 
 def build_endpoints() -> list[dict]:
-    """Use fast Gemini Flash & Flash-Lite endpoints (skipping slow/exhausted endpoints)."""
     endpoints = []
     gemini_models = [
         "gemini-flash-lite-latest",
+        "gemini-3.5-flash-lite",
         "gemini-3.1-flash-lite-preview",
-        "gemini-3-flash-preview",
-                    ]
+        "gemma-4-31b-it",
+        "gemma-4-26b-a4b-it",
+    ]
     for kname in ["GEMINI_API_KEY", "GEMINI_API_KEY_2", "GOOGLE_API_KEY"]:
         val = os.environ.get(kname, "").strip()
         if val:
@@ -75,8 +76,18 @@ def build_endpoints() -> list[dict]:
                     "model": gmod,
                     "cooldown_until": 0.0,
                 })
-    if not endpoints:
-        raise SystemExit("ERROR: GEMINI_API_KEY not found in backend/.env")
+    for kname in ["GROQ_API_KEY", "GROQ_API_KEY_2"]:
+        val = os.environ.get(kname, "").strip()
+        if val:
+            for mod in ["openai/gpt-oss-20b", "openai/gpt-oss-120b"]:
+                endpoints.append({
+                    "name": f"{kname}:{mod}",
+                    "type": "groq",
+                    "url": "https://api.groq.com/openai/v1/chat/completions",
+                    "key": val,
+                    "model": mod,
+                    "cooldown_until": 0.0,
+                })
     return endpoints
 
 
@@ -225,7 +236,8 @@ def call_llm_batch(course_info: dict, prog_code: str, count: int, avoid_samples:
                 raise SystemExit(2)
             print(f"    All endpoints cooling down; sleeping {int(wait_s)}s...")
             time.sleep(wait_s)
-            ready = ENDPOINTS
+            now = time.time()
+            ready = [ep for ep in ENDPOINTS if ep["cooldown_until"] <= now] or ENDPOINTS
 
         ep = ready[_EP_IDX % len(ready)]
         _EP_IDX += 1
