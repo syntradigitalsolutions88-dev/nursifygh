@@ -594,7 +594,6 @@ export default function AdminControlCenterPage() {
         { key: "sequence_drill_enabled", label: "Interactive Step Ordering", desc: "OSCE sequence ordering drills." },
     ]
 
-  const queryClient = useQueryClient()
   const { data: pendingCourseRequests = [], isLoading: isLoadingCourseRequests } = useQuery<AdminCoursePermissionRequest[]>({
     queryKey: ["admin-course-requests", "PENDING"],
     queryFn: () => listCoursePermissionRequests("PENDING"),
