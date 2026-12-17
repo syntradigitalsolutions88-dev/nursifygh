@@ -1277,8 +1277,6 @@ class TheoryPracticalActivityAdminView(APIView):
         return Response(
             {
                 "config": cfg.to_dict(),
-                "track_breakdown": {"nmc": nmc_totals, "allied": allied_totals},
-                "program_breakdown": program_breakdown,
                 "stats": {
                     "total_users": User.objects.count(),
                     "total_attempts": total_att,
@@ -1581,6 +1579,8 @@ class SuperAdminCommandCenterView(APIView):
         return Response(
             {
                 "config": cfg.to_dict(),
+                "track_breakdown": {"nmc": nmc_totals, "allied": allied_totals},
+                "program_breakdown": program_breakdown,
                 "summary": {
                     "total_users": User.objects.count(),
                     "staff_users": User.objects.filter(is_staff=True).count(),
