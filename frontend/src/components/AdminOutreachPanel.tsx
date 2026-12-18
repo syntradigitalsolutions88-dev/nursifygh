@@ -864,7 +864,7 @@ export default function AdminOutreachPanel() {
         return recipients.filter((r) => {
             if (unmessagedOnly && messagedIds[r.id]) return false
             if (!q) return true
-            return (
+                return (
                 r.full_name.toLowerCase().includes(q) ||
                 r.email.toLowerCase().includes(q) ||
                 r.phone_number.toLowerCase().includes(q) ||
@@ -1529,6 +1529,13 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
                 <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <h3 className="text-sm font-extrabold text-slate-900">
+                <input
+                    type="search"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Search student by name, email, or phone..."
+                    className="w-full rounded-lg border px-3 py-2 text-sm mb-3"
+                />
                             3. Personal 1-on-1 WhatsApp ({filteredRecipients.length} Shown)
                         </h3>
                         <p className="text-[11px] text-slate-500">
@@ -1685,6 +1692,20 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
                     </div>
                 )}
             </div>
+            <div className="mt-3 flex justify-end">
+                <button
+                    type="button"
+                    onClick={() => {
+                        if (typeof copyCardImage === "function") { void copyCardImage() }
+                        window.open("https://wa.me/", "_blank", "noopener,noreferrer")
+                    }}
+                    className="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white"
+                >
+                    WhatsApp + Image
+                </button>
+            </div>
         </div>
+    
+
     )
 }
