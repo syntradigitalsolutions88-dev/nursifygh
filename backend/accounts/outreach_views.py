@@ -191,58 +191,47 @@ def admin_send_bulk_email(request):
     audience = (request.data.get("audience") or "all").strip().lower()
     subject = (request.data.get("subject") or "").strip()
     message = (request.data.get("message") or "").strip()
+    image_url = (request.data.get("image_url") or "").strip()
     test_email = (request.data.get("test_email") or "").strip()
     image_url = (request.data.get("image_url") or "").strip()
 
     if not subject or not message:
-        return Response(
-            {"error": "Subject and message are required."},
-            status=status.HTTP_400_BAD_REQUEST,
-        )
+        return Response({"error": "Subject and message are required."}, status=status.HTTP_400_BAD_REQUEST)
 
     if not email_service._get_brevo_api_key() and not email_service._get_api_key():
         return Response(
-            {"error": "Email provider not configured on server. Add BREVO_API_KEY (or RESEND_API_KEY) on Render."},
+            {"error": "No BREVO_API_KEY or RESEND_API_KEY set on Render. Use 'Open in Gmail App (BCC)' for manual bulk sending."},
             status=status.HTTP_400_BAD_REQUEST,
         )
 
     if test_email:
-        personalized = message.replace("{{first_name}}", "Abraham").replace("[First Name]", "Abraham")
         ok = email_service.send_email(
             to=test_email,
-            subject=f"[TEST] {subject}",
-            html=_render_outreach_html(personalized, image_url=image_url),
-            text=personalized,
+            subject=_personalize_outreach(f"[TEST] {subject}", "Abraham"),
+            html=_render_outreach_html(_personalize_outreach(message, "Abraham"), image_url=image_url),
+            text=_personalize_outreach(message, "Abraham"),
         )
         if not ok:
-            return Response(
-                {"error": email_service.LAST_EMAIL_ERROR or "Failed to send test email."},
-                status=status.HTTP_502_BAD_GATEWAY,
-            )
-        return Response({"ok": True, "queued": 1, "mode": "test", "message": f"Test email sent to {test_email}."})
+            return Response({"error": email_service.LAST_EMAIL_ERROR or "Failed to send test email."}, status=status.HTTP_502_BAD_GATEWAY)
+        return Response({"ok": True, "sent": 1, "mode": "test", "message": f"Test email delivered to {test_email}."})
 
-    qs = _audience_queryset(audience)
-    rows = []
-    for u in qs:
-        if u.email and "@" in u.email:
-            _, first_name = _extract_full_name(u)
-            rows.append((u.email, first_name))
-
+    rows = [(_extract_full_name(u)[1], u.email) for u in _audience_queryset(audience) if u.email and "@" in u.email]
     if not rows:
         return Response({"error": "No valid recipient emails found for this audience."}, status=status.HTTP_400_BAD_REQUEST)
 
-    threading.Thread(
-        target=_send_bulk_emails_bg,
-        args=(rows, subject, message, image_url),
-        daemon=True,
-    ).start()
+    sent, failed, last_err = 0, 0, ""
+    for first_name, email in rows:
+        body = _personalize_outreach(message, first_name)
+        if email_service.send_email(to=email, subject=_personalize_outreach(subject, first_name), html=_render_outreach_html(body, image_url=image_url), text=body):
+            sent += 1
+        else:
+            failed += 1
+            last_err = email_service.LAST_EMAIL_ERROR or last_err
 
-    return Response({
-        "ok": True,
-        "queued": len(rows),
-        "mode": "bulk",
-        "message": f"Queued personalized bulk email to {len(rows)} students via Brevo/Resend.",
-    })
+    if sent == 0:
+        return Response({"error": last_err or "Email provider rejected all bulk emails."}, status=status.HTTP_502_BAD_GATEWAY)
+    msg = f"Sent {sent}/{len(rows)} emails!" + (f" ({failed} failed: {last_err})" if failed else "")
+    return Response({"ok": True, "sent": sent, "failed": failed, "mode": "bulk", "message": msg})
 
 
 def _personalize_outreach(template: str, first_name: str) -> str:
