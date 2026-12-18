@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+
+def _require_admin_assignment_access(user):
+    return bool(getattr(user, "is_staff", False) or getattr(user, "is_superuser", False))
+
 import json
 import logging
 import os
@@ -422,8 +426,7 @@ class AssignmentGenerateView(APIView):
     def post(self, request):
         user = request.user
         is_staff = bool(getattr(user, "is_staff", False) or getattr(user, "is_superuser", False))
-        has_sub = bool(getattr(user, "has_active_subscription", False))
-        if not (is_staff or has_sub):
+        if not _require_admin_assignment_access(user):
             return Response(
                 {
                     "detail": "Active Semester Pass or manual payment approval is required to generate print-ready assignments.",
@@ -679,8 +682,7 @@ class CitationBuildView(APIView):
     def post(self, request):
         user = request.user
         is_staff = bool(getattr(user, "is_staff", False) or getattr(user, "is_superuser", False))
-        has_sub = bool(getattr(user, "has_active_subscription", False))
-        if not (is_staff or has_sub):
+        if not _require_admin_assignment_access(user):
             return Response(
                 {
                     "detail": "Active Semester Pass or manual payment approval is required to use the Reference & Citation Builder.",
@@ -765,8 +767,7 @@ class AssignmentIntegrityCoachView(APIView):
     def post(self, request):
         user = request.user
         is_staff = bool(getattr(user, "is_staff", False) or getattr(user, "is_superuser", False))
-        has_sub = bool(getattr(user, "has_active_subscription", False))
-        if not (is_staff or has_sub):
+        if not _require_admin_assignment_access(user):
             return Response(
                 {
                     "detail": "Active Semester Pass or manual payment approval is required to run the Academic Integrity & Defense Coach.",
@@ -869,8 +870,7 @@ class AssignmentHumanizeView(APIView):
     def post(self, request):
         user = request.user
         is_staff = bool(getattr(user, "is_staff", False) or getattr(user, "is_superuser", False))
-        has_sub = bool(getattr(user, "has_active_subscription", False))
-        if not (is_staff or has_sub):
+        if not _require_admin_assignment_access(user):
             return Response(
                 {
                     "detail": "Active Semester Pass or manual payment approval is required to refine assignment prose.",

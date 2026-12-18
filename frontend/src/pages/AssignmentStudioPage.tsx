@@ -351,6 +351,30 @@ function getQuickSourcePresets(council: "N&MC" | "AHPC" | "MDC"): Array<{ label:
 
 export default function AssignmentStudioPage() {
     const { user } = useAuth()
+    const isAdminUser = Boolean(user?.is_staff || user?.is_superuser)
+    if (!isAdminUser) {
+        return (
+            <div className="max-w-2xl mx-auto my-12 rounded-2xl border border-teal-200 bg-white p-8 text-center shadow-sm space-y-4">
+                <span className="inline-block rounded-full bg-teal-50 border border-teal-200 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-teal-800">
+                    Coming Soon
+                </span>
+                <h2 className="text-2xl font-black text-slate-900">
+                    Assignment &amp; Academic Studio Is Soon to Be Done
+                </h2>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                    We are finalizing institution cover templates, citation audits, and human-grade academic formatting before opening this hub to all students.
+                </p>
+                <div className="pt-2">
+                    <a
+                        href="/dashboard"
+                        className="inline-flex items-center justify-center rounded-xl bg-teal-800 hover:bg-teal-900 px-5 py-2.5 text-sm font-extrabold text-white transition"
+                    >
+                        Back to Student Dashboard
+                    </a>
+                </div>
+            </div>
+        )
+    }
     const isPro = Boolean(user?.has_active_subscription || user?.is_staff || user?.is_superuser)
 
     function requireProForExport(actionLabel: string): boolean {
