@@ -8,6 +8,7 @@ import {
     isAlliedHealthProgram,
 } from "../types/api"
 import { ALLIED_PRACTICAL_STATIONS, type PracticalStation } from "../data/alliedPracticalBank"
+import { MedTermDecoderLab, RapidSpotterWorkstation } from "../components/allied/SpotterAndMedTermLab"
 
 type AlliedTrack = "HIM" | "DCE" | "HP" | "NUT" | "MLS" | "CMH" | "PA"
 
@@ -1276,7 +1277,10 @@ export default function AlliedLabPage() {
         ? toAlliedTrack(queryTrack)
         : toAlliedTrack(user?.program)
     const [activeTrack, setActiveTrack] = useState<AlliedTrack>(defaultTrack)
-    const [labMode, setLabMode] = useState<"osce" | "calculators">(searchParams.get("mode") === "calculators" ? "calculators" : "osce")
+    const mParam = searchParams.get("mode")
+    const [labMode, setLabMode] = useState<"osce" | "spotter" | "medterm" | "calculators">(
+        mParam === "calculators" || mParam === "spotter" || mParam === "medterm" ? mParam : "osce"
+    )
 
     useEffect(() => {
         if (queryTrack && VALID_TRACKS.has(queryTrack.toUpperCase())) {
@@ -1346,34 +1350,30 @@ export default function AlliedLabPage() {
                     ))}
                 </div>
 
-                <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-2xs">
-                    <button
-                        type="button"
-                        onClick={() => setLabMode("osce")}
-                        className={`rounded-lg px-4 py-2 text-xs font-extrabold transition cursor-pointer ${
-                            labMode === "osce"
-                                ? "bg-teal-700 text-white shadow-2xs"
-                                : "text-slate-700 hover:bg-slate-50"
-                        }`}
-                    >
-                        OSCE &amp; Practical Stations
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => setLabMode("calculators")}
-                        className={`rounded-lg px-4 py-2 text-xs font-extrabold transition cursor-pointer ${
-                            labMode === "calculators"
-                                ? "bg-teal-700 text-white shadow-2xs"
-                                : "text-slate-700 hover:bg-slate-50"
-                        }`}
-                    >
-                        Calculators &amp; Formulas
-                    </button>
+                <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 shadow-2xs w-fit">
+                    {([
+                        { id: "osce", label: "OSCE & Practical Stations" },
+                        { id: "spotter", label: "60s Rapid Spotters" },
+                        { id: "medterm", label: "Med Term & Abbreviations" },
+                        { id: "calculators", label: "Calculators & Formulas" },
+                    ] as const).map((tab) => (
+                        <button
+                            key={tab.id}
+                            type="button"
+                            onClick={() => setLabMode(tab.id)}
+                            className={`rounded-lg px-3.5 py-2 text-xs font-extrabold transition cursor-pointer ${
+                                labMode === tab.id ? "bg-teal-700 text-white shadow-2xs" : "text-slate-700 hover:bg-slate-50"
+                            }`}
+                        >
+                            {tab.label}
+                        </button>
+                    ))}
                 </div>
 
-                {labMode === "osce" ? (
-                    <OsceWorkstation track={activeTrack} />
-                ) : (
+                {labMode === "osce" && <OsceWorkstation track={activeTrack} />}
+                {labMode === "spotter" && <RapidSpotterWorkstation track={activeTrack} />}
+                {labMode === "medterm" && <MedTermDecoderLab track={activeTrack} />}
+                {labMode === "calculators" && (
                     <>
                         {activeTrack === "HIM" && <HimLab />}
                         {activeTrack === "DCE" && <DceLab />}
