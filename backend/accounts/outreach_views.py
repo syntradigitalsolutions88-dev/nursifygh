@@ -168,14 +168,11 @@ def _send_bulk_emails_bg(rows: list[tuple[str, str]], subject: str, body_templat
     sent = 0
     for email, first_name in rows:
         try:
-            personalized = (
-                body_template
-                .replace("{{first_name}}", first_name)
-                .replace("[First Name]", first_name)
-            )
+            personalized_subj = _personalize_outreach(subject, first_name)
+            personalized = _personalize_outreach(body_template, first_name)
             ok = email_service.send_email(
                 to=email,
-                subject=subject,
+                subject=personalized_subj,
                 html=_render_outreach_html(personalized, image_url=image_url),
                 text=personalized,
             )
@@ -200,6 +197,12 @@ def admin_send_bulk_email(request):
     if not subject or not message:
         return Response(
             {"error": "Subject and message are required."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    if not email_service._get_brevo_api_key() and not email_service._get_api_key():
+        return Response(
+            {"error": "Email provider not configured on server. Add BREVO_API_KEY (or RESEND_API_KEY) on Render."},
             status=status.HTTP_400_BAD_REQUEST,
         )
 
@@ -273,6 +276,7 @@ def admin_send_direct_outreach(request):
     user_ids = request.data.get("user_ids") or []
     subject = (request.data.get("subject") or "").strip()
     message = (request.data.get("message") or "").strip()
+    image_url = (request.data.get("image_url") or "").strip()
 
     if channel not in ("email", "sms"):
         return Response({"error": "Channel must be email or sms."}, status=status.HTTP_400_BAD_REQUEST)
@@ -305,7 +309,7 @@ def admin_send_direct_outreach(request):
                 ok = email_service.send_email(
                     to=email,
                     subject=personalized_subj,
-                    html=_render_outreach_html(personalized_body),
+                    html=_render_outreach_html(personalized_body, image_url=image_url),
                     text=personalized_body,
                 )
                 if ok:
@@ -319,7 +323,7 @@ def admin_send_direct_outreach(request):
 
         threading.Thread(
             target=_send_bulk_emails_bg,
-            args=(rows, subject, message),
+            args=(rows, subject, message, image_url),
             daemon=True,
         ).start()
         return Response({

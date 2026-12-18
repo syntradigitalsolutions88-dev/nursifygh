@@ -781,6 +781,9 @@ export default function AdminOutreachPanel() {
     })
 
     const [testEmail, setTestEmail] = useState("")
+    const [sendingDirectId, setSendingDirectId] = useState<string | null>(null)
+    const [emailedIds, setEmailedIds] = useState<Record<string, boolean>>({})
+    const [selectedIds, setSelectedIds] = useState<Record<string, boolean>>({})
     const [sendingEmail, setSendingEmail] = useState(false)
     const [testPhone, setTestPhone] = useState("")
     const [sendingSms, setSendingSms] = useState(false)
@@ -1055,6 +1058,92 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
         const subj = personalizeForStudent(emailSubject, r)
         const body = personalizeForStudent(sharedMessage, r)
         return `mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`
+    }
+
+    const selectedEmailRecipients = filteredRecipients.filter((r) => selectedIds[r.id] && r.email)
+
+    const toggleSelectRecipient = (id: string) => {
+        setSelectedIds((prev) => ({ ...prev, [id]: !prev[id] }))
+    }
+
+    const selectAllFilteredWithEmail = () => {
+        const next: Record<string, boolean> = {}
+        filteredRecipients.forEach((r) => {
+            if (r.email) next[r.id] = true
+        })
+        setSelectedIds(next)
+    }
+
+    const clearSelectedRecipients = () => {
+        setSelectedIds({})
+    }
+
+    const sendDirectStudentEmail = async (r: OutreachRecipient) => {
+        if (!r.email || sendingDirectId) return
+        if (!emailSubject.trim() || !sharedMessage.trim()) {
+            setErrorMsg("Enter both an Email Subject and Message before sending.")
+            return
+        }
+        setSendingDirectId(r.id)
+        setFeedbackMsg("")
+        setErrorMsg("")
+        try {
+            const res = await api.post("/accounts/admin/outreach/direct/", {
+                channel: "email",
+                user_ids: [r.id],
+                subject: emailSubject,
+                message: sharedMessage,
+                image_url: activeCardUrl,
+            })
+            setEmailedIds((prev) => ({ ...prev, [r.id]: true }))
+            markStudentMessaged(r.id)
+            setFeedbackMsg(res.data?.message || `Email sent to ${r.full_name} (${r.email})!`)
+        } catch (err: unknown) {
+            const msg =
+                (err as { response?: { data?: { error?: string } } })?.response?.data?.error ||
+                "Failed to send email to student."
+            setErrorMsg(msg)
+        } finally {
+            setSendingDirectId(null)
+        }
+    }
+
+    const sendSelectedStudentsEmail = async () => {
+        if (sendingEmail || selectedEmailRecipients.length === 0) return
+        if (!emailSubject.trim() || !sharedMessage.trim()) {
+            setErrorMsg("Enter both an Email Subject and Message before sending.")
+            return
+        }
+        setSendingEmail(true)
+        setFeedbackMsg("")
+        setErrorMsg("")
+        try {
+            const ids = selectedEmailRecipients.map((r) => r.id)
+            const res = await api.post("/accounts/admin/outreach/direct/", {
+                channel: "email",
+                user_ids: ids,
+                subject: emailSubject,
+                message: sharedMessage,
+                image_url: activeCardUrl,
+            })
+            setEmailedIds((prev) => {
+                const updated = { ...prev }
+                ids.forEach((id) => {
+                    updated[id] = true
+                })
+                return updated
+            })
+            ids.forEach((id) => markStudentMessaged(id))
+            setSelectedIds({})
+            setFeedbackMsg(res.data?.message || `Email sent to ${ids.length} selected students!`)
+        } catch (err: unknown) {
+            const msg =
+                (err as { response?: { data?: { error?: string } } })?.response?.data?.error ||
+                "Failed to send email to selected students."
+            setErrorMsg(msg)
+        } finally {
+            setSendingEmail(false)
+        }
     }
 
     const buildStudentSmsHref = (r: OutreachRecipient) => {
@@ -1599,6 +1688,41 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
                     className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:border-teal-600 focus:outline-none"
                 />
 
+                {/* Manual Selection Bar for Per-Student / Custom Batch Email */}
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-700">
+                        <span className="font-bold">
+                            Selected: {selectedEmailRecipients.length}
+                        </span>
+                        <button
+                            type="button"
+                            onClick={selectAllFilteredWithEmail}
+                            className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2 py-1 font-semibold text-slate-700 cursor-pointer"
+                        >
+                            Select Filtered ({filteredRecipients.filter((r) => r.email).length})
+                        </button>
+                        {selectedEmailRecipients.length > 0 && (
+                            <button
+                                type="button"
+                                onClick={clearSelectedRecipients}
+                                className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2 py-1 font-semibold text-slate-600 cursor-pointer"
+                            >
+                                Clear
+                            </button>
+                        )}
+                    </div>
+                    <button
+                        type="button"
+                        disabled={sendingEmail || selectedEmailRecipients.length === 0}
+                        onClick={sendSelectedStudentsEmail}
+                        className="rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-40 px-3 py-1.5 text-xs font-extrabold text-white cursor-pointer"
+                    >
+                        {sendingEmail && selectedEmailRecipients.length > 0
+                            ? "Sending Selected..."
+                            : `✉️ Email Selected (${selectedEmailRecipients.length})`}
+                    </button>
+                </div>
+
                 {loading && recipients.length === 0 ? (
                     <div className="space-y-2 py-2">
                         {[1, 2, 3].map((n) => (
@@ -1609,12 +1733,25 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
                     <div className="divide-y divide-slate-100 max-h-[480px] overflow-y-auto border border-slate-200/80 rounded-xl">
                         {filteredRecipients.map((r) => {
                             const done = !!messagedIds[r.id]
+                            const emailed = !!emailedIds[r.id]
+                            const isSendingThis = sendingDirectId === r.id
                             return (
                                 <div
                                     key={r.id}
-                                    className="p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 hover:bg-slate-50"
+                                    className={`p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 hover:bg-slate-50 ${
+                                        selectedIds[r.id] ? "bg-teal-50/40" : ""
+                                    }`}
                                 >
-                                    <div className="min-w-0 flex-1 space-y-1">
+                                    <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                                        <input
+                                            type="checkbox"
+                                            checked={!!selectedIds[r.id]}
+                                            disabled={!r.email}
+                                            onChange={() => toggleSelectRecipient(r.id)}
+                                            title={r.email ? "Select student for manual email batch" : "Student has no email"}
+                                            className="mt-1 h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600 cursor-pointer disabled:opacity-30"
+                                        />
+                                        <div className="min-w-0 flex-1 space-y-1">
                                         <div className="flex flex-wrap items-center gap-1.5">
                                             <span className="text-xs font-extrabold text-slate-900">
                                                 {r.full_name}
@@ -1639,6 +1776,7 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
                                             {r.email && <span className="break-all text-slate-500">• {r.email}</span>}
                                         </div>
                                         </div>
+                                    </div>
                                         <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 shrink-0">
                                             <button
                                                 type="button"
@@ -1665,13 +1803,33 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
                                                 <span className="text-[11px] font-medium text-slate-400 px-1">No WA</span>
                                             )}
                                             {r.email && (
-                                                <a
-                                                    href={buildStudentMailto(r)}
-                                                    onClick={() => markStudentMessaged(r.id)}
-                                                    className="flex-1 sm:flex-initial rounded-xl border border-teal-300 bg-teal-50 hover:bg-teal-100 px-3 py-2 text-xs font-extrabold text-teal-900 cursor-pointer text-center"
-                                                >
-                                                    ✉️ Email
-                                                </a>
+                                                <>
+                                                    <button
+                                                        type="button"
+                                                        disabled={isSendingThis || !!sendingDirectId}
+                                                        onClick={() => sendDirectStudentEmail(r)}
+                                                        className={`flex-1 sm:flex-initial rounded-xl px-3 py-2 text-xs font-extrabold cursor-pointer text-center disabled:opacity-50 ${
+                                                            emailed
+                                                                ? "border border-emerald-300 bg-emerald-100 text-emerald-900"
+                                                                : "border border-teal-600 bg-teal-700 hover:bg-teal-800 text-white"
+                                                        }`}
+                                                        title={`Send personalized email + card directly to ${r.email}`}
+                                                    >
+                                                        {isSendingThis
+                                                            ? "Sending..."
+                                                            : emailed
+                                                            ? "✓ Emailed"
+                                                            : "✉️ Email"}
+                                                    </button>
+                                                    <a
+                                                        href={buildStudentMailto(r)}
+                                                        onClick={() => markStudentMessaged(r.id)}
+                                                        className="rounded-xl border border-slate-200 bg-white hover:bg-slate-100 px-2 py-2 text-[11px] font-bold text-slate-600 text-center"
+                                                        title="Open in phone/computer mail app"
+                                                    >
+                                                        App
+                                                    </a>
+                                                </>
                                             )}
                                             {r.phone_number && (
                                                 <a
