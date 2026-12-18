@@ -10,6 +10,7 @@ import {
 import { ALLIED_PRACTICAL_STATIONS, type PracticalStation } from "../data/alliedPracticalBank"
 import { MedTermDecoderLab, RapidSpotterWorkstation } from "../components/allied/SpotterAndMedTermLab"
 import { WeakAreasNotebook } from "../components/allied/WeakAreasAndShareLab"
+import { DailySprintWorkstation } from "../components/allied/DailySprintAndLeaderboard"
 
 type AlliedTrack = "HIM" | "DCE" | "HP" | "NUT" | "MLS" | "CMH" | "PA"
 
@@ -1279,8 +1280,8 @@ export default function AlliedLabPage() {
         : toAlliedTrack(user?.program)
     const [activeTrack, setActiveTrack] = useState<AlliedTrack>(defaultTrack)
     const mParam = searchParams.get("mode")
-    const [labMode, setLabMode] = useState<"osce" | "spotter" | "medterm" | "weakareas" | "calculators">(
-        mParam === "calculators" || mParam === "spotter" || mParam === "medterm" || mParam === "weakareas" ? mParam : "osce"
+    const [labMode, setLabMode] = useState<"osce" | "sprint" | "spotter" | "medterm" | "weakareas" | "calculators">(
+        mParam === "calculators" || mParam === "sprint" || mParam === "spotter" || mParam === "medterm" || mParam === "weakareas" ? mParam : "osce"
     )
 
     useEffect(() => {
@@ -1354,6 +1355,7 @@ export default function AlliedLabPage() {
                 <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 shadow-2xs w-fit">
                     {([
                         { id: "osce", label: "OSCE & Practical Stations" },
+                        { id: "sprint", label: "Daily 10-Q Sprint" },
                         { id: "spotter", label: "60s Rapid Spotters" },
                         { id: "medterm", label: "Med Term & Abbreviations" },
                         { id: "weakareas", label: "Weak Areas Notebook" },
@@ -1373,6 +1375,7 @@ export default function AlliedLabPage() {
                 </div>
 
                 {labMode === "osce" && <OsceWorkstation track={activeTrack} />}
+                {labMode === "sprint" && <DailySprintWorkstation track={activeTrack} />}
                 {labMode === "spotter" && <RapidSpotterWorkstation track={activeTrack} />}
                 {labMode === "medterm" && <MedTermDecoderLab track={activeTrack} />}
                 {labMode === "weakareas" && <WeakAreasNotebook track={activeTrack} />}

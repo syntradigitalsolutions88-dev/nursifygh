@@ -3,7 +3,7 @@ import type { AlliedTrackCode } from "../data/medTermAndSpotterBank"
 export interface WeakAreaItem {
     id: string
     track: AlliedTrackCode
-    source: "60s Spotter" | "Med Term Blitz"
+    source: "60s Spotter" | "Med Term Blitz" | "Daily 10-Q Sprint"
     prompt: string
     options: string[]
     correctIndex: number
