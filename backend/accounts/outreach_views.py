@@ -361,3 +361,67 @@ def admin_send_direct_outreach(request):
         "queued": len(sms_rows),
         "message": f"Queued personalized SMS to {len(sms_rows)} selected students.",
     })
+
+
+@api_view(["POST"])
+@permission_classes([permissions.IsAdminUser])
+def admin_send_bulk_sms(request):
+    audience = (request.data.get("audience") or "all").strip().lower()
+    message = (request.data.get("message") or "").strip()
+    test_phone = (request.data.get("test_phone") or "").strip()
+
+    if not message:
+        return Response(
+            {"error": "Message body is required."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    sms_url = (os.getenv("SMS_API_URL") or getattr(settings, "SMS_API_URL", "") or "").strip()
+    sms_key = (os.getenv("SMS_API_KEY") or getattr(settings, "SMS_API_KEY", "") or "").strip()
+    if not sms_url or not sms_key:
+        return Response(
+            {"error": "SMS gateway not configured yet. Add SMS_API_URL and SMS_API_KEY to backend/.env and Render."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    if test_phone:
+        personalized = _personalize_outreach(message, "Abraham")
+        res = send_sms(phone=test_phone, message=personalized)
+        if not res.get("ok"):
+            return Response(
+                {"error": res.get("detail") or "Failed to send test SMS."},
+                status=status.HTTP_502_BAD_GATEWAY,
+            )
+        return Response({
+            "ok": True,
+            "queued": 1,
+            "mode": "test",
+            "message": f"Test SMS sent to {test_phone}.",
+        })
+
+    qs = _audience_queryset(audience)
+    rows = []
+    for u in qs:
+        phone = (getattr(u, "phone_number", "") or "").strip()
+        if phone:
+            _, first_name = _extract_full_name(u)
+            rows.append((phone, first_name))
+
+    if not rows:
+        return Response(
+            {"error": "No valid recipient phone numbers found for this audience."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    threading.Thread(
+        target=_send_bulk_sms_bg,
+        args=(rows, message),
+        daemon=True,
+    ).start()
+
+    return Response({
+        "ok": True,
+        "queued": len(rows),
+        "mode": "bulk",
+        "message": f"Queued personalized bulk SMS to {len(rows)} students via Arkesel.",
+    })

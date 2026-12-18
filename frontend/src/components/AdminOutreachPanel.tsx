@@ -391,6 +391,8 @@ export default function AdminOutreachPanel() {
 
     const [testEmail, setTestEmail] = useState("")
     const [sendingEmail, setSendingEmail] = useState(false)
+    const [testPhone, setTestPhone] = useState("")
+    const [sendingSms, setSendingSms] = useState(false)
     const [feedbackMsg, setFeedbackMsg] = useState("")
     const [errorMsg, setErrorMsg] = useState("")
 
@@ -489,6 +491,10 @@ export default function AdminOutreachPanel() {
     const messagedCount = useMemo(() => {
         return recipients.filter((r) => Boolean(messagedIds[r.id])).length
     }, [recipients, messagedIds])
+
+    const smsCount = useMemo(() => {
+        return recipients.filter((r) => Boolean((r.phone_number || "").trim())).length
+    }, [recipients])
 
     const previewStudent = nextUnmessagedWhatsApp || filteredRecipients[0] || null
     const livePreviewText = useMemo(() => {
@@ -622,6 +628,31 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
             setErrorMsg(msg)
         } finally {
             setSendingEmail(false)
+        }
+    }
+
+    const sendBulkSms = async (isTest: boolean) => {
+        if (sendingSms) return
+        setSendingSms(true)
+        setFeedbackMsg("")
+        setErrorMsg("")
+        try {
+            const payload: Record<string, string> = {
+                audience,
+                message: sharedMessage,
+            }
+            if (isTest && testPhone.trim()) {
+                payload.test_phone = testPhone.trim()
+            }
+            const res = await api.post("/accounts/admin/outreach/bulk-sms/", payload)
+            setFeedbackMsg(res.data?.message || "SMS queued successfully!")
+        } catch (err: unknown) {
+            const msg =
+                (err as { response?: { data?: { error?: string } } })?.response?.data?.error ||
+                "Failed to send bulk SMS."
+            setErrorMsg(msg)
+        } finally {
+            setSendingSms(false)
         }
     }
 
@@ -885,13 +916,13 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
                     <button
                         type="button"
                         onClick={applyMessageToAllMembers}
                         className="w-full rounded-xl bg-emerald-700 hover:bg-emerald-800 px-4 py-2.5 text-xs font-extrabold text-white cursor-pointer"
                     >
-                        ✓ Apply to All {recipients.length} Members
+                        ✓ Apply to All {recipients.length}
                     </button>
 
                     <button
@@ -901,6 +932,15 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
                         className="w-full rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-50 px-4 py-2.5 text-xs font-extrabold text-white cursor-pointer"
                     >
                         {sendingEmail ? "Queueing Emails..." : `Send Bulk Email (${counts.email})`}
+                    </button>
+
+                    <button
+                        type="button"
+                        disabled={sendingSms || smsCount === 0}
+                        onClick={() => sendBulkSms(false)}
+                        className="w-full rounded-xl bg-sky-700 hover:bg-sky-800 disabled:opacity-50 px-4 py-2.5 text-xs font-extrabold text-white cursor-pointer"
+                    >
+                        {sendingSms ? "Queueing SMS..." : `Send Bulk SMS (${smsCount})`}
                     </button>
                 </div>
 
@@ -920,6 +960,25 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
                         className="w-full sm:w-auto rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 disabled:opacity-50 px-3.5 py-2 text-xs font-bold text-slate-800 cursor-pointer shrink-0"
                     >
                         Send Test Email
+                    </button>
+                </div>
+
+                {/* Test SMS Row */}
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-2 border-t border-slate-100">
+                    <input
+                        type="tel"
+                        value={testPhone}
+                        onChange={(e) => setTestPhone(e.target.value)}
+                        placeholder="Your phone for quick SMS test (e.g. 055...)..."
+                        className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900"
+                    />
+                    <button
+                        type="button"
+                        disabled={sendingSms || !testPhone.trim()}
+                        onClick={() => sendBulkSms(true)}
+                        className="w-full sm:w-auto rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 disabled:opacity-50 px-3.5 py-2 text-xs font-bold text-sky-900 cursor-pointer shrink-0"
+                    >
+                        {sendingSms ? "Sending SMS..." : "Send Test SMS"}
                     </button>
                 </div>
             </div>
