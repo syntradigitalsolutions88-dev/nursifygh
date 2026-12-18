@@ -393,6 +393,8 @@ export default function AdminOutreachPanel() {
     const [sendingEmail, setSendingEmail] = useState(false)
     const [testPhone, setTestPhone] = useState("")
     const [sendingSms, setSendingSms] = useState(false)
+    const [directSendingKey, setDirectSendingKey] = useState<string | null>(null)
+    const [rowFeedback, setRowFeedback] = useState<Record<string, { ok: boolean; text: string }>>({})
     const [feedbackMsg, setFeedbackMsg] = useState("")
     const [errorMsg, setErrorMsg] = useState("")
 
@@ -603,6 +605,54 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
         try {
             localStorage.setItem("nursify_wa_messaged_ids", JSON.stringify(next))
         } catch {}
+    }
+
+    const sendPersonalDirect = async (r: OutreachRecipient, channel: "email" | "sms") => {
+        if (directSendingKey) return
+        if (!sharedMessage.trim()) {
+            setErrorMsg("Enter or select a message template before sending.")
+            return
+        }
+        if (channel === "email" && !emailSubject.trim()) {
+            setErrorMsg("Enter an Email Subject Line before sending an email.")
+            return
+        }
+
+        const key = `${r.id}:${channel}`
+        setDirectSendingKey(key)
+        setErrorMsg("")
+        setFeedbackMsg("")
+        setRowFeedback((prev) => {
+            const copy = { ...prev }
+            delete copy[r.id]
+            return copy
+        })
+
+        try {
+            const res = await api.post("/accounts/admin/outreach/direct/", {
+                channel,
+                user_ids: [r.id],
+                subject: emailSubject.trim(),
+                message: sharedMessage.trim(),
+            })
+            const okText = channel === "email" ? "✓ Email sent" : "✓ SMS sent"
+            setRowFeedback((prev) => ({ ...prev, [r.id]: { ok: true, text: okText } }))
+            setFeedbackMsg(res.data?.message || `${okText} to ${r.full_name}.`)
+
+            const next = { ...messagedIds, [r.id]: true }
+            setMessagedIds(next)
+            try {
+                localStorage.setItem("nursify_wa_messaged_ids", JSON.stringify(next))
+            } catch {}
+        } catch (err: unknown) {
+            const detail =
+                (err as { response?: { data?: { error?: string } } })?.response?.data?.error ||
+                `Failed to send ${channel.toUpperCase()} to ${r.first_name}.`
+            setRowFeedback((prev) => ({ ...prev, [r.id]: { ok: false, text: detail } }))
+            setErrorMsg(detail)
+        } finally {
+            setDirectSendingKey(null)
+        }
     }
 
     const sendBulkEmail = async (isTest: boolean) => {
@@ -1117,24 +1167,47 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
                                             </span>
                                             {r.email && <span className="break-all text-slate-500">• {r.email}</span>}
                                         </div>
-                                    </div>
-                                    {r.wa_phone ? (
-                                        <button
-                                            type="button"
-                                            onClick={() => openPersonalWhatsApp(r)}
-                                            className={`w-full sm:w-auto rounded-xl px-3.5 py-2 text-xs font-extrabold cursor-pointer shrink-0 text-center ${
-                                                done
-                                                    ? "bg-slate-200 text-slate-700"
-                                                    : "bg-emerald-600 hover:bg-emerald-700 text-white"
-                                            }`}
-                                        >
-                                            {done ? "✓ Messaged (Send Again)" : `💬 WhatsApp ${r.first_name}`}
-                                        </button>
-                                    ) : (
-                                        <span className="text-[11px] font-medium text-slate-400 shrink-0">
-                                            No WhatsApp #
-                                        </span>
-                                    )}
+                                        {rowFeedback[r.id] && (
+                                                <div className={`text-[11px] font-bold ${rowFeedback[r.id].ok ? "text-emerald-700" : "text-rose-700"}`}>
+                                                    {rowFeedback[r.id].text}
+                                                </div>
+                                            )}
+                                        </div>
+                                        <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 shrink-0">
+                                            {r.wa_phone ? (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => openPersonalWhatsApp(r)}
+                                                    className={`flex-1 sm:flex-initial rounded-xl px-3 py-2 text-xs font-extrabold cursor-pointer text-center ${
+                                                        done ? "bg-slate-200 text-slate-700" : "bg-emerald-600 hover:bg-emerald-700 text-white"
+                                                    }`}
+                                                >
+                                                    {done ? "✓ WhatsApp" : `💬 WhatsApp ${r.first_name}`}
+                                                </button>
+                                            ) : (
+                                                <span className="text-[11px] font-medium text-slate-400 px-1">No WA</span>
+                                            )}
+                                            {r.email && (
+                                                <button
+                                                    type="button"
+                                                    disabled={Boolean(directSendingKey)}
+                                                    onClick={() => sendPersonalDirect(r, "email")}
+                                                    className="flex-1 sm:flex-initial rounded-xl border border-teal-300 bg-teal-50 hover:bg-teal-100 disabled:opacity-50 px-3 py-2 text-xs font-extrabold text-teal-900 cursor-pointer text-center"
+                                                >
+                                                    {directSendingKey === `${r.id}:email` ? "Sending..." : "✉️ Email"}
+                                                </button>
+                                            )}
+                                            {r.phone_number && (
+                                                <button
+                                                    type="button"
+                                                    disabled={Boolean(directSendingKey)}
+                                                    onClick={() => sendPersonalDirect(r, "sms")}
+                                                    className="flex-1 sm:flex-initial rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 disabled:opacity-50 px-3 py-2 text-xs font-extrabold text-sky-900 cursor-pointer text-center"
+                                                >
+                                                    {directSendingKey === `${r.id}:sms` ? "Sending..." : "📲 SMS"}
+                                                </button>
+                                            )}
+                                        </div>
                                 </div>
                             )
                         })}
