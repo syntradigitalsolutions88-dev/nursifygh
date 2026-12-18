@@ -1078,6 +1078,34 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
         setSelectedIds({})
     }
 
+    const filteredWithEmail = filteredRecipients.filter((r) => Boolean(r.email && r.email.includes("@")))
+    const manualBulkTargets = selectedEmailRecipients.length > 0 ? selectedEmailRecipients : filteredWithEmail
+    const formatBulkText = (s: string) =>
+        s.replace("{{first_name}}", "Student").replace("{first_name}", "Student").replace("[First Name]", "Student")
+
+    const openBulkGmailApp = () => {
+        if (!manualBulkTargets.length) {
+            setErrorMsg("No student emails available in this list.")
+            return
+        }
+        const bcc = Array.from(new Set(manualBulkTargets.map((r) => r.email.trim()).filter(Boolean)))
+        manualBulkTargets.forEach((r) => markStudentMessaged(r.id))
+        const url = `mailto:?bcc=${encodeURIComponent(bcc.join(","))}&subject=${encodeURIComponent(formatBulkText(emailSubject))}&body=${encodeURIComponent(formatBulkText(sharedMessage))}`
+        window.location.href = url
+        setFeedbackMsg(`Opened Gmail app with ${bcc.length} student(s) in BCC! (If Gmail did not open on a large list, tap Copy Emails and paste into Gmail BCC.)`)
+    }
+
+    const copyBulkEmails = async () => {
+        if (!manualBulkTargets.length) return
+        const bcc = Array.from(new Set(manualBulkTargets.map((r) => r.email.trim()).filter(Boolean)))
+        try {
+            await navigator.clipboard.writeText(bcc.join(", "))
+            setFeedbackMsg(`Copied ${bcc.length} email(s) to clipboard! Open Gmail, tap Bcc, and paste.`)
+        } catch {
+            setErrorMsg("Clipboard blocked. Tap Open in Gmail App instead.")
+        }
+    }
+
     const sendDirectStudentEmail = async (r: OutreachRecipient) => {
         if (!r.email || sendingDirectId) return
         if (!emailSubject.trim() || !sharedMessage.trim()) {
@@ -1527,6 +1555,12 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
                     >
                         {sendingEmail ? "Queueing Emails..." : `Send Bulk Email (${counts.email})`}
                     </button>
+                    <button type="button" disabled={!manualBulkTargets.length} onClick={openBulkGmailApp} className="rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-40 px-3.5 py-2.5 text-xs font-extrabold text-white cursor-pointer">
+                        📧 Open in Gmail App ({manualBulkTargets.length} BCC)
+                    </button>
+                    <button type="button" disabled={!manualBulkTargets.length} onClick={copyBulkEmails} className="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40 px-3 py-2.5 text-xs font-bold text-slate-700 cursor-pointer">
+                        📋 Copy Emails
+                    </button>
 
                     <button
                         type="button"
@@ -1688,39 +1722,32 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
                     className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:border-teal-600 focus:outline-none"
                 />
 
-                {/* Manual Selection Bar for Per-Student / Custom Batch Email */}
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2">
-                    <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-700">
-                        <span className="font-bold">
-                            Selected: {selectedEmailRecipients.length}
-                        </span>
-                        <button
-                            type="button"
-                            onClick={selectAllFilteredWithEmail}
-                            className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2 py-1 font-semibold text-slate-700 cursor-pointer"
-                        >
-                            Select Filtered ({filteredRecipients.filter((r) => r.email).length})
+                {/* Manual Selection Bar for Gmail App (BCC) & Batch Email */}
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200 bg-teal-50/60 px-3 py-2.5">
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-700">
+                        <span className="font-extrabold text-teal-950">Selected: {selectedEmailRecipients.length}</span>
+                        <button type="button" onClick={selectAllFilteredWithEmail} className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2 py-1 font-semibold text-slate-700 cursor-pointer">
+                            Select All ({filteredWithEmail.length})
                         </button>
                         {selectedEmailRecipients.length > 0 && (
-                            <button
-                                type="button"
-                                onClick={clearSelectedRecipients}
-                                className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2 py-1 font-semibold text-slate-600 cursor-pointer"
-                            >
+                            <button type="button" onClick={clearSelectedRecipients} className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2 py-1 font-semibold text-slate-600 cursor-pointer">
                                 Clear
                             </button>
                         )}
                     </div>
-                    <button
-                        type="button"
-                        disabled={sendingEmail || selectedEmailRecipients.length === 0}
-                        onClick={sendSelectedStudentsEmail}
-                        className="rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-40 px-3 py-1.5 text-xs font-extrabold text-white cursor-pointer"
-                    >
-                        {sendingEmail && selectedEmailRecipients.length > 0
-                            ? "Sending Selected..."
-                            : `✉️ Email Selected (${selectedEmailRecipients.length})`}
-                    </button>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                        <button type="button" disabled={!manualBulkTargets.length} onClick={openBulkGmailApp} className="rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-40 px-3 py-1.5 text-xs font-extrabold text-white cursor-pointer">
+                            📧 Open in Gmail App ({manualBulkTargets.length} BCC)
+                        </button>
+                        <button type="button" disabled={!manualBulkTargets.length} onClick={copyBulkEmails} className="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40 px-2.5 py-1.5 text-xs font-bold text-slate-700 cursor-pointer">
+                            📋 Copy Emails
+                        </button>
+                        {selectedEmailRecipients.length > 0 && (
+                            <button type="button" disabled={sendingEmail} onClick={sendSelectedStudentsEmail} className="rounded-xl bg-teal-800 hover:bg-teal-900 disabled:opacity-40 px-3 py-1.5 text-xs font-extrabold text-white cursor-pointer">
+                                {sendingEmail ? "Sending..." : `⚡ Send Selected (${selectedEmailRecipients.length})`}
+                            </button>
+                        )}
+                    </div>
                 </div>
 
                 {loading && recipients.length === 0 ? (
@@ -1827,7 +1854,7 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
                                                         className="rounded-xl border border-slate-200 bg-white hover:bg-slate-100 px-2 py-2 text-[11px] font-bold text-slate-600 text-center"
                                                         title="Open in phone/computer mail app"
                                                     >
-                                                        App
+                                                        📧 Gmail App
                                                     </a>
                                                 </>
                                             )}
