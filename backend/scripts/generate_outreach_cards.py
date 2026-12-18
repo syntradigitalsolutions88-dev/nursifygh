@@ -1,8 +1,7 @@
-"""Generate 34 unique, branded NursifyGH HD promo PNG cards for every Outreach preset."""
+"""Generate 34 unique NursifyGH HD promo PNG cards with the real NursifyGH logo & real clinical photos."""
 
 from __future__ import annotations
 
-import math
 import os
 import re
 import subprocess
@@ -10,55 +9,115 @@ import sys
 from pathlib import Path
 
 try:
-    from PIL import Image, ImageDraw, ImageFont
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 except ImportError:
     subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "pillow"])
-    from PIL import Image, ImageDraw, ImageFont
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
 PANEL_PATH = ROOT / "frontend" / "src" / "components" / "AdminOutreachPanel.tsx"
-OUT_DIR = ROOT / "frontend" / "public" / "outreach-cards"
-PHOTOS_DIR = ROOT / "frontend" / "public" / "outreach-photos"
+PUBLIC_DIR = ROOT / "frontend" / "public"
+SRC_ASSETS_DIR = ROOT / "frontend" / "src" / "assets"
+OUT_DIR = PUBLIC_DIR / "outreach-cards"
+PHOTOS_DIR = PUBLIC_DIR / "outreach-photos"
 
 W, H = 1200, 675
 
-THEMES = [
-    # (bg_top, bg_bottom, accent, accent_soft, badge_text, visual_kind)
-    ((6, 78, 59), (4, 47, 46), (16, 185, 129), (167, 243, 208), "MONDAY KICKOFF", "streak"),
-    ((15, 23, 42), (30, 58, 138), (56, 189, 248), (186, 230, 253), "PHARMACOLOGY & IV CALC", "calc"),
-    ((17, 24, 39), (6, 95, 70), (52, 211, 153), (209, 250, 229), "MIDWEEK MOMENTUM", "readiness"),
-    ((30, 27, 75), (49, 46, 129), (129, 140, 248), (224, 231, 255), "OSCE & CARE PLANS", "osce"),
-    ((69, 10, 10), (127, 29, 29), (251, 146, 60), (254, 215, 170), "FRIDAY CLINICAL BLITZ", "trophy"),
-    ((12, 74, 110), (15, 23, 42), (34, 211, 238), (207, 250, 254), "SATURDAY CBT MOCK", "cbt"),
-    ((46, 16, 101), (30, 27, 75), (192, 132, 252), (243, 232, 255), "SUNDAY SLIDE-TO-QUIZ", "studypack"),
-    ((120, 53, 15), (6, 78, 59), (251, 191, 36), (254, 243, 199), "6 AM PRE-WARD BRIEF", "vitals"),
-    ((3, 105, 161), (13, 148, 136), (103, 232, 249), (207, 250, 254), "3-MIN BREAK DRILL", "cbt"),
-    ((88, 28, 135), (15, 23, 42), (244, 114, 182), (252, 231, 243), "EVENING STREAK SAVER", "streak"),
-    ((4, 120, 87), (15, 23, 42), (45, 212, 191), (204, 251, 241), "NURSING & ALLIED HEALTH", "programs"),
-    ((15, 118, 110), (17, 24, 39), (52, 211, 153), (167, 243, 208), "INSTALL APP · 1 TAP", "phone"),
-    ((29, 78, 216), (15, 23, 42), (96, 165, 250), (219, 234, 254), "READINESS SCORE", "readiness"),
-    ((136, 19, 55), (76, 5, 25), (251, 113, 133), (255, 228, 230), "LABOUR WARD & PPH", "vitals"),
-    ((153, 27, 27), (15, 23, 42), (248, 113, 113), (254, 202, 202), "MED-SURG EMERGENCIES", "vitals"),
-    ((49, 46, 129), (15, 23, 42), (167, 139, 250), (237, 233, 254), "24/7 AI NURSING TUTOR", "voice"),
-    ((146, 64, 14), (17, 24, 39), (251, 191, 36), (254, 240, 138), "FREE DAILY ACCESS", "phone"),
-    ((6, 95, 70), (29, 78, 216), (52, 211, 153), (186, 230, 253), "1V1 QUIZ BATTLE", "trophy"),
-    ((4, 120, 87), (6, 78, 59), (110, 231, 183), (236, 253, 245), "OFFICIAL WELCOME", "phone"),
-    ((13, 148, 136), (15, 23, 42), (45, 212, 191), (204, 251, 241), "DAY-1 QUICK START", "readiness"),
-    ((6, 78, 59), (17, 24, 39), (16, 185, 129), (209, 250, 229), "ALL SUPER FEATURES", "programs"),
-    ((161, 98, 7), (6, 78, 59), (250, 204, 21), (254, 249, 195), "NOW FREE TO USE", "phone"),
-    ((15, 118, 110), (30, 41, 59), (94, 234, 212), (204, 251, 241), "WARD ROUND SURVIVAL", "osce"),
-    ((67, 56, 202), (15, 23, 42), (129, 140, 248), (224, 231, 255), "VOICE AI ORAL VIVA", "voice"),
-    ((180, 83, 9), (6, 95, 70), (253, 186, 116), (255, 237, 213), "TWI · GA · EWE · HAUSA", "languages"),
-    ((30, 64, 175), (49, 46, 129), (96, 165, 250), (219, 234, 254), "SNAP HANDOUTS → MCQS", "studypack"),
-    ((17, 24, 39), (49, 46, 129), (167, 139, 250), (224, 231, 255), "10-MIN NIGHT SPRINT", "streak"),
-    ((127, 29, 29), (69, 10, 10), (252, 165, 165), (254, 226, 226), "UNFOLDING WARD CASES", "vitals"),
-    ((146, 64, 14), (127, 29, 29), (251, 191, 36), (254, 243, 199), "GHANA LEADERBOARD", "trophy"),
-    ((19, 78, 74), (30, 58, 138), (45, 212, 191), (204, 251, 241), "VIBE STUDY HUB", "programs"),
-    ((6, 95, 70), (15, 23, 42), (52, 211, 153), (209, 250, 229), "N&MC PASS BLUEPRINT", "cbt"),
-    ((131, 24, 67), (30, 27, 75), (244, 114, 182), (252, 231, 243), "VIP COMEBACK", "readiness"),
-    ((113, 63, 18), (15, 23, 42), (250, 204, 21), (254, 240, 138), "COURSE REP DROP", "trophy"),
-    ((6, 78, 59), (3, 105, 161), (56, 189, 248), (224, 242, 254), "10-SECOND UPDATE", "phone"),
-]
+# Per-preset visual config: (bg_top, bg_bottom, accent, soft, badge, photo_bucket, highlight_1, highlight_2)
+PRESET_CONFIG: dict[str, tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int], tuple[int, int, int], str, str, str, str]] = {
+    "daily_monday_fresh_start": ((6, 78, 59), (9, 25, 38), (16, 185, 129), (167, 243, 208), "MONDAY KICKOFF", "study", "7-Day Study Streak", "Daily Free N&MC Drills"),
+    "daily_tuesday_pharma_calc": ((15, 23, 42), (23, 37, 84), (56, 189, 248), (186, 230, 253), "TUESDAY PHARMA & IV CALC", "pharma", "IV Drip & Paediatric Doses", "Ghana STG Verified"),
+    "daily_wednesday_midweek_boost": ((17, 24, 39), (6, 78, 59), (52, 211, 153), (209, 250, 229), "WEDNESDAY MOMENTUM", "study", "10-Min Midweek Drill", "Exam Readiness Tracker"),
+    "daily_thursday_osce_careplan": ((30, 27, 75), (15, 23, 42), (129, 140, 248), (224, 231, 255), "THURSDAY OSCE & CARE PLANS", "ward", "10-Min OSCE Checklists", "NANDA-I Care Plans"),
+    "daily_friday_blitz_showdown": ((69, 10, 10), (15, 23, 42), (251, 146, 60), (254, 215, 170), "FRIDAY CLINICAL BLITZ", "study", "15-Q National Sprint", "College Leaderboard"),
+    "daily_saturday_cbt_mock": ((12, 74, 110), (15, 23, 42), (34, 211, 238), (207, 250, 254), "SATURDAY CBT MOCK DAY", "study", "Timed 60-Min CBT Exam", "Weak-Topic Analytics"),
+    "daily_sunday_week_reset": ((46, 16, 101), (15, 23, 42), (192, 132, 252), (243, 232, 255), "SUNDAY SLIDE-TO-QUIZ", "study", "PDF / Handout -> Notes", "Auto Slides & MCQs"),
+    "daily_morning_ward_brief": ((120, 53, 15), (6, 78, 59), (251, 191, 36), (254, 243, 199), "6 AM PRE-WARD POCKET CHECK", "ward", "Emergency Protocols", "Bedside Drug & Language Guide"),
+    "daily_afternoon_break_5min": ((3, 105, 161), (6, 78, 59), (103, 232, 249), (207, 250, 254), "3-MIN BREAK DRILL", "study", "5 Quick Clinical MCQs", "Instant Rationales"),
+    "daily_streak_saver_ping": ((88, 28, 135), (15, 23, 42), (244, 114, 182), (252, 231, 243), "EVENING STREAK SAVER", "study", "Protect Your Daily Streak", "Under 3 Minutes"),
+    "allied_health_expansion": ((4, 120, 87), (15, 23, 42), (45, 212, 191), (204, 251, 241), "NURSING & ALLIED HEALTH", "lab", "RGN · RM · RPN · CHN · NAC", "MLS · PA · HIM · HEP · CMH"),
+    "install_pwa_homescreen": ((15, 118, 110), (17, 24, 39), (52, 211, 153), (167, 243, 208), "INSTALL APP · 10 SECONDS", "study", "Add to Phone Home Screen", "1-Tap Ward & Study Access"),
+    "welcome_zero_quiz_nudge": ((29, 78, 216), (15, 23, 42), (96, 165, 250), (219, 234, 254), "READINESS SCORE UNLOCK", "study", "10-Q Free Starter Drill", "Instant Baseline Score"),
+    "clinical_maternity_labour": ((136, 19, 55), (30, 15, 28), (251, 113, 133), (255, 228, 230), "LABOUR WARD & MIDWIFERY", "ward", "PPH & Eclampsia (MgSO4)", "Partograph & APGAR Mastery"),
+    "clinical_medsurg_emergencies": ((153, 27, 27), (15, 23, 42), (248, 113, 113), (254, 202, 202), "MED-SURG EMERGENCIES", "ward", "DKA & Severe Malaria", "Priority Bedside Sequence"),
+    "study_ai_tutor_explain": ((49, 46, 129), (15, 23, 42), (167, 139, 250), (237, 233, 254), "24/7 AI NURSING TUTOR", "study", "Plain-English Explanations", "Mnemonics & Exam Tips"),
+    "winback_weekend_free_pass": ((146, 64, 14), (17, 24, 39), (251, 191, 36), (254, 240, 138), "FREE DAILY ACCESS LIVE", "study", "No Paid Pass Required", "Daily Drills & Clinical Tools"),
+    "viral_invite_study_partner": ((6, 95, 70), (29, 78, 216), (52, 211, 153), (186, 230, 253), "1V1 STUDY PARTNER BATTLE", "study", "Live Quiz Challenge Room", "Settle the Score in 3 Mins"),
+    "welcome_new_student": ((4, 120, 87), (6, 78, 59), (110, 231, 183), (236, 253, 245), "OFFICIAL STUDENT WELCOME", "study", "Free Account Active Now", "Nursing, Midwifery & Allied Health"),
+    "welcome_day1_tour": ((13, 148, 136), (15, 23, 42), (45, 212, 191), (204, 251, 241), "DAY-1 QUICK START", "study", "3-Tap Onboarding Guide", "Build Your First Streak"),
+    "all_super_features": ((6, 78, 59), (17, 24, 39), (16, 185, 129), (209, 250, 229), "ALL SUPER FEATURES", "ward", "Voice Viva · Ward Languages", "Unfolding Cases · Study Packs"),
+    "free_forever_shock": ((161, 98, 7), (6, 78, 59), (250, 204, 21), (254, 249, 195), "NOW FREE TO USE", "study", "Zero Cost Daily Practice", "Instant Readiness Meter"),
+    "ward_matron_survival": ((15, 118, 110), (30, 41, 59), (94, 234, 212), (204, 251, 241), "WARD ROUND SURVIVAL", "ward", "OSCE Checklists & IV Calc", "Never Freeze on the Ward"),
+    "oral_viva_fearless": ((67, 56, 202), (15, 23, 42), (129, 140, 248), (224, 231, 255), "VOICE AI ORAL VIVA", "ward", "Audio Panel Examiner", "Spoken Answer Grading"),
+    "ward_language_magic": ((180, 83, 9), (6, 95, 70), (253, 186, 116), (255, 237, 213), "TWI · GA · EWE · HAUSA", "ward", "Bedside & OPD Phrases", "Tap-to-Listen Audio"),
+    "snap_handout_hack": ((30, 64, 175), (49, 46, 129), (96, 165, 250), (219, 234, 254), "SNAP HANDOUTS -> MCQS", "study", "Upload PDF, DOCX or Photo", "Notes, Slides & 40 MCQs"),
+    "night_hostel_sprint": ((17, 24, 39), (49, 46, 129), (167, 139, 250), (224, 231, 255), "10-MIN NIGHT SPRINT", "study", "Hostel Bedtime Check-In", "10 Questions + Rationales"),
+    "unfolding_emergencies": ((127, 29, 29), (24, 16, 28), (252, 165, 165), (254, 226, 226), "UNFOLDING WARD CASES", "ward", "Live Vitals & Deterioration", "SBAR Handover Practice"),
+    "interschool_bragging": ((146, 64, 14), (127, 29, 29), (251, 191, 36), (254, 243, 199), "GHANA COLLEGE RANKINGS", "lab", "Represent Your School", "Live Cohort Blitz Arena"),
+    "vibe_hub_lounge": ((19, 78, 74), (30, 58, 138), (45, 212, 191), (204, 251, 241), "VIBE STUDY HUB", "study", "Never Study Alone", "Peer Clinical Discussions"),
+    "nmc_exam_countdown": ((6, 95, 70), (15, 23, 42), (52, 211, 153), (209, 250, 229), "N&MC PASS BLUEPRINT", "pharma", "First-Sitting Licensure Prep", "CBT Mocks + AI Tutor"),
+    "inactive_winback_vip": ((131, 24, 67), (30, 27, 75), (244, 114, 182), (252, 231, 243), "VIP COMEBACK", "study", "We Saved Your Account", "Free Access + New AI Tools"),
+    "course_rep_leader": ((113, 63, 18), (15, 23, 42), (250, 204, 21), (254, 240, 138), "COURSE REP & LEADER DROP", "lab", "Host 15-Min Class Battles", "Share Instant Study Packs"),
+    "ultra_short_banger": ((6, 78, 59), (3, 105, 161), (56, 189, 248), (224, 242, 254), "10-SECOND UPDATE", "pharma", "Free Version + AI Tools", "Tap & Start Studying"),
+}
+
+
+def find_real_nursify_logo() -> Image.Image | None:
+    """Locate the highest-resolution real NursifyGH logo file in frontend/public or frontend/src/assets."""
+    candidates: list[Path] = []
+    search_dirs = [PUBLIC_DIR, SRC_ASSETS_DIR]
+    priority_names = [
+        "nursify-logo.png",
+        "nursify_logo.png",
+        "logo.png",
+        "logo.webp",
+        "logo.jpg",
+        "pwa-512x512.png",
+        "icon-512x512.png",
+        "icon-512.png",
+        "apple-touch-icon.png",
+        "pwa-192x192.png",
+        "icon-192x192.png",
+        "favicon-96x96.png",
+    ]
+    for d in search_dirs:
+        if not d.exists():
+            continue
+        for name in priority_names:
+            p = d / name
+            if p.exists() and p.is_file():
+                candidates.append(p)
+        for p in d.rglob("*"):
+            if not p.is_file():
+                continue
+            if "outreach-cards" in p.parts or "outreach-photos" in p.parts:
+                continue
+            if p.suffix.lower() in {".png", ".webp", ".jpg", ".jpeg"}:
+                low = p.name.lower()
+                if any(k in low for k in ("logo", "nursify", "pwa-", "icon-", "apple-touch", "brand")):
+                    if p not in candidates:
+                        candidates.append(p)
+
+    best_img: Image.Image | None = None
+    best_area = 0
+    best_path: Path | None = None
+    for p in candidates:
+        try:
+            im = Image.open(p).convert("RGBA")
+            w, h = im.size
+            # Prefer square/near-square brand icon or logo
+            if w >= 48 and h >= 48 and (w * h) > best_area:
+                best_area = w * h
+                best_img = im
+                best_path = p
+        except Exception:
+            continue
+
+    if best_path:
+        print(f"Using real NursifyGH logo: {best_path.relative_to(ROOT)} ({best_img.size[0]}x{best_img.size[1]})")
+    else:
+        print("Warning: No logo file found in frontend/public; using fallback crest.")
+    return best_img
 
 
 def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
@@ -74,7 +133,6 @@ def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFo
 
 
 def clean_text(raw: str) -> str:
-    # Keep clean ASCII/Latin + standard punctuation for crisp typography rendering
     cleaned = raw.replace("{{first_name}}", "Future Nurse").replace("{first_name}", "Future Nurse").replace("[First Name]", "Future Nurse")
     cleaned = cleaned.replace("—", "-").replace("–", "-").replace("→", "->").replace("’", "'").replace("“", '"').replace("”", '"')
     cleaned = "".join(ch if 32 <= ord(ch) <= 255 else " " for ch in cleaned)
@@ -112,197 +170,177 @@ def draw_gradient(img: Image.Image, top_rgb: tuple[int, int, int], bot_rgb: tupl
             px[x, y] = (r, g, b, 255)
 
 
-def draw_visual_widget(draw: ImageDraw.ImageDraw, kind: str, accent: tuple[int, int, int], soft: tuple[int, int, int], idx: int) -> None:
-    # Right-hand studio UI showcase card (x=720..1145, y=95..580)
-    cx1, cy1, cx2, cy2 = 720, 95, 1145, 580
-    draw.rounded_rectangle([cx1, cy1, cx2, cy2], radius=28, fill=(15, 23, 42, 225), outline=(*accent, 190), width=3)
+def round_image(im: Image.Image, size: tuple[int, int], radius: int) -> Image.Image:
+    fitted = ImageOps.fit(im.convert("RGBA"), size, method=Image.Resampling.LANCZOS)
+    mask = Image.new("L", size, 0)
+    mdraw = ImageDraw.Draw(mask)
+    mdraw.rounded_rectangle([0, 0, size[0], size[1]], radius=radius, fill=255)
+    fitted.putalpha(mask)
+    return fitted
 
-    f_tag = load_font(17, bold=True)
-    f_big = load_font(38, bold=True)
-    f_med = load_font(22, bold=True)
-    f_sm = load_font(18, bold=False)
 
-    # Top bar inside card
-    draw.ellipse([cx1 + 24, cy1 + 24, cx1 + 36, cy1 + 36], fill=(248, 113, 113, 255))
-    draw.ellipse([cx1 + 44, cy1 + 24, cx1 + 56, cy1 + 36], fill=(250, 204, 21, 255))
-    draw.ellipse([cx1 + 64, cy1 + 24, cx1 + 76, cy1 + 36], fill=(52, 211, 153, 255))
-    draw.text((cx1 + 94, cy1 + 19), "NURSIFYGH LIVE STUDIO", font=f_tag, fill=(*soft, 230))
+def load_bucket_photos() -> dict[str, list[Path]]:
+    buckets: dict[str, list[Path]] = {"study": [], "ward": [], "pharma": [], "lab": [], "all": []}
+    if not PHOTOS_DIR.exists():
+        return buckets
+    for p in sorted(PHOTOS_DIR.iterdir()):
+        if not p.is_file() or p.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}:
+            continue
+        buckets["all"].append(p)
+        low = p.name.lower()
+        if any(k in low for k in ("ward", "ecg", "vital", "hospital", "drip", "nurse")):
+            buckets["ward"].append(p)
+        elif any(k in low for k in ("pharma", "drug", "vial", "calc", "med")):
+            buckets["pharma"].append(p)
+        elif any(k in low for k in ("lab", "micro", "allied", "tube")):
+            buckets["lab"].append(p)
+        else:
+            buckets["study"].append(p)
+    return buckets
 
-    if kind == "voice":
-        # Concentric voice wave rings + oral viva score
-        mx, my = (cx1 + cx2) // 2, cy1 + 215
-        for rad, alpha in [(115, 45), (85, 85), (58, 145)]:
-            draw.ellipse([mx - rad, my - rad, mx + rad, my + rad], fill=(*accent, alpha), outline=(*accent, 220), width=2)
-        draw.text((mx - 36, my - 15), "VIVA AI", font=f_med, fill=(255, 255, 255, 255))
-        draw.rounded_rectangle([cx1 + 32, cy1 + 355, cx2 - 32, cy2 - 30], radius=18, fill=(30, 41, 59, 240))
-        draw.text((cx1 + 50, cy1 + 372), "Panel Examiner: Active", font=f_med, fill=(*soft, 255))
-        draw.text((cx1 + 50, cy1 + 408), "Spoken Clinical Grading: 94%", font=f_sm, fill=(226, 232, 240, 240))
 
-    elif kind == "languages":
-        langs = [("TWI", "Wo ho te sen? / Pain scale"), ("GA", "Te ojogbann? / Ward check"), ("EWE", "Efoa? / Medication guide"), ("HAUSA", "Lafiya lau? / OPD intake")]
-        y = cy1 + 72
-        for code, phrase in langs:
-            draw.rounded_rectangle([cx1 + 28, y, cx2 - 28, y + 84], radius=16, fill=(30, 41, 59, 240), outline=(*accent, 140), width=2)
-            draw.rounded_rectangle([cx1 + 42, y + 18, cx1 + 122, y + 64], radius=10, fill=(*accent, 255))
-            draw.text((cx1 + 54, y + 29), code, font=f_tag, fill=(15, 23, 42, 255))
-            draw.text((cx1 + 138, y + 28), phrase, font=f_sm, fill=(248, 250, 252, 255))
-            y += 98
+def pick_photo(buckets: dict[str, list[Path]], bucket_name: str, idx: int) -> Path | None:
+    pool = buckets.get(bucket_name) or buckets.get("all") or []
+    if not pool:
+        return None
+    return pool[idx % len(pool)]
 
-    elif kind == "vitals":
-        # Live ECG line + vital boxes
-        pts = []
-        for x in range(cx1 + 30, cx2 - 30, 8):
-            phase = ((x + idx * 17) % 80)
-            dy = 0
-            if 24 <= phase < 32:
-                dy = -55
-            elif 32 <= phase < 40:
-                dy = 38
-            elif 48 <= phase < 58:
-                dy = -18
-            pts.append((x, cy1 + 150 + dy))
-        draw.line(pts, fill=(*accent, 255), width=4)
-        stats = [("BP", "160/105 mmHg"), ("SpO2", "98% Room Air"), ("Protocol", "MgSO4 / AMTSL"), ("Status", "STABILIZED")]
-        for i, (k, v) in enumerate(stats):
-            bx = cx1 + 28 + (i % 2) * 190
-            by = cy1 + 235 + (i // 2) * 112
-            draw.rounded_rectangle([bx, by, bx + 178, by + 94], radius=16, fill=(30, 41, 59, 245))
-            draw.text((bx + 16, by + 14), k, font=f_tag, fill=(*soft, 220))
-            draw.text((bx + 16, by + 44), v, font=f_sm, fill=(255, 255, 255, 255))
 
-    elif kind == "calc":
-        draw.rounded_rectangle([cx1 + 28, cy1 + 78, cx2 - 28, cy1 + 225], radius=20, fill=(30, 41, 59, 250), outline=(*accent, 180), width=2)
-        draw.text((cx1 + 48, cy1 + 98), "IV DRIP RATE CALCULATOR", font=f_tag, fill=(*soft, 240))
-        draw.text((cx1 + 48, cy1 + 135), "42 drops / min", font=f_big, fill=(255, 255, 255, 255))
-        draw.text((cx1 + 48, cy1 + 186), "1000 mL Normal Saline · 8 hrs · 20 gtt/mL", font=f_sm, fill=(203, 213, 225, 240))
-        for j, item in enumerate(["Ghana STG Verified Dosing", "Paediatric mg/kg Safety Check", "Zero Exam Math Panic"]):
-            yy = cy1 + 252 + j * 68
-            draw.rounded_rectangle([cx1 + 28, yy, cx2 - 28, yy + 54], radius=14, fill=(*accent, 45))
-            draw.text((cx1 + 48, yy + 15), f"+  {item}", font=f_sm, fill=(248, 250, 252, 255))
-
-    elif kind == "studypack":
-        steps = [
-            ("1. INPUT", "Lecture PDF / DOCX / Handout Photo"),
-            ("2. NOTES", "High-Yield Exam Revision Summary"),
-            ("3. SLIDES", "16:9 PowerPoint Deck (.pptx)"),
-            ("4. DRILLS", "30 Custom N&MC MCQs + Rationales"),
-        ]
-        y = cy1 + 74
-        for badge, desc in steps:
-            draw.rounded_rectangle([cx1 + 28, y, cx2 - 28, y + 84], radius=16, fill=(30, 41, 59, 245))
-            draw.text((cx1 + 46, y + 14), badge, font=f_tag, fill=(*accent, 255))
-            draw.text((cx1 + 46, y + 42), desc, font=f_sm, fill=(248, 250, 252, 255))
-            y += 98
-
-    elif kind == "trophy":
-        ranks = [("#1", "Nursing & Midwifery Champions", "2,480 PTS"), ("#2", "Allied Health Blitz Squad", "2,310 PTS"), ("#3", "Night Hostel Study Crew", "2,190 PTS")]
-        y = cy1 + 85
-        for rk, title, pts in ranks:
-            is_top = rk == "#1"
-            draw.rounded_rectangle(
-                [cx1 + 28, y, cx2 - 28, y + 108],
-                radius=18,
-                fill=(*accent, 75) if is_top else (30, 41, 59, 240),
-                outline=(*accent, 230) if is_top else (71, 85, 105, 180),
-                width=2,
-            )
-            draw.text((cx1 + 46, y + 20), f"{rk}  {title}", font=f_med, fill=(255, 255, 255, 255))
-            draw.text((cx1 + 46, y + 60), f"Live Cohort Blitz Score: {pts}", font=f_sm, fill=(*soft, 240))
-            y += 126
-
-    elif kind in ("readiness", "streak"):
-        mx, my = (cx1 + cx2) // 2, cy1 + 205
-        draw.ellipse([mx - 108, my - 108, mx + 108, my + 108], outline=(51, 65, 85, 255), width=18)
-        draw.arc([mx - 108, my - 108, mx + 108, my + 108], start=-90, end=215, fill=(*accent, 255), width=18)
-        label = "7-DAY" if kind == "streak" else "89%"
-        sub = "STUDY STREAK" if kind == "streak" else "EXAM READY"
-        draw.text((mx - 54, my - 28), label, font=f_big, fill=(255, 255, 255, 255))
-        draw.text((mx - 58, my + 22), sub, font=f_tag, fill=(*soft, 255))
-        draw.rounded_rectangle([cx1 + 32, cy1 + 345, cx2 - 32, cy2 - 30], radius=18, fill=(30, 41, 59, 245))
-        draw.text((cx1 + 50, cy1 + 365), "Daily 10-Q Drills + Rationales", font=f_med, fill=(255, 255, 255, 255))
-        draw.text((cx1 + 50, cy1 + 402), "Free Access Live · Zero Lockout", font=f_sm, fill=(*soft, 240))
-
+def paste_logo_badge(canvas: Image.Image, logo: Image.Image | None, x: int, y: int, box_size: int, accent: tuple[int, int, int]) -> None:
+    draw = ImageDraw.Draw(canvas)
+    draw.rounded_rectangle([x, y, x + box_size, y + box_size], radius=16, fill=(255, 255, 255, 250), outline=(*accent, 230), width=2)
+    if logo is not None:
+        pad = max(6, box_size // 10)
+        inner = box_size - pad * 2
+        resized = ImageOps.contain(logo, (inner, inner), method=Image.Resampling.LANCZOS)
+        ox = x + (box_size - resized.size[0]) // 2
+        oy = y + (box_size - resized.size[1]) // 2
+        canvas.alpha_composite(resized, (ox, oy))
     else:
-        # Programs / CBT / OSCE / Phone showcase
-        items = [
-            "RGN · RM · RPN · CHN · NAC / NAP",
-            "MLS · PA · HIM · HEP · CMH Allied Health",
-            "Timed 60-Min CBT Mock Exams",
-            "Free Daily Access + 24/7 AI Tutor",
-        ]
-        y = cy1 + 78
-        for it in items:
-            draw.rounded_rectangle([cx1 + 28, y, cx2 - 28, y + 82], radius=16, fill=(30, 41, 59, 245), outline=(*accent, 140), width=2)
-            draw.ellipse([cx1 + 46, y + 32, cx1 + 62, y + 48], fill=(*accent, 255))
-            draw.text((cx1 + 78, y + 28), it, font=f_sm, fill=(248, 250, 252, 255))
-            y += 98
+        cx, cy = x + box_size // 2, y + box_size // 2
+        draw.rectangle([cx - 5, cy - 16, cx + 5, cy + 16], fill=(4, 120, 87, 255))
+        draw.rectangle([cx - 16, cy - 5, cx + 16, cy + 5], fill=(4, 120, 87, 255))
 
 
-def render_card(preset_id: str, subject: str, body: str, idx: int, photos: list[Path]) -> Path:
-    top_rgb, bot_rgb, accent, soft, badge, kind = THEMES[idx % len(THEMES)]
+def render_card(
+    preset_id: str,
+    subject: str,
+    body: str,
+    idx: int,
+    logo: Image.Image | None,
+    buckets: dict[str, list[Path]],
+) -> Path:
+    cfg = PRESET_CONFIG.get(
+        preset_id,
+        ((6, 78, 59), (15, 23, 42), (16, 185, 129), (167, 243, 208), "NURSIFYGH DAILY", "study", "Daily N&MC Drills", "Free Access Live"),
+    )
+    top_rgb, bot_rgb, accent, soft, badge, photo_bucket, h1, h2 = cfg
+
     img = Image.new("RGBA", (W, H), (15, 23, 42, 255))
     draw_gradient(img, top_rgb, bot_rgb)
 
-    # Optional real photo blend if user drops photos into frontend/public/outreach-photos/
-    if photos:
-        photo_path = photos[idx % len(photos)]
+    # Subtle ambient background texture from real photo
+    photo_path = pick_photo(buckets, photo_bucket, idx)
+    if photo_path:
         try:
-            ph = Image.open(photo_path).convert("RGBA").resize((W, H))
-            ph.putalpha(62)
-            img = Image.alpha_composite(img, ph)
+            bg_ph = ImageOps.fit(Image.open(photo_path).convert("RGBA"), (W, H), method=Image.Resampling.LANCZOS)
+            bg_ph = bg_ph.filter(ImageFilter.GaussianBlur(radius=10))
+            bg_ph.putalpha(34)
+            img = Image.alpha_composite(img, bg_ph)
         except Exception:
             pass
 
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
 
-    # Decorative geometric medical grid & soft glows
-    draw.ellipse([-90, -90, 340, 340], fill=(*accent, 34))
-    draw.ellipse([540, 410, 960, 790], fill=(*accent, 28))
-    for gx in range(60, 680, 60):
-        draw.line([(gx, 70), (gx, 610)], fill=(255, 255, 255, 11), width=1)
-    for gy in range(70, 610, 60):
-        draw.line([(60, gy), (680, gy)], fill=(255, 255, 255, 11), width=1)
+    # Soft accent lighting & fine clinical grid on left panel
+    draw.ellipse([-100, -100, 360, 360], fill=(*accent, 32))
+    for gx in range(56, 650, 58):
+        draw.line([(gx, 52), (gx, 622)], fill=(255, 255, 255, 10), width=1)
+    for gy in range(52, 622, 58):
+        draw.line([(56, gy), (650, gy)], fill=(255, 255, 255, 10), width=1)
 
-    f_brand = load_font(20, bold=True)
-    f_badge = load_font(17, bold=True)
-    f_title = load_font(42, bold=True)
-    f_body = load_font(22, bold=False)
-    f_url = load_font(20, bold=True)
+    f_brand = load_font(22, bold=True)
+    f_subbrand = load_font(13, bold=True)
+    f_badge = load_font(16, bold=True)
+    f_title = load_font(39, bold=True)
+    f_body = load_font(20, bold=False)
+    f_pill = load_font(16, bold=True)
+    f_url = load_font(19, bold=True)
 
-    # Brand mark (Medical Cross + NursifyGH)
-    draw.rounded_rectangle([58, 54, 102, 98], radius=12, fill=(*accent, 255))
-    draw.rectangle([76, 63, 84, 89], fill=(15, 23, 42, 255))
-    draw.rectangle([67, 72, 93, 80], fill=(15, 23, 42, 255))
-    draw.text((116, 63), "NURSIFYGH", font=f_brand, fill=(255, 255, 255, 255))
+    # 1. Real NursifyGH Logo Lockup (Top-Left)
+    paste_logo_badge(overlay, logo, x=56, y=46, box_size=62, accent=accent)
+    draw.text((132, 52), "NURSIFYGH", font=f_brand, fill=(255, 255, 255, 255))
+    draw.text((132, 81), "GHANA NURSING & ALLIED HEALTH", font=f_subbrand, fill=(*soft, 230))
 
-    # Theme Pill
-    badge_w = max(210, len(badge) * 12 + 36)
-    draw.rounded_rectangle([58, 122, 58 + badge_w, 160], radius=19, fill=(*accent, 55), outline=(*accent, 220), width=2)
-    draw.text((76, 131), badge, font=f_badge, fill=(*soft, 255))
+    # 2. Message-Specific Category Badge
+    badge_w = max(210, len(badge) * 11 + 36)
+    draw.rounded_rectangle([56, 128, 56 + badge_w, 164], radius=18, fill=(*accent, 52), outline=(*accent, 225), width=2)
+    draw.text((74, 137), badge, font=f_badge, fill=(*soft, 255))
 
-    # Main Headline
+    # 3. Main Headline
     headline = clean_text(subject)
-    title_lines = wrap_text(draw, headline, f_title, max_width=620, max_lines=3)
-    ty = 185
+    title_lines = wrap_text(draw, headline, f_title, max_width=585, max_lines=3)
+    ty = 186
     for line in title_lines:
-        draw.text((58, ty), line, font=f_title, fill=(255, 255, 255, 255))
-        ty += 54
+        draw.text((56, ty), line, font=f_title, fill=(255, 255, 255, 255))
+        ty += 49
 
-    # Supporting Summary Copy
+    # 4. Supporting Message Copy
     summary = clean_text(body)
-    body_lines = wrap_text(draw, summary, f_body, max_width=615, max_lines=4)
-    by = max(ty + 18, 375)
+    body_lines = wrap_text(draw, summary, f_body, max_width=580, max_lines=3)
+    by = max(ty + 14, 355)
     for line in body_lines:
-        draw.text((58, by), line, font=f_body, fill=(226, 232, 240, 240))
-        by += 33
+        draw.text((56, by), line, font=f_body, fill=(226, 232, 240, 238))
+        by += 30
 
-    # Bottom CTA Pill
-    draw.rounded_rectangle([58, 565, 655, 620], radius=16, fill=(255, 255, 255, 245))
-    draw.text((78, 580), "nursifygh.vercel.app  ·  FREE ACCESS LIVE", font=f_url, fill=(15, 23, 42, 255))
+    # 5. Two Message-Specific Feature Pills
+    py = max(by + 14, 468)
+    for pill_txt in (h1, h2):
+        pw = min(580, max(230, len(pill_txt) * 10 + 44))
+        draw.rounded_rectangle([56, py, 56 + pw, py + 36], radius=12, fill=(15, 23, 42, 185), outline=(*accent, 150), width=1)
+        draw.ellipse([70, py + 13, 80, py + 23], fill=(*accent, 255))
+        draw.text((90, py + 8), pill_txt, font=f_pill, fill=(248, 250, 252, 250))
+        py += 44
 
-    # Right-side studio visual card
-    draw_visual_widget(draw, kind, accent, soft, idx)
+    # 6. Bottom CTA Bar
+    draw.rounded_rectangle([56, 574, 635, 624], radius=15, fill=(255, 255, 255, 248))
+    draw.text((76, 588), "nursifygh.vercel.app  ·  FREE ACCESS LIVE", font=f_url, fill=(15, 23, 42, 255))
+
+    # 7. Right-Hand Real Photo Showcase Card + Official NursifyGH Crest Stamp
+    cx1, cy1, cx2, cy2 = 675, 46, 1148, 624
+    cw, ch = cx2 - cx1, cy2 - cy1
+    draw.rounded_rectangle([cx1 - 4, cy1 - 4, cx2 + 4, cy2 + 4], radius=30, fill=(*accent, 195))
+
+    if photo_path:
+        try:
+            raw_ph = Image.open(photo_path).convert("RGBA")
+            # Vary slight crop alignment per card so adjacent cards feel distinct
+            align_x = [0.5, 0.25, 0.75, 0.4, 0.6][idx % 5]
+            fitted_ph = ImageOps.fit(raw_ph, (cw, ch), method=Image.Resampling.LANCZOS, centering=(align_x, 0.5))
+            rounded_ph = round_image(fitted_ph, (cw, ch), radius=26)
+            overlay.alpha_composite(rounded_ph, (cx1, cy1))
+
+            # Bottom gradient scrim on the photo so caption & logo pop cleanly
+            scrim = Image.new("RGBA", (cw, 175), (0, 0, 0, 0))
+            spx = scrim.load()
+            for sy in range(175):
+                alpha = int(230 * (sy / 174) ** 1.3)
+                for sx in range(cw):
+                    spx[sx, sy] = (10, 15, 28, alpha)
+            scrim_rounded = round_image(scrim, (cw, 175), radius=24)
+            overlay.alpha_composite(scrim_rounded, (cx1, cy2 - 175))
+        except Exception:
+            draw.rounded_rectangle([cx1, cy1, cx2, cy2], radius=26, fill=(15, 23, 42, 240))
+    else:
+        draw.rounded_rectangle([cx1, cy1, cx2, cy2], radius=26, fill=(15, 23, 42, 240))
+
+    # Stamp real NursifyGH logo crest on top-right of the photo card
+    paste_logo_badge(overlay, logo, x=cx2 - 82, y=cy1 + 18, box_size=64, accent=accent)
+
+    # Bottom caption inside the photo card
+    draw.text((cx1 + 24, cy2 - 86), badge, font=f_badge, fill=(*soft, 255))
+    draw.text((cx1 + 24, cy2 - 56), f"{h1}  ·  {h2}", font=f_pill, fill=(255, 255, 255, 245))
 
     final_img = Image.alpha_composite(img, overlay).convert("RGB")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -320,11 +358,14 @@ def main() -> None:
     if not blocks:
         raise SystemExit("No presets found in AdminOutreachPanel.tsx")
 
-    photos = sorted(PHOTOS_DIR.glob("*.*")) if PHOTOS_DIR.exists() else []
-    for idx, (pid, subj, body) in enumerate(blocks):
-        render_card(pid, subj, body, idx, photos)
+    logo = find_real_nursify_logo()
+    buckets = load_bucket_photos()
+    print(f"Loaded {len(buckets['all'])} real clinical photos from {PHOTOS_DIR}")
 
-    print(f"Generated {len(blocks)} unique NursifyGH outreach PNG cards in {OUT_DIR}")
+    for idx, (pid, subj, body) in enumerate(blocks):
+        render_card(pid, subj, body, idx, logo, buckets)
+
+    print(f"Generated {len(blocks)} unique NursifyGH cards with real logo in {OUT_DIR}")
 
 
 if __name__ == "__main__":
