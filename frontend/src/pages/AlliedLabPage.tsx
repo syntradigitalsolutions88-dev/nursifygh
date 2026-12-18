@@ -9,6 +9,7 @@ import {
 } from "../types/api"
 import { ALLIED_PRACTICAL_STATIONS, type PracticalStation } from "../data/alliedPracticalBank"
 import { MedTermDecoderLab, RapidSpotterWorkstation } from "../components/allied/SpotterAndMedTermLab"
+import { WeakAreasNotebook } from "../components/allied/WeakAreasAndShareLab"
 
 type AlliedTrack = "HIM" | "DCE" | "HP" | "NUT" | "MLS" | "CMH" | "PA"
 
@@ -1278,8 +1279,8 @@ export default function AlliedLabPage() {
         : toAlliedTrack(user?.program)
     const [activeTrack, setActiveTrack] = useState<AlliedTrack>(defaultTrack)
     const mParam = searchParams.get("mode")
-    const [labMode, setLabMode] = useState<"osce" | "spotter" | "medterm" | "calculators">(
-        mParam === "calculators" || mParam === "spotter" || mParam === "medterm" ? mParam : "osce"
+    const [labMode, setLabMode] = useState<"osce" | "spotter" | "medterm" | "weakareas" | "calculators">(
+        mParam === "calculators" || mParam === "spotter" || mParam === "medterm" || mParam === "weakareas" ? mParam : "osce"
     )
 
     useEffect(() => {
@@ -1355,6 +1356,7 @@ export default function AlliedLabPage() {
                         { id: "osce", label: "OSCE & Practical Stations" },
                         { id: "spotter", label: "60s Rapid Spotters" },
                         { id: "medterm", label: "Med Term & Abbreviations" },
+                        { id: "weakareas", label: "Weak Areas Notebook" },
                         { id: "calculators", label: "Calculators & Formulas" },
                     ] as const).map((tab) => (
                         <button
@@ -1373,6 +1375,7 @@ export default function AlliedLabPage() {
                 {labMode === "osce" && <OsceWorkstation track={activeTrack} />}
                 {labMode === "spotter" && <RapidSpotterWorkstation track={activeTrack} />}
                 {labMode === "medterm" && <MedTermDecoderLab track={activeTrack} />}
+                {labMode === "weakareas" && <WeakAreasNotebook track={activeTrack} />}
                 {labMode === "calculators" && (
                     <>
                         {activeTrack === "HIM" && <HimLab />}

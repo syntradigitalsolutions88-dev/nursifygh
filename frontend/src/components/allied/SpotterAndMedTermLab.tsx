@@ -6,6 +6,8 @@ import {
     type AlliedTrackCode,
     type MedTermEntry,
 } from "../../data/medTermAndSpotterBank"
+import { recordMissedItem } from "../../utils/weakAreasStore"
+import { WhatsAppChallengeCard } from "./WeakAreasAndShareLab"
 
 export function RapidSpotterWorkstation({ track }: { track: AlliedTrackCode }) {
     const spotters = useMemo(() => RAPID_SPOTTER_ITEMS.filter((s) => s.track === track), [track])
@@ -47,7 +49,19 @@ export function RapidSpotterWorkstation({ track }: { track: AlliedTrackCode }) {
         setSelectedOpt(optionIdx)
         setTimerActive(false)
         setSolvedCount((c) => c + 1)
-        setStreak((s) => (optionIdx === current.correctIndex ? s + 1 : 0))
+        const right = optionIdx === current.correctIndex
+        setStreak((s) => (right ? s + 1 : 0))
+        if (!right) {
+            recordMissedItem({
+                id: current.id,
+                track: current.track,
+                source: "60s Spotter",
+                prompt: `${current.title}: ${current.question}`,
+                options: current.options,
+                correctIndex: current.correctIndex,
+                explanation: current.explanation,
+            })
+        }
     }
 
     function nextSpotter() {
@@ -104,6 +118,11 @@ export function RapidSpotterWorkstation({ track }: { track: AlliedTrackCode }) {
                         <span className="font-extrabold">{selectedOpt === current.correctIndex ? "Spot-On! — " : "Examiner Key — "}</span>
                         {current.explanation}
                     </div>
+                    <WhatsAppChallengeCard
+                        track={track}
+                        modeLabel="60-Second Rapid Spotters"
+                        scoreSummary={`Solved ${solvedCount} spotter(s) • Current streak: ${streak}`}
+                    />
                     <button type="button" onClick={nextSpotter} className="rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-2 text-xs font-extrabold text-white cursor-pointer">
                         Next 60-Second Spotter →
                     </button>
@@ -241,7 +260,19 @@ export function MedTermDecoderLab({ track }: { track: AlliedTrackCode }) {
                                 else cls = "border-slate-200 bg-slate-50 text-slate-500"
                             }
                             return (
-                                <button key={opt} type="button" disabled={answered} onClick={() => { setBlitzPick(oIdx); if (oIdx === currentBlitz.ans) setBlitzScore((s) => s + 1) }} className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-xs sm:text-sm transition cursor-pointer ${cls}`}>
+                                <button key={opt} type="button" disabled={answered} onClick={() => {
+                                    setBlitzPick(oIdx)
+                                    if (oIdx === currentBlitz.ans) setBlitzScore((s) => s + 1)
+                                    else recordMissedItem({
+                                        id: `blitz-${blitzIdx % blitzQuestions.length}`,
+                                        track,
+                                        source: "Med Term Blitz",
+                                        prompt: currentBlitz.q,
+                                        options: currentBlitz.opts,
+                                        correctIndex: currentBlitz.ans,
+                                        explanation: currentBlitz.note,
+                                    })
+                                }} className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-xs sm:text-sm transition cursor-pointer ${cls}`}>
                                     <span className="font-extrabold mr-2">{String.fromCharCode(65 + oIdx)}.</span>{opt}
                                 </button>
                             )
@@ -250,6 +281,11 @@ export function MedTermDecoderLab({ track }: { track: AlliedTrackCode }) {
                     {blitzPick !== null && (
                         <div className="space-y-3">
                             <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-xs text-emerald-950"><span className="font-extrabold">Rule: </span>{currentBlitz.note}</div>
+                            <WhatsAppChallengeCard
+                                track={track}
+                                modeLabel="Medical Terminology Blitz"
+                                scoreSummary={`Blitz score: ${blitzScore} answered right`}
+                            />
                             <button type="button" onClick={() => { setBlitzIdx((i) => (i + 1) % blitzQuestions.length); setBlitzPick(null) }} className="rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-2 text-xs font-extrabold text-white cursor-pointer">Next Question →</button>
                         </div>
                     )}
