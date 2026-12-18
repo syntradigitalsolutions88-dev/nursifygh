@@ -69,7 +69,9 @@ export default function LoginPage() {
                 if (st === 401 || st === 403) setError("Incorrect email or password.")
                 else if (st === 429) setError("Too many requests. Please wait a minute and try again.")
                 else if (st === 502 || st === 503 || st === 504) setError("Server is waking up. Please wait 5 seconds and try again.")
-                else setError("Sign-in failed. Please try again.")
+                else if (err?.status === 503 || err?.status === 502) setError("Server is starting up or temporarily busy. Wait 30 seconds and try again.")
+                else if (err?.status === 429) setError("Too many requests or security check triggered. Wait a moment and retry.")
+                else setError(err?.message || "Sign-in failed. Please try again.")
             } else {
                 setError("Network error. Please check your internet connection.")
             }
