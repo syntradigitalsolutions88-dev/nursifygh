@@ -12,7 +12,7 @@ from .cases_views import (
     SubmitCaseStageView,
 )
 
-from .assignment_engine import AssignmentGenerateView, CitationBuildView, AssignmentIntegrityCoachView
+from .assignment_engine import AssignmentGenerateView, CitationBuildView, AssignmentIntegrityCoachView, AssignmentHumanizeView
 from .tutor_views import (
     GradeScriptView,
     StudySuiteSyncView,
