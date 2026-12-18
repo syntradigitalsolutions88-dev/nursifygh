@@ -759,8 +759,10 @@ export default function AdminOutreachPanel() {
     const [unmessagedOnly, setUnmessagedOnly] = useState(false)
     const [selectedCategory, setSelectedCategory] = useState<"All" | PresetCategory>("All")
 
+    const [selectedPresetId, setSelectedPresetId] = useState(FEATURE_PRESETS[0].id)
     const [groupMsg, setGroupMsg] = useState(FEATURE_PRESETS[0].groupPost)
     const [copiedGroup, setCopiedGroup] = useState(false)
+    const [imageActionMsg, setImageActionMsg] = useState("")
 
     const [sharedMessage, setSharedMessage] = useState(FEATURE_PRESETS[0].body)
     const [emailSubject, setEmailSubject] = useState(FEATURE_PRESETS[0].subject)
@@ -940,6 +942,8 @@ export default function AdminOutreachPanel() {
                 setAppliedBanner("🔥 Super AI drafted fresh 1-on-1 & Group messages!")
             } else {
                 const randomPreset = FEATURE_PRESETS[Math.floor(Math.random() * FEATURE_PRESETS.length)]
+                setSelectedPresetId(randomPreset.id)
+                setSelectedPresetId(randomPreset.id)
                 setSharedMessage(randomPreset.body)
                 setEmailSubject(randomPreset.subject)
                 setGroupMsg(randomPreset.groupPost)
@@ -972,6 +976,51 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
             setGeneratingAi(false)
             setTimeout(() => setAppliedBanner(""), 4200)
         }
+    }
+
+    const activeCardUrl = `/outreach-cards/${selectedPresetId}.png`
+
+    const fetchCardBlob = async (): Promise<Blob> => {
+        const resp = await fetch(activeCardUrl, { cache: "no-store" })
+        if (!resp.ok) throw new Error("Card image not found")
+        return await resp.blob()
+    }
+
+    const copyCardImage = async () => {
+        try {
+            const blob = await fetchCardBlob()
+            if (navigator.clipboard && "ClipboardItem" in window) {
+                await navigator.clipboard.write([new ClipboardItem({ [blob.type || "image/png"]: blob })])
+                setImageActionMsg("✓ Image copied! Paste (Ctrl+V) directly into WhatsApp or Email.")
+            } else {
+                const a = document.createElement("a")
+                a.href = activeCardUrl
+                a.download = `nursifygh-${selectedPresetId}.png`
+                a.click()
+                setImageActionMsg("✓ Image downloaded! Attach it in WhatsApp or Email.")
+            }
+        } catch {
+            setImageActionMsg("Could not copy image on this browser — tap Save Image instead.")
+        }
+        setTimeout(() => setImageActionMsg(""), 4000)
+    }
+
+    const shareImageWithText = async (textToShare: string, titleToShare = emailSubject) => {
+        try {
+            const blob = await fetchCardBlob()
+            const file = new File([blob], `nursifygh-${selectedPresetId}.png`, { type: "image/png" })
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                await navigator.share({
+                    files: [file],
+                    title: titleToShare,
+                    text: textToShare,
+                })
+                return
+            }
+        } catch (err) {
+            if ((err as { name?: string })?.name === "AbortError") return
+        }
+        await copyCardImage()
     }
 
     const copyGroupMessage = () => {
@@ -1024,6 +1073,7 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
                 audience,
                 subject: emailSubject,
                 message: sharedMessage,
+                image_url: activeCardUrl,
             }
             if (isTest && testEmail.trim()) {
                 payload.test_email = testEmail.trim()
@@ -1166,6 +1216,7 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
                             key={d.id}
                             type="button"
                             onClick={() => {
+                                setSelectedPresetId(d.id)
                                 setSharedMessage(d.body)
                                 setEmailSubject(d.subject)
                                 setGroupMsg(d.groupPost)
@@ -1315,6 +1366,51 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
                     className="w-full rounded-xl border border-slate-200 p-3 text-xs text-slate-800 leading-relaxed focus:border-teal-600 focus:outline-none"
                 />
 
+                {/* Unique NursifyGH Visual Card for Selected Message */}
+                <div className="rounded-2xl border border-slate-200 bg-slate-900 p-2.5 space-y-2">
+                    <div className="flex items-center justify-between gap-2 px-1">
+                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
+                            🖼️ Unique Promo Image for This Message
+                        </span>
+                        <span className="text-[10px] font-semibold text-slate-400">
+                            {selectedPresetId}.png
+                        </span>
+                    </div>
+                    <img
+                        src={activeCardUrl}
+                        alt={emailSubject}
+                        className="w-full rounded-xl border border-slate-700 object-cover aspect-video bg-slate-800"
+                    />
+                    <div className="grid grid-cols-3 gap-1.5">
+                        <button
+                            type="button"
+                            onClick={() => shareImageWithText(livePreviewText, emailSubject)}
+                            className="rounded-xl bg-emerald-600 hover:bg-emerald-500 px-2.5 py-2 text-[11px] font-extrabold text-white cursor-pointer text-center"
+                        >
+                            📤 Share Image + Text
+                        </button>
+                        <button
+                            type="button"
+                            onClick={copyCardImage}
+                            className="rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 px-2.5 py-2 text-[11px] font-bold text-white cursor-pointer text-center"
+                        >
+                            🖼️ Copy Image
+                        </button>
+                        <a
+                            href={activeCardUrl}
+                            download={`nursifygh-${selectedPresetId}.png`}
+                            className="rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 px-2.5 py-2 text-[11px] font-bold text-white cursor-pointer text-center"
+                        >
+                            ⬇️ Save Image
+                        </a>
+                    </div>
+                    {imageActionMsg && (
+                        <div className="text-[11px] font-bold text-emerald-300 px-1">
+                            {imageActionMsg}
+                        </div>
+                    )}
+                </div>
+
                 {/* Live Student First-Name Preview */}
                 <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/50 p-2.5">
                     <div className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 mb-1">
@@ -1403,13 +1499,22 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
                             Formatted with WhatsApp *bold* highlights &amp; emojis ready to paste into any class or nursing group.
                         </p>
                     </div>
-                    <button
-                        type="button"
-                        onClick={copyGroupMessage}
-                        className="rounded-xl bg-emerald-700 hover:bg-emerald-800 px-3.5 py-2 text-xs font-extrabold text-white cursor-pointer shrink-0"
-                    >
-                        {copiedGroup ? "✓ Copied for Group!" : "📋 Copy Group Post"}
-                    </button>
+                    <div className="flex flex-wrap gap-1.5 shrink-0">
+                        <button
+                            type="button"
+                            onClick={() => shareImageWithText(groupMsg, emailSubject)}
+                            className="rounded-xl bg-teal-700 hover:bg-teal-800 px-3 py-2 text-xs font-extrabold text-white cursor-pointer"
+                        >
+                            📤 Share Image + Post
+                        </button>
+                        <button
+                            type="button"
+                            onClick={copyGroupMessage}
+                            className="rounded-xl bg-emerald-700 hover:bg-emerald-800 px-3 py-2 text-xs font-extrabold text-white cursor-pointer"
+                        >
+                            {copiedGroup ? "✓ Copied!" : "📋 Copy Post"}
+                        </button>
+                    </div>
                 </div>
                 <textarea
                     rows={6}
@@ -1528,6 +1633,17 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
                                         </div>
                                         </div>
                                         <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 shrink-0">
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    markStudentMessaged(r.id)
+                                                    shareImageWithText(personalizeForStudent(sharedMessage, r), personalizeForStudent(emailSubject, r))
+                                                }}
+                                                className="flex-1 sm:flex-initial rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-2 text-xs font-extrabold text-emerald-900 cursor-pointer text-center"
+                                                title="Attach this message's unique NursifyGH image + personalized text via Share Sheet"
+                                            >
+                                                🖼️+Text
+                                            </button>
                                             {r.wa_phone ? (
                                                 <button
                                                     type="button"

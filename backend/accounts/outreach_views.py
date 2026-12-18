@@ -130,7 +130,7 @@ def admin_outreach_recipients(request):
     return Response(payload)
 
 
-def _render_outreach_html(personalized_text: str) -> str:
+def _render_outreach_html(personalized_text: str, image_url: str = "") -> str:
     frontend_url = getattr(settings, "FRONTEND_ORIGIN", "https://nursifygh.vercel.app").rstrip("/")
     escaped = html_lib.escape(personalized_text)
     linked = re.sub(
@@ -139,11 +139,21 @@ def _render_outreach_html(personalized_text: str) -> str:
         escaped,
     )
     body_html = "<br>".join(linked.splitlines())
+    clean_img = (image_url or "").strip()
+    if clean_img.startswith("/"):
+        clean_img = f"{frontend_url}{clean_img}"
+    banner_html = (
+        f'<img src="{html_lib.escape(clean_img)}" alt="NursifyGH" '
+        'style="width:100%;max-height:290px;object-fit:cover;border-radius:10px;margin-bottom:16px;display:block;" />'
+        if clean_img.startswith("https://")
+        else ""
+    )
     return f"""
     <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:28px 20px;border:1px solid #e2e8f0;border-radius:12px;">
       <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#047857;margin-bottom:10px;">
         NursifyGH · Student Update
       </div>
+      {banner_html}
       <div style="color:#1e293b;font-size:14px;line-height:1.65;margin-bottom:22px;">
         {body_html}
       </div>
@@ -154,7 +164,7 @@ def _render_outreach_html(personalized_text: str) -> str:
     """
 
 
-def _send_bulk_emails_bg(rows: list[tuple[str, str]], subject: str, body_template: str) -> None:
+def _send_bulk_emails_bg(rows: list[tuple[str, str]], subject: str, body_template: str, image_url: str = "") -> None:
     sent = 0
     for email, first_name in rows:
         try:
@@ -166,7 +176,7 @@ def _send_bulk_emails_bg(rows: list[tuple[str, str]], subject: str, body_templat
             ok = email_service.send_email(
                 to=email,
                 subject=subject,
-                html=_render_outreach_html(personalized),
+                html=_render_outreach_html(personalized, image_url=image_url),
                 text=personalized,
             )
             if ok:
@@ -185,6 +195,7 @@ def admin_send_bulk_email(request):
     subject = (request.data.get("subject") or "").strip()
     message = (request.data.get("message") or "").strip()
     test_email = (request.data.get("test_email") or "").strip()
+    image_url = (request.data.get("image_url") or "").strip()
 
     if not subject or not message:
         return Response(
@@ -197,7 +208,7 @@ def admin_send_bulk_email(request):
         ok = email_service.send_email(
             to=test_email,
             subject=f"[TEST] {subject}",
-            html=_render_outreach_html(personalized),
+            html=_render_outreach_html(personalized, image_url=image_url),
             text=personalized,
         )
         if not ok:
@@ -219,7 +230,7 @@ def admin_send_bulk_email(request):
 
     threading.Thread(
         target=_send_bulk_emails_bg,
-        args=(rows, subject, message),
+        args=(rows, subject, message, image_url),
         daemon=True,
     ).start()
 
