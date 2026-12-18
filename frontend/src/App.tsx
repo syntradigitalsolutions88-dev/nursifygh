@@ -57,34 +57,6 @@ import TermsPage from "./pages/TermsPage"
 
 import { useAuth } from "./contexts/AuthContext"
 import { getProgramLabel, hasClinicalPractice, isNursingProgram } from "./types/api"
-function AssignmentLockedGate({ children }: { children: React.ReactNode }) {
-  void children
-  return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-      <div className="max-w-md w-full rounded-2xl border border-amber-300 bg-white p-6 shadow-lg text-center space-y-4">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 border border-amber-300 px-3 py-1 text-xs font-black text-amber-900">
-          Coming Soon • All Courses
-        </span>
-        <h1 className="text-xl font-black text-slate-900">
-          Assignment &amp; Academic Studio
-        </h1>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          Assignment Studio is currently undergoing final preparation before release. Once available, it will support <strong>all tertiary courses and all academic assignment types—not restricted to care plans</strong>—complete with structured cover pages and submission-ready exports.
-        </p>
-        <div className="flex flex-col gap-2 pt-1">
-          <a
-            href="/dashboard"
-            className="w-full rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm py-2.5 transition-colors"
-          >
-            ← Back to Dashboard
-          </a>
-
-        </div>
-      </div>
-    </div>
-  )
-}
-
 function ScrollManager() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
@@ -216,7 +188,7 @@ export default function App() {
         <Route path="/assignments" element={
           <ProtectedRoute>
             <PaywallGate feature="Assignment & Academic Studio" description="Generate print-ready term papers, NANDA care plans, and clinical case studies formatted to your school's exact cover page and citation standards.">
-              <AssignmentLockedGate><AssignmentStudioPage /></AssignmentLockedGate>
+              <AssignmentStudioPage />
             </PaywallGate>
           </ProtectedRoute>
         } />

@@ -249,89 +249,120 @@ def _call_deep_research_llm(
     max_tokens: int = 8192,
     temperature: float = 0.25,
 ) -> tuple[str | None, str | None]:
-    """Dedicated high-token research LLM call supporting OpenAI-compatible (Groq/OpenAI) and Gemini endpoints."""
-    api_key = (os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY") or os.getenv("GEMINI_API_KEY") or "").strip()
-    api_url = os.getenv("LLM_API_URL", "https://api.groq.com/openai/v1/chat/completions").strip()
-    model = os.getenv("LLM_MODEL", "openai/gpt-oss-120b").strip()
+    """Multi-provider research LLM call with automatic failover across Groq keys and Gemini models."""
+    candidates: list[tuple[str, str, str, str]] = []
 
-    if not api_key or not api_url:
-        logger.warning("Deep Research LLM skipped: API credentials missing.")
+    custom_key = (os.getenv("LLM_API_KEY") or "").strip()
+    custom_url = (os.getenv("LLM_API_URL") or "").strip()
+    custom_model = (os.getenv("LLM_MODEL") or "openai/gpt-oss-120b").strip()
+    if custom_key and custom_url:
+        kind = "gemini" if "generativelanguage.googleapis.com" in custom_url else "openai"
+        candidates.append((kind, custom_url, custom_key, custom_model))
+
+    groq_1 = (os.getenv("GROQ_API_KEY") or "").strip()
+    groq_2 = (os.getenv("GROQ_API_KEY_2") or "").strip()
+    groq_url = "https://api.groq.com/openai/v1/chat/completions"
+    if groq_1:
+        candidates.append(("openai", groq_url, groq_1, "openai/gpt-oss-120b"))
+    if groq_2:
+        candidates.append(("openai", groq_url, groq_2, "openai/gpt-oss-120b"))
+    if groq_1:
+        candidates.append(("openai", groq_url, groq_1, "openai/gpt-oss-20b"))
+    if groq_2:
+        candidates.append(("openai", groq_url, groq_2, "openai/gpt-oss-20b"))
+
+    gemini_key = (os.getenv("GEMINI_API_KEY") or "").strip()
+    if gemini_key:
+        for g_model in (
+            "gemini-2.5-flash",
+            "gemini-flash-lite-latest",
+            "gemini-3.5-flash-lite",
+            "gemma-4-31b-it",
+        ):
+            g_url = f"https://generativelanguage.googleapis.com/v1beta/models/{g_model}:generateContent"
+            candidates.append(("gemini", g_url, gemini_key, g_model))
+
+    if not candidates:
+        logger.warning("Deep Research LLM skipped: no API keys configured.")
         return None, None
 
-    if "generativelanguage.googleapis.com" in api_url:
-        gemini_payload = {
-            "systemInstruction": {"parts": [{"text": system_prompt}]},
-            "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-            "tools": [{"google_search": {}}],
-            "generationConfig": {
-                "temperature": temperature,
-                "maxOutputTokens": max_tokens,
-            },
+    seen: set[tuple[str, str, str]] = set()
+    for kind, api_url, api_key, model in candidates:
+        sig = (kind, api_key[:10], model)
+        if sig in seen:
+            continue
+        seen.add(sig)
+
+        if kind == "gemini":
+            gemini_payload: dict = {
+                "systemInstruction": {"parts": [{"text": system_prompt}]},
+                "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+                "generationConfig": {
+                    "temperature": temperature,
+                    "maxOutputTokens": max_tokens,
+                },
+            }
+            if not model.startswith("gemma-"):
+                gemini_payload["tools"] = [{"google_search": {}}]
+
+            sep = "&" if "?" in api_url else "?"
+            full_url = f"{api_url}{sep}key={api_key}" if "key=" not in api_url else api_url
+            req = urllib.request.Request(
+                full_url,
+                data=json.dumps(gemini_payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=55) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                    cands = data.get("candidates") or []
+                    if cands:
+                        parts = ((cands[0].get("content") or {}).get("parts") or [])
+                        text = "\n".join(str(pt.get("text") or "") for pt in parts if pt.get("text")).strip()
+                        if text:
+                            return text, f"NursifyGH Deep Research • {model}"
+            except urllib.error.HTTPError as exc:
+                logger.warning("Gemini Deep Research (%s) HTTP %s — failing over", model, exc.code)
+            except Exception as exc:
+                logger.warning("Gemini Deep Research (%s) failed (%s): %s — failing over", model, type(exc).__name__, exc)
+            continue
+
+        payload = {
+            "model": model,
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+            "frequency_penalty": 0.25,
+            "presence_penalty": 0.2,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
         }
-        sep = "&" if "?" in api_url else "?"
-        full_url = f"{api_url}{sep}key={api_key}" if "key=" not in api_url else api_url
         req = urllib.request.Request(
-            full_url,
-            data=json.dumps(gemini_payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
+            api_url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key}",
+                "User-Agent": "NursifyGH-DeepResearch/2.1",
+            },
             method="POST",
         )
         try:
             with urllib.request.urlopen(req, timeout=55) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-                candidates = data.get("candidates") or []
-                if candidates:
-                    parts = ((candidates[0].get("content") or {}).get("parts") or [])
-                    text = "\n".join(str(p.get("text") or "") for p in parts if p.get("text")).strip()
-                    if text:
-                        return text, f"NursifyGH Deep Research • {model}"
+                choices = data.get("choices") or []
+                if choices:
+                    content = ((choices[0].get("message") or {}).get("content") or "").strip()
+                    if content:
+                        return content, f"NursifyGH Deep Research • {model}"
+        except urllib.error.HTTPError as exc:
+            logger.warning("OpenAI/Groq Deep Research (%s) HTTP %s — failing over", model, exc.code)
         except Exception as exc:
-            logger.warning("Gemini Deep Research call failed (%s): %s", type(exc).__name__, exc)
-        return None, None
-
-    payload = {
-        "model": model,
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-        "frequency_penalty": 0.25,
-        "presence_penalty": 0.2,
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt},
-        ],
-    }
-
-    req = urllib.request.Request(
-        api_url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {api_key}",
-            "User-Agent": "NursifyGH-DeepResearch/2.0",
-        },
-        method="POST",
-    )
-
-    try:
-        with urllib.request.urlopen(req, timeout=55) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            choices = data.get("choices") or []
-            if choices:
-                content = ((choices[0].get("message") or {}).get("content") or "").strip()
-                if content:
-                    return content, f"NursifyGH Deep Research • {model}"
-    except urllib.error.HTTPError as exc:
-        err_body = ""
-        try:
-            err_body = exc.read().decode("utf-8", errors="ignore")[:300]
-        except Exception:
-            pass
-        logger.warning("Deep Research HTTPError %s: %s", exc.code, err_body)
-    except Exception as exc:
-        logger.warning("Deep Research request failed (%s): %s", type(exc).__name__, exc)
+            logger.warning("OpenAI/Groq Deep Research (%s) failed (%s): %s — failing over", model, type(exc).__name__, exc)
 
     return None, None
-
 
 ACADEMIC_RESEARCH_SYSTEM_PROMPT = (
     "You are an elite Tertiary Health Sciences, Nursing, Midwifery, and Allied Health Research Fellow "

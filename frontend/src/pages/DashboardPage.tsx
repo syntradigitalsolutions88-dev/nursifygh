@@ -92,7 +92,6 @@ export default function DashboardPage() {
             return next
         })
     }
-    const [assignmentSoonOpen, setAssignmentSoonOpen] = useState(false)
     const [courseSemFilter, setCourseSemFilter] = useState<"ALL" | "1" | "2">("ALL")
     const [studioSubTab, setStudioSubTab] = useState<"audio" | "exam">("audio")
     const [hideAmbassadorBanner, setHideAmbassadorBanner] = useState(() => {
@@ -1833,49 +1832,6 @@ export default function DashboardPage() {
             </div>
 
             <GhanaQuickRefDrawer open={quickRefOpen} onClose={() => setQuickRefOpen(false)} />
-            {assignmentSoonOpen && (
-                <div
-                    className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
-                    onClick={() => setAssignmentSoonOpen(false)}
-                >
-                    <div
-                        className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl space-y-3.5"
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        <div className="flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 border border-amber-300 px-3 py-1 text-xs font-black text-amber-900">
-                                Launching Soon • All Courses
-                            </span>
-                            <button
-                                type="button"
-                                onClick={() => setAssignmentSoonOpen(false)}
-                                className="rounded-lg bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-xs font-bold text-slate-700"
-                            >
-                                Close
-                            </button>
-                        </div>
-                        <h3 className="text-lg font-black text-slate-900">
-                            Assignment &amp; Academic Studio
-                        </h3>
-                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                            {isAlliedHealth ? <>This module is currently undergoing final preparation prior to release. Upon launch, it will support <strong>all tertiary courses and structured academic assignment formats</strong>.</> : <>This module is currently undergoing final preparation prior to release. Upon launch, it will support <strong>all tertiary courses and all academic assignment formats—not limited to care plans</strong>.</>}
-                        </p>
-                        <div className="rounded-xl bg-teal-50 border border-teal-200 p-3 text-xs text-teal-950 space-y-1">
-                            <p className="font-extrabold">What you will be able to generate:</p>
-                            <p>• Academic essays, term papers, seminar reports, and presentations across all courses</p>
-                            <p>{isAlliedHealth ? "• Comprehensive coursework assignments, case analyses, and structured reports across disciplines" : "• Comprehensive coursework assignments, case analyses, and care plans across disciplines"}</p>
-                            <p>• Print-ready formatting with your school&apos;s exact cover page</p>
-                        </div>
-                        <button
-                            type="button"
-                            onClick={() => setAssignmentSoonOpen(false)}
-                            className="w-full rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm py-2.5 transition-colors"
-                        >
-                            Acknowledge
-                        </button>
-                    </div>
-                </div>
-            )}
         </AppShell>
     )
 }

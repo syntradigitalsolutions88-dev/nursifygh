@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import AppShell from "../components/shell/AppShell"
 import { useAuth } from "../contexts/AuthContext"
 import { openUpgradeModal } from "../components/UpgradeModal"
@@ -330,6 +330,33 @@ export default function AssignmentStudioPage() {
             ? "I/We declare that this assignment is my/our original academic work and that all academic guidelines, textbooks, and literature sources used have been properly cited."
             : "I/We declare that this assignment is my/our original academic work and that all clinical guidelines, textbooks, and literature sources used have been properly cited."
     )
+    useEffect(() => {
+        if (!user) return
+        if (user.institution) {
+            setInstitution((prev) =>
+                !prev || prev === "College of Health / Tertiary Health Institution" || prev === "Nursing and Midwifery Training College"
+                    ? user.institution
+                    : prev
+            )
+        }
+        if (user.program) {
+            const label = getProgramLabel(user.program)
+            setProgramme(label)
+            if (isAlliedHealthProgram(user.program)) {
+                setDepartment(`Department of ${label.replace(/\s*\([^)]*\)$/, "")}`)
+            }
+        }
+        if (user.level) {
+            setLevel(`Level ${user.level}`)
+        }
+        if (user.full_name) {
+            setStudentName((prev) => prev || user.full_name)
+            setGroupMembers((prev) =>
+                prev.map((m, idx) => (idx === 0 && !m.name ? { ...m, name: user.full_name } : m))
+            )
+        }
+    }, [user])
+
     const [showProgrammeLevel, setShowProgrammeLevel] = useState<boolean>(true)
     const [showIndexNumber, setShowIndexNumber] = useState<boolean>(true)
     const [showLecturer, setShowLecturer] = useState<boolean>(true)
@@ -1524,7 +1551,7 @@ ${formattedCitations.trim()}`
 
                             {formattedCitations && (
                                 <div className="space-y-2.5 pt-1">
-                                    <div className="max-h-52 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-800 whitespace-pre-wrap leading-relaxed">
+                                    <div className="max-h-60 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">
                                         {formattedCitations}
                                     </div>
                                     <div className="flex flex-wrap gap-2">
@@ -1800,7 +1827,7 @@ ${formattedCitations.trim()}`
                                         </button>
                                     </div>
                                 )}
-                                <div className="max-h-[420px] overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs sm:text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">
+                                <div className="max-h-[480px] overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm sm:text-[15px] text-slate-800 whitespace-pre-wrap leading-relaxed">
                                     {isPro
                                         ? generatedContent
                                         : `${generatedContent.split(/\s+/).slice(0, 260).join(" ")}\n\n[... Full body sections, clinical tables, and complete reference list ready — unlock from GHS 12 to download .DOCX, .PPTX, or PDF ...]`}
