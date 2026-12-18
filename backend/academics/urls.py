@@ -97,6 +97,7 @@ urlpatterns = [
     path("assignment-generate/", AssignmentGenerateView.as_view(), name="assignment-generate"),
     path("citation-build/", CitationBuildView.as_view(), name="citation-build"),
     path("assignment-review/", AssignmentIntegrityCoachView.as_view(), name="assignment-review"),
+    path("assignment-humanize/", AssignmentHumanizeView.as_view(), name="assignment-humanize"),
     path("ai-quiz/generate/", LiveAiQuizGenerateView.as_view(), name="ai-quiz-generate"),
     path("ai-quiz/submit/", LiveAiQuizSubmitView.as_view(), name="ai-quiz-submit"),
     path("ai-quiz/arena-board/", LiveAiQuizBoardView.as_view(), name="ai-quiz-board"),

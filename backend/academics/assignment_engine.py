@@ -194,6 +194,14 @@ AI_CLICHE_REPLACEMENTS: list[tuple[str, str]] = [
     (r"\bfoster a culture of\b", "promote"),
     (r"\bmoreover,\s+", "In addition, "),
     (r"\bfurthermore,\s+", "Beyond this, "),
+    (r"\bit is worth noting that\b", "Notably,"),
+    (r"\bin today's fast-paced\b", "in modern"),
+    (r"\bin the realm of\b", "within"),
+    (r"\bserves as a beacon\b", "functions as a model"),
+    (r"\bholistic approach\b", "comprehensive approach"),
+    (r"\bmyriad of\b", "range of"),
+    (r"\bplethora of\b", "wide range of"),
+    (r"\bseamless integration\b", "coordinated integration"),
 ]
 
 
@@ -591,6 +599,7 @@ class AssignmentGenerateView(APIView):
             "- Do NOT mention the student's name, index number, or 'As a Level X student at...' inside the essay body; those belong strictly on the cover page.",
             "- Use '## ' for main sections and '### ' for subsections.",
             "- Every in-text citation MUST appear in the References section at the end, and vice versa.",
+            "- NATURAL STUDENT SENTENCE RHYTHM: Vary sentence length naturally (combine crisp 10–14 word clinical observations with deeper 20–26 word analytical sentences). Write predominantly in cohesive academic paragraphs rather than mechanical bullet dumps, except where structured tables or protocols are genuinely required.",
         ]
         if inst_grounding:
             prompt_parts.append(f"INSTITUTIONAL CONTEXT:\n{inst_grounding}")
@@ -847,6 +856,81 @@ class AssignmentIntegrityCoachView(APIView):
                     for item in (parsed.get("viva_questions") or [])[:5]
                     if isinstance(item, dict) and item.get("question")
                 ],
+            },
+            status=status.HTTP_200_OK,
+        )
+
+
+class AssignmentHumanizeView(APIView):
+    """Rewrites or refines an assignment draft into natural, human-sounding Ghanaian tertiary academic prose."""
+
+    permission_classes = [permissions.IsAuthenticated, IsSubscribed]
+
+    def post(self, request):
+        user = request.user
+        is_staff = bool(getattr(user, "is_staff", False) or getattr(user, "is_superuser", False))
+        has_sub = bool(getattr(user, "has_active_subscription", False))
+        if not (is_staff or has_sub):
+            return Response(
+                {
+                    "detail": "Active Semester Pass or manual payment approval is required to refine assignment prose.",
+                    "requires_payment": True,
+                },
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        data = request.data or {}
+        content = str(data.get("content") or "").strip()[:26000]
+        citation_style = str(data.get("citation_style") or "APA 7th Edition").strip()[:60]
+        programme = str(data.get("programme") or getattr(user, "program", "") or "Health Sciences").strip()[:120]
+        level = str(data.get("level") or f"Level {getattr(user, 'level', 200)}").strip()[:40]
+        refinement_goal = str(data.get("refinement_goal") or "").strip()[:1000]
+
+        if len(content.split()) < 50:
+            return Response(
+                {"detail": "Generate or paste at least 50 words before running the Humanize & Polish pass."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        goal_line = (
+            f"SPECIFIC STUDENT REVISION REQUEST: {refinement_goal}"
+            if refinement_goal
+            else "SPECIFIC REVISION GOAL: Eliminate robotic AI cadence, vary sentence structure naturally, convert overly mechanical bullet lists into flowing scholarly paragraphs where appropriate, and make the voice sound like an authentic, articulate Ghanaian tertiary student."
+        )
+
+        prompt = "\n\n".join([
+            f"You are an experienced Ghanaian Tertiary Academic Writing Editor mentoring a {programme} ({level}) student.",
+            goal_line,
+            "STRICT PRESERVATION & HUMANIZATION RULES:",
+            "1. Keep ALL '##' and '###' section headings, markdown tables, factual/clinical accuracy, and approximate word length intact.",
+            f"2. Preserve every in-text citation and the complete {citation_style} References section at the end.",
+            "3. Vary sentence openings and lengths naturally so no three consecutive sentences follow the same template.",
+            "4. Never use AI buzzwords ('delve', 'tapestry', 'paramount', 'pivotal', 'underscore', 'lifeblood', 'myriad', 'plethora', 'healthcare landscape').",
+            "5. Output ONLY the revised assignment markdown—no conversational intro or outro.",
+            f"DRAFT TO REFINE:\n{content}",
+        ])
+
+        revised, _ = _call_deep_research_llm(
+            system_prompt=(
+                "You are an expert Ghanaian academic editor who transforms stiff AI-generated drafts into natural, "
+                "publication-grade human student scholarship while preserving citations and tables."
+            ),
+            user_prompt=prompt,
+            max_tokens=8192,
+            temperature=0.35,
+        )
+
+        if not revised:
+            return Response(
+                {"detail": "Humanizer could not complete right now. Please retry."},
+                status=status.HTTP_502_BAD_GATEWAY,
+            )
+
+        cleaned = _humanize_academic_prose(revised)
+        return Response(
+            {
+                "content": cleaned,
+                "word_count": len(cleaned.split()),
             },
             status=status.HTTP_200_OK,
         )

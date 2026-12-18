@@ -180,6 +180,13 @@ interface SavedSchoolTemplate {
     extraCoverFields: ExtraCoverField[]
     crestDataUrl?: string
     crestName?: string
+    affiliateCrestDataUrl?: string
+    affiliateCrestName?: string
+    coverLayout?: "centered_classic" | "bordered_frame" | "dual_crest" | "left_meta"
+    logoPlacement?: "top" | "middle" | "above_title"
+    metaAlign?: "center" | "left"
+    showPageBorder?: boolean
+    allCapsHeadings?: boolean
 }
 
 interface IntegrityReviewReport {
@@ -393,6 +400,15 @@ export default function AssignmentStudioPage() {
     const [reviewError, setReviewError] = useState<string>("")
     const [reviewReport, setReviewReport] = useState<IntegrityReviewReport | null>(null)
     const [openVivaIdx, setOpenVivaIdx] = useState<number | null>(0)
+    const [coverLayout, setCoverLayout] = useState<"centered_classic" | "bordered_frame" | "dual_crest" | "left_meta">("centered_classic")
+    const [logoPlacement, setLogoPlacement] = useState<"top" | "middle" | "above_title">("middle")
+    const [metaAlign, setMetaAlign] = useState<"center" | "left">("center")
+    const [showPageBorder, setShowPageBorder] = useState<boolean>(false)
+    const [allCapsHeadings, setAllCapsHeadings] = useState<boolean>(true)
+    const [affiliateCrestDataUrl, setAffiliateCrestDataUrl] = useState<string>("")
+    const [affiliateCrestName, setAffiliateCrestName] = useState<string>("")
+    const [humanizeLoading, setHumanizeLoading] = useState<boolean>(false)
+    const [humanizeGoal, setHumanizeGoal] = useState<string>("")
     const [includeDeclaration, setIncludeDeclaration] = useState<boolean>(true)
     const [declarationText, setDeclarationText] = useState<string>(
         isAllied
@@ -448,6 +464,13 @@ export default function AssignmentStudioPage() {
             if (Array.isArray(tpl.extraCoverFields)) setExtraCoverFields(tpl.extraCoverFields)
             if (tpl.crestDataUrl) setCrestDataUrl(tpl.crestDataUrl)
             if (tpl.crestName) setCrestName(tpl.crestName)
+            if (tpl.affiliateCrestDataUrl) setAffiliateCrestDataUrl(tpl.affiliateCrestDataUrl)
+            if (tpl.affiliateCrestName) setAffiliateCrestName(tpl.affiliateCrestName)
+            if (tpl.coverLayout) setCoverLayout(tpl.coverLayout)
+            if (tpl.logoPlacement) setLogoPlacement(tpl.logoPlacement)
+            if (tpl.metaAlign) setMetaAlign(tpl.metaAlign)
+            if (typeof tpl.showPageBorder === "boolean") setShowPageBorder(tpl.showPageBorder)
+            if (typeof tpl.allCapsHeadings === "boolean") setAllCapsHeadings(tpl.allCapsHeadings)
         } catch {
             // ignore corrupted storage
         }
@@ -469,6 +492,12 @@ export default function AssignmentStudioPage() {
                 declarationText,
                 extraCoverFields,
                 crestDataUrl: crestDataUrl || undefined,
+            affiliateCrestDataUrl: affiliateCrestDataUrl || undefined,
+            coverLayout,
+            logoPlacement,
+            metaAlign,
+            showPageBorder,
+            allCapsHeadings,
                 crestName: crestName || undefined,
             }
             localStorage.setItem(SAVED_SCHOOL_TEMPLATE_KEY, JSON.stringify(payload))
@@ -855,6 +884,48 @@ ${formattedCitations.trim()}`
         }
     }
 
+    const handleAffiliateCrestUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0]
+        if (!file) return
+        try {
+            const dataUrl = await normalizeCrestFileToJpegDataUrl(file)
+            setAffiliateCrestDataUrl(dataUrl)
+            setAffiliateCrestName(file.name)
+        } catch {
+            setErrorMsg("Could not process the affiliate logo image. Try a PNG or JPG.")
+        }
+    }
+
+    const handleHumanizeDraft = async () => {
+        if (!generatedContent.trim()) return
+        if (!requireProForExport("humanizing and polishing the full assignment draft")) return
+        setErrorMsg("")
+        setHumanizeLoading(true)
+        try {
+            const res = await api.post("/academics/assignment-humanize/", {
+                content: generatedContent.trim(),
+                citation_style: citationStyle,
+                programme,
+                level,
+                refinement_goal: humanizeGoal.trim(),
+            })
+            const revised = String(res.data?.content || "").trim()
+            if (revised) {
+                setGeneratedContent(revised)
+                setReviewReport(null)
+            }
+        } catch (err: unknown) {
+            const axiosErr = err as { response?: { data?: { detail?: string } }; message?: string }
+            setErrorMsg(
+                axiosErr?.response?.data?.detail ||
+                axiosErr?.message ||
+                "Could not humanize the draft right now."
+            )
+        } finally {
+            setHumanizeLoading(false)
+        }
+    }
+
     const handleRemoveCrest = () => {
         setCrestDataUrl("")
         setCrestName("")
@@ -1043,6 +1114,92 @@ ${formattedCitations.trim()}`
                                             </span>
                                         </div>
                                     )}
+                                    <div className="mt-3 pt-3 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+                                        <div>
+                                            <span className="block text-[11px] font-bold text-slate-700">
+                                                Affiliate / MoH Second Crest (Optional)
+                                            </span>
+                                            <span className="text-[10px] text-slate-500">
+                                                {affiliateCrestName || "For UCC/KNUST-affiliated colleges or MoH dual-logo covers"}
+                                            </span>
+                                        </div>
+                                        <div className="flex items-center gap-1.5">
+                                            <label className="cursor-pointer rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-800 hover:bg-slate-100">
+                                                {affiliateCrestDataUrl ? "Change 2nd Logo" : "+ 2nd Logo"}
+                                                <input type="file" accept="image/*" onChange={handleAffiliateCrestUpload} className="hidden" />
+                                            </label>
+                                            {affiliateCrestDataUrl && (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => { setAffiliateCrestDataUrl(""); setAffiliateCrestName("") }}
+                                                    className="rounded-lg border border-rose-200 bg-rose-50 px-2 py-1 text-[11px] font-bold text-rose-700"
+                                                >
+                                                    Clear
+                                                </button>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="sm:col-span-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2.5">
+                                    <span className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                                        Cover Page Layout &amp; Alignment (Synced to PDF, DOCX &amp; Preview)
+                                    </span>
+                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                        <div>
+                                            <label className="block text-[10px] font-bold text-slate-600 mb-1">Layout Style</label>
+                                            <select
+                                                value={coverLayout}
+                                                onChange={(e) => {
+                                                    const v = e.target.value as "centered_classic" | "bordered_frame" | "dual_crest" | "left_meta"
+                                                    setCoverLayout(v)
+                                                    if (v === "bordered_frame") setShowPageBorder(true)
+                                                    if (v === "dual_crest") setLogoPlacement("top")
+                                                    if (v === "left_meta") setMetaAlign("left")
+                                                    if (v === "centered_classic") setMetaAlign("center")
+                                                }}
+                                                className="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-semibold text-slate-800"
+                                            >
+                                                <option value="centered_classic">Centered Classic</option>
+                                                <option value="bordered_frame">Bordered Frame</option>
+                                                <option value="dual_crest">Dual Crest (Affiliate)</option>
+                                                <option value="left_meta">Left-Aligned Details</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label className="block text-[10px] font-bold text-slate-600 mb-1">Logo Position</label>
+                                            <select
+                                                value={logoPlacement}
+                                                onChange={(e) => setLogoPlacement(e.target.value as "top" | "middle" | "above_title")}
+                                                className="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-semibold text-slate-800"
+                                            >
+                                                <option value="top">Top (Above School Name)</option>
+                                                <option value="middle">Middle (Below Dept.)</option>
+                                                <option value="above_title">Above Paper Title</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label className="block text-[10px] font-bold text-slate-600 mb-1">Details Alignment</label>
+                                            <select
+                                                value={metaAlign}
+                                                onChange={(e) => setMetaAlign(e.target.value as "center" | "left")}
+                                                className="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-semibold text-slate-800"
+                                            >
+                                                <option value="center">Centered</option>
+                                                <option value="left">Left-Aligned</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div className="flex flex-wrap gap-4 text-xs text-slate-700">
+                                        <label className="flex items-center gap-1.5 cursor-pointer">
+                                            <input type="checkbox" checked={showPageBorder} onChange={(e) => setShowPageBorder(e.target.checked)} className="h-3.5 w-3.5 accent-teal-700 rounded" />
+                                            <span>Cover page border frame</span>
+                                        </label>
+                                        <label className="flex items-center gap-1.5 cursor-pointer">
+                                            <input type="checkbox" checked={allCapsHeadings} onChange={(e) => setAllCapsHeadings(e.target.checked)} className="h-3.5 w-3.5 accent-teal-700 rounded" />
+                                            <span>UPPERCASE school &amp; course headings</span>
+                                        </label>
+                                    </div>
                                 </div>
 
                                 <div>
@@ -2010,7 +2167,22 @@ ${formattedCitations.trim()}`
                                             >
                                                 {reviewLoading ? "Auditing Paper..." : "Integrity & Viva Defense Coach"}
                                             </button>
+                                            <button
+                                                type="button"
+                                                onClick={handleHumanizeDraft}
+                                                disabled={humanizeLoading}
+                                                className="rounded-lg border border-teal-700 bg-white hover:bg-teal-100 disabled:opacity-60 px-3 py-1.5 text-xs font-extrabold text-teal-900 cursor-pointer"
+                                            >
+                                                {humanizeLoading ? "Humanizing..." : "Humanize Tone"}
+                                            </button>
                                         </div>
+                                        <input
+                                            type="text"
+                                            value={humanizeGoal}
+                                            onChange={(e) => setHumanizeGoal(e.target.value)}
+                                            placeholder="Optional revision note for Humanize Tone (e.g. weave in ward observation or keep paragraphs flowing)"
+                                            className="w-full rounded-lg border border-teal-200 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-teal-600 focus:outline-none"
+                                        />
                                     </div>
                                 )}
 

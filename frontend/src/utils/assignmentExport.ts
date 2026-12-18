@@ -45,6 +45,12 @@ export interface AssignmentCoverMeta {
     coverVisibility?: CoverFieldVisibility
     extraCoverFields?: ExtraCoverField[]
     crestDataUrl?: string
+    affiliateCrestDataUrl?: string
+    coverLayout?: "centered_classic" | "bordered_frame" | "dual_crest" | "left_meta"
+    logoPlacement?: "top" | "middle" | "above_title"
+    metaAlign?: "center" | "left"
+    showPageBorder?: boolean
+    allCapsHeadings?: boolean
 }
 
 function buildCoverMetaLines(meta: AssignmentCoverMeta): string[] {
@@ -383,23 +389,63 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     const boldFont = isSerif ? "Times-Bold" : "Helvetica-Bold"
     const lineStep = meta.lineSpacing === "2.0" ? 21 : 17
     const jpeg = decodeJpegDataUrl(meta.crestDataUrl)
+    const affJpeg = decodeJpegDataUrl(meta.affiliateCrestDataUrl)
+    const layout = meta.coverLayout || "centered_classic"
+    const logoPlacement = meta.logoPlacement || (layout === "dual_crest" ? "top" : "middle")
+    const metaAlign = meta.metaAlign || (layout === "left_meta" ? "left" : "center")
+    const useBorder = Boolean(meta.showPageBorder || layout === "bordered_frame")
+    const useCaps = meta.allCapsHeadings !== false
 
     // Page 1: Unnumbered Institutional Cover Page
-    const coverOps: string[] = ["BT"]
+    const coverOps: string[] = []
+    if (useBorder) {
+        coverOps.push("q 1.2 w 0.12 0.35 0.31 RG 42 42 511 758 re S 0.6 w 47 47 501 748 re S Q")
+    }
+    coverOps.push("BT")
     const centerLine = (txt: string, y: number, bold: boolean, size: number) => {
         const safe = toPdfSafe(txt)
         const approxW = safe.length * size * 0.47
-        const x = Math.max(54, (595 - approxW) / 2)
+        const x = Math.max(58, (595 - approxW) / 2)
         coverOps.push(`${bold ? "/F2" : "/F1"} ${size} Tf 1 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)} Tm (${escapePdf(safe)}) Tj`)
     }
+    const drawCrests = (yTop: number) => {
+        coverOps.push("ET")
+        const maxSide = 74
+        const placeOne = (img: NonNullable<typeof jpeg>, xCenter: number, tag: string) => {
+            const aspect = img.width / img.height
+            const imgW = aspect >= 1 ? maxSide : maxSide * aspect
+            const imgH = aspect >= 1 ? maxSide / aspect : maxSide
+            const imgX = xCenter - imgW / 2
+            const imgY = yTop - imgH
+            coverOps.push(`q ${imgW.toFixed(1)} 0 0 ${imgH.toFixed(1)} ${imgX.toFixed(1)} ${imgY.toFixed(1)} cm ${tag} Do Q`)
+            return imgH
+        }
+        let usedH = 0
+        if (jpeg && affJpeg) {
+            const h1 = placeOne(jpeg, 225, "/Im1")
+            const h2 = placeOne(affJpeg, 370, "/Im2")
+            usedH = Math.max(h1, h2) + 12
+        } else if (jpeg) {
+            usedH = placeOne(jpeg, 297.5, "/Im1") + 12
+        } else if (affJpeg) {
+            usedH = placeOne(affJpeg, 297.5, "/Im2") + 12
+        }
+        coverOps.push("BT")
+        return yTop - usedH
+    }
 
-    let cy = 762
-    for (const line of wrapLines(meta.institution.toUpperCase(), 44)) {
+    let cy = 754
+    if (logoPlacement === "top" && (jpeg || affJpeg)) {
+        cy = drawCrests(cy) - 6
+    }
+    const instText = useCaps ? meta.institution.toUpperCase() : meta.institution
+    for (const line of wrapLines(instText, 44)) {
         centerLine(line, cy, true, 14.5)
         cy -= 20
     }
     cy -= 3
-    for (const line of wrapLines(meta.department.toUpperCase(), 50)) {
+    const deptText = useCaps ? meta.department.toUpperCase() : meta.department
+    for (const line of wrapLines(deptText, 50)) {
         centerLine(line, cy, true, 11.5)
         cy -= 16
     }
@@ -408,28 +454,21 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         cy -= 5
         centerLine(progLine, cy, false, 11)
     }
-    coverOps.push("ET")
-
-    if (jpeg) {
-        const maxSide = 82
-        const aspect = jpeg.width / jpeg.height
-        const imgW = aspect >= 1 ? maxSide : maxSide * aspect
-        const imgH = aspect >= 1 ? maxSide / aspect : maxSide
-        const imgX = (595 - imgW) / 2
-        const imgY = cy - imgH - 8
-        coverOps.push(`q ${imgW.toFixed(1)} 0 0 ${imgH.toFixed(1)} ${imgX.toFixed(1)} ${imgY.toFixed(1)} cm /Im1 Do Q`)
-        cy = imgY - 16
+    if (logoPlacement === "middle" && (jpeg || affJpeg)) {
+        cy = drawCrests(cy - 8) - 10
     } else {
-        cy -= 20
+        cy -= 18
     }
 
-    coverOps.push("BT")
-    centerLine("========================================================", cy, false, 10)
+    centerLine("--------------------------------------------------------", cy, false, 10)
     cy -= 20
     const courseBanner = [meta.courseCode, meta.courseTitle].filter(Boolean).join(": ") || "ACADEMIC ASSIGNMENT"
-    for (const line of wrapLines(courseBanner.toUpperCase(), 46)) {
+    for (const line of wrapLines(useCaps ? courseBanner.toUpperCase() : courseBanner, 46)) {
         centerLine(line, cy, true, 12.5)
         cy -= 18
+    }
+    if (logoPlacement === "above_title" && (jpeg || affJpeg)) {
+        cy = drawCrests(cy - 6) - 10
     }
     cy -= 6
     for (const line of wrapLines(meta.assignmentTitle, 48)) {
@@ -437,31 +476,48 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         cy -= 17
     }
     cy -= 4
-    centerLine("========================================================", cy, false, 10)
+    centerLine("--------------------------------------------------------", cy, false, 10)
     cy -= 24
 
     const leftMeta: string[] = buildCoverMetaLines(meta)
-
     for (const row of leftMeta) {
-        for (const wrapped of wrapLines(row, 68)) {
-            coverOps.push(`/F2 10.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${escapePdf(wrapped)}) Tj`)
+        for (const wrapped of wrapLines(row, metaAlign === "center" ? 56 : 68)) {
+            if (metaAlign === "center") {
+                centerLine(wrapped, cy, true, 10.5)
+            } else {
+                coverOps.push(`/F2 10.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${escapePdf(wrapped)}) Tj`)
+            }
             cy -= 17
         }
     }
 
     if (meta.includeDeclaration !== false && cy > 110) {
         cy -= 12
-        coverOps.push(`/F2 9.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (DECLARATION OF ORIGINALITY) Tj`)
+        const declTitle = "DECLARATION OF ORIGINALITY"
+        if (metaAlign === "center") {
+            centerLine(declTitle, cy, true, 9.5)
+        } else {
+            coverOps.push(`/F2 9.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${declTitle}) Tj`)
+        }
         cy -= 14
         const declText =
             (meta.declarationText || "").trim() ||
-            "I/We declare that this assignment is my/our original academic work and that all clinical guidelines, textbooks, and literature sources used have been properly cited."
-        for (const dLine of wrapLines(declText, 76)) {
-            coverOps.push(`/F1 9.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${escapePdf(dLine)}) Tj`)
+            "I/We declare that this assignment is my/our original academic work and that all academic guidelines, textbooks, and literature sources used have been properly cited."
+        for (const dLine of wrapLines(declText, 74)) {
+            if (metaAlign === "center") {
+                centerLine(dLine, cy, false, 9.5)
+            } else {
+                coverOps.push(`/F1 9.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${escapePdf(dLine)}) Tj`)
+            }
             cy -= 14
         }
         cy -= 10
-        coverOps.push(`/F1 9.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (Signature: _______________________      Date: ___________________) Tj`)
+        const sigLine = "Signature: _______________________      Date: ___________________"
+        if (metaAlign === "center") {
+            centerLine(sigLine, cy, false, 9.5)
+        } else {
+            coverOps.push(`/F1 9.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${sigLine}) Tj`)
+        }
     }
     coverOps.push("ET")
 
@@ -639,6 +695,11 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         imgObjNum = nextId
         nextId += 1
     }
+    let affImgObjNum = 0
+    if (affJpeg) {
+        affImgObjNum = nextId
+        nextId += 1
+    }
 
     objects[1] = "<< /Type /Catalog /Pages 2 0 R >>"
     objects[2] = `<< /Type /Pages /Kids [${pageObjNums.map((n) => `${n} 0 R`).join(" ")}] /Count ${pageObjNums.length} >>`
@@ -648,7 +709,10 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     pageStreams.forEach((stream, i) => {
         const pObj = pageObjNums[i]
         const cObj = pObj + 1
-        const xObjPart = i === 0 && imgObjNum ? ` /XObject << /Im1 ${imgObjNum} 0 R >>` : ""
+        const xEntries: string[] = []
+        if (i === 0 && imgObjNum) xEntries.push(`/Im1 ${imgObjNum} 0 R`)
+        if (i === 0 && affImgObjNum) xEntries.push(`/Im2 ${affImgObjNum} 0 R`)
+        const xObjPart = xEntries.length ? ` /XObject << ${xEntries.join(" ")} >>` : ""
         objects[pObj] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>${xObjPart} >> /Contents ${cObj} 0 R >>`
         objects[cObj] = `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`
     })
@@ -663,6 +727,17 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         combinedImg.set(jpeg.bytes, hBytes.length)
         combinedImg.set(fBytes, hBytes.length + jpeg.bytes.length)
         objects[imgObjNum] = combinedImg
+    }
+    if (affJpeg && affImgObjNum) {
+        const headerStr = `<< /Type /XObject /Subtype /Image /Width ${affJpeg.width} /Height ${affJpeg.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${affJpeg.bytes.length} >>\nstream\n`
+        const footerStr = `\nendstream`
+        const hBytes = new TextEncoder().encode(headerStr)
+        const fBytes = new TextEncoder().encode(footerStr)
+        const combinedImg = new Uint8Array(hBytes.length + affJpeg.bytes.length + fBytes.length)
+        combinedImg.set(hBytes, 0)
+        combinedImg.set(affJpeg.bytes, hBytes.length)
+        combinedImg.set(fBytes, hBytes.length + affJpeg.bytes.length)
+        objects[affImgObjNum] = combinedImg
     }
 
     const encoder = new TextEncoder()
@@ -703,31 +778,43 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
     const lineTwips = meta.lineSpacing === "2.0" ? "480" : "360"
     const rFonts = `<w:rFonts w:ascii="${fontName}" w:hAnsi="${fontName}" w:cs="${fontName}"/>`
     const jpeg = decodeJpegDataUrl(meta.crestDataUrl)
+    const affJpeg = decodeJpegDataUrl(meta.affiliateCrestDataUrl)
+    const layout = meta.coverLayout || "centered_classic"
+    const logoPlacement = meta.logoPlacement || (layout === "dual_crest" ? "top" : "middle")
+    const metaAlign = meta.metaAlign || (layout === "left_meta" ? "left" : "center")
+    const useCaps = meta.allCapsHeadings !== false
 
     const centerPara = (text: string, sizeHalfPts: number, bold = true, spaceAfter = 140) =>
         `<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="${spaceAfter}"/></w:pPr><w:r><w:rPr>${rFonts}${bold ? "<w:b/>" : ""}<w:sz w:val="${sizeHalfPts}"/><w:szCs w:val="${sizeHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(text)}</w:t></w:r></w:p>`
 
     const metaRow = (label: string, value: string) =>
-        `<w:p><w:pPr><w:spacing w:after="110" w:line="320" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(label)}: </w:t></w:r><w:r><w:rPr>${rFonts}<w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(value)}</w:t></w:r></w:p>`
+        `<w:p><w:pPr><w:jc w:val="${metaAlign}"/><w:spacing w:after="110" w:line="320" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(label)}: </w:t></w:r><w:r><w:rPr>${rFonts}<w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(value)}</w:t></w:r></w:p>`
 
-    let crestBlock = ""
-    if (jpeg) {
-        const maxSideEmu = 980000
-        const aspect = jpeg.width / jpeg.height
+    const buildPicXml = (img: NonNullable<typeof jpeg>, rId: string, docId: number, name: string) => {
+        const maxSideEmu = affJpeg ? 780000 : 980000
+        const aspect = img.width / img.height
         const cx = aspect >= 1 ? maxSideEmu : Math.round(maxSideEmu * aspect)
         const cy = aspect >= 1 ? Math.round(maxSideEmu / aspect) : maxSideEmu
-        crestBlock =
-            `<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="180"/></w:pPr>` +
+        return (
             `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">` +
             `<wp:extent cx="${cx}" cy="${cy}"/>` +
-            `<wp:docPr id="1" name="SchoolCrest"/>` +
+            `<wp:docPr id="${docId}" name="${name}"/>` +
             `<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">` +
             `<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">` +
             `<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">` +
-            `<pic:nvPicPr><pic:cNvPr id="0" name="crest.jpg"/><pic:cNvPicPr/></pic:nvPicPr>` +
-            `<pic:blipFill><a:blip r:embed="rIdCrest" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>` +
+            `<pic:nvPicPr><pic:cNvPr id="0" name="${name}.jpg"/><pic:cNvPicPr/></pic:nvPicPr>` +
+            `<pic:blipFill><a:blip r:embed="${rId}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>` +
             `<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>` +
-            `</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`
+            `</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`
+        )
+    }
+    let crestBlock = ""
+    if (jpeg || affJpeg) {
+        const runs = [
+            jpeg ? buildPicXml(jpeg, "rIdCrest", 1, "SchoolCrest") : "",
+            affJpeg ? `<w:r><w:t xml:space="preserve">    </w:t></w:r>` + buildPicXml(affJpeg, "rIdAffCrest", 2, "AffiliateCrest") : "",
+        ].join("")
+        crestBlock = `<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="180"/></w:pPr>${runs}</w:p>`
     }
 
     const buildWordTable = (headers: string[], rows: string[][], headerFill = "0F766E"): string => {
@@ -772,12 +859,19 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         return `<w:tbl>${tblPr}<w:tblGrid>${gridCols}</w:tblGrid>${allRowsXml}</w:tbl><w:p/>`
     }
 
+    const instHeading = useCaps ? meta.institution.toUpperCase() : meta.institution
+    const deptHeading = useCaps ? meta.department.toUpperCase() : meta.department
+    const courseHeading = [meta.courseCode, meta.courseTitle].filter(Boolean).join(": ")
     const coverBlocks: string[] = [
-        centerPara(meta.institution.toUpperCase(), 32, true, 110),
-        centerPara(meta.department.toUpperCase(), 26, true, 90),
-        centerPara(`${meta.programme} — ${meta.level}`, 24, false, 180),
-        ...(crestBlock ? [crestBlock] : []),
-        centerPara([meta.courseCode, meta.courseTitle].filter(Boolean).join(": ").toUpperCase(), 28, true, 160),
+        ...(logoPlacement === "top" && crestBlock ? [crestBlock] : []),
+        centerPara(instHeading, 32, true, 110),
+        centerPara(deptHeading, 26, true, 90),
+        ...(meta.coverVisibility?.showProgrammeLevel !== false
+            ? [centerPara(`${meta.programme} — ${meta.level}`, 24, false, 180)]
+            : []),
+        ...(logoPlacement === "middle" && crestBlock ? [crestBlock] : []),
+        centerPara((useCaps ? courseHeading.toUpperCase() : courseHeading) || "ACADEMIC ASSIGNMENT", 28, true, 160),
+        ...(logoPlacement === "above_title" && crestBlock ? [crestBlock] : []),
         centerPara(meta.assignmentTitle, 26, true, 260),
     ]
 
@@ -801,11 +895,19 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         metaRow("SUBMISSION DATE", meta.submissionDate || new Date().toLocaleDateString("en-GB"))
     )
 
+    for (const ef of meta.extraCoverFields || []) {
+        if (ef.label.trim() && ef.value.trim()) {
+            coverBlocks.push(metaRow(ef.label.trim().toUpperCase(), ef.value.trim()))
+        }
+    }
     if (meta.includeDeclaration !== false) {
+        const dText =
+            (meta.declarationText || "").trim() ||
+            "I/We declare that this assignment is my/our original academic work and that all academic guidelines, textbooks, and literature sources used have been properly cited."
         coverBlocks.push(
-            `<w:p><w:pPr><w:spacing w:before="200" w:after="60"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="22"/></w:rPr><w:t>DECLARATION OF ORIGINALITY</w:t></w:r></w:p>`,
-            `<w:p><w:pPr><w:jc w:val="both"/><w:spacing w:after="160" w:line="300" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">I/We declare that this assignment is my/our original academic work and that all clinical guidelines, textbooks, and literature sources used have been properly cited.</w:t></w:r></w:p>`,
-            `<w:p><w:pPr><w:spacing w:after="120"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">Signature: ___________________________          Date: _______________________</w:t></w:r></w:p>`
+            `<w:p><w:pPr><w:jc w:val="${metaAlign}"/><w:spacing w:before="200" w:after="60"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="22"/></w:rPr><w:t>DECLARATION OF ORIGINALITY</w:t></w:r></w:p>`,
+            `<w:p><w:pPr><w:jc w:val="${metaAlign === "left" ? "both" : "center"}"/><w:spacing w:after="160" w:line="300" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">${escapeXml(dText)}</w:t></w:r></w:p>`,
+            `<w:p><w:pPr><w:jc w:val="${metaAlign}"/><w:spacing w:after="120"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">Signature: ___________________________          Date: _______________________</w:t></w:r></w:p>`
         )
     }
 
@@ -869,7 +971,7 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
   <Default Extension="xml" ContentType="application/xml"/>
-  ${jpeg ? `<Default Extension="jpg" ContentType="image/jpeg"/>` : ""}
+  ${(jpeg || affJpeg) ? `<Default Extension="jpg" ContentType="image/jpeg"/>` : ""}
   <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
   <Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
 </Types>`
@@ -883,6 +985,7 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="rIdFooter1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>
   ${jpeg ? `<Relationship Id="rIdCrest" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/crest.jpg"/>` : ""}
+  ${affJpeg ? `<Relationship Id="rIdAffCrest" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/aff_crest.jpg"/>` : ""}
 </Relationships>`
 
     const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -908,6 +1011,9 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
     ]
     if (jpeg) {
         zipEntries.push({ path: "word/media/crest.jpg", content: jpeg.bytes })
+    }
+    if (affJpeg) {
+        zipEntries.push({ path: "word/media/aff_crest.jpg", content: affJpeg.bytes })
     }
 
     const blob = buildZip(
