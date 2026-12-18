@@ -126,7 +126,12 @@ export default function RegisterPage() {
             navigate(nextUrl, { replace: true })
         } catch (err) {
             if (err instanceof AxiosError) {
-                if (err.response?.status === 400) {
+                const status = err?.status ?? err?.response?.status
+                if (status === 503 || status === 502) {
+                    setError("Server is starting up or temporarily busy. Wait 30 seconds and try again.")
+                } else if (status === 429) {
+                    setError("Too many requests or security check triggered. Wait a moment and retry.")
+                } else if (err.response?.status === 400) {
                     const data = err.response.data
                     if (typeof data === "object" && data !== null) {
                         setFieldErrors(data as FieldErrors)
