@@ -16,11 +16,11 @@ LAST_EMAIL_ERROR: str = ""
 
 
 def _get_brevo_api_key() -> str | None:
-    return (os.getenv("BREVO_API_KEY") or getattr(settings, "BREVO_API_KEY", "") or "").strip() or None
+    return (os.getenv("BREVO_API_KEY") or getattr(settings, "BREVO_API_KEY", "") or "").strip().strip('"').strip("'") or None
 
 
 def _get_api_key() -> str | None:
-    return (os.getenv("RESEND_API_KEY") or getattr(settings, "RESEND_API_KEY", "") or "").strip() or None
+    return (os.getenv("RESEND_API_KEY") or getattr(settings, "RESEND_API_KEY", "") or "").strip().strip('"').strip("'") or None
 
 
 def _get_sender() -> tuple[str, str]:
@@ -83,7 +83,9 @@ def send_email(to: str, subject: str, html: str, text: str | None = None) -> boo
     global LAST_EMAIL_ERROR
     brevo_key = _get_brevo_api_key()
     if brevo_key:
-        return _send_via_brevo(brevo_key, to, subject, html, text)
+        if _send_via_brevo(brevo_key, to, subject, html, text):
+            return True
+        logger.warning("Brevo failed (%s); falling back to Resend if configured", LAST_EMAIL_ERROR)
 
     api_key = _get_api_key()
     if not api_key:

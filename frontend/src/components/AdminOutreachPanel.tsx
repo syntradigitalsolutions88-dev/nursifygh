@@ -22,7 +22,7 @@ interface CachedAudiencePayload {
     cachedAt: number
 }
 
-type PresetCategory = "All-in-One" | "Clinical & Ward" | "Study Hacks" | "Exam & Blitz" | "Win-Back & VIP"
+type PresetCategory = "Welcome & Onboarding" | "All-in-One" | "Clinical & Ward" | "Study Hacks" | "Exam & Blitz" | "Win-Back & VIP"
 
 interface FeatureDraftPreset {
     id: string
@@ -35,6 +35,50 @@ interface FeatureDraftPreset {
 }
 
 const FEATURE_PRESETS: FeatureDraftPreset[] = [
+    {
+        id: "welcome_new_student",
+        category: "Welcome & Onboarding",
+        pill: "👋 Official New Student Welcome",
+        aiDirective: "Warm, encouraging welcome message for a newly registered Ghanaian nursing or midwifery student on NursifyGH",
+        subject: "Welcome to NursifyGH, {{first_name}}! Your Study Companion Is Ready 🩺🇬🇭",
+        body: `Hi {{first_name}} 👋, welcome to NursifyGH! We're excited to have you on board. 🩺🇬🇭
+
+Your free student account is active right now. Here is how to get the most out of it today:
+1️⃣ Take a quick 10-question N&MC practice drill in your program
+2️⃣ Check your Exam Readiness Score & read every clinical rationale
+3️⃣ Explore Voice AI Oral Viva, Ward Language Bridge (Twi/Ga/Ewe/Hausa) & Unfolding Ward Cases
+
+Log in anytime here: https://nursifygh.vercel.app/dashboard
+
+Reply anytime if you need help setting up your courses!`,
+        groupPost: `👋🩺 *WELCOME TO ALL NEW NURSING & MIDWIFERY STUDENTS ON NURSIFYGH!* 🇬🇭
+
+If you just created your *NursifyGH* account, welcome to the family! Here is your quick Day-1 start guide:
+1️⃣ Log in & open your *Program Practice Drills* (RGN, RM, RPN, CHN, NAC/NAP)
+2️⃣ Test *Voice AI Oral Viva* & *Ward Language Bridge (Twi, Ga, Ewe & Hausa)*
+3️⃣ Build your daily *Exam Readiness Streak* for free!
+
+Open your dashboard now: 👉 https://nursifygh.vercel.app/dashboard`,
+    },
+    {
+        id: "welcome_day1_tour",
+        category: "Welcome & Onboarding",
+        pill: "🩺 Day-1 Quick Start (3 Taps)",
+        aiDirective: "Short, friendly Day-1 onboarding check-in helping a new student complete their first quiz and save NursifyGH to their home screen",
+        subject: "Quick 2-Minute Setup for Your NursifyGH Account, {{first_name}} 🚀",
+        body: `Hey {{first_name}} 👋, welcome again to NursifyGH! Just checking in to help you get started smoothly:
+
+✅ Tap 1: Open https://nursifygh.vercel.app/dashboard
+✅ Tap 2: Start a 10-question drill to unlock your Readiness Score
+✅ Tap 3: Tap "Add to Home Screen" in your browser so NursifyGH opens like a native app before ward rounds or hostel study!
+
+Need any help? Just reply to this message.`,
+        groupPost: `🚀📱 *NEW TO NURSIFYGH? DO THIS 2-MINUTE SETUP TODAY!*
+
+1️⃣ Open 👉 https://nursifygh.vercel.app/dashboard
+2️⃣ Complete your first *10-Question N&MC Drill* to see your Readiness Score
+3️⃣ Tap *Add to Home Screen* in Chrome/Safari so NursifyGH sits right on your phone for ward rounds & night study!`,
+    },
     {
         id: "all_super_features",
         category: "All-in-One",
@@ -337,6 +381,7 @@ Set it up here: 👉 https://nursifygh.vercel.app/leaderboard`,
 
 const CATEGORIES: Array<"All" | PresetCategory> = [
     "All",
+    "Welcome & Onboarding",
     "All-in-One",
     "Clinical & Ward",
     "Study Hacks",
@@ -393,8 +438,6 @@ export default function AdminOutreachPanel() {
     const [sendingEmail, setSendingEmail] = useState(false)
     const [testPhone, setTestPhone] = useState("")
     const [sendingSms, setSendingSms] = useState(false)
-    const [directSendingKey, setDirectSendingKey] = useState<string | null>(null)
-    const [rowFeedback, setRowFeedback] = useState<Record<string, { ok: boolean; text: string }>>({})
     const [feedbackMsg, setFeedbackMsg] = useState("")
     const [errorMsg, setErrorMsg] = useState("")
 
@@ -593,66 +636,38 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
         setTimeout(() => setCopiedGroup(false), 2000)
     }
 
-    const openPersonalWhatsApp = (r: OutreachRecipient) => {
-        if (!r.wa_phone) return
-        const text = sharedMessage
+    const personalizeForStudent = (template: string, r: OutreachRecipient) =>
+        template
             .replace(/\{\{first_name\}\}/g, r.first_name)
+            .replace(/\{first_name\}/g, r.first_name)
             .replace(/\[First Name\]/g, r.first_name)
-        const url = `https://wa.me/${r.wa_phone}?text=${encodeURIComponent(text)}`
-        window.open(url, "_blank", "noopener,noreferrer")
-        const next = { ...messagedIds, [r.id]: true }
+
+    const markStudentMessaged = (studentId: string) => {
+        const next = { ...messagedIds, [studentId]: true }
         setMessagedIds(next)
         try {
             localStorage.setItem("nursify_wa_messaged_ids", JSON.stringify(next))
         } catch {}
     }
 
-    const sendPersonalDirect = async (r: OutreachRecipient, channel: "email" | "sms") => {
-        if (directSendingKey) return
-        if (!sharedMessage.trim()) {
-            setErrorMsg("Enter or select a message template before sending.")
-            return
-        }
-        if (channel === "email" && !emailSubject.trim()) {
-            setErrorMsg("Enter an Email Subject Line before sending an email.")
-            return
-        }
+    const openPersonalWhatsApp = (r: OutreachRecipient) => {
+        if (!r.wa_phone) return
+        const text = personalizeForStudent(sharedMessage, r)
+        const url = `https://wa.me/${r.wa_phone}?text=${encodeURIComponent(text)}`
+        window.open(url, "_blank", "noopener,noreferrer")
+        markStudentMessaged(r.id)
+    }
 
-        const key = `${r.id}:${channel}`
-        setDirectSendingKey(key)
-        setErrorMsg("")
-        setFeedbackMsg("")
-        setRowFeedback((prev) => {
-            const copy = { ...prev }
-            delete copy[r.id]
-            return copy
-        })
+    const buildStudentMailto = (r: OutreachRecipient) => {
+        const subj = personalizeForStudent(emailSubject, r)
+        const body = personalizeForStudent(sharedMessage, r)
+        return `mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`
+    }
 
-        try {
-            const res = await api.post("/accounts/admin/outreach/direct/", {
-                channel,
-                user_ids: [r.id],
-                subject: emailSubject.trim(),
-                message: sharedMessage.trim(),
-            })
-            const okText = channel === "email" ? "✓ Email sent" : "✓ SMS sent"
-            setRowFeedback((prev) => ({ ...prev, [r.id]: { ok: true, text: okText } }))
-            setFeedbackMsg(res.data?.message || `${okText} to ${r.full_name}.`)
-
-            const next = { ...messagedIds, [r.id]: true }
-            setMessagedIds(next)
-            try {
-                localStorage.setItem("nursify_wa_messaged_ids", JSON.stringify(next))
-            } catch {}
-        } catch (err: unknown) {
-            const detail =
-                (err as { response?: { data?: { error?: string } } })?.response?.data?.error ||
-                `Failed to send ${channel.toUpperCase()} to ${r.first_name}.`
-            setRowFeedback((prev) => ({ ...prev, [r.id]: { ok: false, text: detail } }))
-            setErrorMsg(detail)
-        } finally {
-            setDirectSendingKey(null)
-        }
+    const buildStudentSmsHref = (r: OutreachRecipient) => {
+        const cleanPhone = (r.phone_number || "").replace(/[^\d+]/g, "")
+        const body = personalizeForStudent(sharedMessage, r)
+        return `sms:${cleanPhone}?body=${encodeURIComponent(body)}`
     }
 
     const sendBulkEmail = async (isTest: boolean) => {
@@ -1167,11 +1182,6 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
                                             </span>
                                             {r.email && <span className="break-all text-slate-500">• {r.email}</span>}
                                         </div>
-                                        {rowFeedback[r.id] && (
-                                                <div className={`text-[11px] font-bold ${rowFeedback[r.id].ok ? "text-emerald-700" : "text-rose-700"}`}>
-                                                    {rowFeedback[r.id].text}
-                                                </div>
-                                            )}
                                         </div>
                                         <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 shrink-0">
                                             {r.wa_phone ? (
@@ -1188,29 +1198,27 @@ Log in for *FREE* and explore *Voice AI Oral Viva, Ward Languages (Twi/Ga/Ewe/Ha
                                                 <span className="text-[11px] font-medium text-slate-400 px-1">No WA</span>
                                             )}
                                             {r.email && (
-                                                <button
-                                                    type="button"
-                                                    disabled={Boolean(directSendingKey)}
-                                                    onClick={() => sendPersonalDirect(r, "email")}
-                                                    className="flex-1 sm:flex-initial rounded-xl border border-teal-300 bg-teal-50 hover:bg-teal-100 disabled:opacity-50 px-3 py-2 text-xs font-extrabold text-teal-900 cursor-pointer text-center"
+                                                <a
+                                                    href={buildStudentMailto(r)}
+                                                    onClick={() => markStudentMessaged(r.id)}
+                                                    className="flex-1 sm:flex-initial rounded-xl border border-teal-300 bg-teal-50 hover:bg-teal-100 px-3 py-2 text-xs font-extrabold text-teal-900 cursor-pointer text-center"
                                                 >
-                                                    {directSendingKey === `${r.id}:email` ? "Sending..." : "✉️ Email"}
-                                                </button>
+                                                    ✉️ Email
+                                                </a>
                                             )}
                                             {r.phone_number && (
-                                                <button
-                                                    type="button"
-                                                    disabled={Boolean(directSendingKey)}
-                                                    onClick={() => sendPersonalDirect(r, "sms")}
-                                                    className="flex-1 sm:flex-initial rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 disabled:opacity-50 px-3 py-2 text-xs font-extrabold text-sky-900 cursor-pointer text-center"
+                                                <a
+                                                    href={buildStudentSmsHref(r)}
+                                                    onClick={() => markStudentMessaged(r.id)}
+                                                    className="flex-1 sm:flex-initial rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 px-3 py-2 text-xs font-extrabold text-sky-900 cursor-pointer text-center"
                                                 >
-                                                    {directSendingKey === `${r.id}:sms` ? "Sending..." : "📲 SMS"}
-                                                </button>
+                                                    📲 SMS
+                                                </a>
                                             )}
                                         </div>
-                                </div>
-                            )
-                        })}
+                                    </div>
+                                )
+                            })}
                         {filteredRecipients.length === 0 && (
                             <p className="text-xs text-slate-500 py-6 text-center">No matching students found.</p>
                         )}
