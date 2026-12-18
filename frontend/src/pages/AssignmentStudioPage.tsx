@@ -375,7 +375,7 @@ export default function AssignmentStudioPage() {
             </div>
         )
     }
-    const isPro = Boolean(user?.has_active_subscription || user?.is_staff || user?.is_superuser)
+    const isPro = Boolean(isAdminUser || user?.has_active_subscription || user?.is_staff || user?.is_superuser)
 
     function requireProForExport(actionLabel: string): boolean {
         if (isPro) return true
