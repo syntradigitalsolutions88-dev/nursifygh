@@ -2,10 +2,11 @@ import { useEffect, useMemo, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 import AppShell from "../components/shell/AppShell"
 import { useAuth } from "../contexts/AuthContext"
+import { ALLIED_VISUAL_SCHEMATICS } from "../data/alliedVisualSchematics"
 import { getProgramLabel, getRegulatoryCouncilCode } from "../types/api"
 
 type AlliedTrack = "HIM" | "DCE" | "HP" | "NUT" | "MLS" | "CMH" | "PA"
-type AtlasTool = "atlas" | "templates" | "viva"
+type AtlasTool = "atlas" | "diagrams" | "templates" | "viva"
 
 const TRACK_CODES: AlliedTrack[] = ["HIM", "DCE", "HP", "NUT", "MLS", "CMH", "PA"]
 const VALID_TRACKS = new Set<string>(TRACK_CODES)
@@ -60,6 +61,15 @@ const REFERENCE_DATA: Record<AlliedTrack, RefCard[]> = {
                 "Ratio: equal intervals + true zero (age, weight, BP)",
             ],
         },
+        {
+            title: "Ghana Health Data Statutes & Standards",
+            category: "Governance",
+            items: [
+                "Data Protection Act, 2012 (Act 843): health records are special personal data requiring consent or court order",
+                "ICD-10 / ICD-11: standardized morbidity & mortality classification for DHIMS2 & NHIS G-DRG claims",
+                "Master Patient Index (MPI): unique folder ID prevents duplicate patient episodes",
+            ],
+        },
     ],
     DCE: [
         {
@@ -88,6 +98,15 @@ const REFERENCE_DATA: Record<AlliedTrack, RefCard[]> = {
                 "Primary: immunization, ITNs, sanitation before disease onset",
                 "Secondary: screening & early case detection/treatment",
                 "Tertiary: rehabilitation to reduce disability & handicap",
+            ],
+        },
+        {
+            title: "EPI Cold Chain & Vaccine Potency",
+            category: "Immunization",
+            items: [
+                "Routine fridge temperature: +2°C to +8°C monitored twice daily",
+                "Freeze-sensitive vaccines (Penta, PCV, TT/Td, IPV): NEVER freeze — use Shake Test if suspected",
+                "VVM Stages 1 & 2: usable if not expired · Stages 3 & 4: discard immediately",
             ],
         },
     ],
@@ -229,12 +248,12 @@ const REFERENCE_DATA: Record<AlliedTrack, RefCard[]> = {
             ],
         },
         {
-            title: "Red-Flag Documentation (SOAP)",
-            category: "Clinical Practice",
+            title: "Ghana STG Emergency Dosing Pearls",
+            category: "Therapeutics",
             items: [
-                "S: Chief complaint + SOCRATES / ODIPARA history",
-                "O: Vitals, focused exam, labs/imaging",
-                "A: Primary diagnosis + ranked differentials · P: Investigations, Rx, safety-net",
+                "Severe Malaria (>20 kg): IV Artesunate 2.4 mg/kg at 0, 12, 24 hrs (3.0 mg/kg if <20 kg)",
+                "Anaphylaxis (Adult): IM Adrenaline 0.5 mg (0.5 mL of 1:1000) anterolateral thigh",
+                "Eclampsia / Severe Pre-eclampsia: MgSO₄ Pritchard loading 4 g IV + 10 g IM (5 g each buttock)",
             ],
         },
     ],
@@ -376,6 +395,213 @@ const VIVA_PROMPTS: Record<AlliedTrack, VivaPrompt[]> = {
     ],
 }
 
+function InteractiveSchematicViewer({ track }: { track: AlliedTrack }) {
+    const schematic = ALLIED_VISUAL_SCHEMATICS[track]
+    const [activeNodeIdx, setActiveNodeIdx] = useState(0)
+
+    useEffect(() => {
+        setActiveNodeIdx(0)
+    }, [track])
+
+    const activeNode = schematic.nodes[activeNodeIdx] ?? schematic.nodes[0]
+
+    return (
+        <div className="space-y-4">
+            <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-2xs space-y-4">
+                <div>
+                    <span className="inline-flex rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-teal-800">
+                        Interactive Clinical &amp; Technical Schematic
+                    </span>
+                    <h2 className="text-lg font-extrabold text-slate-900 mt-1.5">{schematic.title}</h2>
+                    <p className="text-xs text-slate-600 mt-0.5">{schematic.subtitle}</p>
+                </div>
+
+                {/* Visual Diagram Canvas */}
+                {schematic.diagramKind === "levey_jennings" && (
+                    <div className="rounded-xl border border-slate-200 bg-slate-950 p-4 text-white overflow-x-auto">
+                        <svg viewBox="0 0 640 210" className="w-full min-w-[520px] h-48 select-none">
+                            {/* Control zones */}
+                            <rect x="60" y="20" width="550" height="25" fill="#7f1d1d" opacity="0.35" />
+                            <rect x="60" y="45" width="550" height="25" fill="#78350f" opacity="0.35" />
+                            <rect x="60" y="70" width="550" height="60" fill="#064e3b" opacity="0.35" />
+                            <rect x="60" y="130" width="550" height="25" fill="#78350f" opacity="0.35" />
+                            <rect x="60" y="155" width="550" height="25" fill="#7f1d1d" opacity="0.35" />
+
+                            {/* Horizontal SD grid lines */}
+                            {[
+                                { y: 20, label: "+3 SD", color: "#f87171", dash: "4 3" },
+                                { y: 45, label: "+2 SD", color: "#fbbf24", dash: "4 3" },
+                                { y: 70, label: "+1 SD", color: "#6ee7b7", dash: "2 4" },
+                                { y: 100, label: "MEAN", color: "#34d399", dash: "" },
+                                { y: 130, label: "−1 SD", color: "#6ee7b7", dash: "2 4" },
+                                { y: 155, label: "−2 SD", color: "#fbbf24", dash: "4 3" },
+                                { y: 180, label: "−3 SD", color: "#f87171", dash: "4 3" },
+                            ].map((line) => (
+                                <g key={line.label}>
+                                    <line
+                                        x1="60"
+                                        y1={line.y}
+                                        x2="610"
+                                        y2={line.y}
+                                        stroke={line.color}
+                                        strokeWidth={line.label === "MEAN" ? "2" : "1"}
+                                        strokeDasharray={line.dash}
+                                    />
+                                    <text x="8" y={line.y + 4} fill={line.color} fontSize="10" fontWeight="700">
+                                        {line.label}
+                                    </text>
+                                </g>
+                            ))}
+
+                            {/* Polyline connecting plotted QC runs */}
+                            <polyline
+                                fill="none"
+                                stroke="#38bdf8"
+                                strokeWidth="2.5"
+                                points="130,88 260,38 390,32 520,188"
+                            />
+
+                            {/* Clickable QC Points */}
+                            {[
+                                { idx: 0, x: 130, y: 88, tag: "Run 1 (+0.4SD)", fill: "#10b981" },
+                                { idx: 1, x: 260, y: 38, tag: "Run 2 (+2.3SD)", fill: "#f59e0b" },
+                                { idx: 2, x: 390, y: 32, tag: "Run 3 (+2.5SD)", fill: "#ef4444" },
+                                { idx: 3, x: 520, y: 188, tag: "Run 4 (−3.3SD)", fill: "#ef4444" },
+                            ].map((pt) => {
+                                const selected = activeNodeIdx === pt.idx
+                                return (
+                                    <g
+                                        key={pt.tag}
+                                        onClick={() => setActiveNodeIdx(pt.idx)}
+                                        className="cursor-pointer"
+                                    >
+                                        {selected && (
+                                            <circle cx={pt.x} cy={pt.y} r="14" fill="none" stroke="#ffffff" strokeWidth="2" />
+                                        )}
+                                        <circle cx={pt.x} cy={pt.y} r="8" fill={pt.fill} stroke="#0f172a" strokeWidth="2" />
+                                        <text
+                                            x={pt.x}
+                                            y={pt.y > 160 ? pt.y - 14 : pt.y + 20}
+                                            textAnchor="middle"
+                                            fill="#f8fafc"
+                                            fontSize="10"
+                                            fontWeight="800"
+                                        >
+                                            {pt.tag}
+                                        </text>
+                                    </g>
+                                )
+                            })}
+                        </svg>
+                    </div>
+                )}
+
+                {schematic.diagramKind === "epi_curve" && (
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        {[
+                            {
+                                idx: 0,
+                                name: "Point-Source Peak",
+                                bars: [10, 35, 92, 65, 25, 8],
+                                color: "bg-teal-600",
+                            },
+                            {
+                                idx: 1,
+                                name: "Continuous Plateau",
+                                bars: [25, 62, 68, 65, 70, 64],
+                                color: "bg-amber-500",
+                            },
+                            {
+                                idx: 2,
+                                name: "Propagated Waves",
+                                bars: [18, 8, 46, 12, 88, 22],
+                                color: "bg-rose-600",
+                            },
+                        ].map((curve) => (
+                            <button
+                                key={curve.name}
+                                type="button"
+                                onClick={() => setActiveNodeIdx(curve.idx)}
+                                className={`rounded-xl border p-3.5 text-left transition cursor-pointer ${
+                                    activeNodeIdx === curve.idx
+                                        ? "border-teal-700 bg-teal-50/70 ring-2 ring-teal-600/20"
+                                        : "border-slate-200 bg-slate-50 hover:bg-white"
+                                }`}
+                            >
+                                <p className="text-xs font-extrabold text-slate-900">{curve.name}</p>
+                                <div className="h-24 flex items-end gap-1.5 pt-4 px-1 border-b border-slate-300 mt-2">
+                                    {curve.bars.map((h, bIdx) => (
+                                        <div
+                                            key={bIdx}
+                                            style={{ height: `${h}%` }}
+                                            className={`flex-1 rounded-t ${curve.color}`}
+                                        />
+                                    ))}
+                                </div>
+                                <p className="text-[10px] font-bold uppercase tracking-wide text-slate-500 mt-1.5">
+                                    Click curve to inspect →
+                                </p>
+                            </button>
+                        ))}
+                    </div>
+                )}
+
+                {/* Interactive Stage Selector Bar */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                    {schematic.nodes.map((node, idx) => {
+                        const isSel = idx === activeNodeIdx
+                        return (
+                            <button
+                                key={node.id}
+                                type="button"
+                                onClick={() => setActiveNodeIdx(idx)}
+                                className={`rounded-xl border p-3 text-left transition cursor-pointer ${
+                                    isSel
+                                        ? "border-teal-700 bg-teal-700 text-white shadow-2xs"
+                                        : "border-slate-200 bg-slate-50/80 text-slate-800 hover:bg-white"
+                                }`}
+                            >
+                                <span
+                                    className={`text-[10px] font-extrabold uppercase tracking-wider ${
+                                        isSel ? "text-teal-100" : "text-teal-800"
+                                    }`}
+                                >
+                                    {node.stepLabel} • {node.badge}
+                                </span>
+                                <p className="text-xs font-extrabold mt-1 leading-snug">{node.title}</p>
+                            </button>
+                        )
+                    })}
+                </div>
+
+                {/* Selected Node Deep-Dive Panel */}
+                {activeNode && (
+                    <div className="rounded-2xl border border-teal-200 bg-teal-50/40 p-4 sm:p-5 space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <h3 className="text-base font-extrabold text-slate-900">
+                                {activeNode.stepLabel}: {activeNode.title}
+                            </h3>
+                            <span className="rounded-full bg-teal-700 text-white px-2.5 py-0.5 text-[11px] font-bold">
+                                {activeNode.badge}
+                            </span>
+                        </div>
+                        <p className="text-xs sm:text-sm text-slate-700">{activeNode.summary}</p>
+                        <ul className="space-y-1.5 text-xs sm:text-sm text-slate-800 list-disc pl-5">
+                            {activeNode.keyDetails.map((d) => (
+                                <li key={d}>{d}</li>
+                            ))}
+                        </ul>
+                        <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950">
+                            <span className="font-extrabold uppercase tracking-wide">AHPC / Exam Trap to Avoid: </span>
+                            {activeNode.examPitfall}
+                        </div>
+                    </div>
+                )}
+            </section>
+        </div>
+    )
+}
+
 export default function ReferenceAtlasPage() {
     const { user } = useAuth()
     const [searchParams, setSearchParams] = useSearchParams()
@@ -390,30 +616,38 @@ export default function ReferenceAtlasPage() {
                 : "HIM"
 
     const initialTool: AtlasTool =
-        qTool === "templates" || qTool === "viva" ? qTool : "atlas"
+        qTool === "diagrams" || qTool === "templates" || qTool === "viva" ? qTool : "atlas"
 
     const [track, setTrack] = useState<AlliedTrack>(initialTrack)
     const [tool, setTool] = useState<AtlasTool>(initialTool)
     const [query, setQuery] = useState("")
     const [copiedTemplate, setCopiedTemplate] = useState(false)
 
-    // Viva Timer state
+    // Active Recall Blur Mode on Reference Atlas
+    const [recallMode, setRecallMode] = useState(false)
+    const [revealedItems, setRevealedItems] = useState<Record<string, boolean>>({})
+
+    // Viva Timer & Self-Scoring Rubric state
     const [presetSec, setPresetSec] = useState(600)
     const [secondsLeft, setSecondsLeft] = useState(600)
     const [running, setRunning] = useState(false)
     const [promptIdx, setPromptIdx] = useState(0)
     const [showKeys, setShowKeys] = useState(false)
+    const [vivaNotes, setVivaNotes] = useState("")
+    const [checkedPoints, setCheckedPoints] = useState<Record<number, boolean>>({})
 
     useEffect(() => {
         if (qTrack && VALID_TRACKS.has(qTrack.toUpperCase())) {
             setTrack(qTrack.toUpperCase() as AlliedTrack)
             setPromptIdx(0)
             setShowKeys(false)
+            setCheckedPoints({})
+            setVivaNotes("")
         }
     }, [qTrack])
 
     useEffect(() => {
-        setTool(qTool === "templates" || qTool === "viva" ? qTool : "atlas")
+        setTool(qTool === "diagrams" || qTool === "templates" || qTool === "viva" ? qTool : "atlas")
     }, [qTool])
 
     useEffect(() => {
@@ -461,8 +695,13 @@ export default function ReferenceAtlasPage() {
     const ss = String(secondsLeft % 60).padStart(2, "0")
     const pctDone = presetSec > 0 ? Math.min(100, Math.round(((presetSec - secondsLeft) / presetSec) * 100)) : 0
 
+    const hitCount = activePrompt.keyPoints.filter((_, i) => checkedPoints[i]).length
+    const vivaPct = activePrompt.keyPoints.length > 0 ? Math.round((hitCount / activePrompt.keyPoints.length) * 100) : 0
+
     function copyTemplate() {
-        navigator.clipboard?.writeText(`${activeTemplate.title}\n\n${activeTemplate.body}`).catch(() => {})
+        navigator.clipboard?.writeText(`${activeTemplate.title}
+
+${activeTemplate.body}`).catch(() => {})
         setCopiedTemplate(true)
         window.setTimeout(() => setCopiedTemplate(false), 1800)
     }
@@ -474,24 +713,26 @@ export default function ReferenceAtlasPage() {
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <span className="inline-flex items-center rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-teal-100">
-                                {getRegulatoryCouncilCode(track)} Reference &amp; Practicals
+                                {getRegulatoryCouncilCode(track)} Visual Academy &amp; Reference
                             </span>
                             <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight mt-2">
-                                {tool === "templates"
-                                    ? "Track Templates Library"
-                                    : tool === "viva"
-                                        ? "Viva & Practical Station Timer"
-                                        : "Programme Reference Atlas"}
+                                {tool === "diagrams"
+                                    ? "Interactive Visual Diagrams & Workflows"
+                                    : tool === "templates"
+                                        ? "Track Templates Library"
+                                        : tool === "viva"
+                                            ? "Viva & Practical Defense Simulator"
+                                            : "Programme Reference Atlas"}
                             </h1>
                             <p className="text-xs sm:text-sm text-teal-100/90 mt-1">
-                                Curated offline quick-lookups, templates &amp; timed drills for {getProgramLabel(track)}.
+                                Interactive schematics, active-recall tables, templates &amp; timed viva drills for {getProgramLabel(track)}.
                             </p>
                         </div>
                         <Link
                             to={`/allied-lab?track=${track}`}
                             className="rounded-xl bg-white hover:bg-teal-50 px-3.5 py-2 text-xs font-extrabold text-teal-900"
                         >
-                            Open Calculator Lab →
+                            Open Practical &amp; OSCE Lab →
                         </Link>
                     </div>
                 </header>
@@ -500,6 +741,7 @@ export default function ReferenceAtlasPage() {
                 <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
                     {[
                         { id: "atlas" as AtlasTool, label: "Reference Atlas" },
+                        { id: "diagrams" as AtlasTool, label: "Visual Diagrams & Flows" },
                         { id: "templates" as AtlasTool, label: "Track Templates" },
                         { id: "viva" as AtlasTool, label: "Viva & Practical Timer" },
                     ].map((tab) => (
@@ -527,6 +769,9 @@ export default function ReferenceAtlasPage() {
                             onClick={() => {
                                 setPromptIdx(0)
                                 setShowKeys(false)
+                                setCheckedPoints({})
+                                setVivaNotes("")
+                                setRevealedItems({})
                                 updateNav(tool, code)
                             }}
                             className={`rounded-full border px-3 py-1 text-xs font-bold transition cursor-pointer ${
@@ -542,13 +787,30 @@ export default function ReferenceAtlasPage() {
 
                 {tool === "atlas" && (
                     <div className="space-y-4">
-                        <input
-                            type="text"
-                            value={query}
-                            onChange={(e) => setQuery(e.target.value)}
-                            placeholder={`Search ${track} formulas, cutoffs, acts, or steps...`}
-                            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
-                        />
+                        <div className="flex flex-col sm:flex-row gap-2.5">
+                            <input
+                                type="text"
+                                value={query}
+                                onChange={(e) => setQuery(e.target.value)}
+                                placeholder={`Search ${track} formulas, cutoffs, acts, or steps...`}
+                                className="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                            />
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setRecallMode((m) => !m)
+                                    setRevealedItems({})
+                                }}
+                                className={`rounded-xl border px-4 py-2.5 text-xs font-extrabold transition cursor-pointer shrink-0 ${
+                                    recallMode
+                                        ? "border-amber-500 bg-amber-50 text-amber-900"
+                                        : "border-slate-300 bg-white text-slate-800 hover:bg-slate-50"
+                                }`}
+                            >
+                                {recallMode ? "Active Recall: ON (Tap items to reveal)" : "Active Recall Mode (Test Memory)"}
+                            </button>
+                        </div>
+
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {cards.map((card) => (
                                 <section key={card.title} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-2.5">
@@ -556,10 +818,28 @@ export default function ReferenceAtlasPage() {
                                         {card.category}
                                     </span>
                                     <h2 className="text-base font-extrabold text-slate-900">{card.title}</h2>
-                                    <ul className="space-y-1.5 text-xs text-slate-700 list-disc pl-4">
-                                        {card.items.map((item) => (
-                                            <li key={item}>{item}</li>
-                                        ))}
+                                    <ul className="space-y-2 text-xs text-slate-700 list-disc pl-4">
+                                        {card.items.map((item) => {
+                                            const key = `${track}:${card.title}:${item}`
+                                            const isHidden = recallMode && !revealedItems[key]
+                                            return (
+                                                <li key={item}>
+                                                    {isHidden ? (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() =>
+                                                                setRevealedItems((prev) => ({ ...prev, [key]: true }))
+                                                            }
+                                                            className="rounded-md bg-slate-200/80 hover:bg-teal-100 px-2.5 py-1 text-left font-bold text-slate-700 cursor-pointer transition"
+                                                        >
+                                                            Tap to reveal memory item...
+                                                        </button>
+                                                    ) : (
+                                                        <span>{item}</span>
+                                                    )}
+                                                </li>
+                                            )
+                                        })}
                                     </ul>
                                 </section>
                             ))}
@@ -571,6 +851,8 @@ export default function ReferenceAtlasPage() {
                         </div>
                     </div>
                 )}
+
+                {tool === "diagrams" && <InteractiveSchematicViewer track={track} />}
 
                 {tool === "templates" && (
                     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4">
@@ -671,6 +953,8 @@ export default function ReferenceAtlasPage() {
                                         onClick={() => {
                                             setPromptIdx((i) => (i + 1) % prompts.length)
                                             setShowKeys(false)
+                                            setCheckedPoints({})
+                                            setVivaNotes("")
                                         }}
                                         className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer shrink-0"
                                     >
@@ -681,19 +965,54 @@ export default function ReferenceAtlasPage() {
                             <p className="text-sm text-slate-800 leading-relaxed rounded-xl bg-slate-50 border border-slate-200 p-3.5">
                                 {activePrompt.scenario}
                             </p>
+                            <label className="block space-y-1">
+                                <span className="text-[11px] font-bold uppercase tracking-wide text-slate-600">
+                                    Your Structured Viva Outline (Draft before revealing marking scheme)
+                                </span>
+                                <textarea
+                                    rows={3}
+                                    value={vivaNotes}
+                                    onChange={(e) => setVivaNotes(e.target.value)}
+                                    placeholder="Outline your immediate priority, calculations/rules, and escalation steps..."
+                                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                />
+                            </label>
                             <button
                                 type="button"
                                 onClick={() => setShowKeys((s) => !s)}
                                 className="rounded-xl bg-slate-900 hover:bg-slate-800 px-4 py-2 text-xs font-extrabold text-white cursor-pointer"
                             >
-                                {showKeys ? "Hide Examiner Key Points" : "Reveal Examiner Key Points"}
+                                {showKeys ? "Hide Examiner Marking Rubric" : "Reveal Examiner Marking Rubric"}
                             </button>
                             {showKeys && (
-                                <ul className="space-y-1.5 text-xs text-slate-700 list-disc pl-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5">
-                                    {activePrompt.keyPoints.map((pt) => (
-                                        <li key={pt}>{pt}</li>
-                                    ))}
-                                </ul>
+                                <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
+                                    <div className="flex items-center justify-between gap-2">
+                                        <p className="text-xs font-extrabold uppercase tracking-wide text-emerald-950">
+                                            Tick each point you covered aloud:
+                                        </p>
+                                        <span className="rounded-full bg-white border border-emerald-300 px-2.5 py-0.5 text-xs font-extrabold text-emerald-900">
+                                            {hitCount}/{activePrompt.keyPoints.length} ({vivaPct}%)
+                                        </span>
+                                    </div>
+                                    <div className="space-y-2">
+                                        {activePrompt.keyPoints.map((pt, idx) => (
+                                            <label key={pt} className="flex items-start gap-2.5 text-xs text-slate-800 cursor-pointer">
+                                                <input
+                                                    type="checkbox"
+                                                    checked={Boolean(checkedPoints[idx])}
+                                                    onChange={(e) =>
+                                                        setCheckedPoints((prev) => ({
+                                                            ...prev,
+                                                            [idx]: e.target.checked,
+                                                        }))
+                                                    }
+                                                    className="mt-0.5"
+                                                />
+                                                <span>{pt}</span>
+                                            </label>
+                                        ))}
+                                    </div>
+                                </div>
                             )}
                         </section>
                     </div>
