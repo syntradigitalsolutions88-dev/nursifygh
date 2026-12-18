@@ -1,9 +1,13 @@
+import os
 import logging
 import re
 import threading
 from django.conf import settings
 from django.core.cache import cache
-from django.core.mail import send_mail
+import html as html_lib
+from django.conf import settings
+from . import email_service
+from .notifications import send_sms
 from django.db.models import Q
 from django.utils import timezone
 from rest_framework import permissions, status
@@ -126,7 +130,31 @@ def admin_outreach_recipients(request):
     return Response(payload)
 
 
-def _send_bulk_emails_bg(rows: list[tuple[str, str]], subject: str, body_template: str, from_email: str) -> None:
+def _render_outreach_html(personalized_text: str) -> str:
+    frontend_url = getattr(settings, "FRONTEND_ORIGIN", "https://nursifygh.vercel.app").rstrip("/")
+    escaped = html_lib.escape(personalized_text)
+    linked = re.sub(
+        r"(https?://[^\s<]+)",
+        r'<a href="\1" style="color:#047857;font-weight:600;">\1</a>',
+        escaped,
+    )
+    body_html = "<br>".join(linked.splitlines())
+    return f"""
+    <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:28px 20px;border:1px solid #e2e8f0;border-radius:12px;">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#047857;margin-bottom:10px;">
+        NursifyGH · Student Update
+      </div>
+      <div style="color:#1e293b;font-size:14px;line-height:1.65;margin-bottom:22px;">
+        {body_html}
+      </div>
+      <a href="{frontend_url}/dashboard" style="display:inline-block;background:#047857;color:#ffffff;padding:11px 22px;text-decoration:none;border-radius:8px;font-weight:700;font-size:13px;">
+        Open NursifyGH →
+      </a>
+    </div>
+    """
+
+
+def _send_bulk_emails_bg(rows: list[tuple[str, str]], subject: str, body_template: str) -> None:
     sent = 0
     for email, first_name in rows:
         try:
@@ -135,16 +163,18 @@ def _send_bulk_emails_bg(rows: list[tuple[str, str]], subject: str, body_templat
                 .replace("{{first_name}}", first_name)
                 .replace("[First Name]", first_name)
             )
-            send_mail(
+            ok = email_service.send_email(
+                to=email,
                 subject=subject,
-                message=personalized,
-                from_email=from_email,
-                recipient_list=[email],
-                fail_silently=True,
+                html=_render_outreach_html(personalized),
+                text=personalized,
             )
-            sent += 1
+            if ok:
+                sent += 1
+            else:
+                logger.warning("Bulk outreach email failed for %s: %s", email, email_service.LAST_EMAIL_ERROR)
         except Exception:
-            logger.exception("Bulk outreach email failed for %s", email)
+            logger.exception("Bulk outreach email exception for %s", email)
     logger.info("Admin bulk outreach completed: %d/%d emails sent", sent, len(rows))
 
 
@@ -162,17 +192,19 @@ def admin_send_bulk_email(request):
             status=status.HTTP_400_BAD_REQUEST,
         )
 
-    from_email = getattr(settings, "DEFAULT_FROM_EMAIL", None) or getattr(settings, "EMAIL_HOST_USER", "noreply@nursifygh.com")
-
     if test_email:
         personalized = message.replace("{{first_name}}", "Abraham").replace("[First Name]", "Abraham")
-        send_mail(
+        ok = email_service.send_email(
+            to=test_email,
             subject=f"[TEST] {subject}",
-            message=personalized,
-            from_email=from_email,
-            recipient_list=[test_email],
-            fail_silently=False,
+            html=_render_outreach_html(personalized),
+            text=personalized,
         )
+        if not ok:
+            return Response(
+                {"error": email_service.LAST_EMAIL_ERROR or "Failed to send test email."},
+                status=status.HTTP_502_BAD_GATEWAY,
+            )
         return Response({"ok": True, "queued": 1, "mode": "test", "message": f"Test email sent to {test_email}."})
 
     qs = _audience_queryset(audience)
@@ -187,7 +219,7 @@ def admin_send_bulk_email(request):
 
     threading.Thread(
         target=_send_bulk_emails_bg,
-        args=(rows, subject, message, from_email),
+        args=(rows, subject, message),
         daemon=True,
     ).start()
 
@@ -195,5 +227,137 @@ def admin_send_bulk_email(request):
         "ok": True,
         "queued": len(rows),
         "mode": "bulk",
-        "message": f"Queued personalized bulk email to {len(rows)} students in the background.",
+        "message": f"Queued personalized bulk email to {len(rows)} students via Brevo/Resend.",
+    })
+
+
+def _personalize_outreach(template: str, first_name: str) -> str:
+    return (
+        template
+        .replace("{{first_name}}", first_name)
+        .replace("{first_name}", first_name)
+        .replace("[First Name]", first_name)
+    )
+
+
+def _send_bulk_sms_bg(rows: list[tuple[str, str]], body_template: str) -> None:
+    sent = 0
+    for phone, first_name in rows:
+        try:
+            personalized = _personalize_outreach(body_template, first_name)
+            res = send_sms(phone=phone, message=personalized)
+            if res.get("ok"):
+                sent += 1
+            else:
+                logger.warning("Bulk outreach SMS failed for %s: %s", phone, res.get("detail"))
+        except Exception:
+            logger.exception("Bulk outreach SMS exception for %s", phone)
+    logger.info("Admin bulk SMS outreach completed: %d/%d sent", sent, len(rows))
+
+
+@api_view(["POST"])
+@permission_classes([permissions.IsAdminUser])
+def admin_send_direct_outreach(request):
+    channel = (request.data.get("channel") or "email").strip().lower()
+    user_ids = request.data.get("user_ids") or []
+    subject = (request.data.get("subject") or "").strip()
+    message = (request.data.get("message") or "").strip()
+
+    if channel not in ("email", "sms"):
+        return Response({"error": "Channel must be email or sms."}, status=status.HTTP_400_BAD_REQUEST)
+    if not user_ids or not isinstance(user_ids, list):
+        return Response({"error": "Select at least one student."}, status=status.HTTP_400_BAD_REQUEST)
+    if not message:
+        return Response({"error": "Message body is required."}, status=status.HTTP_400_BAD_REQUEST)
+    if channel == "email" and not subject:
+        return Response({"error": "Email subject is required."}, status=status.HTTP_400_BAD_REQUEST)
+
+    users = list(User.objects.filter(id__in=user_ids))
+    if not users:
+        return Response({"error": "No matching students found."}, status=status.HTTP_404_NOT_FOUND)
+
+    if channel == "email":
+        rows = []
+        for u in users:
+            if u.email and "@" in u.email:
+                _, first_name = _extract_full_name(u)
+                rows.append((u.email, first_name))
+        if not rows:
+            return Response({"error": "Selected student(s) have no valid email address."}, status=status.HTTP_400_BAD_REQUEST)
+
+        if len(rows) <= 3:
+            sent = 0
+            last_err = ""
+            for email, first_name in rows:
+                personalized_subj = _personalize_outreach(subject, first_name)
+                personalized_body = _personalize_outreach(message, first_name)
+                ok = email_service.send_email(
+                    to=email,
+                    subject=personalized_subj,
+                    html=_render_outreach_html(personalized_body),
+                    text=personalized_body,
+                )
+                if ok:
+                    sent += 1
+                else:
+                    last_err = email_service.LAST_EMAIL_ERROR or "Email provider rejected the request."
+            if sent == 0:
+                return Response({"error": last_err}, status=status.HTTP_502_BAD_GATEWAY)
+            target_label = rows[0][0] if len(rows) == 1 else f"{sent}/{len(rows)} selected students"
+            return Response({"ok": True, "sent": sent, "message": f"Email sent to {target_label}!"})
+
+        threading.Thread(
+            target=_send_bulk_emails_bg,
+            args=(rows, subject, message),
+            daemon=True,
+        ).start()
+        return Response({
+            "ok": True,
+            "queued": len(rows),
+            "message": f"Queued personalized email to {len(rows)} selected students via Brevo/Resend.",
+        })
+
+    # channel == "sms"
+    sms_url = (os.getenv("SMS_API_URL") or getattr(settings, "SMS_API_URL", "") or "").strip()
+    sms_key = (os.getenv("SMS_API_KEY") or getattr(settings, "SMS_API_KEY", "") or "").strip()
+    if not sms_url or not sms_key:
+        return Response(
+            {"error": "SMS gateway not configured yet. Add SMS_API_URL and SMS_API_KEY to backend/.env and Render."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    sms_rows = []
+    for u in users:
+        phone = (getattr(u, "phone_number", "") or "").strip()
+        if phone:
+            _, first_name = _extract_full_name(u)
+            sms_rows.append((phone, first_name))
+
+    if not sms_rows:
+        return Response({"error": "Selected student(s) have no phone number."}, status=status.HTTP_400_BAD_REQUEST)
+
+    if len(sms_rows) <= 3:
+        sent = 0
+        last_err = ""
+        for phone, first_name in sms_rows:
+            personalized_body = _personalize_outreach(message, first_name)
+            res = send_sms(phone=phone, message=personalized_body)
+            if res.get("ok"):
+                sent += 1
+            else:
+                last_err = res.get("detail") or "Failed to send SMS."
+        if sent == 0:
+            return Response({"error": last_err}, status=status.HTTP_502_BAD_GATEWAY)
+        target_label = sms_rows[0][0] if len(sms_rows) == 1 else f"{sent}/{len(sms_rows)} selected students"
+        return Response({"ok": True, "sent": sent, "message": f"SMS sent to {target_label}!"})
+
+    threading.Thread(
+        target=_send_bulk_sms_bg,
+        args=(sms_rows, message),
+        daemon=True,
+    ).start()
+    return Response({
+        "ok": True,
+        "queued": len(sms_rows),
+        "message": f"Queued personalized SMS to {len(sms_rows)} selected students.",
     })

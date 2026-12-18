@@ -438,6 +438,7 @@ export default function AdminNotificationsPage() {
         target_program: targetProgram,
         target_level: targetLevel ? Number(targetLevel) : null,
         target_paid_only: targetPaidOnly,
+        target_uninstalled_only: targetUninstalledOnly,
         audience_segment: audienceSegment,
         action_url: actionUrl.trim() && !actionUrl.trim().startsWith("/") && !actionUrl.trim().startsWith("http") ? `/${actionUrl.trim()}` : actionUrl.trim(),
         action_label: actionLabel.trim(),
@@ -446,6 +447,7 @@ export default function AdminNotificationsPage() {
       setMessage("")
       setActionUrl("")
       setActionLabel("")
+      setTargetUninstalledOnly(false)
       setNotice("Broadcast published successfully!")
       await loadAll()
     } catch (err: any) {

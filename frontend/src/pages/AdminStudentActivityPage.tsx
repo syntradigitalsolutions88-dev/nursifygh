@@ -754,6 +754,34 @@ export default function AdminStudentActivityPage() {
     setBulkModalOpen(true)
   }
 
+  async function sendDirectChannel(channel: "email" | "sms", mode: "single" | "bulk") {
+    if (!msgBody.trim() || (channel === "email" && !msgTitle.trim())) {
+      setMsgFeedback(channel === "email" ? "Please enter both a subject/title and a message." : "Please enter a message.")
+      return
+    }
+    const targetIds = mode === "single" && activeStudent ? [activeStudent.id] : selectedStudentIds
+    if (targetIds.length === 0) return
+
+    setSendingMsg(true)
+    setMsgFeedback("")
+    try {
+      const res = await api.post("/accounts/admin/outreach/direct/", {
+        channel,
+        user_ids: targetIds,
+        subject: msgTitle.trim(),
+        message: msgBody.trim(),
+      })
+      setMsgFeedback(res.data?.message || `${channel.toUpperCase()} sent!`)
+    } catch (err: unknown) {
+      const detail =
+        (err as { response?: { data?: { error?: string } } })?.response?.data?.error ||
+        `Failed to send ${channel.toUpperCase()}.`
+      setMsgFeedback(`Error: ${detail}`)
+    } finally {
+      setSendingMsg(false)
+    }
+  }
+
   async function sendInAppMessage(mode: "single" | "bulk") {
     if (!msgTitle.trim() || !msgBody.trim()) {
       setMsgFeedback("Please enter both a title and a message.")
@@ -2848,19 +2876,23 @@ export default function AdminStudentActivityPage() {
                 >
                   WhatsApp ↗
                 </a>
-                <a
-                  href={`mailto:${encodeURIComponent(activeStudent.email)}?subject=${encodeURIComponent(msgTitle)}&body=${encodeURIComponent(msgBody)}`}
-                  className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-3 py-2 text-xs font-bold text-slate-800"
+                <button
+                  type="button"
+                  disabled={sendingMsg || !activeStudent.email}
+                  onClick={() => sendDirectChannel("email", "single")}
+                  className="rounded-lg border border-teal-300 bg-teal-50 hover:bg-teal-100 px-3 py-2 text-xs font-extrabold text-teal-900 disabled:opacity-50"
                 >
-                  Email ↗
-                </a>
+                  {sendingMsg ? "Sending..." : "Send Email"}
+                </button>
                 {activeStudent.phone_number && (
-                  <a
-                    href={`sms:${activeStudent.phone_number.replace(/[^\d+]/g, "")}?body=${encodeURIComponent(msgBody)}`}
-                    className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-3 py-2 text-xs font-bold text-slate-800"
+                  <button
+                    type="button"
+                    disabled={sendingMsg}
+                    onClick={() => sendDirectChannel("sms", "single")}
+                    className="rounded-lg border border-sky-300 bg-sky-50 hover:bg-sky-100 px-3 py-2 text-xs font-extrabold text-sky-900 disabled:opacity-50"
                   >
-                    SMS ↗
-                  </a>
+                    {sendingMsg ? "Sending..." : "Send SMS"}
+                  </button>
                 )}
               </div>
             </div>
@@ -3038,20 +3070,22 @@ export default function AdminStudentActivityPage() {
                 >
                   Copy Phones
                 </button>
-                <a
-                  href={`mailto:?bcc=${encodeURIComponent(
-                    sortedStudents
-                      .filter((s) => selectedStudentIds.includes(s.id))
-                      .map((s) => s.email)
-                      .filter(Boolean)
-                      .join(",")
-                  )}&subject=${encodeURIComponent(msgTitle.replace(/\{first_name\}/g, "Student"))}&body=${encodeURIComponent(
-                    msgBody.replace(/\{first_name\}/g, "Student")
-                  )}`}
-                  className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-3 py-2 text-xs font-bold text-slate-800"
+                <button
+                  type="button"
+                  disabled={sendingMsg || selectedStudentIds.length === 0}
+                  onClick={() => sendDirectChannel("email", "bulk")}
+                  className="rounded-lg border border-teal-300 bg-teal-50 hover:bg-teal-100 px-3 py-2 text-xs font-extrabold text-teal-900 disabled:opacity-50"
                 >
-                  BCC Email ↗
-                </a>
+                  {sendingMsg ? "Sending..." : `Send Email (${selectedStudentIds.length})`}
+                </button>
+                <button
+                  type="button"
+                  disabled={sendingMsg || selectedStudentIds.length === 0}
+                  onClick={() => sendDirectChannel("sms", "bulk")}
+                  className="rounded-lg border border-sky-300 bg-sky-50 hover:bg-sky-100 px-3 py-2 text-xs font-extrabold text-sky-900 disabled:opacity-50"
+                >
+                  {sendingMsg ? "Sending..." : `Send SMS (${selectedStudentIds.length})`}
+                </button>
               </div>
             </div>
           </div>

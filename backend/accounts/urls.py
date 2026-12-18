@@ -1,4 +1,4 @@
-from .outreach_views import admin_outreach_recipients, admin_send_bulk_email
+from .outreach_views import admin_outreach_recipients, admin_send_bulk_email, admin_send_direct_outreach
 from .subscription_views import (
     ConsumeQuotaView,
     QualifySquadReferralView,
@@ -92,4 +92,5 @@ urlpatterns = [
     path("admin/ai-copilot/", admin_ai_copilot, name="admin-ai-copilot"),
     path("admin/outreach/recipients/", admin_outreach_recipients, name="admin_outreach_recipients"),
     path("admin/outreach/bulk-email/", admin_send_bulk_email, name="admin_send_bulk_email"),
+    path("admin/outreach/direct/", admin_send_direct_outreach, name="admin_send_direct_outreach"),
 ]
