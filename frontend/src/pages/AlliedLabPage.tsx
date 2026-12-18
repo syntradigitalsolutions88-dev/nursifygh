@@ -5,15 +5,16 @@ import { useAuth } from "../contexts/AuthContext"
 import {
     getProgramLabel,
     getRegulatoryCouncilCode,
+    isNursingProgram,
 } from "../types/api"
 import { ALLIED_PRACTICAL_STATIONS, type PracticalStation } from "../data/alliedPracticalBank"
 import { MedTermDecoderLab, RapidSpotterWorkstation } from "../components/allied/SpotterAndMedTermLab"
 import { WeakAreasNotebook } from "../components/allied/WeakAreasAndShareLab"
 import { DailySprintWorkstation } from "../components/allied/DailySprintAndLeaderboard"
 
-type AlliedTrack = "HIM" | "DCE" | "HP" | "NUT" | "MLS" | "CMH" | "PA"
+type AlliedTrack = "NMC" | "HIM" | "DCE" | "HP" | "NUT" | "MLS" | "CMH" | "PA"
 
-const TRACKS: Array<{ code: AlliedTrack; short: string; focus: string }> = [
+const TRACKS: Array<{ code: Exclude<AlliedTrack, "NMC">; short: string; focus: string }> = [
     { code: "HIM", short: "HIM", focus: "Hospital KPIs, Biostats & ICD-10" },
     { code: "DCE", short: "DCE", focus: "2×2 Epi, Diagnostics & HIT" },
     { code: "HP", short: "HP", focus: "Reach, KAP Sample & SMART Builder" },
@@ -23,10 +24,11 @@ const TRACKS: Array<{ code: AlliedTrack; short: string; focus: string }> = [
     { code: "PA", short: "PA", focus: "Dosage/IV, GCS, CURB-65 & BSA" },
 ]
 
-const VALID_TRACKS = new Set<string>(TRACKS.map((t) => t.code))
+const VALID_TRACKS = new Set<string>(["NMC", ...TRACKS.map((t) => t.code)])
 
 function toAlliedTrack(value?: string | null): AlliedTrack {
     const up = String(value || "").toUpperCase()
+    if (isNursingProgram(up) || up === "NMC") return "NMC"
     if (VALID_TRACKS.has(up)) return up as AlliedTrack
     return "HIM"
 }
@@ -1273,21 +1275,27 @@ function OsceWorkstation({ track }: { track: AlliedTrack }) {
 export default function AlliedLabPage() {
     const { user } = useAuth()
     const [searchParams, setSearchParams] = useSearchParams()
+    const isNmcStudent = isNursingProgram(user?.program)
     const queryTrack = searchParams.get("track")
     const defaultTrack = queryTrack && VALID_TRACKS.has(queryTrack.toUpperCase())
         ? toAlliedTrack(queryTrack)
         : toAlliedTrack(user?.program)
     const [activeTrack, setActiveTrack] = useState<AlliedTrack>(defaultTrack)
     const mParam = searchParams.get("mode")
+    const fallbackMode = isNmcStudent ? "sprint" : "osce"
     const [labMode, setLabMode] = useState<"osce" | "sprint" | "spotter" | "medterm" | "weakareas" | "calculators">(
-        mParam === "calculators" || mParam === "sprint" || mParam === "spotter" || mParam === "medterm" || mParam === "weakareas" ? mParam : "osce"
+        mParam === "osce" || mParam === "calculators" || mParam === "sprint" || mParam === "spotter" || mParam === "medterm" || mParam === "weakareas"
+            ? mParam
+            : fallbackMode
     )
 
     useEffect(() => {
         if (queryTrack && VALID_TRACKS.has(queryTrack.toUpperCase())) {
             setActiveTrack(toAlliedTrack(queryTrack))
+        } else if (user?.program) {
+            setActiveTrack(toAlliedTrack(user.program))
         }
-    }, [queryTrack])
+    }, [queryTrack, user?.program])
 
     useEffect(() => {
         if (mParam === "osce" || mParam === "calculators" || mParam === "sprint" || mParam === "spotter" || mParam === "medterm" || mParam === "weakareas") {
@@ -1298,80 +1306,96 @@ export default function AlliedLabPage() {
     function selectTrack(code: AlliedTrack) {
         setActiveTrack(code)
         const nextParams: Record<string, string> = { track: code }
-        if (labMode !== "osce") nextParams.mode = labMode
+        if (labMode !== fallbackMode) nextParams.mode = labMode
         setSearchParams(nextParams, { replace: true })
     }
 
-    const council = getRegulatoryCouncilCode(activeTrack)
+    const isNmcMode = activeTrack === "NMC"
+    const council = isNmcMode ? "N&MC" : getRegulatoryCouncilCode(activeTrack)
+    const headerTitle = isNmcMode
+        ? `${getProgramLabel(user?.program)} Clinical & Terminology Lab`
+        : `${getProgramLabel(activeTrack)} Workstation`
 
     return (
         <AppShell>
-            <div className="max-w-5xl mx-auto space-y-5 pb-20">
-                <header className="rounded-2xl bg-gradient-to-r from-teal-900 via-teal-800 to-emerald-800 p-4 sm:p-5 text-white shadow-xs">
-                    <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="max-w-5xl mx-auto space-y-4 pb-24">
+                <header className="rounded-2xl bg-gradient-to-r from-teal-900 via-teal-800 to-emerald-800 p-4 sm:p-6 text-white shadow-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <span className="inline-flex items-center rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-teal-100">
-                                {council} Lab • Offline Ready
+                            <span className="inline-flex items-center rounded-full bg-white/15 px-3 py-0.5 text-xs font-extrabold uppercase tracking-wider text-teal-100">
+                                {council} Clinical Lab • Works Offline
                             </span>
-                            <h1 className="text-lg sm:text-xl font-extrabold tracking-tight mt-1">
-                                {getProgramLabel(activeTrack)} Workstation
+                            <h1 className="text-lg sm:text-2xl font-extrabold tracking-tight mt-1.5">
+                                {headerTitle}
                             </h1>
                         </div>
                         <div className="flex items-center gap-2">
                             <Link
-                                to={`/reference-atlas?track=${activeTrack}`}
-                                className="rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 px-3 py-1.5 text-xs font-bold text-white"
+                                to={isNmcMode ? "/reference-atlas" : `/reference-atlas?track=${activeTrack}`}
+                                className="rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 px-3.5 py-2 text-xs sm:text-sm font-bold text-white"
                             >
-                                Reference Atlas
+                                {isNmcMode ? "Ward Ref Atlas" : "Reference Atlas"}
                             </Link>
                             <Link
-                                to={`/reference-atlas?tool=viva&track=${activeTrack}`}
-                                className="rounded-xl bg-white hover:bg-teal-50 px-3 py-1.5 text-xs font-extrabold text-teal-900"
+                                to={isNmcMode ? "/theory-practical" : `/reference-atlas?tool=viva&track=${activeTrack}`}
+                                className="rounded-xl bg-white hover:bg-teal-50 px-3.5 py-2 text-xs sm:text-sm font-extrabold text-teal-900"
                             >
-                                Viva Timer
+                                {isNmcMode ? "OSCE Guides" : "Viva Timer"}
                             </Link>
                         </div>
                     </div>
                 </header>
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs space-y-2.5">
-                    <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-                        {TRACKS.map((tr) => (
-                            <button
-                                key={tr.code}
-                                type="button"
-                                onClick={() => selectTrack(tr.code)}
-                                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition cursor-pointer ${
-                                    activeTrack === tr.code
-                                        ? "bg-teal-700 text-white shadow-2xs"
-                                        : "bg-slate-100 text-slate-700 hover:bg-teal-50 hover:text-teal-900"
-                                }`}
-                            >
-                                {tr.short}
-                            </button>
-                        ))}
-                    </div>
-                    <p className="text-[11px] font-semibold text-teal-900 bg-teal-50/80 border border-teal-100 rounded-lg px-2.5 py-1.5">
-                        Focus: {TRACKS.find((t) => t.code === activeTrack)?.focus}
-                    </p>
+                <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-3">
+                    {!isNmcMode && (
+                        <>
+                            <div className="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
+                                {TRACKS.map((tr) => (
+                                    <button
+                                        key={tr.code}
+                                        type="button"
+                                        onClick={() => selectTrack(tr.code)}
+                                        className={`rounded-xl py-2 text-center text-xs sm:text-sm font-extrabold transition cursor-pointer ${
+                                            activeTrack === tr.code
+                                                ? "bg-teal-700 text-white shadow-2xs"
+                                                : "bg-slate-100 text-slate-700 hover:bg-teal-50 hover:text-teal-900"
+                                        }`}
+                                    >
+                                        {tr.short}
+                                    </button>
+                                ))}
+                            </div>
+                            <p className="text-xs sm:text-sm font-semibold text-teal-900 bg-teal-50/80 border border-teal-100 rounded-xl px-3 py-2">
+                                Track Focus: {TRACKS.find((t) => t.code === activeTrack)?.focus}
+                            </p>
+                        </>
+                    )}
 
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 pt-0.5">
-                        {([
-                            { id: "osce", label: "OSCE Stations" },
-                            { id: "sprint", label: "Daily 10-Q Sprint" },
-                            { id: "spotter", label: "60s Spotters" },
-                            { id: "medterm", label: "Med Term & Abbr" },
-                            { id: "weakareas", label: "Weak Areas" },
-                            { id: "calculators", label: "Calculators" },
-                        ] as const).map((tab) => (
+                    <div className={`grid ${isNmcMode ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"} gap-2`}>
+                        {(isNmcMode
+                            ? ([
+                                  { id: "sprint", label: "Daily 10-Q Sprint" },
+                                  { id: "spotter", label: "60s Ward Spotters" },
+                                  { id: "medterm", label: "Med Term & Abbr" },
+                                  { id: "weakareas", label: "Weak Areas Deck" },
+                              ] as const)
+                            : ([
+                                  { id: "osce", label: "OSCE Stations" },
+                                  { id: "sprint", label: "Daily 10-Q Sprint" },
+                                  { id: "spotter", label: "60s Spotters" },
+                                  { id: "medterm", label: "Med Term & Abbr" },
+                                  { id: "weakareas", label: "Weak Areas" },
+                                  { id: "calculators", label: "Calculators" },
+                              ] as const)
+                        ).map((tab) => (
                             <button
                                 key={tab.id}
                                 type="button"
                                 onClick={() => setLabMode(tab.id)}
-                                className={`rounded-xl border px-2.5 py-2 text-center text-xs font-bold transition cursor-pointer ${
+                                className={`rounded-xl border px-3 py-2.5 text-center text-xs sm:text-sm font-extrabold transition cursor-pointer ${
                                     labMode === tab.id
                                         ? "border-teal-700 bg-teal-700 text-white shadow-2xs"
-                                        : "border-slate-200 bg-slate-50/70 text-slate-700 hover:border-teal-300 hover:bg-white"
+                                        : "border-slate-200 bg-slate-50/70 text-slate-800 hover:border-teal-400 hover:bg-white"
                                 }`}
                             >
                                 {tab.label}

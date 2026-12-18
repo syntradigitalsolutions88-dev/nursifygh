@@ -516,7 +516,7 @@ export default function DashboardPage() {
                         </div>
 
                         {/* Performance Metrics Bar */}
-                        <div className="rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3.5 flex items-center justify-between gap-3">
+                        <div className="rounded-xl border border-white/10 bg-white/[0.06] pl-3.5 pr-12 sm:px-4 py-3.5 flex items-center justify-between gap-2.5">
                             <div className="flex items-center gap-3">
                                 <div className="relative h-14 w-14 shrink-0">
                                     <svg className="h-full w-full -rotate-90" viewBox="0 0 36 36">
@@ -965,50 +965,114 @@ export default function DashboardPage() {
                         </Link>
                         )}
 
-                        {/* Quick-Launch Strip: Med Term Decoder, Daily Sprint, 60s Spotters & Weak Areas */}
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                            {[
-                                {
-                                    to: "/allied-lab?mode=medterm",
-                                    badge: "Decoder",
-                                    title: "Med Term & Abbr",
-                                    desc: "Roots, suffixes & ward shorthand",
-                                },
-                                {
-                                    to: "/allied-lab?mode=sprint",
-                                    badge: "Leaderboard",
-                                    title: "Daily 10-Q Sprint",
-                                    desc: "Keep your campus streak alive",
-                                },
-                                {
-                                    to: "/allied-lab?mode=spotter",
-                                    badge: "Timed Drill",
-                                    title: "60s Rapid Spotters",
-                                    desc: "Fast exhibit & chart spotters",
-                                },
-                                {
-                                    to: "/allied-lab?mode=weakareas",
-                                    badge: "Auto-Review",
-                                    title: "Weak Areas Deck",
-                                    desc: "Master missed exam questions",
-                                },
-                            ].map((tool) => (
-                                <Link
-                                    key={tool.to}
-                                    to={tool.to}
-                                    className="group rounded-2xl border border-teal-200/80 bg-white p-3 shadow-2xs hover:border-teal-500 hover:bg-teal-50/40 transition-all"
-                                >
-                                    <span className="inline-block rounded-full bg-teal-50 border border-teal-200 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-teal-800">
-                                        {tool.badge}
+                        {/* Clinical & Terminology Mastery Strip (Nursing/Midwifery + Allied Health) */}
+                        <div className="rounded-2xl border border-slate-200/90 bg-white p-3.5 sm:p-4 shadow-2xs space-y-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <p className="text-xs font-extrabold uppercase tracking-wider text-teal-800">
+                                        {isAlliedHealth ? `${getRegulatoryCouncilCode(user.program)} Practical & Sprint Lab` : "N&MC Ward & Terminology Lab"}
+                                    </p>
+                                    <h3 className="text-sm sm:text-base font-black text-slate-900">
+                                        Daily Sprint, Spotters &amp; Medical Decoder
+                                    </h3>
+                                </div>
+                                {user.institution && (
+                                    <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 border border-teal-200 px-2.5 py-1 text-[11px] font-extrabold text-teal-900 max-w-[210px] truncate">
+                                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600" />
+                                        <span className="truncate">{user.institution}</span>
                                     </span>
-                                    <p className="text-xs sm:text-sm font-extrabold text-slate-900 group-hover:text-teal-900 mt-1.5">
-                                        {tool.title}
-                                    </p>
-                                    <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
-                                        {tool.desc}
-                                    </p>
+                                )}
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                                <Link
+                                    to="/allied-lab?mode=sprint"
+                                    className="group rounded-2xl border-2 border-emerald-400/75 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 hover:border-emerald-600 p-3.5 shadow-2xs transition-all flex flex-col justify-between gap-2"
+                                >
+                                    <div className="flex items-center justify-between gap-1.5">
+                                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-2xs group-hover:scale-105 transition-transform">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-5 w-5">
+                                                <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                            </svg>
+                                        </span>
+                                        <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-white">
+                                            Campus
+                                        </span>
+                                    </div>
+                                    <div>
+                                        <p className="text-sm sm:text-[15px] font-black text-slate-900 leading-tight">Daily 10-Q Sprint</p>
+                                        <p className="text-xs sm:text-sm text-slate-700 mt-1 leading-snug">
+                                            Represent your school &amp; build streak →
+                                        </p>
+                                    </div>
                                 </Link>
-                            ))}
+
+                                <Link
+                                    to="/allied-lab?mode=medterm"
+                                    className="group rounded-2xl border-2 border-teal-400/75 bg-gradient-to-br from-teal-50 via-white to-cyan-50/70 hover:border-teal-600 p-3.5 shadow-2xs transition-all flex flex-col justify-between gap-2"
+                                >
+                                    <div className="flex items-center justify-between gap-1.5">
+                                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-teal-700 text-white shadow-2xs group-hover:scale-105 transition-transform">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-5 w-5">
+                                                <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                                            </svg>
+                                        </span>
+                                        <span className="rounded-full bg-teal-700 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-white">
+                                            Decoder
+                                        </span>
+                                    </div>
+                                    <div>
+                                        <p className="text-sm sm:text-[15px] font-black text-slate-900 leading-tight">Med Term &amp; Abbr</p>
+                                        <p className="text-xs sm:text-sm text-slate-700 mt-1 leading-snug">
+                                            Prefixes, roots &amp; ward shorthand →
+                                        </p>
+                                    </div>
+                                </Link>
+
+                                <Link
+                                    to="/allied-lab?mode=spotter"
+                                    className="group rounded-2xl border-2 border-indigo-400/75 bg-gradient-to-br from-indigo-50 via-white to-sky-50/70 hover:border-indigo-600 p-3.5 shadow-2xs transition-all flex flex-col justify-between gap-2"
+                                >
+                                    <div className="flex items-center justify-between gap-1.5">
+                                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-2xs group-hover:scale-105 transition-transform">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-5 w-5">
+                                                <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                        </span>
+                                        <span className="rounded-full bg-indigo-600 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-white">
+                                            60s Drill
+                                        </span>
+                                    </div>
+                                    <div>
+                                        <p className="text-sm sm:text-[15px] font-black text-slate-900 leading-tight">60s Rapid Spotters</p>
+                                        <p className="text-xs sm:text-sm text-slate-700 mt-1 leading-snug">
+                                            Timed chart, drug &amp; lab exhibits →
+                                        </p>
+                                    </div>
+                                </Link>
+
+                                <Link
+                                    to="/allied-lab?mode=weakareas"
+                                    className="group rounded-2xl border-2 border-amber-400/75 bg-gradient-to-br from-amber-50 via-white to-orange-50/70 hover:border-amber-600 p-3.5 shadow-2xs transition-all flex flex-col justify-between gap-2"
+                                >
+                                    <div className="flex items-center justify-between gap-1.5">
+                                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-amber-600 text-white shadow-2xs group-hover:scale-105 transition-transform">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-5 w-5">
+                                                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                        </span>
+                                        <span className="rounded-full bg-amber-600 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-white">
+                                            Mastery
+                                        </span>
+                                    </div>
+                                    <div>
+                                        <p className="text-sm sm:text-[15px] font-black text-slate-900 leading-tight">Weak Areas Deck</p>
+                                        <p className="text-xs sm:text-sm text-slate-700 mt-1 leading-snug">
+                                            Auto-saved missed items (2× pass) →
+                                        </p>
+                                    </div>
+                                </Link>
+                            </div>
                         </div>
 
                         {/* Featured Illustrated Snap-to-Study-Pack Redirect Card */}

@@ -1,4 +1,4 @@
-export type AlliedTrackCode = "HIM" | "DCE" | "HP" | "NUT" | "MLS" | "CMH" | "PA"
+export type AlliedTrackCode = "NMC" | "HIM" | "DCE" | "HP" | "NUT" | "MLS" | "CMH" | "PA"
 
 export interface WordPartSegment {
     segment: string
@@ -171,6 +171,63 @@ export const CLINICAL_ABBREVIATIONS: ClinicalAbbreviation[] = [
 ]
 
 export const RAPID_SPOTTER_ITEMS: RapidSpotterItem[] = [
+    {
+        id: "nmc-spot-1",
+        track: "NMC",
+        stationTag: "N&MC Spotter 1 • Obstetric Emergency",
+        title: "Magnesium Sulphate Toxicity Check",
+        exhibitLabel: "LABOUR WARD OBSERVATION CHART",
+        exhibitContent:
+            "26yo G2P1 at 36 wks with severe pre-eclampsia receiving IV MgSO4 maintenance (1g/hr) | RR: 10 breaths/min | Patellar reflex: Absent | Urine output: 18 mL/hr",
+        question: "What is your immediate priority nursing/midwifery action?",
+        options: [
+            "Stop the MgSO4 infusion immediately, maintain airway, and prepare 10% Calcium Gluconate",
+            "Increase MgSO4 infusion to 2g/hr to prevent eclamptic seizures",
+            "Administer IV Furosemide 40 mg and continue MgSO4",
+            "Reassess vital signs in 2 hours",
+        ],
+        correctIndex: 0,
+        explanation:
+            "Respiratory rate <12/min, absent deep tendon reflexes, and oliguria (<30 mL/hr) indicate MgSO4 toxicity. Stop infusion immediately and administer the antidote: 10 mL of 10% Calcium Gluconate slow IV.",
+    },
+    {
+        id: "nmc-spot-2",
+        track: "NMC",
+        stationTag: "N&MC Spotter 2 • Postpartum Care",
+        title: "Primary Postpartum Hemorrhage (PPH)",
+        exhibitLabel: "POSTNATAL WARD ALERT",
+        exhibitContent:
+            "30 mins post-SVD | Estimated blood loss: 650 mL | Uterus: Boggy and deviated to the right | BP: 92/58 mmHg | Pulse: 118 bpm",
+        question: "Which immediate sequence of interventions is indicated?",
+        options: [
+            "Massage the uterine fundus, empty the bladder, start Oxytocin infusion, and establish 2 large-bore IV lines",
+            "Pack the vagina with sterile gauze and wait for the doctor",
+            "Place the mother in high Fowler's position and restrict IV fluids",
+            "Administer oral Ergometrine and recheck in 1 hour",
+        ],
+        correctIndex: 0,
+        explanation:
+            "Uterine atony (boggy uterus) with bladder distension (deviated fundus) is the leading cause of primary PPH: rub up a contraction, catheterize, administer uterotonics, and resuscitate with IV crystalloids.",
+    },
+    {
+        id: "nmc-spot-3",
+        track: "NMC",
+        stationTag: "N&MC Spotter 3 • Medical-Surgical",
+        title: "Diabetic Ketoacidosis (DKA) Initial Resuscitation",
+        exhibitLabel: "EMERGENCY BAY VITALS & LABS",
+        exhibitContent:
+            "19yo with Type 1 DM | Kussmaul breathing | RBS: 26.4 mmol/L | Ketones: +++ | Serum K+: 3.1 mmol/L | BP: 88/54 mmHg",
+        question: "What must be prioritized before starting continuous IV regular insulin?",
+        options: [
+            "Aggressive 0.9% Normal Saline fluid resuscitation and Potassium (K+) replacement",
+            "Immediate IV bolus of 50 units Soluble Insulin",
+            "Subcutaneous long-acting Glargine insulin",
+            "Oral glucose tolerance testing",
+        ],
+        correctIndex: 0,
+        explanation:
+            "Insulin drives potassium into cells; starting insulin when serum K+ is <3.3 mmol/L can trigger fatal cardiac arrhythmias. Restore intravascular volume with 0.9% NaCl and correct K+ first.",
+    },
     {
         id: "spot-him-1",
         track: "HIM",

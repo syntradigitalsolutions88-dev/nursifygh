@@ -91,9 +91,9 @@ export function RapidSpotterWorkstation({ track }: { track: AlliedTrackCode }) {
             </div>
             <div className="rounded-xl border border-teal-200/80 bg-teal-50/50 p-3 space-y-1">
                 <p className="text-[11px] font-extrabold uppercase tracking-wider text-teal-800">{current.exhibitLabel}</p>
-                <p className="font-mono text-xs text-slate-800 leading-relaxed">{current.exhibitContent}</p>
+                <p className="font-mono text-sm text-slate-800 leading-relaxed">{current.exhibitContent}</p>
             </div>
-            <p className="text-sm font-bold text-slate-900">{current.question}</p>
+            <p className="text-[15px] sm:text-base font-extrabold text-slate-900 leading-snug">{current.question}</p>
             <div className="space-y-2">
                 {current.options.map((opt, oIdx) => {
                     const isPicked = selectedOpt === oIdx
@@ -105,7 +105,7 @@ export function RapidSpotterWorkstation({ track }: { track: AlliedTrackCode }) {
                         else cls = "border-slate-200 bg-slate-50/60 text-slate-500"
                     }
                     return (
-                        <button key={opt} type="button" disabled={locked} onClick={() => handlePick(oIdx)} className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-xs sm:text-sm transition cursor-pointer ${cls}`}>
+                        <button key={opt} type="button" disabled={locked} onClick={() => handlePick(oIdx)} className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-sm sm:text-[15px] leading-snug transition cursor-pointer ${cls}`}>
                             <span className="font-extrabold text-teal-800 mr-2">{String.fromCharCode(65 + oIdx)}.</span>{opt}
                         </button>
                     )
@@ -113,7 +113,7 @@ export function RapidSpotterWorkstation({ track }: { track: AlliedTrackCode }) {
             </div>
             {locked && (
                 <div className="space-y-3 pt-1">
-                    <div className={`rounded-xl border p-3 text-xs leading-relaxed ${selectedOpt === current.correctIndex ? "border-emerald-300 bg-emerald-50 text-emerald-950" : "border-amber-300 bg-amber-50 text-amber-950"}`}>
+                    <div className={`rounded-xl border p-3.5 text-sm leading-relaxed ${selectedOpt === current.correctIndex ? "border-emerald-300 bg-emerald-50 text-emerald-950" : "border-amber-300 bg-amber-50 text-amber-950"}`}>
                         <span className="font-extrabold">{selectedOpt === current.correctIndex ? "Spot-On! — " : "Examiner Key — "}</span>
                         {current.explanation}
                     </div>
@@ -177,7 +177,7 @@ export function MedTermDecoderLab({ track }: { track: AlliedTrackCode }) {
 
             {subTab === "splitter" && (
                 <div className="space-y-3">
-                    <div className="flex gap-1.5 overflow-x-auto pb-1">
+                    <div className="flex flex-wrap gap-1.5">
                         {filteredTerms.map((item) => (
                             <button key={item.id} type="button" onClick={() => setSelectedTermId(item.id)} className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${item.id === activeTerm.id ? "border-teal-700 bg-teal-700 text-white" : "border-slate-200 bg-white text-slate-700 hover:border-teal-400"}`}>
                                 {item.term}
@@ -195,7 +195,7 @@ export function MedTermDecoderLab({ track }: { track: AlliedTrackCode }) {
                                 <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">{track} Core</span>
                             )}
                         </div>
-                        <p className="text-xs sm:text-sm font-medium text-slate-700">{activeTerm.plainMeaning}</p>
+                        <p className="text-sm sm:text-[15px] font-medium text-slate-800 leading-relaxed">{activeTerm.plainMeaning}</p>
 
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                             {activeTerm.parts.map((part, pIdx) => {
@@ -204,21 +204,21 @@ export function MedTermDecoderLab({ track }: { track: AlliedTrackCode }) {
                                     <div key={`${part.segment}-${pIdx}`} className={`rounded-xl border p-3 ${badgeColor}`}>
                                         <span className="text-[10px] font-extrabold uppercase tracking-wider opacity-75">{part.role}</span>
                                         <p className="text-base font-extrabold font-mono mt-0.5">{part.segment}</p>
-                                        <p className="text-xs font-medium mt-0.5">"{part.meaning}"</p>
+                                        <p className="text-sm font-semibold mt-1">"{part.meaning}"</p>
                                     </div>
                                 )
                             })}
                         </div>
 
-                        <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 text-xs space-y-1">
+                        <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 text-sm leading-relaxed space-y-1">
                             <p className="font-bold text-teal-900">Combining Rule</p>
                             <p className="text-slate-700">{activeTerm.combiningRule}</p>
                         </div>
-                        <div className="rounded-xl border border-slate-200 bg-white p-3 text-xs space-y-1">
+                        <div className="rounded-xl border border-slate-200 bg-white p-3.5 text-sm leading-relaxed space-y-1">
                             <p className="font-bold text-teal-900">Clinical &amp; LHIMS Context</p>
                             <p className="text-slate-700">{activeTerm.clinicalContext}</p>
                         </div>
-                        <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs text-emerald-950">
+                        <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm leading-relaxed text-emerald-950">
                             <span className="font-extrabold">Exam Distinction: </span>{activeTerm.examDistinction}
                         </div>
                     </section>
@@ -233,9 +233,9 @@ export function MedTermDecoderLab({ track }: { track: AlliedTrackCode }) {
                                 <span className="rounded-lg border border-teal-200 bg-teal-50 text-teal-900 px-2.5 py-0.5 font-mono text-xs font-extrabold">{item.abbr}</span>
                                 <span className="text-[11px] font-semibold text-slate-500">{item.category}</span>
                             </div>
-                            <p className="text-xs font-bold text-slate-900">{item.expansion}</p>
-                            <p className="text-xs text-slate-600">{item.meaning}</p>
-                            {item.caution && <p className="text-[11px] font-medium text-amber-900 bg-amber-50/90 border border-amber-200 rounded-lg px-2.5 py-1.5">Safety Note: {item.caution}</p>}
+                            <p className="text-sm font-extrabold text-slate-900">{item.expansion}</p>
+                            <p className="text-sm text-slate-700 leading-relaxed">{item.meaning}</p>
+                            {item.caution && <p className="text-xs sm:text-sm font-medium text-amber-950 leading-relaxed bg-amber-50/90 border border-amber-200 rounded-lg px-2.5 py-1.5">Safety Note: {item.caution}</p>}
                         </div>
                     ))}
                 </div>
@@ -247,7 +247,7 @@ export function MedTermDecoderLab({ track }: { track: AlliedTrackCode }) {
                         <span className="text-xs font-extrabold uppercase tracking-wide text-teal-800">Terminology Blitz {(blitzIdx % blitzQuestions.length) + 1}/{blitzQuestions.length}</span>
                         <span className="rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-xs font-extrabold text-teal-900">Score: {blitzScore}</span>
                     </div>
-                    <p className="text-sm font-bold text-slate-900">{currentBlitz.q}</p>
+                    <p className="text-[15px] sm:text-base font-extrabold text-slate-900 leading-snug">{currentBlitz.q}</p>
                     <div className="space-y-2">
                         {currentBlitz.opts.map((opt, oIdx) => {
                             const answered = blitzPick !== null
@@ -258,7 +258,7 @@ export function MedTermDecoderLab({ track }: { track: AlliedTrackCode }) {
                                 else cls = "border-slate-200 bg-slate-50 text-slate-500"
                             }
                             return (
-                                <button key={opt} type="button" disabled={answered} onClick={() => { setBlitzPick(oIdx); if (oIdx === currentBlitz.ans) setBlitzScore((s) => s + 1); else recordMissedItem({ id: `blitz-${blitzIdx % blitzQuestions.length}`, track, source: "Med Term Blitz", prompt: currentBlitz.q, options: currentBlitz.opts, correctIndex: currentBlitz.ans, explanation: currentBlitz.note }) }} className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-xs sm:text-sm transition cursor-pointer ${cls}`}>
+                                <button key={opt} type="button" disabled={answered} onClick={() => { setBlitzPick(oIdx); if (oIdx === currentBlitz.ans) setBlitzScore((s) => s + 1); else recordMissedItem({ id: `blitz-${blitzIdx % blitzQuestions.length}`, track, source: "Med Term Blitz", prompt: currentBlitz.q, options: currentBlitz.opts, correctIndex: currentBlitz.ans, explanation: currentBlitz.note }) }} className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-sm sm:text-[15px] leading-snug transition cursor-pointer ${cls}`}>
                                     <span className="font-extrabold text-teal-800 mr-2">{String.fromCharCode(65 + oIdx)}.</span>{opt}
                                 </button>
                             )
@@ -266,7 +266,7 @@ export function MedTermDecoderLab({ track }: { track: AlliedTrackCode }) {
                     </div>
                     {blitzPick !== null && (
                         <div className="space-y-3">
-                            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-950"><span className="font-extrabold">Rule: </span>{currentBlitz.note}</div>
+                            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm leading-relaxed text-emerald-950"><span className="font-extrabold">Rule: </span>{currentBlitz.note}</div>
                             <WhatsAppChallengeCard track={track} modeLabel="Medical Terminology Blitz" scoreSummary={`Blitz score: ${blitzScore} answered right`} />
                             <button type="button" onClick={() => { setBlitzIdx((i) => (i + 1) % blitzQuestions.length); setBlitzPick(null) }} className="rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-2 text-xs font-bold text-white cursor-pointer">Next Question →</button>
                         </div>

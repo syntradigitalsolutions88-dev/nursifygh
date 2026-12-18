@@ -12,7 +12,6 @@ export interface SprintQuestion {
 }
 
 export interface SprintProfile {
-    college: string
     currentStreak: number
     bestStreak: number
     lastCompletedDate: string | null
@@ -21,28 +20,32 @@ export interface SprintProfile {
 }
 
 export const GHANA_HEALTH_COLLEGES = [
-    "College of Health, Yamfo",
     "College of Health & Well-Being, Kintampo",
-    "Korle-Bu Allied Health & Nursing Training",
-    "Sunyani Nursing & Health Training College",
-    "Ho College of Health",
-    "Tamale College of Health",
-    "Cape Coast Nursing & Health Training",
+    "College of Health, Yamfo",
+    "Korle-Bu NMTC & Allied Health",
     "Holy Family NMTC, Berekum",
-    "Koforidua Health Training College",
-    "Bolgatanga Health Training College",
+    "Kumasi Nursing & Midwifery Training College",
+    "Sunyani Nursing & Health Training College",
+    "Cape Coast Nursing & Midwifery Training College",
+    "Tamale Nursing & Health Training College",
+    "Ho Nursing & Health Training College",
+    "Koforidua Nursing & Health Training College",
 ]
 
-const SPRINT_KEY = "nursifygh_daily_sprint_v1"
+const SPRINT_KEY = "nursifygh_daily_sprint_v2"
 
 export function getTodayUtcKey(): string {
     return new Date().toISOString().slice(0, 10)
 }
 
+export function normalizeInstitutionName(raw?: string | null): string {
+    const cleaned = (raw || "").trim()
+    return cleaned.length > 1 ? cleaned : "Verified Ghana Health Training Institution"
+}
+
 export function getSprintProfile(): SprintProfile {
     const today = getTodayUtcKey()
     const fallback: SprintProfile = {
-        college: GHANA_HEALTH_COLLEGES[0],
         currentStreak: 0,
         bestStreak: 0,
         lastCompletedDate: null,
@@ -66,13 +69,6 @@ export function getSprintProfile(): SprintProfile {
     }
 }
 
-export function saveSprintCollege(college: string): SprintProfile {
-    const cur = getSprintProfile()
-    const next = { ...cur, college }
-    window.localStorage.setItem(SPRINT_KEY, JSON.stringify(next))
-    return next
-}
-
 export function completeDailySprint(score: number): SprintProfile {
     const today = getTodayUtcKey()
     const cur = getSprintProfile()
@@ -80,7 +76,6 @@ export function completeDailySprint(score: number): SprintProfile {
     const nextStreak = alreadyDoneToday ? Math.max(1, cur.currentStreak) : cur.currentStreak + 1
     const earned = alreadyDoneToday ? 0 : score * 10 + nextStreak * 5
     const next: SprintProfile = {
-        ...cur,
         currentStreak: nextStreak,
         bestStreak: Math.max(cur.bestStreak, nextStreak),
         lastCompletedDate: today,
@@ -99,7 +94,7 @@ export function buildDailyTenQuestions(track: AlliedTrackCode): SprintQuestion[]
         pool.push({
             id: `sp-${spot.id}`,
             track: spot.track,
-            tag: `${spot.track} • Rapid Spotter`,
+            tag: `${spot.track === "NMC" ? "N&MC" : spot.track} • Spotter`,
             prompt: `${spot.title}: ${spot.question}`,
             options: spot.options,
             correctIndex: spot.correctIndex,
