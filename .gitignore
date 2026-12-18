@@ -49,3 +49,8 @@ backend/question_imports/*.BACKUP.json
 
 .vercel
 seed_batches/
+
+# Local question-bank audit backups, checkpoints, and rewrite scripts
+/backend/_quarantine_backups/
+/backend/_rewrite_work/
+/backend/bulk_fix_longest.py*
