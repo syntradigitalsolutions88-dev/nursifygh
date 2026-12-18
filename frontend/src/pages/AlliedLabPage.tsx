@@ -7,6 +7,7 @@ import {
     getRegulatoryCouncilCode,
     isAlliedHealthProgram,
 } from "../types/api"
+import { ALLIED_PRACTICAL_STATIONS, type PracticalStation } from "../data/alliedPracticalBank"
 
 type AlliedTrack = "HIM" | "DCE" | "HP" | "NUT" | "MLS" | "CMH" | "PA"
 
@@ -989,6 +990,284 @@ function PaLab() {
     )
 }
 
+
+const MASTERY_STORAGE_KEY = "nursify_allied_osce_mastery_v1"
+
+function loadMastery(): Record<string, { score: number; total: number }> {
+    try {
+        const raw = localStorage.getItem(MASTERY_STORAGE_KEY)
+        return raw ? JSON.parse(raw) : {}
+    } catch {
+        return {}
+    }
+}
+
+function OsceWorkstation({ track }: { track: AlliedTrack }) {
+    const stations = useMemo(
+        () => ALLIED_PRACTICAL_STATIONS.filter((s) => s.track === track),
+        [track]
+    )
+    const [selectedId, setSelectedId] = useState<string>(stations[0]?.id ?? "")
+    const [answers, setAnswers] = useState<Record<string, number>>({})
+    const [submitted, setSubmitted] = useState(false)
+    const [timerRunning, setTimerRunning] = useState(false)
+    const [secondsLeft, setSecondsLeft] = useState(480)
+    const [mastery, setMastery] = useState<Record<string, { score: number; total: number }>>(loadMastery)
+
+    useEffect(() => {
+        const first = stations[0]
+        setSelectedId(first?.id ?? "")
+        setAnswers({})
+        setSubmitted(false)
+        setTimerRunning(false)
+        setSecondsLeft((first?.durationMinutes ?? 8) * 60)
+    }, [track, stations])
+
+    const activeStation: PracticalStation | undefined =
+        stations.find((s) => s.id === selectedId) ?? stations[0]
+
+    useEffect(() => {
+        if (!timerRunning || submitted) return
+        const id = window.setInterval(() => {
+            setSecondsLeft((prev) => {
+                if (prev <= 1) {
+                    setTimerRunning(false)
+                    return 0
+                }
+                return prev - 1
+            })
+        }, 1000)
+        return () => window.clearInterval(id)
+    }, [timerRunning, submitted])
+
+    if (!activeStation) return null
+
+    const totalSteps = activeStation.steps.length
+    const answeredCount = activeStation.steps.filter((st) => answers[st.id] !== undefined).length
+    const correctCount = activeStation.steps.filter((st) => answers[st.id] === st.correctIndex).length
+    const pct = totalSteps > 0 ? Math.round((correctCount / totalSteps) * 100) : 0
+    const passed = pct >= 60
+
+    const mins = Math.floor(secondsLeft / 60)
+    const secs = secondsLeft % 60
+    const timeFormatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`
+
+    function selectStation(st: PracticalStation) {
+        setSelectedId(st.id)
+        setAnswers({})
+        setSubmitted(false)
+        setTimerRunning(false)
+        setSecondsLeft(st.durationMinutes * 60)
+    }
+
+    function handleGrade() {
+        setSubmitted(true)
+        setTimerRunning(false)
+        const next = {
+            ...mastery,
+            [activeStation!.id]: { score: correctCount, total: totalSteps },
+        }
+        setMastery(next)
+        try {
+            localStorage.setItem(MASTERY_STORAGE_KEY, JSON.stringify(next))
+        } catch {}
+    }
+
+    function handleReset() {
+        setAnswers({})
+        setSubmitted(false)
+        setTimerRunning(false)
+        setSecondsLeft(activeStation!.durationMinutes * 60)
+    }
+
+    const completedInTrack = stations.filter((s) => {
+        const m = mastery[s.id]
+        return m && m.total > 0 && m.score / m.total >= 0.6
+    }).length
+
+    return (
+        <div className="space-y-4">
+            <div className="rounded-2xl border border-teal-200 bg-teal-50/70 p-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-teal-800">
+                        {track} Licensure Practical Readiness • 60% Pass Benchmark
+                    </p>
+                    <p className="text-sm font-bold text-slate-900 mt-0.5">
+                        {completedInTrack} of {stations.length} {track} Practical Stations Passed
+                    </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                    <span
+                        className={`rounded-xl border px-3 py-1.5 text-xs font-mono font-extrabold tabular-nums ${
+                            secondsLeft <= 60 && timerRunning
+                                ? "border-rose-300 bg-rose-50 text-rose-800"
+                                : "border-slate-300 bg-white text-slate-900"
+                        }`}
+                    >
+                        OSCE Clock: {timeFormatted}
+                    </span>
+                    <button
+                        type="button"
+                        onClick={() => setTimerRunning((v) => !v)}
+                        disabled={submitted || secondsLeft === 0}
+                        className="rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-50 px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
+                    >
+                        {timerRunning ? "Pause Timer" : "Start Timed Drill"}
+                    </button>
+                </div>
+            </div>
+
+            {stations.length > 1 && (
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    {stations.map((st, idx) => {
+                        const m = mastery[st.id]
+                        const stPassed = m && m.total > 0 && m.score / m.total >= 0.6
+                        const isSel = st.id === activeStation.id
+                        return (
+                            <button
+                                key={st.id}
+                                type="button"
+                                onClick={() => selectStation(st)}
+                                className={`rounded-xl border p-3 text-left transition cursor-pointer ${
+                                    isSel
+                                        ? "border-teal-700 bg-teal-50/90 ring-2 ring-teal-600/20"
+                                        : "border-slate-200 bg-white hover:bg-slate-50"
+                                }`}
+                            >
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="text-[11px] font-extrabold uppercase tracking-wide text-teal-800">
+                                        Station {idx + 1}
+                                    </span>
+                                    {stPassed ? (
+                                        <span className="rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[10px] font-extrabold">
+                                            PASSED ({m.score}/{m.total})
+                                        </span>
+                                    ) : (
+                                        <span className="text-[10px] font-semibold text-slate-500">
+                                            {st.durationMinutes} min
+                                        </span>
+                                    )}
+                                </div>
+                                <p className="text-xs font-extrabold text-slate-900 mt-1 line-clamp-2">
+                                    {st.title}
+                                </p>
+                            </button>
+                        )
+                    })}
+                </div>
+            )}
+
+            <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-2xs space-y-5">
+                <div className="border-b border-slate-100 pb-4">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-teal-800">
+                        <span className="rounded-md bg-teal-50 border border-teal-200 px-2 py-0.5">
+                            {activeStation.competencyTag}
+                        </span>
+                        <span className="text-slate-500">• {activeStation.setting}</span>
+                    </div>
+                    <h2 className="text-lg font-extrabold text-slate-900 mt-2">{activeStation.title}</h2>
+                    <p className="text-sm text-slate-700 mt-1.5 leading-relaxed">{activeStation.scenarioBrief}</p>
+                </div>
+
+                <div className="space-y-5">
+                    {activeStation.steps.map((step, sIdx) => {
+                        const chosen = answers[step.id]
+                        return (
+                            <div key={step.id} className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-3">
+                                <p className="text-xs font-extrabold uppercase tracking-wide text-teal-800">
+                                    Task {sIdx + 1} of {totalSteps}
+                                </p>
+                                {step.artifactBody && (
+                                    <div className="rounded-lg border border-amber-200 bg-amber-50/80 p-3 text-xs">
+                                        <p className="font-extrabold text-amber-900 uppercase tracking-wide text-[11px]">
+                                            {step.artifactLabel || "Station Exhibit"}
+                                        </p>
+                                        <p className="font-mono text-slate-800 mt-1">{step.artifactBody}</p>
+                                    </div>
+                                )}
+                                <p className="text-sm font-bold text-slate-900">{step.prompt}</p>
+                                <div className="space-y-2">
+                                    {step.options.map((opt, oIdx) => {
+                                        const isPicked = chosen === oIdx
+                                        const isRight = oIdx === step.correctIndex
+                                        let cls = "border-slate-200 bg-white text-slate-800 hover:border-teal-400"
+                                        if (submitted) {
+                                            if (isRight) cls = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold"
+                                            else if (isPicked) cls = "border-rose-400 bg-rose-50 text-rose-950"
+                                            else cls = "border-slate-200 bg-white/70 text-slate-500"
+                                        } else if (isPicked) {
+                                            cls = "border-teal-700 bg-teal-50 text-teal-950 font-semibold ring-2 ring-teal-600/20"
+                                        }
+                                        return (
+                                            <button
+                                                key={opt}
+                                                type="button"
+                                                disabled={submitted}
+                                                onClick={() => setAnswers((prev) => ({ ...prev, [step.id]: oIdx }))}
+                                                className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-xs sm:text-sm transition cursor-pointer ${cls}`}
+                                            >
+                                                <span className="font-extrabold mr-2">{String.fromCharCode(65 + oIdx)}.</span>
+                                                {opt}
+                                            </button>
+                                        )
+                                    })}
+                                </div>
+                                {submitted && (
+                                    <div
+                                        className={`rounded-lg border p-3 text-xs leading-relaxed ${
+                                            chosen === step.correctIndex
+                                                ? "border-emerald-300 bg-emerald-50/90 text-emerald-950"
+                                                : "border-amber-300 bg-amber-50/90 text-amber-950"
+                                        }`}
+                                    >
+                                        <span className="font-extrabold">
+                                            {chosen === step.correctIndex ? "Correct — " : "Examiner Rationale — "}
+                                        </span>
+                                        {step.rationale}
+                                    </div>
+                                )}
+                            </div>
+                        )
+                    })}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                    {!submitted ? (
+                        <button
+                            type="button"
+                            disabled={answeredCount < totalSteps}
+                            onClick={handleGrade}
+                            className="rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-50 px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white cursor-pointer"
+                        >
+                            Submit Station for Examiner Grading ({answeredCount}/{totalSteps})
+                        </button>
+                    ) : (
+                        <div className="flex flex-wrap items-center gap-3">
+                            <div
+                                className={`rounded-xl border px-4 py-2 text-xs sm:text-sm font-extrabold ${
+                                    passed
+                                        ? "border-emerald-300 bg-emerald-50 text-emerald-900"
+                                        : "border-rose-300 bg-rose-50 text-rose-900"
+                                }`}
+                            >
+                                Score: {correctCount}/{totalSteps} ({pct}%) —{" "}
+                                {passed ? "PASS (Licensure Standard Met)" : "BELOW 60% — Review Rationales & Retry"}
+                            </div>
+                            <button
+                                type="button"
+                                onClick={handleReset}
+                                className="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-4 py-2 text-xs font-extrabold text-slate-800 cursor-pointer"
+                            >
+                                Retry Station
+                            </button>
+                        </div>
+                    )}
+                </div>
+            </section>
+        </div>
+    )
+}
+
 export default function AlliedLabPage() {
     const { user } = useAuth()
     const [searchParams, setSearchParams] = useSearchParams()
@@ -997,6 +1276,7 @@ export default function AlliedLabPage() {
         ? toAlliedTrack(queryTrack)
         : toAlliedTrack(user?.program)
     const [activeTrack, setActiveTrack] = useState<AlliedTrack>(defaultTrack)
+    const [labMode, setLabMode] = useState<"osce" | "calculators">(searchParams.get("mode") === "calculators" ? "calculators" : "osce")
 
     useEffect(() => {
         if (queryTrack && VALID_TRACKS.has(queryTrack.toUpperCase())) {
@@ -1022,10 +1302,10 @@ export default function AlliedLabPage() {
                                 {council} Programme Lab • Works Offline
                             </span>
                             <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight mt-2">
-                                Allied Health Calculator Lab
+                                Allied Health Practical & OSCE Workstation
                             </h1>
                             <p className="text-xs sm:text-sm text-teal-100/90 mt-1 max-w-2xl">
-                                Zero-data, instant exam &amp; practicum calculators tailored to {getProgramLabel(activeTrack)}.
+                                Interactive OSCE stations, DHIMS2/STG/QC simulations &amp; instant exam calculators tailored to {getProgramLabel(activeTrack)}.
                                 {!isAllied ? " Switch tabs below to preview all 7 Allied Health tracks." : ""}
                             </p>
                         </div>
@@ -1066,13 +1346,44 @@ export default function AlliedLabPage() {
                     ))}
                 </div>
 
-                {activeTrack === "HIM" && <HimLab />}
-                {activeTrack === "DCE" && <DceLab />}
-                {activeTrack === "HP" && <HpLab />}
-                {activeTrack === "NUT" && <NutLab />}
-                {activeTrack === "MLS" && <MlsLab />}
-                {activeTrack === "CMH" && <CmhLab />}
-                {activeTrack === "PA" && <PaLab />}
+                <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-2xs">
+                    <button
+                        type="button"
+                        onClick={() => setLabMode("osce")}
+                        className={`rounded-lg px-4 py-2 text-xs font-extrabold transition cursor-pointer ${
+                            labMode === "osce"
+                                ? "bg-teal-700 text-white shadow-2xs"
+                                : "text-slate-700 hover:bg-slate-50"
+                        }`}
+                    >
+                        OSCE &amp; Practical Stations
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setLabMode("calculators")}
+                        className={`rounded-lg px-4 py-2 text-xs font-extrabold transition cursor-pointer ${
+                            labMode === "calculators"
+                                ? "bg-teal-700 text-white shadow-2xs"
+                                : "text-slate-700 hover:bg-slate-50"
+                        }`}
+                    >
+                        Calculators &amp; Formulas
+                    </button>
+                </div>
+
+                {labMode === "osce" ? (
+                    <OsceWorkstation track={activeTrack} />
+                ) : (
+                    <>
+                        {activeTrack === "HIM" && <HimLab />}
+                        {activeTrack === "DCE" && <DceLab />}
+                        {activeTrack === "HP" && <HpLab />}
+                        {activeTrack === "NUT" && <NutLab />}
+                        {activeTrack === "MLS" && <MlsLab />}
+                        {activeTrack === "CMH" && <CmhLab />}
+                        {activeTrack === "PA" && <PaLab />}
+                    </>
+                )}
             </div>
         </AppShell>
     )

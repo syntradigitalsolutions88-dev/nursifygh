@@ -79,7 +79,7 @@ const sidebarGroups: Array<{ title: string; items: NavItem[] }> = [
     {
         title: "Programme Lab & Tools",
         items: [
-            { label: "Calculator Lab", to: "/allied-lab", icon: <AnalyticsIcon />, visibleFor: isAlliedHealthProgram },
+            { label: "Practical & OSCE Lab", to: "/allied-lab", icon: <AnalyticsIcon />, visibleFor: isAlliedHealthProgram },
             { label: "Reference Atlas", to: "/reference-atlas", icon: <LibraryIcon />, visibleFor: isAlliedHealthProgram },
             { label: "Track Templates", to: "/reference-atlas?tool=templates", icon: <CasesIcon />, visibleFor: isAlliedHealthProgram },
             { label: "Viva & Practical Timer", to: "/reference-atlas?tool=viva", icon: <TheoryOsceIcon />, visibleFor: isAlliedHealthProgram },
@@ -775,7 +775,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                 {[
                                     ...(isAlliedHealthProgram(user?.program) && !(user?.is_staff || user?.is_superuser)
                                         ? [
-                                              { label: "Calculator Lab", to: "/allied-lab", img: "/images/features/analytics.svg", cardBg: "bg-teal-50/70 border-teal-200/80" },
+                                              { label: "Practical & OSCE Lab", to: "/allied-lab", img: "/images/features/analytics.svg", cardBg: "bg-teal-50/70 border-teal-200/80" },
                                               { label: "Reference Atlas", to: "/reference-atlas", img: "/images/features/library.svg", cardBg: "bg-sky-50/70 border-sky-200/80" },
                                               { label: "Practicum Logbook", to: "/clinicals", img: "/images/features/clinicals.svg", cardBg: "bg-emerald-50/70 border-emerald-200/80" },
                                               { label: "Track Templates", to: "/reference-atlas?tool=templates", img: "/images/features/submissions.svg", cardBg: "bg-violet-50/70 border-violet-200/80" },

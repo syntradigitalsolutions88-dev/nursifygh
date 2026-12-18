@@ -196,7 +196,7 @@ export default function DashboardPage() {
     const quickTools = [
         isAlliedHealth
             ? {
-                  label: "Calculator Lab",
+                  label: "Practical & OSCE Lab",
                   to: "/allied-lab",
                   img: "/images/features/analytics.svg",
                   bg: "bg-emerald-50/80 border-emerald-200/80",
@@ -1695,7 +1695,7 @@ export default function DashboardPage() {
                                         to="/allied-lab"
                                         className="rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold px-3.5 py-2 transition-colors"
                                     >
-                                        Open Calculator Lab →
+                                        Open Practical & OSCE Lab →
                                     </Link>
                                     <Link
                                         to="/reference-atlas"
