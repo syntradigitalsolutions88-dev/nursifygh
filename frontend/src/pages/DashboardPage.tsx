@@ -965,6 +965,52 @@ export default function DashboardPage() {
                         </Link>
                         )}
 
+                        {/* Quick-Launch Strip: Med Term Decoder, Daily Sprint, 60s Spotters & Weak Areas */}
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            {[
+                                {
+                                    to: "/allied-lab?mode=medterm",
+                                    badge: "Decoder",
+                                    title: "Med Term & Abbr",
+                                    desc: "Roots, suffixes & ward shorthand",
+                                },
+                                {
+                                    to: "/allied-lab?mode=sprint",
+                                    badge: "Leaderboard",
+                                    title: "Daily 10-Q Sprint",
+                                    desc: "Keep your campus streak alive",
+                                },
+                                {
+                                    to: "/allied-lab?mode=spotter",
+                                    badge: "Timed Drill",
+                                    title: "60s Rapid Spotters",
+                                    desc: "Fast exhibit & chart spotters",
+                                },
+                                {
+                                    to: "/allied-lab?mode=weakareas",
+                                    badge: "Auto-Review",
+                                    title: "Weak Areas Deck",
+                                    desc: "Master missed exam questions",
+                                },
+                            ].map((tool) => (
+                                <Link
+                                    key={tool.to}
+                                    to={tool.to}
+                                    className="group rounded-2xl border border-teal-200/80 bg-white p-3 shadow-2xs hover:border-teal-500 hover:bg-teal-50/40 transition-all"
+                                >
+                                    <span className="inline-block rounded-full bg-teal-50 border border-teal-200 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-teal-800">
+                                        {tool.badge}
+                                    </span>
+                                    <p className="text-xs sm:text-sm font-extrabold text-slate-900 group-hover:text-teal-900 mt-1.5">
+                                        {tool.title}
+                                    </p>
+                                    <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                                        {tool.desc}
+                                    </p>
+                                </Link>
+                            ))}
+                        </div>
+
                         {/* Featured Illustrated Snap-to-Study-Pack Redirect Card */}
                         <Link
                             to="/study-pack"

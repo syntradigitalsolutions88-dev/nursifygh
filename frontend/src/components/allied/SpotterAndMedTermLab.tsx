@@ -72,33 +72,33 @@ export function RapidSpotterWorkstation({ track }: { track: AlliedTrackCode }) {
     }
 
     return (
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-2xs space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <div>
-                    <span className="inline-flex rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-teal-800">
+                    <span className="inline-flex rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-teal-800">
                         {current.stationTag} ({(idx % spotters.length) + 1}/{spotters.length})
                     </span>
-                    <h2 className="text-lg font-extrabold text-slate-900 mt-1">{current.title}</h2>
+                    <h2 className="text-base sm:text-lg font-extrabold text-slate-900 mt-1">{current.title}</h2>
                 </div>
                 <div className="flex items-center gap-2">
-                    <span className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700">
-                        Solved: {solvedCount} • Streak: {streak}
+                    <span className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-bold text-slate-700">
+                        {solvedCount} done • {streak} streak
                     </span>
-                    <span className={`rounded-xl border px-3 py-1.5 text-xs font-mono font-black tabular-nums ${secondsLeft <= 15 ? "border-rose-300 bg-rose-50 text-rose-700" : "border-teal-300 bg-teal-50 text-teal-900"}`}>
+                    <span className={`rounded-lg border px-2.5 py-1 text-xs font-mono font-extrabold tabular-nums ${secondsLeft <= 15 ? "border-rose-300 bg-rose-50 text-rose-700" : "border-teal-200 bg-teal-50 text-teal-800"}`}>
                         00:{String(secondsLeft).padStart(2, "0")}
                     </span>
                 </div>
             </div>
-            <div className="rounded-xl border border-amber-300 bg-amber-50/80 p-3.5 space-y-1">
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-900">{current.exhibitLabel}</p>
-                <p className="font-mono text-xs sm:text-sm text-slate-900 leading-relaxed">{current.exhibitContent}</p>
+            <div className="rounded-xl border border-teal-200/80 bg-teal-50/50 p-3 space-y-1">
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-teal-800">{current.exhibitLabel}</p>
+                <p className="font-mono text-xs text-slate-800 leading-relaxed">{current.exhibitContent}</p>
             </div>
-            <p className="text-sm font-extrabold text-slate-900">{current.question}</p>
+            <p className="text-sm font-bold text-slate-900">{current.question}</p>
             <div className="space-y-2">
                 {current.options.map((opt, oIdx) => {
                     const isPicked = selectedOpt === oIdx
                     const isRight = oIdx === current.correctIndex
-                    let cls = "border-slate-200 bg-white text-slate-800 hover:border-teal-500"
+                    let cls = "border-slate-200 bg-white text-slate-800 hover:border-teal-500 hover:bg-teal-50/30"
                     if (locked) {
                         if (isRight) cls = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold"
                         else if (isPicked) cls = "border-rose-400 bg-rose-50 text-rose-950"
@@ -106,24 +106,19 @@ export function RapidSpotterWorkstation({ track }: { track: AlliedTrackCode }) {
                     }
                     return (
                         <button key={opt} type="button" disabled={locked} onClick={() => handlePick(oIdx)} className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-xs sm:text-sm transition cursor-pointer ${cls}`}>
-                            <span className="font-extrabold mr-2">{String.fromCharCode(65 + oIdx)}.</span>
-                            {opt}
+                            <span className="font-extrabold text-teal-800 mr-2">{String.fromCharCode(65 + oIdx)}.</span>{opt}
                         </button>
                     )
                 })}
             </div>
             {locked && (
                 <div className="space-y-3 pt-1">
-                    <div className={`rounded-xl border p-3.5 text-xs sm:text-sm leading-relaxed ${selectedOpt === current.correctIndex ? "border-emerald-300 bg-emerald-50 text-emerald-950" : "border-amber-300 bg-amber-50 text-amber-950"}`}>
+                    <div className={`rounded-xl border p-3 text-xs leading-relaxed ${selectedOpt === current.correctIndex ? "border-emerald-300 bg-emerald-50 text-emerald-950" : "border-amber-300 bg-amber-50 text-amber-950"}`}>
                         <span className="font-extrabold">{selectedOpt === current.correctIndex ? "Spot-On! — " : "Examiner Key — "}</span>
                         {current.explanation}
                     </div>
-                    <WhatsAppChallengeCard
-                        track={track}
-                        modeLabel="60-Second Rapid Spotters"
-                        scoreSummary={`Solved ${solvedCount} spotter(s) • Current streak: ${streak}`}
-                    />
-                    <button type="button" onClick={nextSpotter} className="rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-2 text-xs font-extrabold text-white cursor-pointer">
+                    <WhatsAppChallengeCard track={track} modeLabel="60-Second Rapid Spotters" scoreSummary={`Solved ${solvedCount} spotter(s) • Current streak: ${streak}`} />
+                    <button type="button" onClick={nextSpotter} className="rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-2 text-xs font-bold text-white cursor-pointer">
                         Next 60-Second Spotter →
                     </button>
                 </div>
@@ -163,93 +158,96 @@ export function MedTermDecoderLab({ track }: { track: AlliedTrackCode }) {
     const currentBlitz = blitzQuestions[blitzIdx % blitzQuestions.length]
 
     return (
-        <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1">
-                    {([
-                        { id: "splitter", label: "Word-Part Decoder" },
-                        { id: "abbreviations", label: "Ward & Lab Abbreviations" },
-                        { id: "blitz", label: "Terminology Blitz" },
-                    ] as const).map((t) => (
-                        <button key={t.id} type="button" onClick={() => setSubTab(t.id)} className={`rounded-lg px-3 py-1.5 text-xs font-extrabold transition cursor-pointer ${subTab === t.id ? "bg-slate-900 text-white" : "text-slate-700 hover:bg-slate-50"}`}>
-                            {t.label}
-                        </button>
-                    ))}
-                </div>
-                {subTab !== "blitz" && (
-                    <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search roots, suffixes, or abbreviations..." className="w-full sm:w-72 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs text-slate-900 focus:border-teal-600 focus:outline-none" />
-                )}
+        <div className="space-y-3.5">
+            <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-teal-200/80 bg-teal-50/60 p-1">
+                {([
+                    { id: "splitter", label: "Word Decoder" },
+                    { id: "abbreviations", label: "Abbreviations" },
+                    { id: "blitz", label: "Term Blitz" },
+                ] as const).map((t) => (
+                    <button key={t.id} type="button" onClick={() => setSubTab(t.id)} className={`rounded-lg px-2.5 py-2 text-xs font-bold transition cursor-pointer ${subTab === t.id ? "bg-teal-700 text-white shadow-2xs" : "text-teal-900 hover:bg-white/80"}`}>
+                        {t.label}
+                    </button>
+                ))}
             </div>
 
+            {subTab !== "blitz" && (
+                <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Filter roots, suffixes, or abbreviations..." className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs text-slate-900 focus:border-teal-600 focus:outline-none" />
+            )}
+
             {subTab === "splitter" && (
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                    <div className="lg:col-span-4 space-y-2 max-h-[420px] overflow-y-auto pr-1">
+                <div className="space-y-3">
+                    <div className="flex gap-1.5 overflow-x-auto pb-1">
                         {filteredTerms.map((item) => (
-                            <button key={item.id} type="button" onClick={() => setSelectedTermId(item.id)} className={`w-full rounded-xl border p-3 text-left transition cursor-pointer ${item.id === activeTerm.id ? "border-teal-700 bg-teal-50/90 ring-2 ring-teal-600/20" : "border-slate-200 bg-white hover:bg-slate-50"}`}>
-                                <div className="flex items-center justify-between gap-2">
-                                    <span className="text-sm font-extrabold text-slate-900">{item.term}</span>
-                                    {item.tracks.includes(track) && <span className="rounded-full bg-teal-100 text-teal-900 px-2 py-0.5 text-[10px] font-extrabold">{track} Core</span>}
-                                </div>
-                                <p className="text-[11px] text-slate-600 mt-0.5">{item.category}</p>
+                            <button key={item.id} type="button" onClick={() => setSelectedTermId(item.id)} className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${item.id === activeTerm.id ? "border-teal-700 bg-teal-700 text-white" : "border-slate-200 bg-white text-slate-700 hover:border-teal-400"}`}>
+                                {item.term}
                             </button>
                         ))}
                     </div>
-                    <section className="lg:col-span-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4">
-                        <div>
-                            <span className="rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-teal-800">{activeTerm.category}</span>
-                            <h3 className="text-2xl font-black text-slate-900 mt-1.5">{activeTerm.term}</h3>
-                            <p className="text-sm font-semibold text-slate-700 mt-1">{activeTerm.plainMeaning}</p>
+
+                    <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span className="rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[11px] font-bold text-teal-800">{activeTerm.category}</span>
+                                <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">{activeTerm.term}</h3>
+                            </div>
+                            {activeTerm.tracks.includes(track) && (
+                                <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">{track} Core</span>
+                            )}
                         </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <p className="text-xs sm:text-sm font-medium text-slate-700">{activeTerm.plainMeaning}</p>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                             {activeTerm.parts.map((part, pIdx) => {
-                                const badgeColor = part.role === "Prefix" ? "border-indigo-200 bg-indigo-50 text-indigo-950" : part.role === "Suffix" ? "border-rose-200 bg-rose-50 text-rose-950" : "border-teal-200 bg-teal-50 text-teal-950"
+                                const badgeColor = part.role === "Prefix" ? "border-sky-200 bg-sky-50/80 text-sky-950" : part.role === "Suffix" ? "border-amber-200 bg-amber-50/80 text-amber-950" : "border-teal-200 bg-teal-50/80 text-teal-950"
                                 return (
                                     <div key={`${part.segment}-${pIdx}`} className={`rounded-xl border p-3 ${badgeColor}`}>
-                                        <span className="text-[10px] font-extrabold uppercase tracking-wider opacity-80">{part.role}</span>
-                                        <p className="text-base font-black font-mono mt-0.5">{part.segment}</p>
-                                        <p className="text-xs font-semibold mt-1">"{part.meaning}"</p>
+                                        <span className="text-[10px] font-extrabold uppercase tracking-wider opacity-75">{part.role}</span>
+                                        <p className="text-base font-extrabold font-mono mt-0.5">{part.segment}</p>
+                                        <p className="text-xs font-medium mt-0.5">"{part.meaning}"</p>
                                     </div>
                                 )
                             })}
                         </div>
-                        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs space-y-1">
-                            <p className="font-extrabold text-slate-900 uppercase tracking-wide text-[11px]">Combining Vowel &amp; Structure Rule</p>
+
+                        <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 text-xs space-y-1">
+                            <p className="font-bold text-teal-900">Combining Rule</p>
                             <p className="text-slate-700">{activeTerm.combiningRule}</p>
                         </div>
-                        <div className="rounded-xl border border-slate-200 bg-white p-3.5 text-xs space-y-1">
-                            <p className="font-extrabold text-slate-900 uppercase tracking-wide text-[11px]">Hospital &amp; LHIMS Context</p>
+                        <div className="rounded-xl border border-slate-200 bg-white p-3 text-xs space-y-1">
+                            <p className="font-bold text-teal-900">Clinical &amp; LHIMS Context</p>
                             <p className="text-slate-700">{activeTerm.clinicalContext}</p>
                         </div>
-                        <div className="rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-950">
-                            <span className="font-extrabold uppercase tracking-wide">Exam Distinction: </span>{activeTerm.examDistinction}
+                        <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs text-emerald-950">
+                            <span className="font-extrabold">Exam Distinction: </span>{activeTerm.examDistinction}
                         </div>
                     </section>
                 </div>
             )}
 
             {subTab === "abbreviations" && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                     {filteredAbbrs.map((item) => (
-                        <div key={item.abbr} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-1.5">
+                        <div key={item.abbr} className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-1.5">
                             <div className="flex items-center justify-between gap-2">
-                                <span className="rounded-lg bg-slate-900 text-white px-2.5 py-1 font-mono text-xs font-black">{item.abbr}</span>
-                                <span className="text-[11px] font-bold text-teal-800">{item.category}</span>
+                                <span className="rounded-lg border border-teal-200 bg-teal-50 text-teal-900 px-2.5 py-0.5 font-mono text-xs font-extrabold">{item.abbr}</span>
+                                <span className="text-[11px] font-semibold text-slate-500">{item.category}</span>
                             </div>
-                            <p className="text-xs font-extrabold text-slate-900">{item.expansion}</p>
-                            <p className="text-xs text-slate-700">{item.meaning}</p>
-                            {item.caution && <p className="text-[11px] font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 mt-1">Safety / Exam Note: {item.caution}</p>}
+                            <p className="text-xs font-bold text-slate-900">{item.expansion}</p>
+                            <p className="text-xs text-slate-600">{item.meaning}</p>
+                            {item.caution && <p className="text-[11px] font-medium text-amber-900 bg-amber-50/90 border border-amber-200 rounded-lg px-2.5 py-1.5">Safety Note: {item.caution}</p>}
                         </div>
                     ))}
                 </div>
             )}
 
             {subTab === "blitz" && (
-                <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4">
+                <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-3.5">
                     <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-extrabold uppercase tracking-wide text-teal-800">Terminology Blitz {(blitzIdx % blitzQuestions.length) + 1}/{blitzQuestions.length}</span>
-                        <span className="rounded-full bg-teal-50 border border-teal-200 px-3 py-0.5 text-xs font-extrabold text-teal-900">Score: {blitzScore}</span>
+                        <span className="rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-xs font-extrabold text-teal-900">Score: {blitzScore}</span>
                     </div>
-                    <p className="text-sm sm:text-base font-extrabold text-slate-900">{currentBlitz.q}</p>
+                    <p className="text-sm font-bold text-slate-900">{currentBlitz.q}</p>
                     <div className="space-y-2">
                         {currentBlitz.opts.map((opt, oIdx) => {
                             const answered = blitzPick !== null
@@ -260,33 +258,17 @@ export function MedTermDecoderLab({ track }: { track: AlliedTrackCode }) {
                                 else cls = "border-slate-200 bg-slate-50 text-slate-500"
                             }
                             return (
-                                <button key={opt} type="button" disabled={answered} onClick={() => {
-                                    setBlitzPick(oIdx)
-                                    if (oIdx === currentBlitz.ans) setBlitzScore((s) => s + 1)
-                                    else recordMissedItem({
-                                        id: `blitz-${blitzIdx % blitzQuestions.length}`,
-                                        track,
-                                        source: "Med Term Blitz",
-                                        prompt: currentBlitz.q,
-                                        options: currentBlitz.opts,
-                                        correctIndex: currentBlitz.ans,
-                                        explanation: currentBlitz.note,
-                                    })
-                                }} className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-xs sm:text-sm transition cursor-pointer ${cls}`}>
-                                    <span className="font-extrabold mr-2">{String.fromCharCode(65 + oIdx)}.</span>{opt}
+                                <button key={opt} type="button" disabled={answered} onClick={() => { setBlitzPick(oIdx); if (oIdx === currentBlitz.ans) setBlitzScore((s) => s + 1); else recordMissedItem({ id: `blitz-${blitzIdx % blitzQuestions.length}`, track, source: "Med Term Blitz", prompt: currentBlitz.q, options: currentBlitz.opts, correctIndex: currentBlitz.ans, explanation: currentBlitz.note }) }} className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-xs sm:text-sm transition cursor-pointer ${cls}`}>
+                                    <span className="font-extrabold text-teal-800 mr-2">{String.fromCharCode(65 + oIdx)}.</span>{opt}
                                 </button>
                             )
                         })}
                     </div>
                     {blitzPick !== null && (
                         <div className="space-y-3">
-                            <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-xs text-emerald-950"><span className="font-extrabold">Rule: </span>{currentBlitz.note}</div>
-                            <WhatsAppChallengeCard
-                                track={track}
-                                modeLabel="Medical Terminology Blitz"
-                                scoreSummary={`Blitz score: ${blitzScore} answered right`}
-                            />
-                            <button type="button" onClick={() => { setBlitzIdx((i) => (i + 1) % blitzQuestions.length); setBlitzPick(null) }} className="rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-2 text-xs font-extrabold text-white cursor-pointer">Next Question →</button>
+                            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-950"><span className="font-extrabold">Rule: </span>{currentBlitz.note}</div>
+                            <WhatsAppChallengeCard track={track} modeLabel="Medical Terminology Blitz" scoreSummary={`Blitz score: ${blitzScore} answered right`} />
+                            <button type="button" onClick={() => { setBlitzIdx((i) => (i + 1) % blitzQuestions.length); setBlitzPick(null) }} className="rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-2 text-xs font-bold text-white cursor-pointer">Next Question →</button>
                         </div>
                     )}
                 </section>

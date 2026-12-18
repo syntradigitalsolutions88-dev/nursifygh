@@ -122,10 +122,8 @@ export function buildDailyTenQuestions(track: AlliedTrackCode): SprintQuestion[]
 
     const trackItems = pool.filter((q) => q.track === track)
     const otherItems = pool.filter((q) => q.track !== track)
-    const ordered = [...trackItems, ...otherItems]
-    const picked: SprintQuestion[] = []
-    for (let i = 0; i < Math.min(10, ordered.length); i++) {
-        picked.push(ordered[(seed + i * 3) % ordered.length])
-    }
-    return picked
+    const rotate = (arr: SprintQuestion[]) =>
+        arr.length === 0 ? [] : arr.map((_, i) => arr[(seed + i) % arr.length])
+    const prioritized = [...rotate(trackItems), ...rotate(otherItems)]
+    return prioritized.slice(0, Math.min(10, prioritized.length))
 }

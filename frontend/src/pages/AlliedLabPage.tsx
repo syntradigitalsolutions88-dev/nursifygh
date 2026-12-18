@@ -5,7 +5,6 @@ import { useAuth } from "../contexts/AuthContext"
 import {
     getProgramLabel,
     getRegulatoryCouncilCode,
-    isAlliedHealthProgram,
 } from "../types/api"
 import { ALLIED_PRACTICAL_STATIONS, type PracticalStation } from "../data/alliedPracticalBank"
 import { MedTermDecoderLab, RapidSpotterWorkstation } from "../components/allied/SpotterAndMedTermLab"
@@ -1290,41 +1289,44 @@ export default function AlliedLabPage() {
         }
     }, [queryTrack])
 
+    useEffect(() => {
+        if (mParam === "osce" || mParam === "calculators" || mParam === "sprint" || mParam === "spotter" || mParam === "medterm" || mParam === "weakareas") {
+            setLabMode(mParam)
+        }
+    }, [mParam])
+
     function selectTrack(code: AlliedTrack) {
         setActiveTrack(code)
-        setSearchParams({ track: code }, { replace: true })
+        const nextParams: Record<string, string> = { track: code }
+        if (labMode !== "osce") nextParams.mode = labMode
+        setSearchParams(nextParams, { replace: true })
     }
 
     const council = getRegulatoryCouncilCode(activeTrack)
-    const isAllied = isAlliedHealthProgram(user?.program)
 
     return (
         <AppShell>
             <div className="max-w-5xl mx-auto space-y-5 pb-20">
-                <header className="rounded-2xl bg-gradient-to-r from-teal-900 via-teal-800 to-emerald-800 p-5 sm:p-6 text-white shadow-sm">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
+                <header className="rounded-2xl bg-gradient-to-r from-teal-900 via-teal-800 to-emerald-800 p-4 sm:p-5 text-white shadow-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2.5">
                         <div>
-                            <span className="inline-flex items-center rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-teal-100">
-                                {council} Programme Lab • Works Offline
+                            <span className="inline-flex items-center rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-teal-100">
+                                {council} Lab • Offline Ready
                             </span>
-                            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight mt-2">
-                                Allied Health Practical & OSCE Workstation
+                            <h1 className="text-lg sm:text-xl font-extrabold tracking-tight mt-1">
+                                {getProgramLabel(activeTrack)} Workstation
                             </h1>
-                            <p className="text-xs sm:text-sm text-teal-100/90 mt-1 max-w-2xl">
-                                Interactive OSCE stations, DHIMS2/STG/QC simulations &amp; instant exam calculators tailored to {getProgramLabel(activeTrack)}.
-                                {!isAllied ? " Switch tabs below to preview all 7 Allied Health tracks." : ""}
-                            </p>
                         </div>
-                        <div className="flex flex-wrap gap-2">
+                        <div className="flex items-center gap-2">
                             <Link
                                 to={`/reference-atlas?track=${activeTrack}`}
-                                className="rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 px-3.5 py-2 text-xs font-bold text-white"
+                                className="rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 px-3 py-1.5 text-xs font-bold text-white"
                             >
-                                Reference Atlas →
+                                Reference Atlas
                             </Link>
                             <Link
                                 to={`/reference-atlas?tool=viva&track=${activeTrack}`}
-                                className="rounded-xl bg-white hover:bg-teal-50 px-3.5 py-2 text-xs font-extrabold text-teal-900"
+                                className="rounded-xl bg-white hover:bg-teal-50 px-3 py-1.5 text-xs font-extrabold text-teal-900"
                             >
                                 Viva Timer
                             </Link>
@@ -1332,46 +1334,50 @@ export default function AlliedLabPage() {
                     </div>
                 </header>
 
-                <div className="flex flex-wrap gap-2">
-                    {TRACKS.map((tr) => (
-                        <button
-                            key={tr.code}
-                            type="button"
-                            onClick={() => selectTrack(tr.code)}
-                            className={`rounded-xl border px-3 py-2 text-left transition cursor-pointer ${
-                                activeTrack === tr.code
-                                    ? "border-teal-700 bg-teal-700 text-white shadow-2xs"
-                                    : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                            }`}
-                        >
-                            <span className="block text-xs font-extrabold">{tr.short}</span>
-                            <span className={`block text-xs mt-0.5 leading-snug ${activeTrack === tr.code ? "text-teal-100" : "text-slate-600"}`}>
-                                {tr.focus}
-                            </span>
-                        </button>
-                    ))}
-                </div>
+                <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs space-y-2.5">
+                    <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                        {TRACKS.map((tr) => (
+                            <button
+                                key={tr.code}
+                                type="button"
+                                onClick={() => selectTrack(tr.code)}
+                                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition cursor-pointer ${
+                                    activeTrack === tr.code
+                                        ? "bg-teal-700 text-white shadow-2xs"
+                                        : "bg-slate-100 text-slate-700 hover:bg-teal-50 hover:text-teal-900"
+                                }`}
+                            >
+                                {tr.short}
+                            </button>
+                        ))}
+                    </div>
+                    <p className="text-[11px] font-semibold text-teal-900 bg-teal-50/80 border border-teal-100 rounded-lg px-2.5 py-1.5">
+                        Focus: {TRACKS.find((t) => t.code === activeTrack)?.focus}
+                    </p>
 
-                <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 shadow-2xs w-fit">
-                    {([
-                        { id: "osce", label: "OSCE & Practical Stations" },
-                        { id: "sprint", label: "Daily 10-Q Sprint" },
-                        { id: "spotter", label: "60s Rapid Spotters" },
-                        { id: "medterm", label: "Med Term & Abbreviations" },
-                        { id: "weakareas", label: "Weak Areas Notebook" },
-                        { id: "calculators", label: "Calculators & Formulas" },
-                    ] as const).map((tab) => (
-                        <button
-                            key={tab.id}
-                            type="button"
-                            onClick={() => setLabMode(tab.id)}
-                            className={`rounded-lg px-3.5 py-2 text-xs font-extrabold transition cursor-pointer ${
-                                labMode === tab.id ? "bg-teal-700 text-white shadow-2xs" : "text-slate-700 hover:bg-slate-50"
-                            }`}
-                        >
-                            {tab.label}
-                        </button>
-                    ))}
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 pt-0.5">
+                        {([
+                            { id: "osce", label: "OSCE Stations" },
+                            { id: "sprint", label: "Daily 10-Q Sprint" },
+                            { id: "spotter", label: "60s Spotters" },
+                            { id: "medterm", label: "Med Term & Abbr" },
+                            { id: "weakareas", label: "Weak Areas" },
+                            { id: "calculators", label: "Calculators" },
+                        ] as const).map((tab) => (
+                            <button
+                                key={tab.id}
+                                type="button"
+                                onClick={() => setLabMode(tab.id)}
+                                className={`rounded-xl border px-2.5 py-2 text-center text-xs font-bold transition cursor-pointer ${
+                                    labMode === tab.id
+                                        ? "border-teal-700 bg-teal-700 text-white shadow-2xs"
+                                        : "border-slate-200 bg-slate-50/70 text-slate-700 hover:border-teal-300 hover:bg-white"
+                                }`}
+                            >
+                                {tab.label}
+                            </button>
+                        ))}
+                    </div>
                 </div>
 
                 {labMode === "osce" && <OsceWorkstation track={activeTrack} />}
