@@ -115,6 +115,30 @@ NURSING_MIDWIFERY_INSTITUTIONS: dict[str, dict[str, str]] = {
         "citation": "APA 7th Edition",
         "rubric_note": "Follow UENR academic standards with clear problem framing, Ghanaian clinical application, and APA 7th citations.",
     },
+    "holy_family_berekum": {
+        "name": "Holy Family Nursing and Midwifery Training College, Berekum",
+        "affiliation": "CHAG / Ministry of Health, Ghana • N&MC Accredited",
+        "citation": "APA 7th Edition",
+        "rubric_note": "Follow N&MC Ghana and CHAG academic standards, NANDA-I care plan precision, GHS STGs, and strict APA 7th citations.",
+    },
+    "korle_bu_nmtc": {
+        "name": "Nursing and Midwifery Training College, Korle-Bu",
+        "affiliation": "Ministry of Health, Ghana • KNUST Affiliated • N&MC Accredited",
+        "citation": "APA 7th Edition",
+        "rubric_note": "Follow NMTC Korle-Bu & KNUST academic standards with evidence-based clinical reasoning and strict APA 7th referencing.",
+    },
+    "military_37_nmtc": {
+        "name": "Ghana Armed Forces College of Nursing and Midwifery (37 Military Hospital)",
+        "affiliation": "Ministry of Defence / MoH • N&MC & GTEC Accredited",
+        "citation": "APA 7th Edition",
+        "rubric_note": "Maintain disciplined, concise clinical and academic formatting aligned with N&MC Ghana and GHS STGs.",
+    },
+    "cug_fiapre": {
+        "name": "Catholic University of Ghana (CUG), Fiapre — Faculty of Health & Allied Sciences",
+        "affiliation": "Sunyani / Fiapre, Bono Region • GTEC Accredited",
+        "citation": "APA 7th Edition",
+        "rubric_note": "Follow Catholic University of Ghana academic scholarship, ethical analysis, and strict APA 7th author-date citations.",
+    },
     "chag_private": {
         "name": "Christian Health / Private University Department of Nursing & Midwifery",
         "affiliation": "N&MC Accredited • Valley View / Central / Pentecost / Christian Service",
@@ -412,6 +436,7 @@ class AssignmentGenerateView(APIView):
         course_code = str(data.get("course_code") or "").strip()[:40]
         course_title = str(data.get("course_title") or "").strip()[:160]
         assignment_type = str(data.get("assignment_type") or "ESSAY").strip().upper()
+        paper_approach = str(data.get("paper_approach") or "Analytical & Explanatory").strip()[:100]
         citation_style = str(data.get("citation_style") or standard["citation"]).strip()[:60]
         word_target = str(data.get("word_target") or "1200-1500 words").strip()[:60]
         deep_research = bool(data.get("deep_research", True))
@@ -496,6 +521,26 @@ class AssignmentGenerateView(APIView):
                 "## 5. Key Takeaways for Seminar Defense\n"
                 f"## 6. References ({citation_style})"
             )
+        elif assignment_type == "PROPOSAL":
+            structure_instruction = (
+                "Write a rigorous Undergraduate Health Sciences Research Proposal / Concept Note aligned with Ghanaian tertiary ethics & research standards:\n"
+                "## 1. Background to the Study & Ghanaian Health Context\n"
+                "## 2. Problem Statement & Justification\n"
+                "## 3. General Objective, Specific Objectives & Research Questions\n"
+                "## 4. Brief Literature & Conceptual Overview\n"
+                "## 5. Methodology (Study Design, Study Site/Population, Sample Size/Sampling, Data Collection Tool, Data Analysis, Ethical Considerations & GHS/ERC Clearance)\n"
+                f"## 6. References ({citation_style})"
+            )
+        elif assignment_type == "LIT_REVIEW":
+            structure_instruction = (
+                "Write a structured, critical Academic Literature Review:\n"
+                "## 1. Introduction, Scope & Search Strategy (Databases, Keywords, Inclusion Criteria)\n"
+                "## 2. Thematic Synthesis of Empirical Evidence (3 to 4 '### Subheading' themes comparing findings, methodologies, and Ghanaian/Sub-Saharan relevance)\n"
+                "## 3. Summary Matrix of Key Studies Reviewed\n"
+                "Include a clean 4-column markdown table: | Author(s) & Year | Study Setting & Design | Key Findings | Relevance to Ghana |\n"
+                "## 4. Identified Evidence Gaps & Implications for Practice\n"
+                f"## 5. References ({citation_style})"
+            )
         elif assignment_type == "PRACTICUM":
             structure_instruction = (
                 "Write an authentic, formal Clinical / Health Facility Practicum Report following Ghanaian tertiary health training guidelines:\n"
@@ -536,6 +581,7 @@ class AssignmentGenerateView(APIView):
             f"FORMAL PAPER TITLE: {formatted_title}",
             f"ACADEMIC LEVEL & COURSE: {programme} ({level}) — {course_code} {course_title}".strip(),
             f"CITATION & RUBRIC STANDARD: {citation_style} — {standard['rubric_note']}",
+            f"ANALYTICAL APPROACH: {paper_approach}",
             f"STRICT MINIMUM LENGTH REQUIREMENT: Write between {min_words} and {max_words} words. Do NOT write a short summary; expand every section with full academic depth, concrete examples, and scholarly analysis.",
             research_directive,
             f"REQUIRED DOCUMENT STRUCTURE:\n{structure_instruction}",
@@ -697,6 +743,110 @@ class CitationBuildView(APIView):
             {
                 "citation_style": citation_style,
                 "formatted_citations": _humanize_academic_prose(formatted),
+            },
+            status=status.HTTP_200_OK,
+        )
+
+
+class AssignmentIntegrityCoachView(APIView):
+    """Audits a student's assignment for citation accuracy, rubric alignment, humanization, and oral defense readiness."""
+
+    permission_classes = [permissions.IsAuthenticated, IsSubscribed]
+
+    def post(self, request):
+        user = request.user
+        is_staff = bool(getattr(user, "is_staff", False) or getattr(user, "is_superuser", False))
+        has_sub = bool(getattr(user, "has_active_subscription", False))
+        if not (is_staff or has_sub):
+            return Response(
+                {
+                    "detail": "Active Semester Pass or manual payment approval is required to run the Academic Integrity & Defense Coach.",
+                    "requires_payment": True,
+                },
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        data = request.data or {}
+        topic = str(data.get("topic") or "").strip()[:500]
+        content = str(data.get("content") or "").strip()[:24000]
+        citation_style = str(data.get("citation_style") or "APA 7th Edition").strip()[:60]
+        programme = str(data.get("programme") or getattr(user, "program", "") or "Health Sciences").strip()[:120]
+        institution = str(data.get("institution") or "").strip()[:180]
+        extra_instructions = str(data.get("extra_instructions") or "").strip()[:1500]
+
+        if len(content.split()) < 60:
+            return Response(
+                {"detail": "Generate or paste at least 60 words of your assignment draft before running the integrity audit."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        audit_prompt = "\n\n".join([
+            "You are a Senior Ghanaian Tertiary Academic Advisor, External Examiner, and Research Integrity Mentor.",
+            "Evaluate the student's assignment draft below to protect their academic reputation, verify citations, and prepare them to defend every point orally before their lecturer.",
+            f"INSTITUTION: {institution or 'Ghanaian Tertiary Health Institution'}",
+            f"PROGRAMME: {programme}",
+            f"ASSIGNMENT TOPIC / QUESTION: {topic}",
+            f"REQUIRED CITATION STYLE: {citation_style}",
+            f"LECTURER RUBRIC / INSTRUCTIONS: {extra_instructions}" if extra_instructions else "",
+            "Return ONLY a valid JSON object (no markdown fences) with these exact keys:",
+            "{",
+            '  "readiness_score": <integer 65-98>,',
+            '  "verdict_summary": "<2-sentence candid academic assessment of rubric coverage, evidence depth, and citation hygiene>",',
+            '  "citation_audit": ["<check 1: in-text vs reference list match>", "<check 2: style compliance>", "<check 3: any source to verify>"],',
+            '  "personalization_prompts": ["<specific suggestion 1 on where the student should insert their own Ghanaian facility/ward/lecture insight>", "<suggestion 2>", "<suggestion 3>"],',
+            '  "viva_questions": [',
+            '    {"question": "<likely lecturer oral defense question 1>", "model_answer": "<concise, authoritative 2-3 sentence student defense answer>"},',
+            '    {"question": "<question 2>", "model_answer": "<answer 2>"},',
+            '    {"question": "<question 3>", "model_answer": "<answer 3>"},',
+            '    {"question": "<question 4>", "model_answer": "<answer 4>"},',
+            '    {"question": "<question 5>", "model_answer": "<answer 5>"}',
+            "  ]",
+            "}",
+            f"STUDENT ASSIGNMENT DRAFT:\n{content}",
+        ]).strip()
+
+        raw_json, _ = _call_deep_research_llm(
+            system_prompt=(
+                "You are an academic integrity mentor for Ghanaian tertiary health students. "
+                "Output strictly valid JSON matching the requested schema."
+            ),
+            user_prompt=audit_prompt,
+            max_tokens=2600,
+            temperature=0.2,
+        )
+
+        if not raw_json:
+            return Response(
+                {"detail": "Academic Integrity Coach could not complete the audit right now. Please retry."},
+                status=status.HTTP_502_BAD_GATEWAY,
+            )
+
+        cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_json.strip(), flags=re.IGNORECASE)
+        try:
+            parsed = json.loads(cleaned)
+        except Exception:
+            m = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
+            if not m:
+                return Response(
+                    {"detail": "Audit response format was incomplete. Please retry."},
+                    status=status.HTTP_502_BAD_GATEWAY,
+                )
+            parsed = json.loads(m.group(0))
+
+        return Response(
+            {
+                "readiness_score": int(parsed.get("readiness_score") or 85),
+                "verdict_summary": str(parsed.get("verdict_summary") or "").strip(),
+                "citation_audit": [str(x) for x in (parsed.get("citation_audit") or [])[:5]],
+                "personalization_prompts": [str(x) for x in (parsed.get("personalization_prompts") or [])[:4]],
+                "viva_questions": [
+                    {
+                        "question": str(item.get("question") or "").strip(),
+                        "model_answer": str(item.get("model_answer") or "").strip(),
+                    }
+                    for item in (parsed.get("viva_questions") or [])[:5]
+                    if isinstance(item, dict) and item.get("question")
+                ],
             },
             status=status.HTTP_200_OK,
         )

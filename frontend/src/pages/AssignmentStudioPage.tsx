@@ -30,7 +30,7 @@ const SCHOOL_PRESETS: SchoolPreset[] = [
         id: "cohy",
         label: "College of Health, Yamfo (CoHY / UCC Affiliated)",
         institution: "College of Health, Yamfo",
-        defaultDepartment: "Department of Nursing and Midwifery",
+        defaultDepartment: "Department of Health Sciences",
         citationStyle: "APA 7th Edition",
         fontFamily: "Times New Roman",
         lineSpacing: "1.5",
@@ -45,17 +45,44 @@ const SCHOOL_PRESETS: SchoolPreset[] = [
         lineSpacing: "1.5",
     },
     {
-        id: "cohk",
-        label: "College of Health and Well-Being, Kintampo (CoHK)",
-        institution: "College of Health and Well-Being, Kintampo",
+        id: "holy_family_berekum",
+        label: "Holy Family NMTC, Berekum (CHAG / N&MC)",
+        institution: "Holy Family Nursing and Midwifery Training College, Berekum",
         defaultDepartment: "Department of Nursing and Midwifery",
         citationStyle: "APA 7th Edition",
         fontFamily: "Times New Roman",
         lineSpacing: "1.5",
     },
     {
+        id: "korle_bu_nmtc",
+        label: "NMTC Korle-Bu, Accra (KNUST Affiliated)",
+        institution: "Nursing and Midwifery Training College, Korle-Bu",
+        defaultDepartment: "Department of Nursing and Midwifery",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        lineSpacing: "1.5",
+    },
+    {
+        id: "military_37_nmtc",
+        label: "37 Military College of Nursing & Midwifery, Accra",
+        institution: "Ghana Armed Forces College of Nursing and Midwifery",
+        defaultDepartment: "Department of Nursing and Midwifery",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        lineSpacing: "1.5",
+    },
+    {
+        id: "cohk",
+        label: "College of Health and Well-Being, Kintampo (CoHK)",
+        institution: "College of Health and Well-Being, Kintampo",
+        defaultDepartment: "Department of Health Sciences",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        lineSpacing: "1.5",
+    },
+    {
         id: "uhas",
-        label: "University of Health and Allied Sciences (UHAS)",
+        label: "University of Health and Allied Sciences (UHAS — Vancouver)",
         institution: "University of Health and Allied Sciences (UHAS)",
         defaultDepartment: "School of Nursing and Midwifery",
         citationStyle: "Vancouver Style",
@@ -64,7 +91,7 @@ const SCHOOL_PRESETS: SchoolPreset[] = [
     },
     {
         id: "knust",
-        label: "Kwame Nkrumah University of Science and Technology (KNUST)",
+        label: "Kwame Nkrumah University of Science & Technology (KNUST)",
         institution: "Kwame Nkrumah University of Science and Technology",
         defaultDepartment: "Department of Nursing — College of Health Sciences",
         citationStyle: "APA 7th Edition",
@@ -100,7 +127,7 @@ const SCHOOL_PRESETS: SchoolPreset[] = [
     },
     {
         id: "uenr_health",
-        label: "University of Energy and Natural Resources (UENR)",
+        label: "University of Energy & Natural Resources (UENR)",
         institution: "University of Energy and Natural Resources (UENR)",
         defaultDepartment: "Department of Nursing and Health Sciences",
         citationStyle: "APA 7th Edition",
@@ -108,8 +135,17 @@ const SCHOOL_PRESETS: SchoolPreset[] = [
         lineSpacing: "2.0",
     },
     {
+        id: "cug_fiapre",
+        label: "Catholic University of Ghana (CUG), Fiapre",
+        institution: "Catholic University of Ghana, Fiapre",
+        defaultDepartment: "Faculty of Health and Allied Sciences",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        lineSpacing: "2.0",
+    },
+    {
         id: "chag_private",
-        label: "Valley View / Central / Pentecost / Christian Service Nursing",
+        label: "Valley View / Central / Pentecost / Christian Service Univ.",
         institution: "Department of Nursing and Midwifery",
         defaultDepartment: "Faculty of Health and Medical Sciences",
         citationStyle: "APA 7th Edition",
@@ -120,12 +156,39 @@ const SCHOOL_PRESETS: SchoolPreset[] = [
         id: "custom",
         label: "Custom Institution / Other Tertiary School",
         institution: "",
-        defaultDepartment: "Department of Nursing and Midwifery",
+        defaultDepartment: "Department of Health Sciences",
         citationStyle: "APA 7th Edition",
         fontFamily: "Times New Roman",
         lineSpacing: "1.5",
     },
 ]
+
+const SAVED_SCHOOL_TEMPLATE_KEY = "nursifygh_school_cover_template_v1"
+
+interface SavedSchoolTemplate {
+    presetId: string
+    institution: string
+    department: string
+    programme: string
+    level: string
+    indexNumber: string
+    citationStyle: string
+    fontFamily: "Times New Roman" | "Arial"
+    lineSpacing: "1.5" | "2.0"
+    includeDeclaration: boolean
+    declarationText: string
+    extraCoverFields: ExtraCoverField[]
+    crestDataUrl?: string
+    crestName?: string
+}
+
+interface IntegrityReviewReport {
+    readiness_score: number
+    verdict_summary: string
+    citation_audit: string[]
+    personalization_prompts: string[]
+    viva_questions: Array<{ question: string; model_answer: string }>
+}
 
 async function normalizeCrestFileToJpegDataUrl(file: File, maxDim = 420): Promise<string> {
     return new Promise((resolve, reject) => {
@@ -182,7 +245,7 @@ interface SavedAssignmentRecord {
     indexNumber: string
     groupName: string
     groupMembers: GroupMember[]
-    assignmentType: "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SEMINAR" | "PRACTICUM"
+    assignmentType: "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SEMINAR" | "PRACTICUM" | "PROPOSAL" | "LIT_REVIEW"
     citationStyle: string
     fontFamily: "Times New Roman" | "Arial"
     lineSpacing: "1.5" | "2.0"
@@ -323,7 +386,13 @@ export default function AssignmentStudioPage() {
         { name: "", indexNumber: "" },
     ])
 
-    const [assignmentType, setAssignmentType] = useState<"ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SEMINAR" | "PRACTICUM">("ESSAY")
+    const [assignmentType, setAssignmentType] = useState<"ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SEMINAR" | "PRACTICUM" | "PROPOSAL" | "LIT_REVIEW">("ESSAY")
+    const [schoolTemplateSaved, setSchoolTemplateSaved] = useState<boolean>(false)
+    const [isEditingDraft, setIsEditingDraft] = useState<boolean>(false)
+    const [reviewLoading, setReviewLoading] = useState<boolean>(false)
+    const [reviewError, setReviewError] = useState<string>("")
+    const [reviewReport, setReviewReport] = useState<IntegrityReviewReport | null>(null)
+    const [openVivaIdx, setOpenVivaIdx] = useState<number | null>(0)
     const [includeDeclaration, setIncludeDeclaration] = useState<boolean>(true)
     const [declarationText, setDeclarationText] = useState<string>(
         isAllied
@@ -356,6 +425,86 @@ export default function AssignmentStudioPage() {
             )
         }
     }, [user])
+
+    useEffect(() => {
+        try {
+            const raw = localStorage.getItem(SAVED_SCHOOL_TEMPLATE_KEY)
+            if (!raw) return
+            const tpl = JSON.parse(raw) as SavedSchoolTemplate
+            if (tpl.presetId) setPresetId(tpl.presetId)
+            if (tpl.institution) setInstitution(tpl.institution)
+            if (tpl.department) setDepartment(tpl.department)
+            if (tpl.programme) setProgramme(tpl.programme)
+            if (tpl.level) setLevel(tpl.level)
+            if (tpl.indexNumber) setIndexNumber(tpl.indexNumber)
+            if (tpl.citationStyle) {
+                setCitationStyle(tpl.citationStyle)
+                setCitationStyleInput(tpl.citationStyle)
+            }
+            if (tpl.fontFamily) setFontFamily(tpl.fontFamily)
+            if (tpl.lineSpacing) setLineSpacing(tpl.lineSpacing)
+            if (typeof tpl.includeDeclaration === "boolean") setIncludeDeclaration(tpl.includeDeclaration)
+            if (tpl.declarationText) setDeclarationText(tpl.declarationText)
+            if (Array.isArray(tpl.extraCoverFields)) setExtraCoverFields(tpl.extraCoverFields)
+            if (tpl.crestDataUrl) setCrestDataUrl(tpl.crestDataUrl)
+            if (tpl.crestName) setCrestName(tpl.crestName)
+        } catch {
+            // ignore corrupted storage
+        }
+    }, [])
+
+    const handleSaveSchoolTemplate = () => {
+        try {
+            const payload: SavedSchoolTemplate = {
+                presetId,
+                institution,
+                department,
+                programme,
+                level,
+                indexNumber,
+                citationStyle,
+                fontFamily,
+                lineSpacing,
+                includeDeclaration,
+                declarationText,
+                extraCoverFields,
+                crestDataUrl: crestDataUrl || undefined,
+                crestName: crestName || undefined,
+            }
+            localStorage.setItem(SAVED_SCHOOL_TEMPLATE_KEY, JSON.stringify(payload))
+            setSchoolTemplateSaved(true)
+            setTimeout(() => setSchoolTemplateSaved(false), 2600)
+        } catch {
+            // ignore storage quota errors
+        }
+    }
+
+    const handleRunIntegrityCoach = async () => {
+        if (!generatedContent.trim()) return
+        setReviewError("")
+        setReviewLoading(true)
+        try {
+            const res = await api.post("/academics/assignment-review/", {
+                topic: topic.trim(),
+                content: generatedContent.trim(),
+                citation_style: citationStyle,
+                programme,
+                institution,
+                extra_instructions: extraInstructions.trim(),
+            })
+            setReviewReport(res.data as IntegrityReviewReport)
+            setOpenVivaIdx(0)
+        } catch (err: unknown) {
+            const axiosErr = err as { response?: { data?: { detail?: string } }; message?: string }
+            setReviewError(
+                axiosErr?.response?.data?.detail ||
+                axiosErr?.message ||
+                "Could not run the Academic Integrity & Viva Coach right now."
+            )
+        } finally {
+            setReviewLoading(false)
+        }
+    }
 
     const [showProgrammeLevel, setShowProgrammeLevel] = useState<boolean>(true)
     const [showIndexNumber, setShowIndexNumber] = useState<boolean>(true)
@@ -643,6 +792,9 @@ ${formattedCitations.trim()}`
             return
         }
         setErrorMsg("")
+        setReviewReport(null)
+        setReviewError("")
+        setIsEditingDraft(false)
         setLoading(true)
         try {
             const res = await api.post("/academics/assignment-generate/", {
@@ -654,6 +806,7 @@ ${formattedCitations.trim()}`
                 course_code: courseCode,
                 course_title: courseTitle,
                 assignment_type: assignmentType,
+                paper_approach: paperApproach,
                 citation_style: citationStyle,
                 word_target: wordTarget,
                 deep_research: deepResearch,
@@ -785,7 +938,7 @@ ${formattedCitations.trim()}`
                     <div className="lg:col-span-7 space-y-4">
                         {/* Card 1: Institutional Cover Page & Formatting Rules */}
                         <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-4">
-                            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                                 <div>
                                     <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
                                         Step 1 • Cover Page &amp; School Standard
@@ -794,6 +947,13 @@ ${formattedCitations.trim()}`
                                         Institution &amp; Academic Metadata
                                     </h2>
                                 </div>
+                                <button
+                                    type="button"
+                                    onClick={handleSaveSchoolTemplate}
+                                    className="rounded-xl border border-teal-700 bg-teal-50 hover:bg-teal-100 px-3 py-1.5 text-xs font-extrabold text-teal-900 transition cursor-pointer"
+                                >
+                                    {schoolTemplateSaved ? "✓ School Template Saved" : "Save My School Template"}
+                                </button>
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1234,19 +1394,21 @@ ${formattedCitations.trim()}`
                                 </h2>
                             </div>
 
-                            <div className={`grid grid-cols-2 ${isAllied ? "sm:grid-cols-4" : "sm:grid-cols-5"} gap-2`}>
+                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                                 {[
                                     { id: "ESSAY", label: "Term Paper / Essay" },
                                     ...(isAllied ? [] : [{ id: "CARE_PLAN", label: "NANDA Care Plan" }]),
                                     { id: "CASE_STUDY", label: isAllied && !hasClinicalPractice(user?.program) ? "Case Study" : "Clinical Case Study" },
                                     { id: "SEMINAR", label: "Seminar Brief" },
                                     { id: "PRACTICUM", label: "Practicum Report" },
+                                    { id: "PROPOSAL", label: "Research Proposal" },
+                                    { id: "LIT_REVIEW", label: "Literature Review" },
                                 ].map((t) => (
                                     <button
                                         key={t.id}
                                         type="button"
                                         onClick={() =>
-                                            setAssignmentType(t.id as "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SEMINAR" | "PRACTICUM")
+                                            setAssignmentType(t.id as "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SEMINAR" | "PRACTICUM" | "PROPOSAL" | "LIT_REVIEW")
                                         }
                                         className={`rounded-xl border px-2.5 py-2.5 text-xs font-bold text-center transition ${
                                             assignmentType === t.id
@@ -1827,11 +1989,128 @@ ${formattedCitations.trim()}`
                                         </button>
                                     </div>
                                 )}
-                                <div className="max-h-[480px] overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm sm:text-[15px] text-slate-800 whitespace-pre-wrap leading-relaxed">
-                                    {isPro
-                                        ? generatedContent
-                                        : `${generatedContent.split(/\s+/).slice(0, 260).join(" ")}\n\n[... Full body sections, clinical tables, and complete reference list ready — unlock from GHS 12 to download .DOCX, .PPTX, or PDF ...]`}
-                                </div>
+                                {isPro && (
+                                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200 bg-teal-50/70 px-3 py-2.5">
+                                        <span className="text-xs font-semibold text-teal-950">
+                                            Refine your own voice or audit citations &amp; practice lecturer viva questions:
+                                        </span>
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <button
+                                                type="button"
+                                                onClick={() => setIsEditingDraft((prev) => !prev)}
+                                                className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-3 py-1.5 text-xs font-extrabold text-slate-900 cursor-pointer"
+                                            >
+                                                {isEditingDraft ? "✓ Done Editing Draft" : "Edit Draft Directly"}
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={handleRunIntegrityCoach}
+                                                disabled={reviewLoading}
+                                                className="rounded-lg bg-teal-800 hover:bg-teal-900 disabled:opacity-60 px-3 py-1.5 text-xs font-extrabold text-white cursor-pointer"
+                                            >
+                                                {reviewLoading ? "Auditing Paper..." : "Integrity & Viva Defense Coach"}
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {reviewError && (
+                                    <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-800">
+                                        {reviewError}
+                                    </div>
+                                )}
+
+                                {reviewReport && (
+                                    <div className="rounded-2xl border-2 border-teal-300 bg-gradient-to-br from-teal-50/80 via-white to-emerald-50/60 p-4 space-y-3.5">
+                                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-teal-100 pb-2.5">
+                                            <div>
+                                                <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-800">
+                                                    Academic Integrity &amp; Oral Defense Readiness
+                                                </span>
+                                                <h4 className="text-sm sm:text-base font-black text-slate-900">
+                                                    Rubric &amp; Citation Audit Report
+                                                </h4>
+                                            </div>
+                                            <span className="rounded-full bg-teal-800 px-3 py-1 text-xs font-black text-white">
+                                                Readiness: {reviewReport.readiness_score}/100
+                                            </span>
+                                        </div>
+
+                                        <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                                            {reviewReport.verdict_summary}
+                                        </p>
+
+                                        {reviewReport.citation_audit.length > 0 && (
+                                            <div className="rounded-xl border border-slate-200 bg-white p-3 space-y-1.5">
+                                                <p className="text-xs font-extrabold uppercase tracking-wide text-slate-800">
+                                                    Citation &amp; Reference Hygiene Check
+                                                </p>
+                                                <ul className="space-y-1 text-xs sm:text-sm text-slate-700 list-disc pl-4">
+                                                    {reviewReport.citation_audit.map((item, i) => (
+                                                        <li key={i}>{item}</li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        )}
+
+                                        {reviewReport.personalization_prompts.length > 0 && (
+                                            <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 space-y-1.5">
+                                                <p className="text-xs font-extrabold uppercase tracking-wide text-amber-950">
+                                                    Add Your Own Clinical / Lecture Voice (Recommended)
+                                                </p>
+                                                <ul className="space-y-1 text-xs sm:text-sm text-amber-950 list-disc pl-4">
+                                                    {reviewReport.personalization_prompts.map((tip, i) => (
+                                                        <li key={i}>{tip}</li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        )}
+
+                                        {reviewReport.viva_questions.length > 0 && (
+                                            <div className="space-y-2">
+                                                <p className="text-xs font-extrabold uppercase tracking-wide text-teal-900">
+                                                    5 Likely Lecturer Defense / Viva Questions (Tap to Reveal Answer)
+                                                </p>
+                                                {reviewReport.viva_questions.map((vq, idx) => {
+                                                    const isOpen = openVivaIdx === idx
+                                                    return (
+                                                        <div key={idx} className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => setOpenVivaIdx(isOpen ? null : idx)}
+                                                                className="w-full text-left px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-900 hover:bg-slate-50 flex items-start justify-between gap-2 cursor-pointer"
+                                                            >
+                                                                <span>Q{idx + 1}. {vq.question}</span>
+                                                                <span className="shrink-0 text-teal-700 font-black">{isOpen ? "−" : "+"}</span>
+                                                            </button>
+                                                            {isOpen && (
+                                                                <div className="border-t border-slate-100 bg-teal-50/60 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                                                                    <strong className="text-teal-950">Defense Guide: </strong>
+                                                                    {vq.model_answer}
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                    )
+                                                })}
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
+
+                                {isPro && isEditingDraft ? (
+                                    <textarea
+                                        rows={18}
+                                        value={generatedContent}
+                                        onChange={(e) => setGeneratedContent(e.target.value)}
+                                        className="w-full rounded-xl border-2 border-teal-600 bg-white p-4 text-sm sm:text-[15px] text-slate-900 leading-relaxed focus:outline-none"
+                                    />
+                                ) : (
+                                    <div className="max-h-[480px] overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm sm:text-[15px] text-slate-800 whitespace-pre-wrap leading-relaxed">
+                                        {isPro
+                                            ? generatedContent
+                                            : `${generatedContent.split(/\s+/).slice(0, 260).join(" ")}\n\n[... Full body sections, clinical tables, and complete reference list ready — unlock from GHS 12 to download .DOCX, .PPTX, or PDF ...]`}
+                                    </div>
+                                )}
                             </div>
                         )}
                     </div>

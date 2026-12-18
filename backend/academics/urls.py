@@ -12,7 +12,7 @@ from .cases_views import (
     SubmitCaseStageView,
 )
 
-from .assignment_engine import AssignmentGenerateView, CitationBuildView
+from .assignment_engine import AssignmentGenerateView, CitationBuildView, AssignmentIntegrityCoachView
 from .tutor_views import (
     GradeScriptView,
     StudySuiteSyncView,
@@ -96,6 +96,7 @@ urlpatterns = [
     path("tutor/", TutorCoachView.as_view(), name="tutor-coach"),
     path("assignment-generate/", AssignmentGenerateView.as_view(), name="assignment-generate"),
     path("citation-build/", CitationBuildView.as_view(), name="citation-build"),
+    path("assignment-review/", AssignmentIntegrityCoachView.as_view(), name="assignment-review"),
     path("ai-quiz/generate/", LiveAiQuizGenerateView.as_view(), name="ai-quiz-generate"),
     path("ai-quiz/submit/", LiveAiQuizSubmitView.as_view(), name="ai-quiz-submit"),
     path("ai-quiz/arena-board/", LiveAiQuizBoardView.as_view(), name="ai-quiz-board"),
