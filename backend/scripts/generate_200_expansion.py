@@ -58,14 +58,31 @@ ALL_PROGS = ALLIED_PROGS + NMC_PROGS
 
 def build_endpoints() -> list[dict]:
     endpoints = []
+
+    # 1. Custom OpenAI-compatible endpoint from .env (LLM_API_KEY / LLM_API_URL / LLM_MODEL)
+    llm_key = os.environ.get("LLM_API_KEY", "").strip()
+    llm_url = os.environ.get("LLM_API_URL", "").strip()
+    llm_mod = os.environ.get("LLM_MODEL", "").strip()
+    if llm_key and llm_url and llm_mod:
+        endpoints.append({
+            "name": f"LLM_API_KEY:{llm_mod}",
+            "type": "groq",
+            "url": llm_url,
+            "key": llm_key,
+            "model": llm_mod,
+            "cooldown_until": 0.0,
+        })
+
+    # 2. Gemini & Gemma models (each model has an independent RPD/RPM quota bucket)
     gemini_models = [
+        "gemini-flash-latest",
         "gemini-flash-lite-latest",
         "gemini-3.5-flash-lite",
         "gemini-3.1-flash-lite-preview",
         "gemma-4-31b-it",
         "gemma-4-26b-a4b-it",
     ]
-    for kname in ["GEMINI_API_KEY", "GEMINI_API_KEY_2", "GOOGLE_API_KEY"]:
+    for kname in ["GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GOOGLE_API_KEY"]:
         val = os.environ.get(kname, "").strip()
         if val:
             for gmod in gemini_models:
@@ -76,10 +93,16 @@ def build_endpoints() -> list[dict]:
                     "model": gmod,
                     "cooldown_until": 0.0,
                 })
+
+    # 3. Groq models (each model has its own independent daily token quota)
+    groq_models = [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+    ]
     for kname in ["GROQ_API_KEY", "GROQ_API_KEY_2"]:
         val = os.environ.get(kname, "").strip()
         if val:
-            for mod in ["openai/gpt-oss-20b", "openai/gpt-oss-120b"]:
+            for mod in groq_models:
                 endpoints.append({
                     "name": f"{kname}:{mod}",
                     "type": "groq",
@@ -258,7 +281,7 @@ def call_llm_batch(course_info: dict, prog_code: str, count: int, avoid_samples:
                     },
                     method="POST",
                 )
-                with urllib.request.urlopen(req, timeout=45) as resp:
+                with urllib.request.urlopen(req, timeout=110) as resp:
                     body = json.loads(resp.read().decode("utf-8"))
                 content = body["candidates"][0]["content"]["parts"][0]["text"]
             else:
@@ -283,7 +306,7 @@ def call_llm_batch(course_info: dict, prog_code: str, count: int, avoid_samples:
                     },
                     method="POST",
                 )
-                with urllib.request.urlopen(req, timeout=45) as resp:
+                with urllib.request.urlopen(req, timeout=110) as resp:
                     body = json.loads(resp.read().decode("utf-8"))
                 content = body["choices"][0]["message"]["content"] or ""
 
