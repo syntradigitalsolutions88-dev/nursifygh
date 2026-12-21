@@ -10,8 +10,45 @@ type ReferralFilter = "ALL" | "CONFIRMED" | "PENDING"
 type AmbassadorTab = "overview" | "promo" | "referrals" | "guide"
 type PromoPresetKey = "all_levels" | "tiktok" | "ward_mates" | "friend_dm"
 
-const COMMISSION_PER_PAID_REFERRAL = 5.0
+const COMMISSION_TIERS = [
+    {
+        code: "SPRINT_7",
+        label: "7-Day Exam Sprint",
+        studentPrice: 12.0,
+        commission: 2.5,
+        badge: "Quick Exam Prep",
+    },
+    {
+        code: "MONTHLY_30",
+        label: "30-Day Monthly Pass",
+        studentPrice: 30.0,
+        commission: 6.0,
+        badge: "Popular Monthly",
+    },
+    {
+        code: "SEMESTER_120",
+        label: "120-Day Semester Pass",
+        studentPrice: 80.0,
+        commission: 16.0,
+        badge: "Highest Payout",
+    },
+] as const
+
 const PUBLIC_APP_URL = "https://nursifygh.vercel.app"
+
+interface ExtendedReferralRow {
+    email: string
+    referred_email: string
+    full_name?: string
+    plan_tier?: string
+    plan_name?: string
+    joined: string
+    date: string
+    status: "CONFIRMED" | "PENDING"
+    amount: string
+    is_paid_out: boolean
+    commission_created?: string | null
+}
 
 export default function AmbassadorPage() {
     const { user, refreshUser } = useAuth()
@@ -27,7 +64,9 @@ export default function AmbassadorPage() {
     const [momoNetwork, setMomoNetwork] = useState("MTN MoMo")
     const [momoNumber, setMomoNumber] = useState("")
     const [momoName, setMomoName] = useState("")
-    const [simReferrals, setSimReferrals] = useState(10)
+    const [simSprintCount, setSimSprintCount] = useState(4)
+    const [simMonthlyCount, setSimMonthlyCount] = useState(4)
+    const [simSemesterCount, setSimSemesterCount] = useState(4)
     const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null)
 
     const showToast = (message: string, type: "success" | "error" = "success") => {
@@ -115,8 +154,8 @@ export default function AmbassadorPage() {
     }
 
     const filteredReferrals = useMemo(() => {
-        if (!stats?.recent) return []
-        return stats.recent.filter((r) => {
+        const list = (stats?.recent || []) as ExtendedReferralRow[]
+        return list.filter((r) => {
             const matchesFilter =
                 filter === "ALL" ||
                 (filter === "CONFIRMED" && r.status === "CONFIRMED") ||
@@ -125,7 +164,8 @@ export default function AmbassadorPage() {
             const matchesSearch =
                 !q ||
                 r.referred_email.toLowerCase().includes(q) ||
-                (r.full_name || "").toLowerCase().includes(q)
+                (r.full_name || "").toLowerCase().includes(q) ||
+                (r.plan_name || "").toLowerCase().includes(q)
             return matchesFilter && matchesSearch
         })
     }, [stats?.recent, filter, searchQuery])
@@ -134,22 +174,21 @@ export default function AmbassadorPage() {
         return (
             <AppShell>
                 <div className="max-w-4xl mx-auto py-5 px-4 space-y-6">
-                    {/* Polished Student Ambassador Activation Hero */}
                     <div className="rounded-3xl bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-950 p-6 sm:p-9 text-white shadow-xl border border-teal-700/40 relative overflow-hidden">
                         <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-amber-400/10 blur-3xl" />
                         <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl" />
 
                         <div className="relative z-10 max-w-2xl mx-auto text-center space-y-4">
                             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 border border-amber-300/35 px-3.5 py-1 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-200">
-                                Student Ambassador Program · Levels 100-400
+                                Student Ambassador Program · Levels 100–600
                             </span>
 
                             <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
-                                Earn <span className="text-amber-300">GHS 5.00</span> Per Paid Student Referral
+                                Earn Up to <span className="text-amber-300">GHS 16.00</span> Per Paid Student Referral
                             </h1>
 
                             <p className="text-teal-100/90 text-sm sm:text-base leading-relaxed">
-                                Share NursifyGH with classmates across <strong className="text-white">RGN, RM, RPN, CHN, NAC, and NAP</strong>. When a referred student subscribes to a pass, you earn <strong className="text-white">GHS 5.00</strong> and cash out via Mobile Money from <strong className="text-white">GHS 10.00</strong>.
+                                Share NursifyGH with classmates across all <strong className="text-white">13 N&amp;MC, AHPC &amp; MDC programmes</strong>. Earn <strong className="text-white">GHS 2.50</strong> on 7-Day Sprint passes, <strong className="text-white">GHS 6.00</strong> on Monthly passes, and <strong className="text-white">GHS 16.00</strong> on Full Semester passes—cash out via MoMo from <strong className="text-white">GHS 10.00</strong>.
                             </p>
 
                             <div className="pt-2 flex flex-col items-center gap-2.5">
@@ -171,36 +210,31 @@ export default function AmbassadorPage() {
                             </div>
                         </div>
 
-                        {/* Compact 3-Column Program Highlights */}
-                        <div className="relative z-10 mt-7 pt-6 border-t border-white/15 grid grid-cols-3 gap-2.5 sm:gap-4">
-                            {[
-                                { label: "Per Paid Student", value: "GHS 5.00" },
-                                { label: "Min. MoMo Cashout", value: "GHS 10.00" },
-                                { label: "Clearance Hold", value: "3 Days" },
-                            ].map((item) => (
+                        <div className="relative z-10 mt-7 pt-6 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4">
+                            {COMMISSION_TIERS.map((tier) => (
                                 <div
-                                    key={item.label}
-                                    className="rounded-2xl bg-white/10 border border-white/15 px-3 py-3.5 text-center backdrop-blur-xs"
+                                    key={tier.code}
+                                    className="rounded-2xl bg-white/10 border border-white/15 px-3.5 py-3.5 text-center backdrop-blur-xs"
                                 >
-                                    <p className="text-[10px] sm:text-xs font-bold text-teal-200 uppercase tracking-wider leading-tight">
-                                        {item.label}
+                                    <p className="text-[10px] sm:text-xs font-bold text-amber-200 uppercase tracking-wider leading-tight">
+                                        {tier.label} (GHS {tier.studentPrice.toFixed(0)})
                                     </p>
-                                    <p className="mt-1 text-sm sm:text-xl font-black text-white">
-                                        {item.value}
+                                    <p className="mt-1 text-lg sm:text-2xl font-black text-white">
+                                        GHS {tier.commission.toFixed(2)}
                                     </p>
+                                    <p className="text-[11px] text-teal-200/85 mt-0.5">Your cash commission</p>
                                 </div>
                             ))}
                         </div>
                     </div>
 
-                    {/* 4-Step How It Works Grid */}
                     <div className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-5">
                         <div>
                             <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
                                 How It Works in 4 Simple Steps
                             </h2>
                             <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                                Built for nursing &amp; midwifery students who want straightforward referral tracking and MoMo payouts.
+                                Built for health &amp; nursing students who want transparent tiered referral commissions and fast MoMo payouts.
                             </p>
                         </div>
 
@@ -216,21 +250,21 @@ export default function AmbassadorPage() {
                                 <div className="text-[11px] font-extrabold uppercase tracking-wider text-sky-800">Step 2 · Share With Classmates</div>
                                 <h3 className="mt-1 font-bold text-slate-900 text-sm sm:text-base">Reach Levels 100–600 Across All 13 Programmes</h3>
                                 <p className="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                                    Invite friends in RGN, RM, RPN, CHN, NAC, and NAP to practice quizzes, OSCEs, care plans, and AI Tutor study tools.
+                                    Invite friends across Nursing, Midwifery, Allied Health &amp; Physician Assistantship to revise past questions, OSCEs, and AI Tutor tools.
                                 </p>
                             </div>
                             <div className="rounded-2xl border border-amber-300 bg-amber-50/75 p-4">
-                                <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-900">Step 3 · Paid Pass Unlocks GHS 5</div>
-                                <h3 className="mt-1 font-bold text-slate-900 text-sm sm:text-base">Commission Credits When Friend Pays</h3>
+                                <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-900">Step 3 · Tiered Commission Unlocks</div>
+                                <h3 className="mt-1 font-bold text-slate-900 text-sm sm:text-base">Earn GHS 2.50, GHS 6.00, or GHS 16.00</h3>
                                 <p className="mt-1 text-xs sm:text-sm text-slate-800 leading-relaxed">
-                                    Free trial signups appear as pending until payment is completed. Once your referred student pays, <strong>GHS 5.00</strong> is credited.
+                                    Free trial signups appear as pending. Once your friend pays for any pass, your matching commission (<strong>GHS 2.50 / GHS 6.00 / GHS 16.00</strong>) credits automatically.
                                 </p>
                             </div>
                             <div className="rounded-2xl border border-teal-200 bg-teal-50/60 p-4">
                                 <div className="text-[11px] font-extrabold uppercase tracking-wider text-teal-900">Step 4 · Cash Out via MoMo</div>
                                 <h3 className="mt-1 font-bold text-slate-900 text-sm sm:text-base">Withdraw From GHS 10.00 Cleared</h3>
                                 <p className="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                                    After the 3-day clearance hold, request a Mobile Money payout once your cleared balance reaches <strong>GHS 10.00</strong> (2 paid referrals).
+                                    After the 3-day clearance hold, request a Mobile Money payout once your cleared balance reaches <strong>GHS 10.00</strong> (e.g. just 1 Semester Pass referral!).
                                 </p>
                             </div>
                         </div>
@@ -286,28 +320,28 @@ export default function AmbassadorPage() {
 
     const promoMessages: Record<PromoPresetKey, { label: string; badge: string; text: string }> = {
         all_levels: {
-            label: "All Levels (100-400) Class Group",
+            label: "All Levels (100–600) Class Group",
             badge: "Best for WhatsApp Class & Level Groups",
             text:
-                `Good day mates! Sharing NursifyGH for students across ALL levels (Level 100, Level 200, Level 300 & Level 400) in RGN, RM, RPN, CHN, NAC & NAP.\n\n` +
-                `Whether you're revising for class quizzes, mid-sems, end-of-semester exams, OSCE practicals, ward clinicals, NANDA care plans, or final licensure-it has thousands of past questions with rationales, timed CBT practice, and an AI Tutor that solves question photos & files!\n\n` +
-                `Start here (Referral code: *${stats.referral_code}*):\n\n` +
+                `Good day mates! Sharing NursifyGH for students across ALL levels (Levels 100–600) in RGN, RM, RPN, CHN, NAC, NAP & Allied Health (HIM, MLS, PA, DCE, HP, NUT, CMH).\n\n` +
+                `Whether you're revising for class quizzes, mid-sems, end-of-semester exams, OSCE practicals, ward clinicals, NANDA care plans, or final licensure—it has thousands of past questions with rationales, timed CBT practice, and an AI Tutor that solves question photos & files!\n\n` +
+                `Start free (or grab a pass from GHS 12) using code *${stats.referral_code}*:\n\n` +
                 `${referralLink}`,
         },
         tiktok: {
             label: "TikTok / WhatsApp Status",
             badge: "Best for Reels, StudyTok & Status Posts",
             text:
-                `Nursing & midwifery students in Ghana (Level 100 to 400) - make semester revision, care plans, OSCEs & exam prep way easier with NursifyGH! Built for RGN, RM, RPN, CHN, NAC & NAP.\n\n` +
+                `Health & nursing students in Ghana (Levels 100–600) — make semester revision, care plans, OSCEs & exam prep way easier with NursifyGH! Built for all 13 N&MC, AHPC & MDC programmes.\n\n` +
                 `Try it with my link: ${referralLink}\n` +
                 `Referral Code: ${stats.referral_code}\n\n` +
-                `#NursifyGH #NursingGhana #MidwiferyGhana #GhanaNursingStudents #NursingSchoolGH`,
+                `#NursifyGH #NursingGhana #MidwiferyGhana #AlliedHealthGH #GhanaNursingStudents`,
         },
         ward_mates: {
             label: "Ward & Clinical Mates",
             badge: "Best for Hospital / Clinical Groups",
             text:
-                `Hey ward mates! If you need quick NANDA care plans, drug dosage calculations, OSCE procedure checklists, or semester past questions (Level 100-400 across RGN, RM, RPN, CHN, NAC & NAP), check out NursifyGH:\n\n` +
+                `Hey ward mates! If you need quick NANDA care plans, drug dosage calculations, OSCE procedure checklists, or semester past questions across Levels 100–600, check out NursifyGH:\n\n` +
                 `${referralLink}\n` +
                 `Use code *${stats.referral_code}* when signing up!`,
         },
@@ -322,12 +356,14 @@ export default function AmbassadorPage() {
     }
 
     const activePromo = promoMessages[promoPreset]
+    const simulatedTotal =
+        simSprintCount * 2.5 + simMonthlyCount * 6.0 + simSemesterCount * 16.0
 
     const navTabs: Array<{ key: AmbassadorTab; label: string; count?: number }> = [
         { key: "overview", label: "Overview & Link" },
         { key: "promo", label: "Promo Kit" },
         { key: "referrals", label: "My Referrals", count: stats.total_referrals },
-        { key: "guide", label: "Rules & Guide" },
+        { key: "guide", label: "Commission Tiers & Rules" },
     ]
 
     return (
@@ -335,7 +371,9 @@ export default function AmbassadorPage() {
             <div className="max-w-5xl mx-auto space-y-5 pb-12 px-4 pt-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <p className="text-xs font-bold text-emerald-700 uppercase tracking-wider">Ambassador Hub · GHS 5.00 / Paid Student</p>
+                        <p className="text-xs font-bold text-emerald-700 uppercase tracking-wider">
+                            Ambassador Hub · GHS 2.50 / GHS 6.00 / GHS 16.00 Per Paid Student
+                        </p>
                         <h1 className="text-2xl sm:text-3xl font-black text-slate-900 mt-0.5">Referral &amp; Payout Dashboard</h1>
                     </div>
                     <div className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-bold text-xs sm:text-sm self-start sm:self-auto ${badge.color}`}>
@@ -439,7 +477,7 @@ export default function AmbassadorPage() {
 
                                 <div className="pt-3.5 border-t border-white/15">
                                     <p className="text-[11px] font-bold text-teal-200 uppercase tracking-wider mb-1.5">
-                                        Unique Registration Link (Levels 100–600 (N&amp;MC, AHPC &amp; MDC))
+                                        Unique Registration Link (Levels 100–600 · N&amp;MC, AHPC &amp; MDC)
                                     </p>
                                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                                         <input
@@ -463,14 +501,36 @@ export default function AmbassadorPage() {
                             </div>
                         </div>
 
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            {COMMISSION_TIERS.map((tier) => (
+                                <div
+                                    key={tier.code}
+                                    className="rounded-2xl border border-emerald-200/80 bg-emerald-50/50 p-4 flex items-center justify-between"
+                                >
+                                    <div>
+                                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">
+                                            {tier.badge}
+                                        </span>
+                                        <p className="text-sm font-bold text-slate-900 mt-0.5">{tier.label}</p>
+                                        <p className="text-xs text-slate-600">Student pays GHS {tier.studentPrice.toFixed(2)}</p>
+                                    </div>
+                                    <div className="text-right">
+                                        <span className="text-[10px] font-bold uppercase text-slate-500 block">You Earn</span>
+                                        <span className="text-lg font-black text-emerald-800">
+                                            GHS {tier.commission.toFixed(2)}
+                                        </span>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
                         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                            <StatCard label="Total Earned (GHS 5/Paid)" value={`GHS ${totalEarned.toFixed(2)}`} accent="brand" />
+                            <StatCard label="Total Earned" value={`GHS ${totalEarned.toFixed(2)}`} accent="brand" />
                             <StatCard label="Cleared (Ready)" value={`GHS ${clearedAmount.toFixed(2)}`} accent="green" />
                             <StatCard label="In 3-Day Hold" value={`GHS ${pending.toFixed(2)}`} accent="amber" />
                             <StatCard label="Paid Out (MoMo)" value={`GHS ${paidOut.toFixed(2)}`} accent="slate" />
                         </div>
 
-                        {/* Mobile Money Payout Details Form */}
                         <div id="momo-payout-card" className="rounded-2xl border border-emerald-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
                                 <div>
@@ -573,7 +633,7 @@ export default function AmbassadorPage() {
 
                         <div className="rounded-2xl border border-amber-300 bg-amber-50/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div className="text-xs sm:text-sm text-amber-950">
-                                <strong>Qualifying rule:</strong> Referred students must complete a paid pass before your <strong>GHS 5.00</strong> commission is credited.
+                                <strong>Qualifying rule:</strong> Commission matches your friend&apos;s first paid plan — <strong>GHS 2.50</strong> (Sprint), <strong>GHS 6.00</strong> (Monthly), or <strong>GHS 16.00</strong> (Semester Pass).
                             </div>
                             <button
                                 type="button"
@@ -614,7 +674,7 @@ export default function AmbassadorPage() {
                             ) : (
                                 <>
                                     <div className="flex items-center justify-between mb-2">
-                                        <p className="text-xs sm:text-sm font-bold text-slate-900">Cleared Payout Threshold (GHS 10.00 = 2 Paid Referrals)</p>
+                                        <p className="text-xs sm:text-sm font-bold text-slate-900">Cleared Payout Threshold (Minimum GHS 10.00)</p>
                                         <p className="text-xs font-bold text-emerald-800">GHS {clearedAmount.toFixed(2)} / GHS {minPayout.toFixed(2)}</p>
                                     </div>
                                     <div className="h-3 w-full bg-slate-100 rounded-full overflow-hidden">
@@ -642,7 +702,7 @@ export default function AmbassadorPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                         <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-3.5">
                             <div>
-                                <span className="text-[11px] font-extrabold uppercase tracking-wider text-purple-700">1-Tap Promotion Toolkit (Levels 100-400)</span>
+                                <span className="text-[11px] font-extrabold uppercase tracking-wider text-purple-700">1-Tap Promotion Toolkit (Levels 100–600)</span>
                                 <h2 className="text-base sm:text-lg font-bold text-slate-900 mt-0.5">Choose a Message With Your Link</h2>
                                 <p className="text-xs text-slate-600 mt-0.5">
                                     Ready-to-send templates for class groups, WhatsApp status, clinical rotations, and direct invites:
@@ -693,40 +753,69 @@ export default function AmbassadorPage() {
 
                         <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
                             <div>
-                                <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Passive Income Calculator</span>
+                                <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Tiered Income Calculator</span>
                                 <h2 className="text-base sm:text-lg font-bold text-slate-900 mt-0.5">Estimate Your Referral Earnings</h2>
                                 <p className="text-xs text-slate-600 mt-1">
-                                    Slide to preview earnings at <strong>GHS 5.00 per paid student</strong> across Levels 100-400:
+                                    Adjust the sliders below for each pass tier your classmates buy:
                                 </p>
                             </div>
-                            <div className="space-y-2">
-                                <div className="flex items-center justify-between text-sm">
-                                    <span className="font-semibold text-slate-700">Paid Students Referred:</span>
-                                    <span className="font-extrabold text-emerald-800 text-base">{simReferrals} students</span>
+
+                            <div className="space-y-3">
+                                <div>
+                                    <div className="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                        <span>7-Day Sprint (GHS 2.50 each)</span>
+                                        <span className="font-extrabold text-emerald-800">{simSprintCount} = GHS {(simSprintCount * 2.5).toFixed(2)}</span>
+                                    </div>
+                                    <input
+                                        type="range"
+                                        min={0}
+                                        max={40}
+                                        value={simSprintCount}
+                                        onChange={(e) => setSimSprintCount(Number(e.target.value))}
+                                        className="w-full accent-emerald-700 cursor-pointer"
+                                    />
                                 </div>
-                                <input
-                                    type="range"
-                                    min={2}
-                                    max={60}
-                                    step={1}
-                                    value={simReferrals}
-                                    onChange={(e) => setSimReferrals(Number(e.target.value))}
-                                    className="w-full accent-emerald-700 cursor-pointer"
-                                />
-                                <div className="flex justify-between text-[11px] text-slate-500">
-                                    <span>2 mates (GHS 10)</span>
-                                    <span>15 mates (GHS 75)</span>
-                                    <span>30 mates (GHS 150)</span>
-                                    <span>60 mates (GHS 300)</span>
+
+                                <div>
+                                    <div className="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                        <span>30-Day Monthly (GHS 6.00 each)</span>
+                                        <span className="font-extrabold text-emerald-800">{simMonthlyCount} = GHS {(simMonthlyCount * 6.0).toFixed(2)}</span>
+                                    </div>
+                                    <input
+                                        type="range"
+                                        min={0}
+                                        max={40}
+                                        value={simMonthlyCount}
+                                        onChange={(e) => setSimMonthlyCount(Number(e.target.value))}
+                                        className="w-full accent-emerald-700 cursor-pointer"
+                                    />
+                                </div>
+
+                                <div>
+                                    <div className="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                        <span>120-Day Semester (GHS 16.00 each)</span>
+                                        <span className="font-extrabold text-emerald-800">{simSemesterCount} = GHS {(simSemesterCount * 16.0).toFixed(2)}</span>
+                                    </div>
+                                    <input
+                                        type="range"
+                                        min={0}
+                                        max={40}
+                                        value={simSemesterCount}
+                                        onChange={(e) => setSimSemesterCount(Number(e.target.value))}
+                                        className="w-full accent-emerald-700 cursor-pointer"
+                                    />
                                 </div>
                             </div>
+
                             <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-4 flex items-center justify-between">
                                 <div>
-                                    <div className="text-xs font-semibold text-emerald-800">Estimated Referral Earnings</div>
-                                    <div className="text-xs text-emerald-700 mt-0.5">{simReferrals} x GHS 5.00 per paid subscription</div>
+                                    <div className="text-xs font-semibold text-emerald-800">Estimated Total Commission</div>
+                                    <div className="text-xs text-emerald-700 mt-0.5">
+                                        {simSprintCount + simMonthlyCount + simSemesterCount} paid classmates total
+                                    </div>
                                 </div>
                                 <div className="text-2xl font-black text-emerald-900">
-                                    GHS {(simReferrals * COMMISSION_PER_PAID_REFERRAL).toFixed(2)}
+                                    GHS {simulatedTotal.toFixed(2)}
                                 </div>
                             </div>
                         </div>
@@ -747,7 +836,7 @@ export default function AmbassadorPage() {
                                     type="text"
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
-                                    placeholder="Search student name/email..."
+                                    placeholder="Search student or plan..."
                                     className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs focus:outline-none focus:border-emerald-600"
                                 />
                                 {(["ALL", "CONFIRMED", "PENDING"] as ReferralFilter[]).map((tab) => (
@@ -766,7 +855,7 @@ export default function AmbassadorPage() {
                         {filteredReferrals.length === 0 ? (
                             <div className="p-10 text-center space-y-2">
                                 <p className="text-sm font-semibold text-slate-900">No matching referrals yet</p>
-                                <p className="text-xs text-slate-600">Share your referral link with Level 100-400 mates to track signups and GHS 5.00 commissions here.</p>
+                                <p className="text-xs text-slate-600">Share your referral link with mates across Levels 100–600 to track signups and commissions here.</p>
                             </div>
                         ) : (
                             <div className="divide-y divide-slate-200">
@@ -787,7 +876,7 @@ export default function AmbassadorPage() {
                                                         Joined {new Date(r.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                                                         {" · "}
                                                         {isConfirmed ? (
-                                                            <span className="font-bold text-emerald-700">Subscription Paid</span>
+                                                            <span className="font-bold text-emerald-700">{r.plan_name || "Subscription Paid"}</span>
                                                         ) : (
                                                             <span className="font-semibold text-amber-700">Free Trial / Awaiting Payment</span>
                                                         )}
@@ -820,23 +909,28 @@ export default function AmbassadorPage() {
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-5">
                         <div>
                             <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Official Ambassador Guidelines</span>
-                            <h3 className="text-lg font-bold text-slate-900 mt-0.5">Referral &amp; Payout Rules</h3>
+                            <h3 className="text-lg font-bold text-slate-900 mt-0.5">Tiered Commission &amp; Payout Rules</h3>
                         </div>
 
-                        <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs sm:text-sm text-amber-950 leading-relaxed">
-                            <p className="font-extrabold">Core Rule: Payment Unlocks Commission</p>
-                            <p className="mt-1">
-                                When someone registers using your link or code, they start on a trial and appear as <strong>Awaiting Payment (GHS 0.00)</strong>. Once they complete a paid subscription, <strong>GHS 5.00</strong> is credited to your balance.
+                        <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs sm:text-sm text-amber-950 leading-relaxed space-y-2">
+                            <p className="font-extrabold">Core Rule: Commission Matches Your Friend&apos;s First Paid Plan</p>
+                            <p>
+                                Free trial signups appear as <strong>Awaiting Payment (GHS 0.00)</strong>. As soon as your referred classmate completes their first paid subscription, your commission unlocks automatically:
                             </p>
+                            <ul className="space-y-1 font-semibold">
+                                <li>• 7-Day Exam Sprint (GHS 12.00) → <strong>GHS 2.50 commission</strong></li>
+                                <li>• 30-Day Monthly Pass (GHS 30.00) → <strong>GHS 6.00 commission</strong></li>
+                                <li>• 120-Day Full Semester Pass (GHS 80.00) → <strong>GHS 16.00 commission</strong></li>
+                            </ul>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
                             <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 space-y-2">
-                                <h4 className="font-bold text-emerald-950">What Qualifies for GHS 5.00</h4>
+                                <h4 className="font-bold text-emerald-950">What Qualifies for Commission</h4>
                                 <ul className="space-y-1.5 text-emerald-900">
                                     <li>- Friend signs up via your link (<code className="font-mono text-[11px]">?ref={stats.referral_code}</code>) or code <strong className="font-mono">{stats.referral_code}</strong>.</li>
-                                    <li>- Works across <strong>Level 100, Level 200, Level 300, and Level 400</strong> in <strong>RGN, RM, RPN, CHN, NAC, and NAP</strong>.</li>
-                                    <li>- Friend completes their paid subscription.</li>
+                                    <li>- Valid across <strong>Levels 100–600</strong> in all <strong>13 N&amp;MC, AHPC &amp; MDC programmes</strong>.</li>
+                                    <li>- Friend completes a paid pass via Paystack or approved Manual MoMo.</li>
                                 </ul>
                             </div>
 

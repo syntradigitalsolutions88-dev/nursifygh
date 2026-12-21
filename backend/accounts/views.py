@@ -208,15 +208,15 @@ def _ensure_ambassador_invite_notification(user):
             return
         if getattr(user, "is_ambassador", False):
             return
-        title = "Earn GHS 5.00 Per Friend - Join the Ambassador Program"
+        title = "Earn Up to GHS 16.00 Per Friend - Join the Ambassador Program"
         exists = UserNotification.objects.filter(user=user, title=title).exists()
         if not exists:
             UserNotification.objects.create(
                 user=user,
                 title=title,
                 message=(
-                    "Did you know you can earn GHS 5.00 passive income for every classmate or friend who subscribes on NursifyGH? "
-                    "Activate your free referral link & code in 1 second-once a referred friend signs up and completes payment, GHS 5.00 is credited to you automatically!"
+                    "Did you know you can earn GHS 2.50 (7-Day Sprint), GHS 6.00 (Monthly), or GHS 16.00 (Semester Pass) for every classmate who subscribes on NursifyGH? "
+                    "Activate your free referral link & code in 1 second—once a referred friend completes payment, your commission is credited automatically!"
                 ),
                 notification_type="FEATURE",
                 action_url="/ambassador",
@@ -791,15 +791,25 @@ class AmbassadorStatsView(APIView):
             prefix = local[:2] if len(local) >= 2 else local[:1]
             return f"{prefix}***@{domain}"
 
+        plan_labels = {
+            "SPRINT_7": "7-Day Sprint (GHS 12)",
+            "MONTHLY_30": "30-Day Monthly (GHS 30)",
+            "SEMESTER_120": "120-Day Semester (GHS 80)",
+            "SQUAD_REWARD": "Squad Reward",
+            "FREE": "Free Trial",
+        }
         recent = []
-        for r in referred_users.order_by("-date_joined")[:20]:
+        for r in referred_users.order_by("-date_joined")[:50]:
             comm = commission_by_student.get(r.id)
             masked_name = _mask_name(r.full_name)
             masked_email = _mask_email(r.email)
+            tier_code = getattr(r, "active_plan_tier", "FREE") or "FREE"
             recent.append({
                 "email": masked_email,
                 "referred_email": masked_email,
                 "full_name": masked_name,
+                "plan_tier": tier_code,
+                "plan_name": plan_labels.get(tier_code, tier_code),
                 "joined": r.date_joined.isoformat(),
                 "date": (comm.created_at.isoformat() if comm else r.date_joined.isoformat()),
                 "status": "CONFIRMED" if r.has_paid else "PENDING",
@@ -814,6 +824,11 @@ class AmbassadorStatsView(APIView):
             "momo_network": user.momo_network or "",
             "momo_number": user.momo_number or "",
             "momo_name": user.momo_name or "",
+            "commission_tiers": [
+                {"plan_tier": "SPRINT_7", "plan_name": "7-Day Sprint", "price_ghs": "12.00", "commission_ghs": "2.50"},
+                {"plan_tier": "MONTHLY_30", "plan_name": "30-Day Monthly", "price_ghs": "30.00", "commission_ghs": "6.00"},
+                {"plan_tier": "SEMESTER_120", "plan_name": "120-Day Semester", "price_ghs": "80.00", "commission_ghs": "16.00"},
+            ],
             "total_earned": str(total_earned),
             "pending_payout": str(pending_payout),
             "paid_out": str(paid_out),
@@ -904,20 +919,19 @@ class BecomeAmbassadorView(APIView):
 def _get_trashed_user_ids():
     ids = cache.get("nursify_admin_trashed_user_ids")
     if isinstance(ids, list):
-        return [int(x) for x in ids if str(x).isdigit()]
-    return list(
-        User.objects.filter(is_active=False, is_staff=False, is_superuser=False).values_list("id", flat=True)
-    )
+        return [str(x) for x in ids if str(x).strip()]
+    return [
+        str(uid) for uid in User.objects.filter(
+            is_active=False, is_staff=False, is_superuser=False
+        ).values_list("id", flat=True)
+    ]
 
 def _set_trashed_user_ids(ids):
     clean = []
     for x in ids:
-        try:
-            val = int(x)
-            if val not in clean:
-                clean.append(val)
-        except (TypeError, ValueError):
-            pass
+        val = str(x).strip()
+        if val and val not in clean:
+            clean.append(val)
     cache.set("nursify_admin_trashed_user_ids", clean, timeout=60 * 60 * 24 * 30)
 
 
@@ -1249,8 +1263,9 @@ class AdminCommissionsActionView(APIView):
             student_payload = {}
             if txn.student:
                 txn.student.activate_subscription(
-                    days=120,
+                    days=txn.duration_days or 120,
                     reference=txn.manual_reference or txn.reference or "",
+                    plan_tier=txn.plan_tier or "",
                 )
                 first_name = ((txn.student.full_name or "").strip().split() or ["Student"])[0]
                 try:
@@ -1293,7 +1308,7 @@ class AdminCommissionsActionView(APIView):
             target.is_ambassador = not bool(target.is_ambassador)
             if target.is_ambassador and not target.referral_code:
                 base = "".join(ch for ch in (target.full_name or "AMB").upper() if ch.isalnum())[:6] or "AMB"
-                target.referral_code = f"{base}-{target.id}"
+                target.referral_code = f"{base}-{target.id.hex[:4].upper()}"
             target.save(update_fields=["is_ambassador", "referral_code"])
             return Response({
                 "ok": True,
@@ -1351,7 +1366,7 @@ class AdminCommissionsActionView(APIView):
                 target.referral_code = custom_code
             elif not target.referral_code:
                 base = "".join(ch for ch in (target.full_name or "AMB").upper() if ch.isalnum())[:6] or "AMB"
-                target.referral_code = f"{base}-{target.id}"
+                target.referral_code = f"{base}-{target.id.hex[:4].upper()}"
             target.save(update_fields=["is_ambassador", "referral_code"])
             return Response({
                 "ok": True,
@@ -1415,48 +1430,52 @@ class AdminCommissionsActionView(APIView):
             raw_user_id = request.data.get("user_id")
             if raw_user_id is None or str(raw_user_id).strip() == "":
                 return Response({"error": "user_id is required."}, status=400)
-            try:
-                user_id = int(str(raw_user_id).strip())
-            except (TypeError, ValueError):
-                return Response({"error": "Invalid user_id."}, status=400)
-            if user_id == int(request.user.id):
+            user_id_str = str(raw_user_id).strip()
+            if user_id_str == str(request.user.id):
                 return Response({"error": "You cannot move your own currently logged-in account to Trash."}, status=400)
-            target_user = User.objects.filter(id=user_id).first()
+            try:
+                target_user = User.objects.filter(id=user_id_str).first()
+            except Exception:
+                return Response({"error": "Invalid user_id."}, status=400)
             if not target_user:
                 return Response({"error": "User not found."}, status=404)
             target_user.is_active = False
             if hasattr(target_user, "is_ambassador"):
                 target_user.is_ambassador = False
             target_user.save(update_fields=[f for f in ["is_active", "is_ambassador"] if hasattr(target_user, f)])
+            trashed = _get_trashed_user_ids()
+            if str(target_user.id) not in trashed:
+                trashed.append(str(target_user.id))
+                _set_trashed_user_ids(trashed)
             return Response({
                 "ok": True,
-                "user_id": target_user.id,
+                "user_id": str(target_user.id),
                 "email": target_user.email,
                 "trashed": True,
             })
         if action == "restore_user":
-            user_id = request.data.get("user_id")
+            user_id = str(request.data.get("user_id") or "").strip()
             if not user_id:
                 return Response({"error": "user_id is required."}, status=400)
             try:
                 target = User.objects.get(id=user_id)
-            except User.DoesNotExist:
+            except (User.DoesNotExist, ValueError):
                 return Response({"error": "User not found."}, status=404)
-            trashed = [x for x in _get_trashed_user_ids() if int(x) != int(target.id)]
+            trashed = [x for x in _get_trashed_user_ids() if str(x) != str(target.id)]
             _set_trashed_user_ids(trashed)
             target.is_active = True
             target.save(update_fields=["is_active"])
-            return Response({"ok": True, "action": action, "user_id": target.id})
+            return Response({"ok": True, "action": action, "user_id": str(target.id)})
 
         if action == "permanent_delete_user":
-            user_id = request.data.get("user_id")
+            user_id = str(request.data.get("user_id") or "").strip()
             if not user_id:
                 return Response({"error": "user_id is required."}, status=400)
-            if int(user_id) == int(request.user.id):
+            if user_id == str(request.user.id):
                 return Response({"error": "You cannot permanently delete your own currently logged-in admin account."}, status=400)
             try:
                 target = User.objects.get(id=user_id)
-            except User.DoesNotExist:
+            except (User.DoesNotExist, ValueError):
                 return Response({"error": "User not found."}, status=404)
             try:
                 from payments.models import PaymentTransaction
@@ -1469,7 +1488,7 @@ class AdminCommissionsActionView(APIView):
             except Exception:
                 pass
             target.delete()
-            trashed = [x for x in _get_trashed_user_ids() if int(x) != int(user_id)]
+            trashed = [x for x in _get_trashed_user_ids() if str(x) != user_id]
             _set_trashed_user_ids(trashed)
             return Response({"ok": True, "action": action, "user_id": user_id})
 
@@ -2618,7 +2637,7 @@ def admin_ai_copilot(request):
         snapshot = f"""OFFICIAL NURSIFYGH PLATFORM FACTS & LIVE DATABASE ({now.strftime('%Y-%m-%d %H:%M GMT')} | Yesterday: {yesterday.strftime('%Y-%m-%d')}):
 - Official App URL: [https://nursifygh.vercel.app](https://nursifygh.vercel.app)
 - Free Version + Semester Pass Offer: Free Version active (daily N&MC MCQs, readiness score, Leaderboard access & Vibe Hub) + GHS 80 for 120 days unlimited Pro access (also GHS 12 7-Day Sprint & GHS 30 30-Day Pass) (Voice AI Oral Viva, Ward Language Bridge Twi/Ga/Ewe/Hausa, Unfolding Ward Cases, Snap-to-Study-Pack, 19,789+ MCQs, 60-min CBT mocks, OSCE & Care Plan Simulator, AI Tutor Photo Solver, 10-min OSCE checklists, NANDA-I care plans, Friday Blitz)
-- Subscribe / MoMo Payment Line: 0556025785 | Founder Support WhatsApp: 0556025786 | Ambassador Commission: GHS 5.00 cash per paid student
+- Subscribe / MoMo Payment Line: 0556025785 | Founder Support WhatsApp: 0556025786 | Ambassador Commission: GHS 2.50 (7-Day Sprint GHS 12), GHS 6.00 (30-Day Monthly GHS 30), GHS 16.00 (120-Day Semester GHS 80)
 - Available Outreach & WhatsApp Group Message Library (44 templates built into Admin Hub):
   1) WhatsApp Group Daily Drops (22 posts): Monday Clinical Priority Case, Tuesday Pharmacology & Drug Calc Drill, Wednesday 10-Min OSCE Ward Station, Thursday NANDA-I Care Plan Hack, Friday Night Blitz Leaderboard Alert, Saturday 60-Question CBT Marathon, Sunday Blessing & Study Reset, Midwifery PPH/Eclampsia Drill, Pediatric IMCI Drill, Psychiatric & Community Health Pearl, AI Tutor Photo Solver Wow Post, Fresh Past Questions Update, Install App on Home Screen Tip, Exam Countdown Alert, Group Welcome Pin, Open Chat Window (60-Min Discussion), Close Chat Window Wrap-Up, GHS 30 Semester Pass Value Breakdown, Campus Ambassador GHS 5/Student Invite, National College Leaderboard Shoutout.
   2) Direct Student & Course Rep Outreach (22 templates): Warm Welcome, Free Trial Check-In, Expired Trial Win-Back (GHS 30), Course Rep / SRC VIP Invite, Honest Feedback & Feature Request, AI Photo Solver Hook, OSCE & NANDA Care Plan Prep, First 10-Question Quiz Nudge, Class/Hostel Friday Blitz Challenge, Install App on Home Screen, Share With Course Mates, Group Admin Permission Intro, TikTok/Status Caption, Ambassador Passive Income Invite, Ambassador Weekly Boost, Ambassador MoMo Payout Setup, Weekly Exam Tip, Payment Confirmed Receipt, Technical Upgrade Notice, Renewal Reminder.
@@ -2661,7 +2680,7 @@ STRICT OUTPUT & ACCURACY RULES:
    - Students with status=ACTIVE_TRIAL are on their free 3-day trial (not paid yet).
    - Students with status=EXPIRED ended their free trial without paying.
    - Distinguish new signups/free trials from confirmed paid transactions when answering "who subscribed yesterday" or "who joined yesterday".
-4. REAL PLATFORM FACTS ONLY: Always use https://nursifygh.vercel.app (never nursifygh.com or pay.nursifygh.com), MoMo line 0556025785, WhatsApp support 0556025786, and Ambassador commission GHS 5.00 per paid referral (minimum GHS 10.00 MoMo payout).
+4. REAL PLATFORM FACTS ONLY: Always use https://nursifygh.vercel.app (never nursifygh.com or pay.nursifygh.com), MoMo line 0556025785, WhatsApp support 0556025786, and Ambassador commission GHS 2.50 / GHS 6.00 / GHS 16.00 per paid referral depending on plan tier (minimum GHS 10.00 MoMo payout).
 5. READY-TO-SEND MESSAGES: Whenever Divine asks for messages (for expired users, specific students, course reps, Allied Health cohorts, or WhatsApp groups), produce clean copy-paste-ready WhatsApp text matching the exact target council/programme."""
 
         candidate_models = [

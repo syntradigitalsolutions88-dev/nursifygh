@@ -17,7 +17,12 @@ from .managers import UserManager
 
 # FIX: Commission amount in one place. If the Semester Pass price changes,
 # adjust this constant (or pull from settings.SEMESTER_PASS_COMMISSION_AMOUNT).
-COMMISSION_AMOUNT_GHS = "5.00"
+PLAN_COMMISSION_GHS = {
+    "SPRINT_7": "2.50",
+    "MONTHLY_30": "6.00",
+    "SEMESTER_120": "16.00",
+}
+COMMISSION_AMOUNT_GHS = "16.00"
 
 
 class StudentLevel(models.IntegerChoices):
@@ -294,33 +299,30 @@ class User(AbstractBaseUser, PermissionsMixin):
         except Exception:
             import logging
             logging.getLogger(__name__).exception("Activation email failed for %s", self.email)
-        if False:
-            self.save(update_fields=[
-        ])
+        # ── Create tiered ambassador commission on the first paid activation ──
+        if was_already_paid or not self.referred_by:
+            return
 
-        # ── FIX: create the ambassador commission on the first paid activation ──
-        if was_already_paid:
-            return  # already paid before → no new commission
-
-        if not self.referred_by:
-            return  # not a referred user → nothing to do
+        clean_ref = self.referred_by.strip()
+        if not clean_ref:
+            return
 
         try:
             ambassador = User.objects.get(
-                referral_code=self.referred_by,
+                referral_code__iexact=clean_ref,
                 is_ambassador=True,
             )
         except User.DoesNotExist:
-            # Invalid / typo'd / expired code → silently skip.
-            # We do NOT want a bad referral code to break the payment activation.
             return
 
-        # FIX: use get_or_create for idempotency — if the commission row already
-        # exists (e.g. manually backfilled), don't create a duplicate.
+        if ambassador.id == self.id:
+            return
+
+        commission_str = PLAN_COMMISSION_GHS.get(resolved_tier, COMMISSION_AMOUNT_GHS)
         AmbassadorCommission.objects.get_or_create(
             ambassador=ambassador,
             referred_student=self,
-            defaults={"amount_ghs": Decimal(COMMISSION_AMOUNT_GHS)},
+            defaults={"amount_ghs": Decimal(commission_str)},
         )
 
     def start_trial(self, *, days: int = 3) -> None:

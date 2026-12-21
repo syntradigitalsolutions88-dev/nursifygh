@@ -100,7 +100,7 @@ class PaymentTransactionAdmin(admin.ModelAdmin):
             txn.save(update_fields=["reviewed_by", "reviewed_at"])
 
             txn.student.activate_subscription(
-                days=txn.duration_days, reference=txn.reference
+                days=txn.duration_days, reference=txn.reference, plan_tier=txn.plan_tier
             )
 
             try:
