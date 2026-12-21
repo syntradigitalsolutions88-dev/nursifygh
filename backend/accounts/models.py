@@ -188,6 +188,7 @@ class User(AbstractBaseUser, PermissionsMixin):
         default="",
         help_text=_("Exact account name registered on the Mobile Money wallet."),
     )
+    payout_requested_at = models.DateTimeField(_("payout requested at"), null=True, blank=True)
 
     # ── PWA App Install & Engagement Telemetry ─────────────────────
     app_installed = models.BooleanField(

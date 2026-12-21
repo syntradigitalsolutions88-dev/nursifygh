@@ -440,7 +440,8 @@ export interface AmbassadorStats {
     referral_count: number
     can_cash_out: boolean              // NEW
     cleared_amount: string             // NEW
-    next_payout_date: string | null    // NEW
+    next_payout_date: string | null
+    payout_requested_at?: string | null    // NEW
     recent: {
         amount: string
         referred_email: string

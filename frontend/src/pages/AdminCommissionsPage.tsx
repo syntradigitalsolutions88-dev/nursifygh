@@ -82,6 +82,7 @@ interface AdminOverviewResponse {
         total_earned: string
         unpaid_ghs: string
         paid_out_ghs: string
+    payout_requested_at?: string | null
         sprint_paid?: number
         monthly_paid?: number
         semester_paid?: number
@@ -1844,7 +1845,7 @@ export default function AdminCommissionsPage() {
                                                             </div>
                                                         </td>
                                                         <td className="px-4 py-3 font-bold text-amber-700">
-                                                            GHS {unpaidVal.toFixed(2)}
+                                                            <div>GHS {unpaidVal.toFixed(2)}</div>{a.payout_requested_at && unpaidVal >= 10 && (<span className="mt-1 inline-block rounded-full bg-emerald-100 border border-emerald-300 px-2 py-0.5 text-[10px] font-extrabold text-emerald-900">Payout Requested</span>)}
                                                         </td>
                                                         <td className="px-4 py-3 font-bold text-green-700">
                                                             GHS {paidOutVal.toFixed(2)}

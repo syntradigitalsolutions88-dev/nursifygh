@@ -862,6 +862,7 @@ class AmbassadorStatsView(APIView):
             "can_cash_out": can_cash_out,
             "cleared_amount": str(cleared_amount),
             "next_payout_date": payout_date,
+            "payout_requested_at": user.payout_requested_at.isoformat() if user.payout_requested_at else None,
             "plan_breakdown": {
                 "sprint_count": plan_counts["SPRINT_7"],
                 "monthly_count": plan_counts["MONTHLY_30"],
@@ -874,6 +875,17 @@ class AmbassadorStatsView(APIView):
         return self._save_payout_details(request)
 
     def post(self, request):
+        if (request.data or {}).get("action") == "request_payout":
+            u = request.user
+            if not u.is_ambassador: return Response({"error": "Not an ambassador"}, status=403)
+            if not (u.momo_number or "").strip() or not (u.momo_name or "").strip():
+                return Response({"error": "Save MoMo details first."}, status=400)
+            clr = sum((c.amount_ghs for c in AmbassadorCommission.objects.filter(ambassador=u, is_paid_out=False, created_at__lte=timezone.now()-timedelta(days=3))), Decimal("0.00"))
+            if clr < Decimal("10.00"): return Response({"error": "Minimum cleared balance is GHS 10.00."}, status=400)
+            if not u.payout_requested_at:
+                u.payout_requested_at = timezone.now()
+                u.save(update_fields=["payout_requested_at"])
+            return Response({"ok": True, "payout_requested_at": u.payout_requested_at.isoformat()})
         return self._save_payout_details(request)
 
     def _save_payout_details(self, request):
@@ -1073,6 +1085,7 @@ class AdminCommissionsOverviewView(APIView):
                 "total_earned": str(amb_earned),
                 "unpaid_ghs": str(amb_unpaid),
                 "paid_out_ghs": str(amb_paid),
+                "payout_requested_at": amb.payout_requested_at.isoformat() if amb.payout_requested_at else None,
             })
 
         referral_ledger = []
@@ -1308,7 +1321,9 @@ class AdminCommissionsActionView(APIView):
 
             now = timezone.now()
             updated = 0
+            ids = set()
             for c in qs:
+                ids.add(c.ambassador_id)
                 c.is_paid_out = True
                 if hasattr(c, "paid_out_at"):
                     c.paid_out_at = now
@@ -1316,6 +1331,8 @@ class AdminCommissionsActionView(APIView):
                 else:
                     c.save(update_fields=["is_paid_out"])
                 updated += 1
+            if ids:
+                User.objects.filter(id__in=ids).update(payout_requested_at=None)
             return Response({"ok": True, "action": action, "updated": updated})
 
         if action == "approve_payment":

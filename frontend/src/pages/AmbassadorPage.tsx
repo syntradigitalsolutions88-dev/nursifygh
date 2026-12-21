@@ -60,7 +60,8 @@ export default function AmbassadorPage() {
     const [copiedCaption, setCopiedCaption] = useState<string | null>(null)
     const [filter, setFilter] = useState<ReferralFilter>("ALL")
     const [searchQuery, setSearchQuery] = useState("")
-    const [payoutRequested, setPayoutRequested] = useState(false)
+    const [payoutRequestedLocal, setPayoutRequestedLocal] = useState(false)
+    const reqPayout = useMutation({ mutationFn: async () => (await api.post("/accounts/ambassador/stats/", { action: "request_payout" })).data, onSuccess: () => { setPayoutRequestedLocal(true); queryClient.invalidateQueries({ queryKey: ["ambassador-stats"] }); showToast("MoMo payout request submitted to admin!") }, onError: (e: any) => showToast(e?.response?.data?.error || "Could not submit payout request.", "error") })
     const [momoNetwork, setMomoNetwork] = useState("MTN MoMo")
     const [momoNumber, setMomoNumber] = useState("")
     const [momoName, setMomoName] = useState("")
@@ -658,7 +659,7 @@ export default function AmbassadorPage() {
                                         <p className="text-xs sm:text-sm text-emerald-800 mt-1">
                                             GHS {clearedAmount.toFixed(2)} has cleared the 3-day hold (minimum payout is GHS {minPayout.toFixed(2)}).
                                         </p>
-                                        {payoutRequested && (
+                                        {(Boolean(stats.payout_requested_at) || payoutRequestedLocal) && (
                                             <p className="text-xs text-emerald-950 font-semibold mt-2 bg-emerald-200/70 inline-block px-3 py-1 rounded-lg">
                                                 Payout noted for {stats.momo_network || "MoMo"} · {stats.momo_number || user?.phone_number || "profile phone"}{stats.momo_name ? ` (${stats.momo_name})` : ""} - admin will process and mark paid out.
                                             </p>
@@ -672,12 +673,11 @@ export default function AmbassadorPage() {
                                                 document.getElementById("momo-payout-card")?.scrollIntoView({ behavior: "smooth", block: "center" })
                                                 return
                                             }
-                                            setPayoutRequested(true)
-                                            showToast(`Payout request noted for GHS ${clearedAmount.toFixed(2)}`)
+                                            reqPayout.mutate()
                                         }}
                                         className="shrink-0 rounded-xl bg-emerald-700 hover:bg-emerald-800 px-5 py-2.5 text-sm font-bold text-white transition-colors shadow-xs"
                                     >
-                                        {payoutRequested ? "Payout Noted" : "Request MoMo Payout"}
+                                        {reqPayout.isPending ? "Submitting..." : (Boolean(stats.payout_requested_at) || payoutRequestedLocal) ? "Payout Requested" : "Request MoMo Payout"}
                                     </button>
                                 </div>
                             ) : (
