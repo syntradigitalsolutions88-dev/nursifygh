@@ -898,7 +898,7 @@ export default function AdminStudentActivityPage() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search student name, email, phone, device, or college..."
+            placeholder="Search name, email, phone, or school..."
             className="flex-1 min-w-[220px] px-3 py-2 border border-slate-300 rounded-lg text-sm"
           />
           <select

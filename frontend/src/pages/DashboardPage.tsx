@@ -705,7 +705,7 @@ export default function DashboardPage() {
                     {isAlliedHealth ? (
                         <Link
                             to="/clinicals"
-                            className="group relative text-left rounded-2xl border-2 border-teal-400/80 bg-gradient-to-br from-teal-50 via-white to-emerald-50/80 hover:border-teal-500 p-3 sm:p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-2.5"
+                            className="group relative text-left rounded-2xl border lg:border border-teal-400/80 bg-gradient-to-br from-teal-50 via-white to-emerald-50/80 hover:border-teal-500 p-3 sm:p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-2.5"
                         >
                             <div className="flex items-center justify-between gap-1">
                                 <span className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs group-hover:scale-105 transition-transform">
@@ -727,7 +727,7 @@ export default function DashboardPage() {
                         <button
                             type="button"
                             onClick={() => window.dispatchEvent(new Event("nursify:open-ward-languages"))}
-                            className="group relative text-left rounded-2xl border-2 border-teal-400/80 bg-gradient-to-br from-teal-50 via-white to-emerald-50/80 hover:border-teal-500 p-3 sm:p-4 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between gap-2.5"
+                            className="group relative text-left rounded-2xl border lg:border border-teal-400/80 bg-gradient-to-br from-teal-50 via-white to-emerald-50/80 hover:border-teal-500 p-3 sm:p-4 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between gap-2.5"
                         >
                             <div className="flex items-center justify-between gap-1">
                                 <span className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs group-hover:scale-105 transition-transform">
@@ -750,7 +750,7 @@ export default function DashboardPage() {
 
                     <Link
                         to="/ai-tutor?viva=1"
-                        className="group relative rounded-2xl border-2 border-indigo-400/80 bg-gradient-to-br from-indigo-50 via-white to-purple-50/80 hover:border-indigo-500 p-3 sm:p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-2.5"
+                        className="group relative rounded-2xl border lg:border border-indigo-400/80 bg-gradient-to-br from-indigo-50 via-white to-purple-50/80 hover:border-indigo-500 p-3 sm:p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-2.5"
                     >
                         <div className="flex items-center justify-between gap-1">
                             <span className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-xs group-hover:scale-105 transition-transform">
@@ -772,7 +772,7 @@ export default function DashboardPage() {
 
                     <Link
                         to="/cases"
-                        className="group relative rounded-2xl border-2 border-amber-400/80 bg-gradient-to-br from-amber-50 via-white to-orange-50/80 hover:border-amber-500 p-3 sm:p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-2.5"
+                        className="group relative rounded-2xl border lg:border border-amber-400/80 bg-gradient-to-br from-amber-50 via-white to-orange-50/80 hover:border-amber-500 p-3 sm:p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-2.5"
                     >
                         <div className="flex items-center justify-between gap-1">
                             <span className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-amber-600 text-white shadow-xs group-hover:scale-105 transition-transform">
@@ -796,7 +796,7 @@ export default function DashboardPage() {
                 {/* 4-Tab Dashboard Workspace Menu */}
                 <nav
                     ref={workspaceNavRef} aria-label="Dashboard workspace menu"
-                    className="grid grid-cols-5 gap-1.5 rounded-2xl border border-slate-200 bg-white p-2 shadow-2xs"
+                    className="grid grid-cols-4 gap-1.5 rounded-xl border border-slate-200 bg-white p-2 shadow-2xs"
                 >
                     {[
                         { id: "overview", label: "Overview" },
@@ -986,7 +986,7 @@ export default function DashboardPage() {
                             <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                                 <Link
                                     to="/allied-lab?mode=sprint"
-                                    className="group rounded-2xl border-2 border-emerald-400/75 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 hover:border-emerald-600 p-3.5 shadow-2xs transition-all flex flex-col justify-between gap-2"
+                                    className="group rounded-2xl border lg:border border-emerald-400/75 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 hover:border-emerald-600 p-3.5 shadow-2xs transition-all flex flex-col justify-between gap-2"
                                 >
                                     <div className="flex items-center justify-between gap-1.5">
                                         <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-2xs group-hover:scale-105 transition-transform">
@@ -1008,7 +1008,7 @@ export default function DashboardPage() {
 
                                 <Link
                                     to="/allied-lab?mode=medterm"
-                                    className="group rounded-2xl border-2 border-teal-400/75 bg-gradient-to-br from-teal-50 via-white to-cyan-50/70 hover:border-teal-600 p-3.5 shadow-2xs transition-all flex flex-col justify-between gap-2"
+                                    className="group rounded-2xl border lg:border border-teal-400/75 bg-gradient-to-br from-teal-50 via-white to-cyan-50/70 hover:border-teal-600 p-3.5 shadow-2xs transition-all flex flex-col justify-between gap-2"
                                 >
                                     <div className="flex items-center justify-between gap-1.5">
                                         <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-teal-700 text-white shadow-2xs group-hover:scale-105 transition-transform">
@@ -1030,7 +1030,7 @@ export default function DashboardPage() {
 
                                 <Link
                                     to="/allied-lab?mode=spotter"
-                                    className="group rounded-2xl border-2 border-indigo-400/75 bg-gradient-to-br from-indigo-50 via-white to-sky-50/70 hover:border-indigo-600 p-3.5 shadow-2xs transition-all flex flex-col justify-between gap-2"
+                                    className="group rounded-2xl border lg:border border-indigo-400/75 bg-gradient-to-br from-indigo-50 via-white to-sky-50/70 hover:border-indigo-600 p-3.5 shadow-2xs transition-all flex flex-col justify-between gap-2"
                                 >
                                     <div className="flex items-center justify-between gap-1.5">
                                         <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-2xs group-hover:scale-105 transition-transform">
@@ -1052,7 +1052,7 @@ export default function DashboardPage() {
 
                                 <Link
                                     to="/allied-lab?mode=weakareas"
-                                    className="group rounded-2xl border-2 border-amber-400/75 bg-gradient-to-br from-amber-50 via-white to-orange-50/70 hover:border-amber-600 p-3.5 shadow-2xs transition-all flex flex-col justify-between gap-2"
+                                    className="group rounded-2xl border lg:border border-amber-400/75 bg-gradient-to-br from-amber-50 via-white to-orange-50/70 hover:border-amber-600 p-3.5 shadow-2xs transition-all flex flex-col justify-between gap-2"
                                 >
                                     <div className="flex items-center justify-between gap-1.5">
                                         <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-amber-600 text-white shadow-2xs group-hover:scale-105 transition-transform">

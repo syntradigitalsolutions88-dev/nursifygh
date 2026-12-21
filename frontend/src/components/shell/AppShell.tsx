@@ -270,14 +270,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     return (
         <div className="min-h-screen bg-surface overflow-x-hidden">
             {/* SIDEBAR - HIDDEN ON PRINT */}
-            <aside className="hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 xl:w-72 border-r border-border bg-surface-subtle z-20 print:hidden">
-                <div className="px-5 py-5 border-b border-border">
+            <aside className="hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 lg:w-56 xl:w-60 border-r border-border bg-surface-subtle z-20 print:hidden">
+                <div className="px-4 py-3.5 border-b border-border">
                     <Link to="/dashboard" aria-label="Dashboard">
                         <Logo size="md" />
                     </Link>
                 </div>
 
-                <nav className="flex-1 px-3 py-4 space-y-5 overflow-y-auto">
+                <nav className="sidebar-scroll flex-1 px-2.5 py-3 space-y-4 overflow-y-auto">
                     {isStaff && (
                         <div className="space-y-1 pb-3 border-b border-border">
                             <p className="px-3 text-[11px] font-bold uppercase tracking-wider text-brand-800">
@@ -286,7 +286,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             <NavLink
                                 to="/admin-control"
                                 className={({ isActive }) =>
-                                    `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${isActive ? "bg-brand-100 text-brand-900" : "text-brand-800 bg-brand-50/70 hover:bg-brand-100"}`
+                                    `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${isActive ? "bg-brand-100 text-brand-900" : "text-on-surface-muted hover:text-on-surface hover:bg-surface-inset"}`
                                 }
                             >
                                 <SimulatorIcon />
@@ -295,7 +295,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             <NavLink
                                 to="/admin-commissions"
                                 className={({ isActive }) =>
-                                    `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${isActive ? "bg-brand-100 text-brand-900" : "text-brand-800 bg-brand-50/70 hover:bg-brand-100"}`
+                                    `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${isActive ? "bg-brand-100 text-brand-900" : "text-on-surface-muted hover:text-on-surface hover:bg-surface-inset"}`
                                 }
                             >
                                 <AmbassadorIcon />
@@ -304,7 +304,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             <NavLink
                                 to="/admin-activity"
                                 className={({ isActive }) =>
-                                    `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${isActive ? "bg-brand-100 text-brand-900" : "text-brand-800 bg-brand-50/70 hover:bg-brand-100"}`
+                                    `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${isActive ? "bg-brand-100 text-brand-900" : "text-on-surface-muted hover:text-on-surface hover:bg-surface-inset"}`
                                 }
                             >
                                 <AnalyticsIcon />
@@ -313,7 +313,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             <NavLink
                                 to="/admin-notifications"
                                 className={({ isActive }) =>
-                                    `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${isActive ? "bg-brand-100 text-brand-900" : "text-brand-800 bg-brand-50/70 hover:bg-brand-100"}`
+                                    `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${isActive ? "bg-brand-100 text-brand-900" : "text-on-surface-muted hover:text-on-surface hover:bg-surface-inset"}`
                                 }
                             >
                                 <BellIcon />
@@ -323,7 +323,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                                 href="https://nursifygh-api.onrender.com/admin/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 transition-colors"
+                                className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-on-surface-muted hover:text-on-surface hover:bg-surface-inset0 transition-colors"
                             >
                                 <LibraryIcon />
                                 <span>Django Admin ↗</span>
@@ -432,7 +432,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 </div>
             </aside>
 
-            <div className="lg:pl-64 xl:pl-72 print:pl-0">
+            <div className="lg:pl-56 xl:pl-60 print:pl-0">
                 {/* HEADER - HIDDEN ON PRINT */}
                 <header className="sticky top-0 z-30 bg-surface/95 backdrop-blur-sm border-b border-border print:hidden">
                     {isStaff && (
@@ -513,7 +513,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             </div>
                         </div>
                     )}
-                    <div className="flex items-center justify-between gap-1 px-2 py-2 sm:px-4 sm:py-3 lg:px-8 lg:py-4">
+                    <div className="flex items-center justify-between gap-1 px-2 py-2 sm:px-4 sm:py-2.5 lg:px-6 lg:py-2.5">
                         <div className="lg:hidden shrink-0">
                             <Link to="/dashboard" aria-label="Dashboard">
                                 <Logo size="sm" />
@@ -711,7 +711,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 {/* MAIN CONTENT - EXPANDS FULL WIDTH ON PRINT */}
                 <UnreadBroadcastBanner />
                 <main className="pb-40 lg:pb-24 print:pb-0">
-                    <div className="max-w-7xl mx-auto px-4 py-6 lg:px-8 lg:py-7 print:max-w-none print:p-0 print:m-0">
+                    <div className="max-w-7xl mx-auto px-4 py-5 lg:px-6 lg:py-6 print:max-w-none print:p-0 print:m-0">
                         {children}
                     </div>
                 </main>
