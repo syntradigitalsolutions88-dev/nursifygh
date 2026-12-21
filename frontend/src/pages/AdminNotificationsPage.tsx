@@ -77,7 +77,7 @@ const DEFAULT_BROADCAST_TEMPLATES: BroadcastTemplate[] = [
     category: "🎉 19,789+ Questions Live",
     title: "19,789+ MCQs now live across all 13 N&MC, AHPC & MDC programmes",
     message:
-      "Full question banks with clinical rationales are live for RGN, RM, RPN, CHN, NAC, and NAP. Pick your programme and solve 20 targeted questions today.",
+      "Full question banks with clinical rationales are live across all 13 N&MC, AHPC & MDC programmes (Levels 100–600). Pick your programme and solve 20 targeted questions today.",
     action_url: "/courses",
     action_label: "Browse Courses",
     notification_type: "SUCCESS",

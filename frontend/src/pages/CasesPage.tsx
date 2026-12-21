@@ -238,7 +238,7 @@ export default function CasesPage() {
                 <div>
                     <h1 className="text-h1">Clinical Case Studies</h1>
                     <p className="mt-1 text-body-sm text-on-surface-muted">
-                        Step-by-step Ghanaian patient scenarios across RGN, RM, RPN, CHN, NAC, and NAP.
+                        Step-by-step Ghanaian patient scenarios across all 13 N&amp;MC, AHPC &amp; MDC programmes.
                     </p>
                 </div>
 

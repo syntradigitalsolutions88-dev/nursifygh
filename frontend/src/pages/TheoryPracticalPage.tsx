@@ -537,7 +537,7 @@ export default function TheoryPracticalPage() {
                             </h1>
 
                             <p className="mt-1 text-sm text-slate-700 sm:text-sm">
-                                Write full-sentence answers in your own words across RGN, RM, RPN, CHN, NAC, and NAP. Our AI Examiner recognizes clinical synonyms, awards partial credit, and shows the official N&amp;MC marking scheme.
+                                Write full-sentence answers in your own words across all 13 N&amp;MC, AHPC &amp; MDC programmes. Our AI Examiner recognizes clinical synonyms, awards partial credit, and shows official licensing marking schemes.
                             </p>
                         </div>
 

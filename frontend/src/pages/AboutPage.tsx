@@ -14,7 +14,7 @@ export default function AboutPage() {
                 </span>
                 <h1 className="mt-3 text-h1">About NursifyGH</h1>
                 <p className="mt-3 text-body text-on-surface-muted leading-relaxed">
-                    NursifyGH is an AI-powered study, ward readiness, and N&amp;MC exam preparation platform built specifically for Ghanaian nursing and midwifery students across <strong>RGN, RM, RPN, CHN, NAC, and NAP</strong> programmes (Levels 100–300).
+                    NursifyGH is an AI-powered study, clinical readiness, and licensing exam preparation platform built specifically for Ghanaian nursing, midwifery, and allied health students across all <strong>13 N&amp;MC, AHPC &amp; MDC</strong> programmes (Levels 100–600).
                 </p>
 
                 <section className="mt-10">

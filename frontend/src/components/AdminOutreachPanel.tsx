@@ -397,7 +397,7 @@ Reply anytime if you need help setting up your courses!`,
         groupPost: `👋🩺 *WELCOME TO ALL NEW NURSING & MIDWIFERY STUDENTS ON NURSIFYGH!* 🇬🇭
 
 If you just created your *NursifyGH* account, welcome to the family! Here is your quick Day-1 start guide:
-1️⃣ Log in & open your *Program Practice Drills* (RGN, RM, RPN, CHN, NAC/NAP)
+1️⃣ Log in & open your *Programme Practice Drills* (all 13 N&MC, AHPC & MDC programmes)
 2️⃣ Test *Voice AI Oral Viva* & *Ward Language Bridge (Twi, Ga, Ewe & Hausa)*
 3️⃣ Build your daily *Exam Readiness Streak* for free!
 
