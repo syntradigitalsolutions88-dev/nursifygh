@@ -522,9 +522,9 @@ export default function AdminCommissionsPage() {
             setBulkActionLabel("View Pass")
         } else {
             setBulkType("SUCCESS")
-            setBulkTitle("Earn GHS 5.00 Per Classmate on NursifyGH, {first_name}")
+            setBulkTitle("Earn Up to GHS 16.00 Per Classmate on NursifyGH, {first_name}")
             setBulkBody(
-                `Dear {first_name},\n\nYou are invited to join the NursifyGH Campus Ambassador Programme via your dashboard (${appUrl}/ambassador). Share your personal referral code with classmates and earn GHS 5.00 for every activated Semester Pass.`
+                `Dear {first_name},\n\nYou are invited to join the NursifyGH Campus Ambassador Programme via your dashboard (${appUrl}/ambassador). Share your personal referral code with classmates and earn GHS 2.50 (7-Day Sprint), GHS 6.00 (Monthly), or GHS 16.00 (Semester Pass) for every paid classmate.`
             )
             setBulkActionUrl("/ambassador")
             setBulkActionLabel("Open Ambassador Hub")

@@ -628,9 +628,9 @@ export default function AdminStudentActivityPage() {
       setMsgActionLabel("Start First Quiz")
     } else {
       setMsgType("SUCCESS")
-      setMsgTitle(`Earn GHS 5.00 Per Classmate on NursifyGH, ${nameToken}`)
+      setMsgTitle(`Earn Up to GHS 16.00 Per Classmate on NursifyGH, ${nameToken}`)
       setMsgBody(
-        `Hi ${nameToken}! Join the NursifyGH Campus Ambassador Program right inside your dashboard (${appUrl}/ambassador). Share your personal referral code with classmates and earn GHS 5.00 cash per paid student!`
+        `Hi ${nameToken}! Join the NursifyGH Campus Ambassador Program right inside your dashboard (${appUrl}/ambassador). Share your personal referral code with classmates and earn GHS 2.50 (Sprint), GHS 6.00 (Monthly), or GHS 16.00 (Semester Pass) per paid student!`
       )
       setMsgActionUrl("/ambassador")
       setMsgActionLabel("Open Ambassador Hub")

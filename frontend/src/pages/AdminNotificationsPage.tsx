@@ -84,10 +84,10 @@ const DEFAULT_BROADCAST_TEMPLATES: BroadcastTemplate[] = [
   },
   {
     id: "ambassador_ghs5",
-    category: "💰 Earn GHS 5 / Classmate",
-    title: "Earn GHS 5.00 cash for every classmate you invite",
+    category: "💰 Earn Up to GHS 16 / Classmate",
+    title: "Earn up to GHS 16.00 cash for every classmate you invite",
     message:
-      "Join the NursifyGH Campus Ambassador Hub! Share your personal referral code with your class group and earn GHS 5.00 MoMo payout for every colleague who activates a Semester Pass.",
+      "Join the NursifyGH Campus Ambassador Hub! Share your personal referral code with your class group and earn GHS 2.50 (7-Day Sprint), GHS 6.00 (Monthly), or GHS 16.00 (Semester Pass) straight to MoMo for every colleague who subscribes.",
     action_url: "/ambassador",
     action_label: "Open Ambassador Hub",
     notification_type: "FEATURE",

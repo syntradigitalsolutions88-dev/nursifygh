@@ -1449,7 +1449,7 @@ export default function DashboardPage() {
                                         className="h-8 w-8 shrink-0 rounded-lg"
                                     />
                                     <p className="text-sm font-semibold text-slate-800">
-                                        Earn <span className="font-extrabold text-amber-800">GHS 5.00</span> per referred classmate
+                                        Earn up to <span className="font-extrabold text-amber-800">GHS 16.00</span> per referred classmate
                                     </p>
                                 </div>
                                 <div className="flex items-center gap-2 shrink-0">
