@@ -82,7 +82,6 @@ interface AdminOverviewResponse {
         total_earned: string
         unpaid_ghs: string
         paid_out_ghs: string
-    payout_requested_at?: string | null
         sprint_paid?: number
         monthly_paid?: number
         semester_paid?: number
@@ -110,6 +109,7 @@ interface AdminOverviewResponse {
         total_earned: string
         unpaid_ghs: string
         paid_out_ghs: string
+        payout_requested_at?: string | null
     }[]
     referrals: AdminReferralRow[]
     payments: AdminPaymentRow[]
