@@ -273,8 +273,8 @@ def _run_autonomous_supervisor_engine(force: bool = False):
             if _create_auto_notif(
                 st,
                 "AMBASSADOR_INVITE_AUTO",
-                "Earn GHS 5 Per Classmate — You're Invited as a Campus Ambassador!",
-                f"Hi {first}, you're one of NursifyGH's top learners! Activate your free Ambassador link in 1 tap and earn GHS 5 MoMo commission for every classmate who activates a Semester Pass.",
+                "Earn Up to GHS 16 Per Classmate — You're Invited as a Campus Ambassador!",
+                f"Hi {first}, you're one of NursifyGH's top learners! Activate your free Ambassador link in 1 tap and earn up to GHS 16 MoMo commission (GHS 2.50 Sprint, GHS 6 Monthly, GHS 16 Semester Pass) for every classmate who subscribes.",
                 action_url="/ambassador",
                 action_label="Activate Link",
             ):
@@ -999,7 +999,7 @@ class AdminStudentActivityOverviewView(APIView):
                         u,
                         "AMBASSADOR_INVITE",
                         "Top Learner · Ambassador Invite",
-                        f"Hi {first}! You're one of our most active learners on NursifyGH. Want to earn GHS 5 MoMo commission for every classmate who activates a Semester Pass with your referral link? Activate your free Ambassador link here:\n\nhttps://nursifygh.vercel.app/ambassador",
+                        f"Hi {first}! You're one of our most active learners on NursifyGH. Want to earn up to GHS 16 MoMo commission (GHS 2.50 Sprint, GHS 6 Monthly, GHS 16 Semester Pass) for every classmate who subscribes with your referral link? Activate your free Ambassador link here:\n\nhttps://nursifygh.vercel.app/ambassador",
                     )
         except Exception:
             whatsapp_autopilot_queue = []

@@ -43,7 +43,7 @@ PLATFORM_KNOWLEDGE_BASE = (
     "- Pricing & Access: Free tier (daily practice MCQs, readiness score, Leaderboard rank viewing, Vibe Hub, and free previews of AI Tutor & Study Packs) "
     "plus a 3-day free trial. Paid passes: GHS 12 (7-day Sprint), GHS 30 (30-day Monthly), GHS 80 (120-day Semester Pass); "
     "one-time MoMo payment via MTN MoMo, Telecel Cash, or AT Money on 0556025785; WhatsApp support 0556025786. "
-    "Ambassador Program (/ambassador): GHS 5.00 cash commission per paid referral (minimum GHS 10.00 MoMo payout)."
+    "Ambassador Commission Program (/ambassador): Students earn tiered cash commissions paid straight to MoMo for every classmate who subscribes using their referral link or code — GHS 2.50 per 7-Day Sprint (GHS 12), GHS 6.00 per 30-Day Monthly Pass (GHS 30), and GHS 16.00 per 120-Day Semester Pass (GHS 80) (minimum GHS 10.00 MoMo payout; self-referrals blocked)."
 )
 
 COUNCIL_STANDARDS: dict[str, dict[str, str]] = {
