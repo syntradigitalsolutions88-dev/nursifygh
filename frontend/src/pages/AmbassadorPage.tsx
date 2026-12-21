@@ -6,7 +6,7 @@ import Button from "../components/ui/Button"
 import { useAuth } from "../contexts/AuthContext"
 import type { AmbassadorStats } from "../types/api"
 
-type ReferralFilter = "ALL" | "CONFIRMED" | "PENDING"
+type ReferralFilter = "ALL" | "CONFIRMED" | "PENDING" | "SEMESTER_120" | "MONTHLY_30" | "SPRINT_7"
 type AmbassadorTab = "overview" | "promo" | "referrals" | "guide"
 type PromoPresetKey = "all_levels" | "tiktok" | "ward_mates" | "friend_dm"
 
@@ -156,10 +156,14 @@ export default function AmbassadorPage() {
     const filteredReferrals = useMemo(() => {
         const list = (stats?.recent || []) as ExtendedReferralRow[]
         return list.filter((r) => {
+            const tier = (r.plan_tier || "").toUpperCase()
             const matchesFilter =
                 filter === "ALL" ||
                 (filter === "CONFIRMED" && r.status === "CONFIRMED") ||
-                (filter === "PENDING" && r.status !== "CONFIRMED")
+                (filter === "PENDING" && r.status !== "CONFIRMED") ||
+                (filter === "SEMESTER_120" && tier === "SEMESTER_120") ||
+                (filter === "MONTHLY_30" && tier === "MONTHLY_30") ||
+                (filter === "SPRINT_7" && tier === "SPRINT_7")
             const q = searchQuery.trim().toLowerCase()
             const matchesSearch =
                 !q ||
@@ -663,6 +667,11 @@ export default function AmbassadorPage() {
                                     <button
                                         type="button"
                                         onClick={() => {
+                                            if (!stats.momo_number?.trim() || !stats.momo_name?.trim()) {
+                                                showToast("Please save your MoMo number and registered account name above first.", "error")
+                                                document.getElementById("momo-payout-card")?.scrollIntoView({ behavior: "smooth", block: "center" })
+                                                return
+                                            }
                                             setPayoutRequested(true)
                                             showToast(`Payout request noted for GHS ${clearedAmount.toFixed(2)}`)
                                         }}
@@ -822,16 +831,21 @@ export default function AmbassadorPage() {
                     </div>
                 )}
 
-                {activeTab === "referrals" && (
+                {activeTab === "referrals" && (() => {
+                    const allRows = (stats?.recent || []) as ExtendedReferralRow[]
+                    const semCount = allRows.filter((x) => x.status === "CONFIRMED" && x.plan_tier === "SEMESTER_120").length
+                    const monCount = allRows.filter((x) => x.status === "CONFIRMED" && x.plan_tier === "MONTHLY_30").length
+                    const sprCount = allRows.filter((x) => x.status === "CONFIRMED" && x.plan_tier === "SPRINT_7").length
+                    return (
                     <div className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
-                        <div className="border-b border-slate-200 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
-                                <h2 className="text-base font-bold text-slate-900">Referred Students &amp; Commission Status</h2>
-                                <p className="text-xs text-slate-600 mt-0.5">
-                                    Total signups: <strong>{stats.total_referrals}</strong> · Paid: <strong className="text-emerald-700">{stats.confirmed_referrals}</strong> · Awaiting payment: <strong className="text-amber-700">{stats.pending_referrals}</strong>
-                                </p>
-                            </div>
-                            <div className="flex flex-wrap items-center gap-2">
+                        <div className="border-b border-slate-200 px-5 py-4 space-y-3">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <h2 className="text-base font-bold text-slate-900">Referred Students &amp; Paid Plan Type</h2>
+                                    <p className="text-xs text-slate-600 mt-0.5">
+                                        Total signups: <strong>{stats.total_referrals}</strong> · Paid: <strong className="text-emerald-700">{stats.confirmed_referrals}</strong> · Awaiting payment: <strong className="text-amber-700">{stats.pending_referrals}</strong>
+                                    </p>
+                                </div>
                                 <input
                                     type="text"
                                     value={searchQuery}
@@ -839,14 +853,29 @@ export default function AmbassadorPage() {
                                     placeholder="Search student or plan..."
                                     className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs focus:outline-none focus:border-emerald-600"
                                 />
-                                {(["ALL", "CONFIRMED", "PENDING"] as ReferralFilter[]).map((tab) => (
+                            </div>
+                            <div className="flex flex-wrap items-center gap-1.5">
+                                {(
+                                    [
+                                        ["ALL", `All (${allRows.length})`],
+                                        ["CONFIRMED", `Paid (${stats.confirmed_referrals})`],
+                                        ["PENDING", `Awaiting Payment (${stats.pending_referrals})`],
+                                        ["SEMESTER_120", `120-Day Semester (${semCount})`],
+                                        ["MONTHLY_30", `30-Day Monthly (${monCount})`],
+                                        ["SPRINT_7", `7-Day Sprint (${sprCount})`],
+                                    ] as [ReferralFilter, string][]
+                                ).map(([fKey, fLabel]) => (
                                     <button
-                                        key={tab}
+                                        key={fKey}
                                         type="button"
-                                        onClick={() => setFilter(tab)}
-                                        className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${filter === tab ? "bg-emerald-800 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}
+                                        onClick={() => setFilter(fKey)}
+                                        className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
+                                            filter === fKey
+                                                ? "bg-emerald-800 text-white"
+                                                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                                        }`}
                                     >
-                                        {tab === "ALL" ? "All" : tab === "CONFIRMED" ? "Paid" : "Awaiting Payment"}
+                                        {fLabel}
                                     </button>
                                 ))}
                             </div>
@@ -855,32 +884,40 @@ export default function AmbassadorPage() {
                         {filteredReferrals.length === 0 ? (
                             <div className="p-10 text-center space-y-2">
                                 <p className="text-sm font-semibold text-slate-900">No matching referrals yet</p>
-                                <p className="text-xs text-slate-600">Share your referral link with mates across Levels 100–600 to track signups and commissions here.</p>
+                                <p className="text-xs text-slate-600">Share your referral link with mates across Levels 100–600 to track signups, subscription plans, and commissions here.</p>
                             </div>
                         ) : (
                             <div className="divide-y divide-slate-200">
                                 {filteredReferrals.map((r, i) => {
                                     const isConfirmed = r.status === "CONFIRMED"
                                     const earnedAmt = parseFloat(r.amount || "0")
+                                    const tier = (r.plan_tier || "").toUpperCase()
+                                    const planBadgeClass =
+                                        tier === "SEMESTER_120"
+                                            ? "bg-emerald-100 text-emerald-900 border-emerald-300"
+                                            : tier === "MONTHLY_30"
+                                              ? "bg-indigo-100 text-indigo-900 border-indigo-300"
+                                              : tier === "SPRINT_7"
+                                                ? "bg-sky-100 text-sky-900 border-sky-300"
+                                                : "bg-amber-50 text-amber-800 border-amber-200"
                                     return (
                                         <div key={`${r.referred_email}-${i}`} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-3.5 hover:bg-slate-50 transition-colors">
                                             <div className="flex items-center gap-3 min-w-0">
                                                 <div className={`h-9 w-9 rounded-full flex items-center justify-center font-bold text-sm shrink-0 ${isConfirmed ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}`}>
                                                     {(r.full_name || r.referred_email || "S").charAt(0).toUpperCase()}
                                                 </div>
-                                                <div className="min-w-0">
+                                                <div className="min-w-0 space-y-1">
                                                     <p className="text-sm font-semibold text-slate-900 truncate">
                                                         {r.full_name ? `${r.full_name} · ${r.referred_email}` : r.referred_email}
                                                     </p>
-                                                    <p className="text-xs text-slate-600 mt-0.5">
-                                                        Joined {new Date(r.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
-                                                        {" · "}
-                                                        {isConfirmed ? (
-                                                            <span className="font-bold text-emerald-700">{r.plan_name || "Subscription Paid"}</span>
-                                                        ) : (
-                                                            <span className="font-semibold text-amber-700">Free Trial / Awaiting Payment</span>
-                                                        )}
-                                                    </p>
+                                                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                                                        <span>
+                                                            Joined {new Date(r.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                                                        </span>
+                                                        <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold ${planBadgeClass}`}>
+                                                            {isConfirmed ? (r.plan_name || "Subscription Paid") : "Free Trial · Awaiting Payment"}
+                                                        </span>
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div className="flex items-center gap-3 shrink-0 self-end sm:self-center">
@@ -903,7 +940,8 @@ export default function AmbassadorPage() {
                             </div>
                         )}
                     </div>
-                )}
+                    )
+                })()}
 
                 {activeTab === "guide" && (
                     <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-5">

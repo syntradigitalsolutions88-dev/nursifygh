@@ -798,12 +798,35 @@ class AmbassadorStatsView(APIView):
             "SQUAD_REWARD": "Squad Reward",
             "FREE": "Free Trial",
         }
+
+        def _infer_tier(student_obj, comm_obj):
+            raw_tier = (getattr(student_obj, "active_plan_tier", "") or "").strip().upper()
+            if raw_tier in ("SPRINT_7", "MONTHLY_30", "SEMESTER_120", "SQUAD_REWARD"):
+                return raw_tier
+            if comm_obj is not None:
+                amt = comm_obj.amount_ghs
+                if amt <= Decimal("3.00"):
+                    return "SPRINT_7"
+                if amt <= Decimal("8.00"):
+                    return "MONTHLY_30"
+                return "SEMESTER_120"
+            if getattr(student_obj, "has_paid", False):
+                return "SEMESTER_120"
+            return "FREE"
+
+        plan_counts = {"SPRINT_7": 0, "MONTHLY_30": 0, "SEMESTER_120": 0}
+        for r_all in referred_users:
+            if r_all.has_paid or r_all.id in commission_by_student:
+                t_all = _infer_tier(r_all, commission_by_student.get(r_all.id))
+                if t_all in plan_counts:
+                    plan_counts[t_all] += 1
+
         recent = []
-        for r in referred_users.order_by("-date_joined")[:50]:
+        for r in referred_users.order_by("-date_joined")[:100]:
             comm = commission_by_student.get(r.id)
             masked_name = _mask_name(r.full_name)
             masked_email = _mask_email(r.email)
-            tier_code = getattr(r, "active_plan_tier", "FREE") or "FREE"
+            tier_code = _infer_tier(r, comm)
             recent.append({
                 "email": masked_email,
                 "referred_email": masked_email,
@@ -839,6 +862,11 @@ class AmbassadorStatsView(APIView):
             "can_cash_out": can_cash_out,
             "cleared_amount": str(cleared_amount),
             "next_payout_date": payout_date,
+            "plan_breakdown": {
+                "sprint_count": plan_counts["SPRINT_7"],
+                "monthly_count": plan_counts["MONTHLY_30"],
+                "semester_count": plan_counts["SEMESTER_120"],
+            },
             "recent": recent,
         })
 
@@ -946,7 +974,7 @@ class AdminCommissionsOverviewView(APIView):
         from payments.models import PaymentTransaction
 
         force_refresh = (request.query_params.get("refresh") or "").strip() == "1"
-        cache_key = "admin_commissions_overview_v2"
+        cache_key = "admin_commissions_overview_v3"
         if not force_refresh:
             cached_data = cache.get(cache_key)
             if cached_data is not None:
@@ -996,6 +1024,28 @@ class AdminCommissionsOverviewView(APIView):
             if row["has_paid"]:
                 ref_paid_by_code[ck] = ref_paid_by_code.get(ck, 0) + row["cnt"]
 
+        admin_plan_meta = {
+            "SPRINT_7": ("7-Day Sprint", "12.00"),
+            "MONTHLY_30": ("30-Day Monthly", "30.00"),
+            "SEMESTER_120": ("120-Day Semester", "80.00"),
+            "SQUAD_REWARD": ("Squad Reward", "0.00"),
+            "FREE": ("Free Trial", "0.00"),
+        }
+
+        def _resolve_student_plan(student_obj, comm_obj):
+            raw_tier = (getattr(student_obj, "active_plan_tier", "") or "").strip().upper()
+            if raw_tier in ("SPRINT_7", "MONTHLY_30", "SEMESTER_120", "SQUAD_REWARD"):
+                return raw_tier
+            if comm_obj is not None:
+                if comm_obj.amount_ghs <= Decimal("3.00"):
+                    return "SPRINT_7"
+                if comm_obj.amount_ghs <= Decimal("8.00"):
+                    return "MONTHLY_30"
+                return "SEMESTER_120"
+            if getattr(student_obj, "has_paid", False):
+                return "SEMESTER_120"
+            return "FREE"
+
         ambassador_rows = []
         for amb in ambassadors:
             code_key = (amb.referral_code or "").strip().upper()
@@ -1003,6 +1053,9 @@ class AdminCommissionsOverviewView(APIView):
             amb_earned = sum((c.amount_ghs for c in amb_comms), Decimal("0.00"))
             amb_unpaid = sum((c.amount_ghs for c in amb_comms if not c.is_paid_out), Decimal("0.00"))
             amb_paid = amb_earned - amb_unpaid
+            amb_sprint = sum(1 for c in amb_comms if c.amount_ghs <= Decimal("3.00"))
+            amb_monthly = sum(1 for c in amb_comms if Decimal("3.00") < c.amount_ghs <= Decimal("8.00"))
+            amb_semester = sum(1 for c in amb_comms if c.amount_ghs > Decimal("8.00"))
             ambassador_rows.append({
                 "id": amb.id,
                 "full_name": amb.full_name,
@@ -1014,22 +1067,30 @@ class AdminCommissionsOverviewView(APIView):
                 "referral_code": amb.referral_code or "",
                 "total_referrals": ref_totals_by_code.get(code_key, 0),
                 "paid_referrals": ref_paid_by_code.get(code_key, 0),
+                "sprint_referrals": amb_sprint,
+                "monthly_referrals": amb_monthly,
+                "semester_referrals": amb_semester,
                 "total_earned": str(amb_earned),
                 "unpaid_ghs": str(amb_unpaid),
                 "paid_out_ghs": str(amb_paid),
             })
 
         referral_ledger = []
-        for student in referred_users_qs[:100]:
+        for student in referred_users_qs[:150]:
             code_key = (student.referred_by or "").strip().upper()
             amb = amb_by_code.get(code_key)
             comm = comm_by_student.get(student.id)
+            p_tier = _resolve_student_plan(student, comm)
+            p_name, p_price = admin_plan_meta.get(p_tier, ("Free Trial", "0.00"))
             referral_ledger.append({
                 "student_id": student.id,
                 "student_name": student.full_name,
                 "student_email": student.email,
                 "student_phone": student.phone_number or "",
                 "student_has_paid": student.has_paid,
+                "plan_tier": p_tier,
+                "plan_name": p_name,
+                "plan_price_ghs": p_price,
                 "joined_at": student.date_joined.isoformat(),
                 "referral_code": student.referred_by,
                 "ambassador_name": amb.full_name if amb else "Unassigned / Code",
@@ -1044,8 +1105,16 @@ class AdminCommissionsOverviewView(APIView):
 
         txns = (
             PaymentTransaction.objects.select_related("student")
-            .order_by("-initiated_at")[:50]
+            .order_by("-initiated_at")[:80]
         )
+
+        def _txn_plan(amt):
+            if amt <= Decimal("15.00"):
+                return ("SPRINT_7", "7-Day Sprint")
+            if amt <= Decimal("45.00"):
+                return ("MONTHLY_30", "30-Day Monthly")
+            return ("SEMESTER_120", "120-Day Semester")
+
         payment_rows = [
             {
                 "id": t.id,
@@ -1056,6 +1125,8 @@ class AdminCommissionsOverviewView(APIView):
                 "student_phone": t.student.phone_number if t.student else "",
                 "referred_by": t.student.referred_by if t.student else "",
                 "amount_ghs": str(t.amount_ghs),
+                "plan_tier": _txn_plan(t.amount_ghs)[0],
+                "plan_name": _txn_plan(t.amount_ghs)[1],
                 "provider": t.provider,
                 "status": t.status,
                 "initiated_at": t.initiated_at.isoformat() if t.initiated_at else None,
@@ -1156,6 +1227,9 @@ class AdminCommissionsOverviewView(APIView):
                 "total_users": total_users, "paid_users": paid_users,
                 "total_referrals": referred_users_qs.count(), "ambassador_count": ambassadors.count(),
                 "total_earned": str(total_earned), "unpaid_ghs": str(unpaid_total), "paid_out_ghs": str(paid_out_total),
+                "sprint_paid": sum(1 for c in commissions if c.amount_ghs <= Decimal("3.00")),
+                "monthly_paid": sum(1 for c in commissions if Decimal("3.00") < c.amount_ghs <= Decimal("8.00")),
+                "semester_paid": sum(1 for c in commissions if c.amount_ghs > Decimal("8.00")),
                 "squad_total_invited": sq_total, "squad_qualified": sq_qual, "squad_pending": max(0, sq_total - sq_qual),
                 "squad_unlocks_earned": sum(x["unlocks_earned"] for x in squad_inviters),
                 "gift_passes_total": gp_total, "gift_passes_redeemed": gp_redeemed,

@@ -35,6 +35,9 @@ interface AdminReferralRow {
     student_email: string
     student_phone: string
     student_has_paid: boolean
+    plan_tier?: string
+    plan_name?: string
+    plan_price_ghs?: string
     joined_at: string
     referral_code: string
     ambassador_name: string
@@ -59,6 +62,8 @@ interface AdminPaymentRow {
     student_phone: string
     referred_by: string
     amount_ghs: string
+    plan_tier?: string
+    plan_name?: string
     provider: string
     status: string
     initiated_at: string | null
@@ -77,6 +82,9 @@ interface AdminOverviewResponse {
         total_earned: string
         unpaid_ghs: string
         paid_out_ghs: string
+        sprint_paid?: number
+        monthly_paid?: number
+        semester_paid?: number
         squad_total_invited?: number
         squad_qualified?: number
         squad_pending?: number
@@ -95,6 +103,9 @@ interface AdminOverviewResponse {
         referral_code: string
         total_referrals: number
         paid_referrals: number
+        sprint_referrals?: number
+        monthly_referrals?: number
+        semester_referrals?: number
         total_earned: string
         unpaid_ghs: string
         paid_out_ghs: string
@@ -177,6 +188,7 @@ export default function AdminCommissionsPage() {
     const [filterMonth, setFilterMonth] = useState("")
     const [exactDate, setExactDate] = useState("")
     const [unpaidOnly, setUnpaidOnly] = useState(false)
+    const [planFilter, setPlanFilter] = useState<"ALL" | "SEMESTER_120" | "MONTHLY_30" | "SPRINT_7">("ALL")
     const [activatedBanner, setActivatedBanner] = useState<{ studentId?: number; name: string; email: string; phone: string; amountGhs?: string } | null>(null)
     const [resetPwdTarget, setResetPwdTarget] = useState<{
         id: number
@@ -328,7 +340,7 @@ export default function AdminCommissionsPage() {
             const messages: Record<string, string> = {
                 mark_commission_paid: `Marked ${res.updated ?? 1} commission(s) as PAID OUT.`,
                 revert_commission_paid: `Reverted ${res.updated ?? 1} commission(s) back to UNPAID.`,
-                approve_payment: "Payment approved and student 120-day pass + commission activated.",
+                approve_payment: `Payment approved and ${resolvePassLabel(res.amount_ghs)} + commission activated.`,
                 reject_payment: "Payment marked as FAILED.",
                 delete_payment: "Payment record deleted.",
                 promote_ambassador: `Ambassador active with referral code ${res.referral_code}.`,
@@ -406,10 +418,20 @@ export default function AdminCommissionsPage() {
         }
     }
 
-    async function copyTextToClipboard(text: string, _label?: string) {
+    function resolvePassLabel(amountGhs?: string | number | null): string {
+        const amt = Number(amountGhs || 0)
+        if (amt > 0 && amt <= 15) return "7-Day Exam Sprint Pass"
+        if (amt > 15 && amt <= 45) return "30-Day Monthly Pass"
+        return "120-Day Semester Pass"
+    }
+
+    async function copyTextToClipboard(text: string, label?: string) {
         try {
             await navigator.clipboard.writeText(text)
-        } catch {}
+            setFeedback(label ? `Copied ${label} to clipboard.` : "Copied to clipboard.")
+        } catch {
+            setFeedback("Could not copy automatically - please select and copy manually.")
+        }
     }
 
     function handlePromoteSubmit(e: FormEvent<HTMLFormElement>) {
@@ -428,19 +450,6 @@ export default function AdminCommissionsPage() {
         setFilterMonth("")
         setExactDate("")
         setUnpaidOnly(false)
-    }
-
-    if (!isStaff) {
-        return (
-            <AppShell>
-                <div className="max-w-2xl mx-auto py-12 px-4 text-center">
-                    <h1 className="text-xl font-bold text-on-surface">Admin Access Only</h1>
-                    <p className="text-sm text-on-surface-muted mt-2">
-                        This control center is restricted to staff/admin accounts.
-                    </p>
-                </div>
-            </AppShell>
-        )
     }
 
     const q = search.trim().toLowerCase()
@@ -470,6 +479,19 @@ export default function AdminCommissionsPage() {
     const [bulkActionLabel, setBulkActionLabel] = useState("Open App")
     const [sendingBulkUsers, setSendingBulkUsers] = useState(false)
     const [bulkUserFeedback, setBulkUserFeedback] = useState("")
+
+    if (!isStaff) {
+        return (
+            <AppShell>
+                <div className="max-w-2xl mx-auto py-12 px-4 text-center">
+                    <h1 className="text-xl font-bold text-on-surface">Admin Access Only</h1>
+                    <p className="text-sm text-on-surface-muted mt-2">
+                        This control center is restricted to staff/admin accounts.
+                    </p>
+                </div>
+            </AppShell>
+        )
+    }
 
     function toggleSelectUser(id: number) {
         setSelectedUserIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
@@ -594,11 +616,10 @@ export default function AdminCommissionsPage() {
             )
         )
         if (items.length === 0) {
-            alert(`No ${kind} found for the selected users.`)
+            setFeedback(`No ${kind} found for the selected users.`)
             return
         }
-        navigator.clipboard.writeText(items.join(", "))
-        alert(`Copied ${items.length} ${kind} to clipboard!`)
+        copyTextToClipboard(items.join(", "), `${items.length} ${kind}`)
     }
 
     const effectiveSelectedUsersOnly = selectedUsersOnly && selectedUserIds.length > 0
@@ -618,6 +639,7 @@ export default function AdminCommissionsPage() {
         filterMonth ||
         exactDate ||
         unpaidOnly ||
+        planFilter !== "ALL" ||
         momoReadiness !== "all" ||
         effectiveSelectedUsersOnly
     )
@@ -626,6 +648,7 @@ export default function AdminCommissionsPage() {
         resetDateFilters()
         setSearch("")
         setUnpaidOnly(false)
+        setPlanFilter("ALL")
         setMomoReadiness("all")
         setSelectedUsersOnly(false)
         setUserSelectionNotice("")
@@ -636,13 +659,14 @@ export default function AdminCommissionsPage() {
     ).length
     const pendingPaymentCount = (data?.payments || []).filter((p) => p.status !== "SUCCESS" && p.status !== "FAILED").length
 
-    function buildStudentPassWaUrl(name?: string | null, phone?: string | null, hasPass?: boolean): string {
+    function buildStudentPassWaUrl(name?: string | null, phone?: string | null, hasPass?: boolean, amountGhs?: string | number | null): string {
         const firstName = (name || "Student").trim().split(/\s+/)[0] || "Student"
         const targetPhone = formatGhWaPhone(phone)
         const appUrl = "https://nursifygh.vercel.app"
+        const passLabel = resolvePassLabel(amountGhs)
         const text = hasPass
-            ? `Hello ${firstName}! Your 120-day NursifyGH Semester Pass is now active. Open ${appUrl}/dashboard to access all 19,789+ past questions, timed CBT mock exams, AI Tutor, and NANDA care plans. Best wishes in your revision!`
-            : `Hello ${firstName}! Welcome to NursifyGH (${appUrl}). Let us know if you need any help activating your 120-day Semester Pass or finding your programme courses!`
+            ? `Hello ${firstName}! Your NursifyGH ${passLabel} is now active. Open ${appUrl}/dashboard to access all 19,789+ past questions, timed CBT mock exams, AI Tutor, and NANDA care plans. Best wishes in your revision!`
+            : `Hello ${firstName}! Welcome to NursifyGH (${appUrl}). Let us know if you need any help activating your study pass (from GHS 12) or finding your programme courses!`
         return targetPhone
             ? `https://wa.me/${targetPhone}?text=${encodeURIComponent(text)}`
             : `https://wa.me/?text=${encodeURIComponent(text)}`
@@ -690,11 +714,13 @@ export default function AdminCommissionsPage() {
         const refStamp = r.created_at || r.joined_at
         if (!matchesDateFilter(refStamp, quickDate, filterYear, filterMonth, exactDate)) return false
         if (unpaidOnly && (r.is_paid_out || parseFloat(r.commission_amount) <= 0)) return false
+        if (planFilter !== "ALL" && (r.plan_tier || "").toUpperCase() !== planFilter) return false
         if (!q) return true
         return (
             r.student_name.toLowerCase().includes(q) ||
             r.student_email.toLowerCase().includes(q) ||
             r.ambassador_name.toLowerCase().includes(q) ||
+            (r.plan_name || "").toLowerCase().includes(q) ||
             (r.ambassador_momo_number || "").toLowerCase().includes(q) ||
             (r.ambassador_momo_name || "").toLowerCase().includes(q) ||
             r.referral_code.toLowerCase().includes(q)
@@ -704,12 +730,14 @@ export default function AdminCommissionsPage() {
     const filteredPayments = (data?.payments || []).filter((p) => {
         if (!matchesDateFilter(p.initiated_at, quickDate, filterYear, filterMonth, exactDate)) return false
         if (unpaidOnly && p.status === "SUCCESS") return false
+        if (planFilter !== "ALL" && (p.plan_tier || "").toUpperCase() !== planFilter) return false
         if (!q) return true
         return (
             p.student_name.toLowerCase().includes(q) ||
             p.student_email.toLowerCase().includes(q) ||
             p.reference.toLowerCase().includes(q) ||
             p.manual_reference.toLowerCase().includes(q) ||
+            (p.plan_name || "").toLowerCase().includes(q) ||
             p.referred_by.toLowerCase().includes(q)
         )
     })
@@ -759,7 +787,7 @@ export default function AdminCommissionsPage() {
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
                             <a
-                                href={buildStudentPassWaUrl(activatedBanner.name, activatedBanner.phone, true)}
+                                href={buildStudentPassWaUrl(activatedBanner.name, activatedBanner.phone, true, activatedBanner.amountGhs)}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-extrabold text-white hover:bg-emerald-800"
@@ -1055,6 +1083,64 @@ export default function AdminCommissionsPage() {
                                             label="Referrals / Paid Users"
                                             value={`${data.summary.total_referrals} / ${data.summary.paid_users}`}
                                         />
+                                    </div>
+                                    <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+                                        <div className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                                            Referral Conversions by Plan:
+                                        </div>
+                                        <div className="flex flex-wrap items-center gap-2 text-xs">
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    setTab("referrals")
+                                                    setPlanFilter((prev) => (prev === "SEMESTER_120" ? "ALL" : "SEMESTER_120"))
+                                                }}
+                                                className={`rounded-full border px-3 py-1 font-extrabold transition ${
+                                                    planFilter === "SEMESTER_120"
+                                                        ? "bg-emerald-800 text-white border-emerald-800"
+                                                        : "bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100"
+                                                }`}
+                                            >
+                                                120-Day Semester (GHS 80): {data.summary.semester_paid ?? 0}
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    setTab("referrals")
+                                                    setPlanFilter((prev) => (prev === "MONTHLY_30" ? "ALL" : "MONTHLY_30"))
+                                                }}
+                                                className={`rounded-full border px-3 py-1 font-extrabold transition ${
+                                                    planFilter === "MONTHLY_30"
+                                                        ? "bg-indigo-800 text-white border-indigo-800"
+                                                        : "bg-indigo-50 text-indigo-900 border-indigo-200 hover:bg-indigo-100"
+                                                }`}
+                                            >
+                                                30-Day Monthly (GHS 30): {data.summary.monthly_paid ?? 0}
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    setTab("referrals")
+                                                    setPlanFilter((prev) => (prev === "SPRINT_7" ? "ALL" : "SPRINT_7"))
+                                                }}
+                                                className={`rounded-full border px-3 py-1 font-extrabold transition ${
+                                                    planFilter === "SPRINT_7"
+                                                        ? "bg-sky-800 text-white border-sky-800"
+                                                        : "bg-sky-50 text-sky-900 border-sky-200 hover:bg-sky-100"
+                                                }`}
+                                            >
+                                                7-Day Sprint (GHS 12): {data.summary.sprint_paid ?? 0}
+                                            </button>
+                                            {planFilter !== "ALL" && (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setPlanFilter("ALL")}
+                                                    className="rounded-full bg-slate-100 px-2.5 py-1 font-bold text-slate-700 hover:bg-slate-200"
+                                                >
+                                                    Show All Plans ✕
+                                                </button>
+                                            )}
+                                        </div>
                                     </div>
                                     <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 flex flex-wrap items-center justify-between gap-3">
                                         <div className="flex flex-wrap gap-6 text-xs">
@@ -1744,7 +1830,18 @@ export default function AdminCommissionsPage() {
                                                             <code className="rounded bg-brand-50 px-2 py-0.5 font-bold text-brand-800">{a.referral_code}</code>
                                                         </td>
                                                         <td className="px-4 py-3 font-semibold">
-                                                            {a.total_referrals} ({a.paid_referrals} paid)
+                                                            <div>{a.total_referrals} ({a.paid_referrals} paid)</div>
+                                                            <div className="mt-1 flex flex-wrap gap-1 text-[10px] font-extrabold">
+                                                                <span className="rounded bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-emerald-900">
+                                                                    Sem: {a.semester_referrals ?? 0}
+                                                                </span>
+                                                                <span className="rounded bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 text-indigo-900">
+                                                                    Mo: {a.monthly_referrals ?? 0}
+                                                                </span>
+                                                                <span className="rounded bg-sky-50 border border-sky-200 px-1.5 py-0.5 text-sky-900">
+                                                                    Spr: {a.sprint_referrals ?? 0}
+                                                                </span>
+                                                            </div>
                                                         </td>
                                                         <td className="px-4 py-3 font-bold text-amber-700">
                                                             GHS {unpaidVal.toFixed(2)}
@@ -1832,7 +1929,7 @@ export default function AdminCommissionsPage() {
                                 <table className="w-full text-left text-xs sm:text-sm">
                                     <thead className="bg-surface-subtle text-on-surface-muted uppercase text-[11px]">
                                         <tr>
-                                            <th className="px-4 py-3">Referred Student</th>
+                                            <th className="px-4 py-3">Referred Student &amp; Plan</th>
                                             <th className="px-4 py-3">Ambassador</th>
                                             <th className="px-4 py-3">Date &amp; Time</th>
                                             <th className="px-4 py-3">Commission / Due</th>
@@ -1847,6 +1944,19 @@ export default function AdminCommissionsPage() {
                                                     <div className="font-bold text-on-surface">{r.student_name || "-"}</div>
                                                     <div className="text-xs text-on-surface-muted">
                                                         {r.student_email} {r.student_phone ? `· ${r.student_phone}` : ""}
+                                                    </div>
+                                                    <div className="mt-1">
+                                                        <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-extrabold ${
+                                                            r.plan_tier === "SEMESTER_120"
+                                                                ? "bg-emerald-50 text-emerald-900 border-emerald-300"
+                                                                : r.plan_tier === "MONTHLY_30"
+                                                                  ? "bg-indigo-50 text-indigo-900 border-indigo-300"
+                                                                  : r.plan_tier === "SPRINT_7"
+                                                                    ? "bg-sky-50 text-sky-900 border-sky-300"
+                                                                    : "bg-slate-100 text-slate-700 border-slate-200"
+                                                        }`}>
+                                                            {r.student_has_paid ? `${r.plan_name || "Paid Pass"}${r.plan_price_ghs && r.plan_price_ghs !== "0.00" ? ` (GHS ${r.plan_price_ghs})` : ""}` : "Free Trial (Unpaid)"}
+                                                        </span>
                                                     </div>
                                                 </td>
                                                 <td className="px-4 py-3">
@@ -2060,8 +2170,13 @@ export default function AdminCommissionsPage() {
                                                 </td>
                                                 <td className="px-4 py-3 text-xs whitespace-nowrap">{formatDateTime(p.initiated_at)}</td>
                                                 <td className="px-4 py-3 font-mono text-xs">
-                                                    <div className="font-sans font-bold text-on-surface">
-                                                        GHS {parseFloat(p.amount_ghs).toFixed(2)} · {p.provider}
+                                                    <div className="font-sans font-bold text-on-surface flex flex-wrap items-center gap-1.5">
+                                                        <span>GHS {parseFloat(p.amount_ghs).toFixed(2)} · {p.provider}</span>
+                                                        {p.plan_name && (
+                                                            <span className="rounded-full bg-indigo-50 border border-indigo-200 px-2 py-0.5 text-[10px] font-extrabold text-indigo-900">
+                                                                {p.plan_name}
+                                                            </span>
+                                                        )}
                                                     </div>
                                                     <div className="text-on-surface-muted">{p.manual_reference || p.reference}</div>
                                                 </td>
@@ -2130,7 +2245,7 @@ export default function AdminCommissionsPage() {
                                                             ) : null
                                                         })()}
                                                         <a
-                                                            href={buildStudentPassWaUrl(p.student_name, p.student_phone, p.status === "SUCCESS")}
+                                                            href={buildStudentPassWaUrl(p.student_name, p.student_phone, p.status === "SUCCESS", p.amount_ghs)}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
                                                             className="rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-900 hover:bg-emerald-100"
