@@ -627,3 +627,18 @@ html.dark .btn-secondary {
   color: #f8fafc !important;
   border-color: #334155 !important;
 }
+
+/* Laptop & Desktop Responsive Scale */
+@media (min-width: 1024px) {
+  html {
+    font-size: 16px;
+  }
+  .text-xs {
+    font-size: 0.78rem !important;
+    line-height: 1.15rem !important;
+  }
+  .text-sm {
+    font-size: 0.89rem !important;
+    line-height: 1.35rem !important;
+  }
+}

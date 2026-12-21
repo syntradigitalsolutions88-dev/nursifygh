@@ -156,7 +156,7 @@ export default function CoursesPage() {
 
   return (
     <AppShell>
-      <div className="space-y-6 max-w-6xl mx-auto pb-10 w-full min-w-0 overflow-x-hidden">
+      <div className="space-y-6 max-w-7xl mx-auto pb-10 w-full min-w-0 overflow-x-hidden">
         <header>
           <p className="text-xs font-bold text-brand-700 uppercase tracking-wider">
             Your Curriculum

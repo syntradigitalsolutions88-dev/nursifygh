@@ -423,7 +423,7 @@ export default function SubscribePage() {
 
     return (
         <AppShell>
-            <div className="max-w-4xl mx-auto space-y-6 pb-12">
+            <div className="max-w-6xl mx-auto space-y-6 pb-12">
                 {/* Active Subscription Status Banner (if active, shows current expiry & allows stacking) */}
                 {user.has_active_subscription && user.has_paid && (
                     <div className="rounded-2xl border border-emerald-300 bg-emerald-50/80 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">

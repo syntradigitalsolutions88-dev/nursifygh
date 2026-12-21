@@ -423,7 +423,7 @@ function QuizInProgress({
 
     return (
         <AppShell>
-            <div className="max-w-4xl mx-auto pb-40">
+            <div className="max-w-4xl lg:max-w-7xl mx-auto pb-40 lg:pb-16">
                 {/* Sticky Progress Header */}
                 <div className="sticky top-[60px] lg:top-[72px] z-20 bg-white/95 backdrop-blur-md border border-gray-200 py-3 px-4 mb-8 -mx-4 sm:mx-0 sm:rounded-xl sm:shadow-sm flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
@@ -464,13 +464,14 @@ function QuizInProgress({
                 </div>
 
                 {/* Questions List */}
-                <div className="space-y-6">
+                <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_330px] lg:gap-7 lg:items-start">
+                <div className="space-y-6 min-w-0">
                     {questions.map((q, i) => {
                         const choices = getChoices(q)
                         const selectedChoiceId = answers[String(q.id)]
 
                         return (
-                            <div key={String(q.id)} className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm">
+                            <div id={`quiz-q-${i + 1}`} key={String(q.id)} className="scroll-mt-28 rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm">
                                 <div className="flex gap-4 mb-6">
                                     <span className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-brand-50 text-brand-700 font-bold text-sm border border-brand-100">
                                         {i + 1}
@@ -548,6 +549,67 @@ function QuizInProgress({
                             </div>
                         )
                     })}
+                </div>
+
+                {/* Sticky Desktop Question Navigator & Quick Submit Sidebar */}
+                <aside className="hidden lg:block lg:sticky lg:top-24 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm space-y-4">
+                    <div className="flex items-center justify-between pb-3 border-b border-gray-100">
+                        <div>
+                            <p className="text-[11px] font-bold uppercase tracking-wider text-brand-600">
+                                Question Navigator
+                            </p>
+                            <p className="text-sm font-extrabold text-gray-900 mt-0.5">
+                                {answeredCount} of {maxSelectable} Answered
+                            </p>
+                        </div>
+                        <span className="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-700">
+                            {Math.round((answeredCount / Math.max(1, maxSelectable)) * 100)}%
+                        </span>
+                    </div>
+
+                    <div className="grid grid-cols-5 gap-2 max-h-[340px] overflow-y-auto pr-1">
+                        {questions.map((q, idx) => {
+                            const isAnswered = Boolean(answers[String(q.id)])
+                            const isFlagged = Boolean(flaggedMap[String(q.id)])
+                            return (
+                                <button
+                                    key={String(q.id)}
+                                    type="button"
+                                    onClick={() => {
+                                        document.getElementById(`quiz-q-${idx + 1}`)?.scrollIntoView({ behavior: "smooth", block: "start" })
+                                    }}
+                                    className={`h-9 w-full rounded-lg text-xs font-bold transition ${
+                                        isFlagged
+                                            ? "border-2 border-amber-500 bg-amber-50 text-amber-900"
+                                            : isAnswered
+                                            ? "border border-emerald-300 bg-emerald-50 text-emerald-900"
+                                            : "border border-gray-200 bg-gray-50 text-gray-600 hover:border-brand-400 hover:text-brand-700"
+                                    }`}
+                                >
+                                    {idx + 1}
+                                </button>
+                            )
+                        })}
+                    </div>
+
+                    <div className="pt-2 border-t border-gray-100 space-y-2">
+                        <button
+                            type="button"
+                            onClick={handleSubmit}
+                            disabled={submitMutation.isPending || answeredCount === 0}
+                            className="w-full rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-50 px-4 py-2.5 text-sm font-extrabold text-white shadow-xs transition-colors"
+                        >
+                            {submitMutation.isPending ? "Grading..." : `Submit Quiz (${answeredCount}/${maxSelectable})`}
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setQuickRefOpen(true)}
+                            className="w-full rounded-xl border border-brand-200 bg-brand-50/70 hover:bg-brand-100 px-3 py-2 text-xs font-bold text-brand-800 transition-colors"
+                        >
+                            Open Ghana Clinical Quick Ref
+                        </button>
+                    </div>
+                </aside>
                 </div>
 
                 {submitError && (

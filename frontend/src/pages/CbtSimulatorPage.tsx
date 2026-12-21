@@ -975,13 +975,38 @@ export default function CbtSimulatorPage() {
         setStarted(true)
     }
 
+
+    // nursify-cbt-shortcuts: Desktop keyboard navigation during active CBT session
+    useEffect(() => {
+        if (!started || submitted || !activeQ) return
+        const onKeyDown = (e: KeyboardEvent) => {
+            const tag = (e.target as HTMLElement | null)?.tagName
+            if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return
+            const key = e.key.toUpperCase()
+            const idxMap: Record<string, number> = { A: 0, B: 1, C: 2, D: 3, "1": 0, "2": 1, "3": 2, "4": 3 }
+            if (key in idxMap && activeQ.options[idxMap[key]]) {
+                e.preventDefault()
+                const chosen = activeQ.options[idxMap[key]].key
+                setAnswers((prev) => ({ ...prev, [activeQ.id]: chosen }))
+            } else if (e.key === "ArrowRight") {
+                setCurrentIdx((i) => Math.min(activePool.length - 1, i + 1))
+            } else if (e.key === "ArrowLeft") {
+                setCurrentIdx((i) => Math.max(0, i - 1))
+            } else if (key === "F") {
+                toggleFlag(activeQ.id)
+            }
+        }
+        window.addEventListener("keydown", onKeyDown)
+        return () => window.removeEventListener("keydown", onKeyDown)
+    }, [started, submitted, activeQ, activePool.length])
+
     function toggleFlag(qId: string) {
         setFlagged((prev) => ({ ...prev, [qId]: !prev[qId] }))
     }
 
     return (
         <AppShell>
-            <div className="max-w-4xl space-y-6 pb-24 sm:pb-8">
+            <div className="max-w-7xl mx-auto space-y-6 pb-24 lg:pb-12">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <h1 className="text-h1">CBT Examination Simulator</h1>
@@ -1084,62 +1109,30 @@ export default function CbtSimulatorPage() {
                         </Button>
                     </div>
                 ) : !submitted ? (
-                    <div className="space-y-4">
-                        <div className="rounded-2xl border border-border bg-white p-4 space-y-3">
-                            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-on-surface-muted">
-                                <span>
-                                    Answered: {Object.keys(answers).length}/{activePool.length} • Flagged:{" "}
-                                    {Object.values(flagged).filter(Boolean).length}
-                                </span>
-                                <Button variant="secondary" onClick={() => setSubmitted(true)}>
-                                    Submit Exam
-                                </Button>
-                            </div>
-                            <div className="flex flex-wrap gap-1.5">
-                                {activePool.map((q, idx) => {
-                                    const isCurrent = idx === currentIdx
-                                    const isAnswered = Boolean(answers[q.id])
-                                    const isFlagged = Boolean(flagged[q.id])
-                                    return (
-                                        <button
-                                            key={q.id}
-                                            type="button"
-                                            onClick={() => setCurrentIdx(idx)}
-                                            className={`h-9 w-9 rounded-lg text-xs font-bold transition ${
-                                                isCurrent
-                                                    ? "bg-brand-700 text-white"
-                                                    : isFlagged
-                                                    ? "border-2 border-amber-500 bg-amber-50 text-amber-900"
-                                                    : isAnswered
-                                                    ? "border border-emerald-300 bg-emerald-50 text-emerald-900"
-                                                    : "border border-border bg-white text-on-surface-muted"
-                                            }`}
-                                        >
-                                            {idx + 1}
-                                        </button>
-                                    )
-                                })}
-                            </div>
-                        </div>
-
-                        <div className="rounded-2xl border border-border bg-white p-6 space-y-5">
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                                <div className="flex items-center gap-2">
+                    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_350px] gap-6 items-start">
+                        <div className="order-1 rounded-2xl border border-border bg-white p-6 lg:p-8 shadow-2xs space-y-6">
+                            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border/70">
+                                <div className="flex items-center gap-2.5">
                                     <Badge variant="neutral">{activeQ.domain}</Badge>
-                                    <span className="text-xs text-on-surface-muted">
+                                    <span className="text-xs font-semibold text-on-surface-muted">
                                         Question {currentIdx + 1} of {activePool.length}
                                     </span>
                                 </div>
-                                <button
-                                    type="button"
-                                    onClick={() => toggleFlag(activeQ.id)}
-                                    className="rounded-lg border border-border px-3 py-1 text-xs font-semibold text-on-surface hover:bg-gray-50"
-                                >
-                                    {flagged[activeQ.id] ? "🚩 Flagged" : "🏳 Flag for Review"}
-                                </button>
+                                <div className="flex items-center gap-2">
+                                    <span className="hidden xl:inline-block rounded-md bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-500">
+                                        Keys: A–D answer • ←/→ move • F flag
+                                    </span>
+                                    <button
+                                        type="button"
+                                        onClick={() => toggleFlag(activeQ.id)}
+                                        className="rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-on-surface hover:bg-gray-50"
+                                    >
+                                        {flagged[activeQ.id] ? "🚩 Flagged" : "🏳 Flag for Review"}
+                                    </button>
+                                </div>
                             </div>
 
-                            <p className="text-base font-medium text-on-surface leading-relaxed">{activeQ.prompt}</p>
+                            <p className="text-base lg:text-[17px] font-medium text-on-surface leading-relaxed">{activeQ.prompt}</p>
 
                             <div className="space-y-2.5">
                                 {activeQ.options.map((opt) => {

@@ -270,7 +270,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     return (
         <div className="min-h-screen bg-surface overflow-x-hidden">
             {/* SIDEBAR - HIDDEN ON PRINT */}
-            <aside className="hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 lg:w-60 border-r border-border bg-surface-subtle z-20 print:hidden">
+            <aside className="hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 xl:w-72 border-r border-border bg-surface-subtle z-20 print:hidden">
                 <div className="px-5 py-5 border-b border-border">
                     <Link to="/dashboard" aria-label="Dashboard">
                         <Logo size="md" />
@@ -432,7 +432,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 </div>
             </aside>
 
-            <div className="lg:pl-60 print:pl-0">
+            <div className="lg:pl-64 xl:pl-72 print:pl-0">
                 {/* HEADER - HIDDEN ON PRINT */}
                 <header className="sticky top-0 z-30 bg-surface/95 backdrop-blur-sm border-b border-border print:hidden">
                     {isStaff && (
@@ -711,7 +711,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 {/* MAIN CONTENT - EXPANDS FULL WIDTH ON PRINT */}
                 <UnreadBroadcastBanner />
                 <main className="pb-40 lg:pb-24 print:pb-0">
-                    <div className="max-w-5xl lg:max-w-6xl mx-auto px-4 py-6 lg:px-8 lg:py-8 print:max-w-none print:p-0 print:m-0">
+                    <div className="max-w-7xl mx-auto px-4 py-6 lg:px-8 lg:py-7 print:max-w-none print:p-0 print:m-0">
                         {children}
                     </div>
                 </main>

@@ -248,7 +248,7 @@ export default function DashboardPage() {
 
     return (
         <AppShell>
-            <div className="max-w-5xl mx-auto space-y-5 pb-20">
+            <div className="max-w-7xl mx-auto space-y-6 pb-20 lg:pb-10">
                                 
                         <PwaInstallPrompt />
 

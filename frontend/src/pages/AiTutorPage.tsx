@@ -1387,11 +1387,11 @@ export default function AiTutorPage() {
     return (
         <AppShell>
 {!isAlliedHealth && (
-                <div className="max-w-5xl mx-auto px-4 pt-3">
+                <div className="max-w-7xl mx-auto pt-2">
                     <OralVivaExaminer />
                 </div>
             )}
-            <div className="max-w-4xl mx-auto space-y-4 pb-28 sm:pb-10">
+            <div className="max-w-6xl xl:max-w-7xl mx-auto space-y-4 pb-28 sm:pb-10">
                 {/* Live Camera Modal */}
                 {liveCameraOpen && (
                     <div className="fixed inset-0 z-50 bg-slate-950/90 flex flex-col items-center justify-center p-4">
