@@ -72,10 +72,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // subscription changes take effect without needing a manual reload.
     useEffect(() => {
         if (!user) return
-        const interval = setInterval(() => {
+        let lastSync = Date.now()
+        const syncNow = () => {
+            if (Date.now() - lastSync < 15_000) return
+            lastSync = Date.now()
             refreshUser()
-        }, 5 * 60 * 1000) // 5 minutes
-        return () => clearInterval(interval)
+        }
+        const onVisible = () => {
+            if (document.visibilityState === "visible") syncNow()
+        }
+        const interval = setInterval(syncNow, 60 * 1000)
+        window.addEventListener("focus", syncNow)
+        document.addEventListener("visibilitychange", onVisible)
+        return () => {
+            clearInterval(interval)
+            window.removeEventListener("focus", syncNow)
+            document.removeEventListener("visibilitychange", onVisible)
+        }
     }, [user, refreshUser])
 
     const login = useCallback(

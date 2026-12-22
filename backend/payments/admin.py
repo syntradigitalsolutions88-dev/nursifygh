@@ -24,6 +24,8 @@ class PaymentTransactionAdmin(admin.ModelAdmin):
         "student_phone",
         "referred_by_code",
         "provider",
+        "plan_tier",
+        "duration_days",
         "amount_ghs",
         "status_badge",
         "manual_reference",
@@ -81,7 +83,7 @@ class PaymentTransactionAdmin(admin.ModelAdmin):
             label,
         )
 
-    @admin.action(description="Approve selected manual payments (+120d & commission)")
+    @admin.action(description="Approve selected manual payments (activate pass & commission)")
     def approve_selected_payments(self, request, queryset):
         from accounts.email_service import send_subscription_activated
 

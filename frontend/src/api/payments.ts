@@ -5,12 +5,15 @@ export interface ManualPaymentInfo {
     momo_name: string
     amount_ghs: string
     duration_days: number
+    paystack_enabled?: boolean
     pending: null | {
         id: string
         reference: string
         manual_reference: string
         manual_note: string
+        plan_tier?: PlanTierCode
         amount_ghs: string
+        duration_days?: number
         submitted_at: string
     }
 }
@@ -27,9 +30,12 @@ export async function getManualPaymentInfo(): Promise<ManualPaymentInfo> {
     return data
 }
 
-export async function initiateManualPayment(): Promise<ManualPaymentTransaction> {
+export async function initiateManualPayment(
+    planTier: PlanTierCode = "SEMESTER_120"
+): Promise<ManualPaymentTransaction> {
     const { data } = await api.post<ManualPaymentTransaction>(
-        "/payments/manual/initiate/"
+        "/payments/manual/initiate/",
+        { plan_tier: planTier }
     )
     return data
 }

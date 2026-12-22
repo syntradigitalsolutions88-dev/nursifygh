@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
@@ -203,7 +203,17 @@ export default function SubscribePage() {
         queryKey: ["manual-payment-info"],
         queryFn: getManualPaymentInfo,
         enabled: !!user,
+        refetchInterval: (query) => (query.state.data?.pending ? 10000 : false),
     })
+
+    useEffect(() => {
+        if (!info?.pending) return
+        const id = setInterval(() => {
+            refreshUser()
+            queryClient.invalidateQueries({ queryKey: ["subscription-status"] })
+        }, 10000)
+        return () => clearInterval(id)
+    }, [info?.pending, refreshUser, queryClient])
 
     const [selectedTier, setSelectedTier] = useState<PlanTierCode>("SEMESTER_120")
     const [paystackLoading, setPaystackLoading] = useState(false)
@@ -227,7 +237,7 @@ export default function SubscribePage() {
     const [checkingStatus, setCheckingStatus] = useState(false)
 
     const initiateMutation = useMutation({
-        mutationFn: initiateManualPayment,
+        mutationFn: () => initiateManualPayment(selectedTier),
         onSuccess: (txn) => {
             setTxnRef(txn.reference)
             setStep("submit")
@@ -382,11 +392,15 @@ export default function SubscribePage() {
                                 disabled={checkingStatus}
                                 onClick={async () => {
                                     setCheckingStatus(true)
-                                    await Promise.all([
-                                        queryClient.invalidateQueries({ queryKey: ["me"] }),
-                                        queryClient.invalidateQueries({ queryKey: ["manual-payment-info"] }),
-                                    ])
-                                    setCheckingStatus(false)
+                                    try {
+                                        await Promise.all([
+                                            refreshUser(),
+                                            queryClient.invalidateQueries({ queryKey: ["manual-payment-info"] }),
+                                            queryClient.invalidateQueries({ queryKey: ["subscription-status"] }),
+                                        ])
+                                    } finally {
+                                        setCheckingStatus(false)
+                                    }
                                 }}
                                 className="inline-flex items-center justify-center rounded-xl border border-brand-300 bg-brand-50 hover:bg-brand-100 px-4 py-2.5 text-xs sm:text-sm font-semibold text-brand-900 transition-colors disabled:opacity-60"
                             >
@@ -537,7 +551,7 @@ export default function SubscribePage() {
                                 <button
                                     key={plan.code}
                                     type="button"
-                                    onClick={() => setSelectedTier(plan.code)}
+                                    onClick={() => { setSelectedTier(plan.code); setStep("instructions"); setTxnRef(null); }}
                                     className={`text-left rounded-2xl border-2 p-4 sm:p-5 transition-all flex flex-col justify-between gap-4 cursor-pointer ${
                                         selected
                                             ? "border-teal-700 bg-teal-50/70 shadow-md ring-2 ring-teal-600/20"
@@ -604,22 +618,24 @@ export default function SubscribePage() {
 
                     {paystackError && <Alert variant="danger">{paystackError}</Alert>}
 
-                    {/* Primary Instant Paystack MoMo / Card CTA */}
-                    <div className="space-y-2.5">
-                        <button
-                            type="button"
-                            disabled={paystackLoading}
-                            onClick={handlePaystackCheckout}
-                            className="w-full rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 px-6 py-4 text-sm sm:text-base font-black text-white shadow-md transition cursor-pointer"
-                        >
-                            {paystackLoading
-                                ? "Opening Paystack MoMo / Card Checkout…"
-                                : `Pay GHS ${activePlan.priceGhs} Instantly via MoMo / Card (${activePlan.shortName}) →`}
-                        </button>
-                        <p className="text-center text-xs text-slate-500">
-                            Supports MTN MoMo, Telecel Cash, AT Money &amp; Visa/Mastercard • Instant automatic activation
-                        </p>
-                    </div>
+                    {/* Primary Instant Paystack MoMo / Card CTA (shown when Paystack keys are configured) */}
+                    {Boolean(info?.paystack_enabled) && (
+                        <div className="space-y-2.5">
+                            <button
+                                type="button"
+                                disabled={paystackLoading}
+                                onClick={handlePaystackCheckout}
+                                className="w-full rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 px-6 py-4 text-sm sm:text-base font-black text-white shadow-md transition cursor-pointer"
+                            >
+                                {paystackLoading
+                                    ? "Opening Paystack MoMo / Card Checkout…"
+                                    : `Pay GHS ${activePlan.priceGhs} Instantly via MoMo / Card (${activePlan.shortName}) →`}
+                            </button>
+                            <p className="text-center text-xs text-slate-500">
+                                Supports MTN MoMo, Telecel Cash, AT Money &amp; Visa/Mastercard • Instant automatic activation
+                            </p>
+                        </div>
+                    )}
 
                     {/* Bless-a-Friend Gift Code Redemption */}
                     <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -673,7 +689,7 @@ export default function SubscribePage() {
                         </button>
                     </div>
 
-                    {showManualMomo && (
+                    {(!info?.paystack_enabled || showManualMomo) && (
                         <div className="pt-3 border-t border-gray-100 space-y-5">
                             {step === "instructions" && (
                                 <div className="space-y-5">

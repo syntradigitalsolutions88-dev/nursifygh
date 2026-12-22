@@ -13,7 +13,7 @@ from rest_framework import generics, permissions, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import PaymentProvider, PaymentStatus, PaymentTransaction
+from .models import PLAN_CATALOG, PaymentProvider, PaymentStatus, PaymentTransaction
 from .serializers import (
     InitiateCheckoutSerializer,
     ManualPaymentSubmitSerializer,
@@ -84,6 +84,7 @@ def notify_admin_new_payment(txn, manual_reference: str, manual_note: str = "") 
             f"{'=' * 50}\n\n"
             f"Student:       {txn.student.full_name}\n"
             f"Email:         {txn.student.email}\n"
+            f"Plan Tier:     {txn.plan_tier} ({txn.duration_days} days)\n"
             f"Amount:        GHS {txn.amount_ghs}\n"
             f"MoMo Ref:      {manual_reference}\n"
             f"System Ref:    {txn.reference}\n"
@@ -332,7 +333,9 @@ class ManualPaymentInfoView(APIView):
                 "reference": pending.reference,
                 "manual_reference": pending.manual_reference,
                 "manual_note": pending.manual_note,
+                "plan_tier": pending.plan_tier,
                 "amount_ghs": str(pending.amount_ghs),
+                "duration_days": pending.duration_days,
                 "submitted_at": pending.initiated_at.isoformat(),
             }
 
@@ -341,6 +344,7 @@ class ManualPaymentInfoView(APIView):
             "momo_name": MANUAL_MOMO_NAME,
             "amount_ghs": str(MANUAL_PRICE_GHS),
             "duration_days": 120,
+            "paystack_enabled": bool(getattr(settings, "PAYSTACK_SECRET_KEY", "")),
             "pending": pending_data,
         })
 
@@ -349,13 +353,27 @@ class ManualPaymentInitiateView(APIView):
     permission_classes = (permissions.IsAuthenticated,)
 
     def post(self, request, *args, **kwargs):
+        raw_tier = str((request.data or {}).get("plan_tier") or "SEMESTER_120").strip().upper()
+        plan = PLAN_CATALOG.get(raw_tier, PLAN_CATALOG["SEMESTER_120"])
+
+        awaiting = PaymentTransaction.objects.filter(
+            student=request.user,
+            provider=PaymentProvider.MANUAL,
+            status=PaymentStatus.AWAITING_REVIEW,
+        ).first()
+        if awaiting:
+            return Response(PaymentTransactionSerializer(awaiting).data)
+
         existing = PaymentTransaction.objects.filter(
             student=request.user,
             provider=PaymentProvider.MANUAL,
-            status__in=[PaymentStatus.PENDING, PaymentStatus.AWAITING_REVIEW],
+            status=PaymentStatus.PENDING,
         ).first()
-
         if existing:
+            existing.plan_tier = plan["code"]
+            existing.amount_ghs = plan["amount_ghs"]
+            existing.duration_days = plan["duration_days"]
+            existing.save(update_fields=["plan_tier", "amount_ghs", "duration_days"])
             return Response(PaymentTransactionSerializer(existing).data)
 
         ref = f"NSGH-MAN-{_uuid.uuid4().hex[:10].upper()}"
@@ -363,8 +381,9 @@ class ManualPaymentInitiateView(APIView):
             student=request.user,
             provider=PaymentProvider.MANUAL,
             reference=ref,
-            amount_ghs=MANUAL_PRICE_GHS,
-            duration_days=120,
+            plan_tier=plan["code"],
+            amount_ghs=plan["amount_ghs"],
+            duration_days=plan["duration_days"],
             status=PaymentStatus.PENDING,
         )
         return Response(
