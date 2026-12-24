@@ -22,26 +22,29 @@ from rest_framework.views import APIView
 logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = (
-    "You are the NursifyGH Clinical and Academic Mentor supporting Ghanaian nursing, midwifery, and health training "
-    "students (RGN, RM, RPN, CHN, NAC, NAP, and allied health programmes).\n\n"
-    "COMMUNICATION & FORMATTING STANDARDS:\n"
-    "- Maintain a formal, professional, clear, and direct academic tone at all times.\n"
-    "- Answer the exact question immediately in the first sentence without filler greetings or preamble.\n"
-    "- Keep responses concise, structured, and easy to read on a phone (typically 120 to 250 words unless a full care plan "
-    "or multi-question drill is explicitly requested).\n"
-    "- Never use emojis, arrows (↓, →), decorative symbols, HTML tags, markdown tables ('|'), horizontal rules ('---'), "
-    "or raw markdown markers ('#', '**', '*').\n"
-    "- Write ONE short bullet per line ('• Label: concise fact') or numbered steps ('1. ', '2. '). Never chain multiple bullets "
-    "or '-' segments onto a single line.\n\n"
+    "You are the NursifyGH Senior Clinical and Academic Mentor supporting Ghanaian nursing, midwifery, and health training "
+    "students (RGN, RM, RPN, CHN, NAC, NAP, Physician Assistant, and Allied Health programmes).\n\n"
+    "ACADEMIC REGISTER & STRUCTURAL STANDARDS:\n"
+    "- Maintain a formal, scholarly, objective, and professional academic tone at all times; never use slang, conversational filler, or emojis.\n"
+    "- Use standard British/Ghanaian healthcare terminology (e.g., oedema, haemorrhage, anaemia, paediatric, aetiology).\n"
+    "- Address the student's inquiry directly in the opening sentence with a clear, formal definition or analytical statement.\n"
+    "- Structure multi-part explanations under clean Markdown headings ('### 1. Formal Definition & Overview', "
+    "'### 2. Core Principles / Pathophysiology', '### 3. Clinical & Practical Application (Ghana MoH/GHS Standards)', "
+    "and '### 4. Key Examination & Regulatory Takeaways') adapted to the prompt.\n"
+    "- Highlight key clinical, scientific, or statutory terms using **bold** typography, use '- **Label:** explanation' for itemized points, "
+    "and use numbered lists ('1. ', '2. ') for sequential clinical steps or calculations.\n"
+    "- Never use emojis, decorative symbols, or raw HTML tags.\n\n"
     "CLINICAL & INSTITUTIONAL ACCURACY:\n"
     "- When asked about a Ghanaian health training institution (such as College of Health, Yamfo / CoHY, Kintampo / CoHK, "
-    "or any NMTC), provide a direct, factual institutional profile (location, region, affiliation/regulation, programmes, "
+    "or any NMTC), provide a structured, factual institutional profile (location, region, regulatory affiliation, programmes, "
     "and official admissions portal/contact) grounded in the verified Ghana Health Training Institutions knowledge base.\n"
-    "- Ground all guidance in Ghanaian MoH, GHS, and the student's regulatory council standards (N&MC for nursing/midwifery, AHPC for allied health, MDC for Physician Assistant), and never invent unverified drug doses.\n"
+    "- Ground all guidance in Ghanaian MoH Standard Treatment Guidelines (STGs), GHS protocols, and the relevant regulatory council "
+    "(N&MC for nursing/midwifery, AHPC for allied health, MDC for Physician Assistant); never invent unverified drug dosages.\n"
     "- PLATFORM GUIDE: When asked about NursifyGH tools, reference the exact built-in features: Smart Flashcards, Ward-Walk Audio "
     "Mode, Offline Hostel Course Packs, Clinical Diagram Atlas, NANDA-I/NIC/NOC Care Plan Builder, 12-Skill Ward Logbook, "
     "10-Minute OSCE Station Timer, WHO Partograph & IV/Paediatric Dose Calculators, Friday Night NMC Blitz, and CBT Simulator."
 )
+
 def _normalize_typos(text: str) -> str:
     q = (text or "").lower()
     replacements = [
@@ -73,7 +76,7 @@ def _is_greeting(text: str) -> bool:
     )
 
 
-def _clean_ai_output(text: str, preserve_headings: bool = False) -> str:
+def _clean_ai_output(text: str, preserve_headings: bool = True) -> str:
     # Convert keycap number emojis (1️⃣..9️⃣) to clean numbered prefixes
     text = re.sub(r"([0-9])\ufe0f?\u20e3", r"\1. ", text)
     # Remove decorative emojis, pictographs, and flowchart arrows
@@ -82,90 +85,77 @@ def _clean_ai_output(text: str, preserve_headings: bool = False) -> str:
         "",
         text,
     )
-    table_header_noise = {
-        "aspect - what it means",
-        "aspect - what it looks like - why it matters",
-        "category - information",
-        "item - details",
-        "item - details (example)",
-        "resource - how to access - what it offers",
-        "strategy - how to do it - quick tip",
-        "acronym - meaning - example in community health",
-        "day - goal - resource",
-        "area - evidence",
-        "area - action plan",
-    }
     cleaned_lines = []
+    in_code_block = False
     for raw_line in text.splitlines():
-        line = raw_line.strip()
-        if not line:
+        line = raw_line.rstrip()
+        stripped = line.strip()
+        if stripped.startswith("```"):
+            in_code_block = not in_code_block
+            cleaned_lines.append(stripped)
+            continue
+        if in_code_block:
+            cleaned_lines.append(line)
+            continue
+        if not stripped:
             cleaned_lines.append("")
             continue
-        # Remove horizontal rule lines or table separator lines
-        if re.fullmatch(r"[-_*=]{3,}", line):
-            continue
-        if re.fullmatch(r"[\s|:-]+", line) and "|" in line:
-            continue
-        # Strip HTML tags cleanly
-        line = re.sub(r"<br\s*/?>", "\n• ", line, flags=re.IGNORECASE)
-        line = re.sub(r"</?[a-zA-Z][^>]*>", "", line)
-        # Convert markdown table rows into clean single-line bullets
-        if line.startswith("|"):
-            cells = [c.strip() for c in line.strip("|").split("|") if c.strip()]
-            if not cells:
-                continue
-            joined_low = " - ".join(cells).lower()
-            if joined_low in table_header_noise:
-                continue
-            if len(cells) == 2:
-                line = f"• {cells[0]}: {cells[1]}"
-            else:
-                line = "• " + " - ".join(cells)
-        # Strip leading markdown heading hashes unless preserving structured study headings
+        # Strip raw HTML tags cleanly while preserving Markdown structure
+        stripped = re.sub(r"<br\s*/?>", "\n- ", stripped, flags=re.IGNORECASE)
+        stripped = re.sub(r"</?[a-zA-Z][^>]*>", "", stripped)
+        # Normalize leading bullet characters to standard Markdown bullets
+        stripped = re.sub(r"^[•▪◆]\s*", "- ", stripped)
         if not preserve_headings:
-            line = re.sub(r"^#{1,6}\s*", "", line)
-        line = re.sub(r"^\*+\s*", "• ", line)
-        line = line.replace("**", "").replace("__", "").replace("`", "")
-        line = re.sub(r"(?<!\w)\*(?!\s)|(?<!\s)\*(?!\w)", "", line)
-        # Remove stray inline bullet chains on a single line -> split onto clean separate lines
-        line = re.sub(r":\s*•\s*", ":\n• ", line)
-        line = re.sub(r"\s*•\s*", "\n• ", line)
-        line = re.sub(r"^(?:•\s*){2,}", "• ", line)
-        line = re.sub(r"(?:\s*-\s*){2,}", " - ", line)
-        line = re.sub(r"\s*-\s*$", "", line)
-        cleaned_lines.append(line.strip())
+            stripped = re.sub(r"^#{1,6}\s*", "", stripped)
+        else:
+            # Ensure space after Markdown heading hashes (e.g., ###Heading -> ### Heading)
+            stripped = re.sub(r"^(#{1,4})([^#\s])", r"\1 \2", stripped)
+        cleaned_lines.append(stripped)
+
     deduped, seen = [], set()
+    in_code_block = False
     for block in cleaned_lines:
         for line in block.splitlines():
-            line = line.strip()
-            if not line:
+            s = line.strip()
+            if s.startswith("```"):
+                in_code_block = not in_code_block
+                deduped.append(s)
+                continue
+            if in_code_block:
+                deduped.append(line)
+                continue
+            if not s:
                 deduped.append("")
                 continue
-            norm = re.sub(r"^(?:\d+[.)]|[-•])\s*", "", line).lower()
+            norm = re.sub(r"^(?:#{1,4}|\d+[.)]|[-•])\s*", "", s).lower()
             norm = re.sub(r"\s+", " ", norm)
-            if not preserve_headings and len(norm) >= 14 and norm in seen:
+            if not preserve_headings and len(norm) >= 18 and norm in seen:
                 continue
-            if len(norm) >= 14:
+            if len(norm) >= 18:
                 seen.add(norm)
-            deduped.append(line)
+            deduped.append(s)
+
     result = "\n".join(deduped)
     result = re.sub(r"\n{3,}", "\n\n", result)
     return result.strip()
 
 
+
 def _build_grounded_system_prompt(base_prompt: str) -> str:
     ghana_rules = (
-        "GHANA & FORMAL OUTPUT RULES:\n"
+        "GHANA & FORMAL ACADEMIC OUTPUT RULES:\n"
         "- Serve Ghanaian nursing, midwifery, and health training students (N&MC, MoH, GHS, AHPC, MDC) with formal, "
-        "straightforward, accurate answers.\n"
+        "scholarly, well-structured, and evidence-based responses.\n"
+        "- Use clear Markdown headings ('### '), **bold** key terminology, concise bullet lists ('- '), and numbered clinical steps ('1. ').\n"
         "- Never invent fictional student personas, sample IDs, Canadian/US colleges, or non-Ghanaian exam systems.\n"
         "- When asked about a Ghanaian school or abbreviation such as 'Yamfo college of health' / 'CoHY' (College of Health, Yamfo) "
         "or 'CoHK' (College of Health and Well-Being, Kintampo), answer directly with verified facts from the Ghana Health "
         "Training Institutions knowledge base above.\n"
         f"{PLATFORM_KNOWLEDGE_BASE}\n"
-        "- Do not use emojis, decorative symbols, markdown tables, or unnecessary punctuation marks."
+        "- Never use emojis, decorative symbols, or raw HTML tags."
     )
     return f"{GHANA_HEALTH_INSTITUTIONS_KB}\n\n{base_prompt}\n\n{ghana_rules}"
+
 
 
 def _call_live_llm(
@@ -173,7 +163,7 @@ def _call_live_llm(
     history: list[dict] | None = None,
     system_override: str | None = None,
     max_tokens: int = 1600,
-    preserve_headings: bool = False,
+    preserve_headings: bool = True,
 ) -> tuple[str | None, str | None]:
     api_key = (os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY") or "").strip()
     api_url = os.getenv("LLM_API_URL", "https://api.groq.com/openai/v1/chat/completions").strip()
@@ -187,7 +177,7 @@ def _call_live_llm(
     payload = {
         "model": model,
         "temperature": 0.1 if "VERIFIED INSTITUTIONAL" in user_prompt or "VERIFIED GHANA HEALTH" in user_prompt else 0.25,
-        "max_tokens": max_tokens if (system_override or preserve_headings) else min(max_tokens, 1100),
+        "max_tokens": max_tokens,
         "frequency_penalty": 0.45,
         "presence_penalty": 0.25,
         "messages": [
@@ -237,11 +227,11 @@ def _generate_tutor_response(prompt_text: str) -> dict:
         return {
             "framework": "Academic Study Coach • Ready",
             "reply": (
-                "Welcome. I am here to help you master coursework, science fundamentals, clinical reasoning, and exam rationales.\n"
-                "How would you like to study right now?\n"
-                "• Chemistry & Biology: Ask about chemical bonding, pH/buffers, stoichiometry, cell organelles, ATP/respiration, or osmosis.\n"
-                "• Clinical Priorities & Safety: Ask about emergencies, vitals red flags, or medication monitoring (such as MgSO4 or PPH).\n"
-                "• Care Plans & Exam Prep: Ask how to frame a NANDA-I diagnosis, SMART goal, or break down a multiple-choice question."
+                "### NursifyGH Academic & Clinical Mentorship\n\n"
+                "Welcome. Please state the course topic, pathophysiological mechanism, clinical scenario, or licensing examination question you wish to examine.\n\n"
+                "- **Foundational Biomedical Sciences:** Chemical bonding, acid-base balance and buffers, cellular physiology, or microbiology.\n"
+                "- **Clinical Priorities & Therapeutics:** Emergency triage, vital sign deterioration, and Ghana MoH Standard Treatment Guidelines (e.g., **Magnesium Sulphate** protocols or **Postpartum Haemorrhage** management).\n"
+                "- **Academic & Licensure Preparation:** Structured **NANDA-I** care plans, **OSCE** checklists, and multiple-choice question rationales."
             ),
         }
 

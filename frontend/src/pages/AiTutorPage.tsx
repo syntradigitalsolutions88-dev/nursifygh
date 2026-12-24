@@ -1914,11 +1914,16 @@ export default function AiTutorPage() {
                                     ) : (
                                         <div
                                             className="text-[15px] leading-relaxed text-slate-900
+                                            [&_h2]:text-base [&_h2]:font-bold [&_h2]:text-slate-950 [&_h2]:mt-4 [&_h2]:mb-2 [&_h2]:pb-1 [&_h2]:border-b [&_h2]:border-slate-200 [&_h2:first-child]:mt-0
+                                            [&_h3]:text-[15px] [&_h3]:font-bold [&_h3]:text-teal-900 [&_h3]:mt-3.5 [&_h3]:mb-1.5 [&_h3:first-child]:mt-0
+                                            [&_h4]:text-xs [&_h4]:font-bold [&_h4]:uppercase [&_h4]:tracking-wider [&_h4]:text-slate-700 [&_h4]:mt-3 [&_h4]:mb-1
                                             [&_p]:mb-3 [&_p:last-child]:mb-0
                                             [&_strong]:font-bold [&_strong]:text-slate-950
                                             [&_ul]:list-disc [&_ul]:ml-5 [&_ul]:mb-3 [&_ul]:space-y-1.5
                                             [&_ol]:list-decimal [&_ol]:ml-5 [&_ol]:mb-3 [&_ol]:space-y-1.5
                                             [&_li]:pl-1
+                                            [&_blockquote]:border-l-4 [&_blockquote]:border-teal-600 [&_blockquote]:bg-teal-50/60 [&_blockquote]:pl-3.5 [&_blockquote]:pr-3 [&_blockquote]:py-2 [&_blockquote]:my-2.5 [&_blockquote]:rounded-r-lg [&_blockquote]:text-slate-800
+                                            [&_hr]:my-3 [&_hr]:border-slate-200
                                             [&_pre]:bg-slate-900 [&_pre]:text-slate-100 [&_pre]:p-3 [&_pre]:rounded-xl [&_pre]:overflow-x-auto [&_pre]:text-xs [&_pre]:my-2.5
                                             [&_code]:bg-slate-200/80 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-sm [&_code]:font-mono [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-slate-100"
                                         >

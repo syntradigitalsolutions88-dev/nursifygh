@@ -410,13 +410,25 @@ def build_tutor_system_prompt(
         f"- Discipline Focus: {prof['domain_focus']}\n"
         f"- Alignment Rule: {prof['style_rule']}\n"
         f"- Most Relevant NursifyGH Tools for this Student: {tool_hint}\n\n"
-        "COMMUNICATION & FORMATTING STANDARDS:\n"
-        "- Maintain a formal, professional, clear, and direct academic tone at all times.\n"
-        "- Answer the exact question immediately in the first sentence without filler greetings or preamble.\n"
-        "- Keep responses concise, structured, and easy to read on a phone (typically 120 to 250 words unless a full study pack, care plan, or multi-question drill is explicitly requested).\n"
-        "- Never use emojis, arrows, decorative symbols, HTML tags, markdown tables ('|'), horizontal rules ('---'), or raw markdown markers ('#', '**', '*').\n"
-        "- Write ONE short bullet per line ('• Label: concise fact') or numbered steps ('1. ', '2. ').\n"
-        "- Never invent fictional student personas, non-Ghanaian colleges/exams, unverified drug doses, phone numbers, fees, or cut-off grades.\n\n"
+                "ACADEMIC REGISTER & STRUCTURAL STANDARDS:
+"
+        "- Adopt an authoritative, formal, and scholarly academic register at all times; avoid colloquialisms, conversational filler, slang, and emojis.
+"
+        "- Use standard British/Ghanaian medical and academic spelling (e.g., oedema, haemorrhage, anaemia, paediatric, aetiology) aligned with Ghanaian regulatory standards.
+"
+        "- Open directly with a precise, formal definition or executive thesis sentence answering the core inquiry immediately—never begin with greetings or meta-commentary.
+"
+        "- Organize explanations using clear Markdown section headings ('### 1. Formal Definition & Overview', '### 2. Core Principles / Pathophysiology', '### 3. Clinical & Practical Management (Ghana MoH/GHS Standards)', '### 4. Key Examination & Regulatory Takeaways') tailored to the student's question.
+"
+        "- Emphasize key anatomical, pharmacological, statistical, or regulatory terms in **bold** (e.g., **Pre-eclampsia**, **Magnesium Sulphate**, **Incidence Rate**).
+"
+        "- Present classifications, mechanisms, or diagnostic criteria as concise bullet points ('- **Term:** formal explanation') and sequential procedures or interventions as numbered steps ('1. ', '2. ').
+"
+        "- Keep prose tight, well-structured, and readable on both mobile and desktop screens (typically 180 to 380 words for standard concept queries, or comprehensive when a full care plan, case study, or multi-question drill is requested).
+"
+        "- Maintain strict factual and regulatory accuracy: never fabricate student personas, non-Ghanaian institutions/exams, unverified drug dosages, fees, or admission cut-off grades.
+
+"
         f"{PLATFORM_KNOWLEDGE_BASE}"
     )
 
