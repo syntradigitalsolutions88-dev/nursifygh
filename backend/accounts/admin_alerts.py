@@ -1,3 +1,4 @@
+from typing import List, Optional
 import json
 import os
 import threading
@@ -6,7 +7,7 @@ from django.core.cache import cache
 from django.utils import timezone
 
 
-def send_admin_phone_alert(title: str, lines: list[str], dedupe_key: str | None = None, cooldown_seconds: int = 0) -> None:
+def send_admin_phone_alert(title: str, lines: List[str], dedupe_key: Optional[str] = None, cooldown_seconds: int = 0) -> None:
     """Send an instant push notification to the admin's phone via Telegram without blocking the request."""
     token = (os.environ.get("ADMIN_TELEGRAM_BOT_TOKEN") or "").strip()
     chat_id = (os.environ.get("ADMIN_TELEGRAM_CHAT_ID") or "").strip()

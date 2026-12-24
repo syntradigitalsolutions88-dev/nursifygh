@@ -190,6 +190,90 @@ function parseStudyPackFromReply(rawReply: string, fallbackTopic: string): Study
     }
 }
 
+function renderInlineFormatting(text: string) {
+    const segments = text.split(/(\*\*[^*]+\*\*)/g)
+    return segments.map((seg, i) => {
+        if (seg.startsWith("**") && seg.endsWith("**") && seg.length > 4) {
+            return (
+                <strong key={i} className="font-bold text-slate-900">
+                    {seg.slice(2, -2)}
+                </strong>
+            )
+        }
+        return <span key={i}>{seg.replace(/\*\*/g, "")}</span>
+    })
+}
+
+function FormattedStudyNotes({ content }: { content: string }) {
+    const lines = content.split(/\r?\n/)
+    return (
+        <div className="space-y-2.5 text-xs sm:text-sm leading-relaxed text-slate-800">
+            {lines.map((rawLine, idx) => {
+                const line = rawLine.trim()
+                if (!line) return <div key={idx} className="h-1" />
+
+                if (line.startsWith("### ")) {
+                    const headingText = line.replace(/^###\s+/, "").replace(/\*\*/g, "")
+                    return (
+                        <h5 key={idx} className="pt-2 text-xs sm:text-sm font-extrabold text-teal-900">
+                            {headingText}
+                        </h5>
+                    )
+                }
+
+                if (line.startsWith("## ") || line.startsWith("# ")) {
+                    const headingText = line.replace(/^#{1,3}\s+/, "").replace(/\*\*/g, "")
+                    const isTrapSection = /examiner|trap|distractor/i.test(headingText)
+                    return (
+                        <div
+                            key={idx}
+                            className={`pt-3 first:pt-0 pb-1 border-b ${
+                                isTrapSection ? "border-amber-200" : "border-slate-200"
+                            }`}
+                        >
+                            <h4
+                                className={`text-sm sm:text-base font-black tracking-tight ${
+                                    isTrapSection ? "text-amber-900" : "text-slate-900"
+                                }`}
+                            >
+                                {headingText}
+                            </h4>
+                        </div>
+                    )
+                }
+
+                if (/^[-*•]\s+/.test(line)) {
+                    const itemText = line.replace(/^[-*•]\s+/, "")
+                    return (
+                        <div key={idx} className="flex items-start gap-2.5 pl-1">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-700" />
+                            <p className="flex-1 text-slate-800">{renderInlineFormatting(itemText)}</p>
+                        </div>
+                    )
+                }
+
+                if (/^\d+[.)]\s+/.test(line)) {
+                    const match = line.match(/^(\d+[.)])\s+(.*)$/)
+                    if (match) {
+                        return (
+                            <div key={idx} className="flex items-start gap-2 pl-1">
+                                <span className="shrink-0 font-extrabold text-teal-800">{match[1]}</span>
+                                <p className="flex-1 text-slate-800">{renderInlineFormatting(match[2])}</p>
+                            </div>
+                        )
+                    }
+                }
+
+                return (
+                    <p key={idx} className="text-slate-800 leading-relaxed">
+                        {renderInlineFormatting(line)}
+                    </p>
+                )
+            })}
+        </div>
+    )
+}
+
 export default function SnapToStudyPack({ compact = false, onExpandStudio }: SnapToStudyPackProps) {
     const { user } = useAuth()
     const isAllied = isAlliedHealthProgram(user?.program)
@@ -316,14 +400,15 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
             "Do NOT output JSON. Output ONLY these exact delimiter sections in order:",
             "===TITLE===", "<Concise study pack title>",
             "===TAG===", "<Relevant course tag>",
+            "WRITING STYLE & ACADEMIC STANDARD: Write in formal, scholarly tertiary-level English suitable for a Ghanaian university/health training examination guide. Use complete, cohesive academic sentences and formal clinical/scientific terminology—never telegraphic fragments or casual phrasing. Bold ONLY formal technical terms and structured labels (e.g., **Clinical Significance:**); never bold ordinary numbers or common words.",
             "===NOTES===", xrayMode
                 ? (councilCode === "MDC"
-                    ? "<Structured study guide (~350 words) with 4 clear ## section headings, crisp - bullet points, PLUS a mandatory final section ## MDC PA Examiner Traps & Distractor Analysis listing 4 key differential diagnoses, Ghana MoH STG first-line vs. second-line options, diagnostic red flags, and classic licentiate distractors from this material>"
+                    ? "<Comprehensive, formally written academic study guide (~450 words) organized under 4 numbered ## section headings (e.g., ## 1. Core Concepts & Pathophysiological Basis). Under each heading, begin with a concise explanatory academic paragraph followed by well-articulated bullet points (- **Concept Label:** Full scholarly explanation with clinical rationale), PLUS a mandatory final section ## 5. MDC PA Examiner Traps & Distractor Analysis analyzing 4 key differential diagnoses, Ghana MoH STG first-line versus second-line management, diagnostic red flags, and classic licentiate distractors>"
                     : isAllied
-                      ? `<Structured study guide (~350 words) with 4 clear ## section headings, crisp - bullet points, PLUS a mandatory final section ## ${councilCode} Examiner Traps & Distractor Analysis listing 4 commonly confused concepts, key formulas or standards, and classic AHPC CBE distractors from this material>`
-                      : "<Structured study guide (~350 words) with 4 clear ## section headings, crisp - bullet points, PLUS a mandatory final section ## N&MC Examiner Traps & Distractor Analysis listing 4 commonly confused clinical values, Ghanaian MoH STG first-line vs. second-line regimens, and classic exam distractors from this material>")
-                : "<Structured study guide (~300 words) with 4-5 clear ## section headings and crisp - bullet points>",
-            "===AUDIO===", "<A natural 80-word spoken revision summary suitable for listening aloud>",
+                      ? `<Comprehensive, formally written academic study guide (~450 words) organized under 4 numbered ## section headings (e.g., ## 1. Theoretical Foundations & Core Principles). Under each heading, begin with a concise explanatory academic paragraph followed by well-articulated bullet points (- **Key Principle:** Full scholarly explanation with professional practice rationale), PLUS a mandatory final section ## 5. ${councilCode} Examiner Traps & Distractor Analysis analyzing 4 commonly confused concepts, standard operating protocols or formulas, and classic AHPC CBE distractors>`
+                      : "<Comprehensive, formally written academic study guide (~450 words) organized under 4 numbered ## section headings (e.g., ## 1. Clinical Overview & Pathophysiology). Under each heading, begin with a concise explanatory academic paragraph followed by well-articulated bullet points (- **Clinical Principle:** Full scholarly explanation with nursing rationale), PLUS a mandatory final section ## 5. N&MC Examiner Traps & Distractor Analysis analyzing 4 commonly confused clinical values, Ghanaian MoH STG first-line versus second-line regimens, and classic licensure distractors>")
+                : "<Comprehensive, formally written academic study guide (~400 words) organized under 4-5 numbered ## section headings, combining cohesive explanatory paragraphs with structured, scholarly bullet points (- **Key Concept:** Complete academic explanation)>",
+            "===AUDIO===", "<A polished, authoritative 90-word spoken academic revision summary written in smooth, natural prose suitable for listening aloud>",
             "===MCQS===",
             `Generate ${batch1Count} distinct ${isAllied ? `${councilCode} ` : "N&MC "}scenario & knowledge MCQs. Use this exact format for all ${batch1Count} questions:`,
             "Q1: <Question stem>", "A) <Option A>", "B) <Option B>", "C) <Option C>", "D) <Option D>",
@@ -686,8 +771,8 @@ export default function SnapToStudyPack({ compact = false, onExpandStudio }: Sna
                     </div>
 
                     {resultTab === "notes" && (
-                        <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs sm:text-sm leading-relaxed text-slate-800 whitespace-pre-line">
-                            {pack.summary_notes}
+                        <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+                            <FormattedStudyNotes content={pack.summary_notes} />
                         </div>
                     )}
 
