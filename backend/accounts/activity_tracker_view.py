@@ -1046,7 +1046,7 @@ class AdminStudentActivityOverviewView(APIView):
                 return Response({"error": "New password must be at least 8 characters."}, status=400)
             try:
                 student = User.objects.get(id=student_id)
-            except (User.DoesNotExist, ValueError, TypeError):
+            except (User.DoesNotExist, ValueError, TypeError, DjangoValidationError):
                 return Response({"error": "Student account not found."}, status=404)
             if student.is_superuser and not request.user.is_superuser:
                 return Response({"error": "Only a superuser can reset a superuser password."}, status=403)

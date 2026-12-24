@@ -843,6 +843,15 @@ class TutorCoachView(APIView):
                 status=status.HTTP_200_OK,
             )
 
+        if is_study_pack:
+            return Response(
+                {
+                    "error": "AI Study Pack engine is temporarily busy due to high demand. Please wait 30 seconds and click Generate again.",
+                    "live_llm_used": False,
+                },
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
+
         payload = _generate_tutor_response(prompt)
         payload["live_llm_used"] = False
         return Response(payload, status=status.HTTP_200_OK)
