@@ -551,33 +551,47 @@ from django.core.cache import cache
 
 
 def _extract_docx_text(raw_bytes: bytes) -> str:
-    with zipfile.ZipFile(io.BytesIO(raw_bytes)) as zf:
-        if "word/document.xml" not in zf.namelist():
-            return ""
-        xml_bytes = zf.read("word/document.xml")
-    root = ET.fromstring(xml_bytes)
     paragraphs = []
-    for p in root.iter():
-        if p.tag.endswith("}p"):
-            runs = [t.text for t in p.iter() if t.tag.endswith("}t") and t.text]
-            line = "".join(runs).strip()
-            if line:
-                paragraphs.append(line)
+    with zipfile.ZipFile(io.BytesIO(raw_bytes)) as zf:
+        xml_targets = [n for n in zf.namelist() if n == "word/document.xml" or re.fullmatch(r"word/(footnotes|endnotes|header\d+|footer\d+)\.xml", n)]
+        for target in xml_targets:
+            root = ET.fromstring(zf.read(target))
+            for p in root.iter():
+                if p.tag.endswith("}p"):
+                    runs = [t.text for t in p.iter() if t.tag.endswith("}t") and t.text]
+                    line = "".join(runs).strip()
+                    if line:
+                        paragraphs.append(line)
     return "\n".join(paragraphs)
 
 
 def _extract_pptx_text(raw_bytes: bytes) -> str:
     slides_out = []
     with zipfile.ZipFile(io.BytesIO(raw_bytes)) as zf:
+        names = zf.namelist()
         slide_names = sorted(
-            [n for n in zf.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)],
+            [n for n in names if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)],
             key=lambda s: int(re.search(r"(\d+)", s).group(1)),
         )
         for idx, sname in enumerate(slide_names, start=1):
+            slide_num = re.search(r"(\d+)", sname).group(1)
             root = ET.fromstring(zf.read(sname))
             texts = [t.text.strip() for t in root.iter() if t.tag.endswith("}t") and t.text and t.text.strip()]
+            note_name = f"ppt/notesSlides/notesSlide{slide_num}.xml"
+            if note_name in names:
+                nroot = ET.fromstring(zf.read(note_name))
+                ntexts = [t.text.strip() for t in nroot.iter() if t.tag.endswith("}t") and t.text and t.text.strip() and not t.text.strip().isdigit()]
+                if ntexts:
+                    texts.append("[Speaker Notes] " + " ".join(ntexts))
             if texts:
                 slides_out.append(f"--- Slide {idx} ---\n" + "\n".join(texts))
+        diag_names = sorted([n for n in names if re.fullmatch(r"ppt/diagrams/data\d+\.xml", n)])
+        diag_texts = []
+        for dname in diag_names:
+            droot = ET.fromstring(zf.read(dname))
+            diag_texts.extend([t.text.strip() for t in droot.iter() if t.tag.endswith("}t") and t.text and t.text.strip()])
+        if diag_texts:
+            slides_out.append("--- SmartArt & Diagrams ---\n" + "\n".join(diag_texts))
     return "\n\n".join(slides_out)
 
 
@@ -588,7 +602,7 @@ def _extract_pdf_text(raw_bytes: bytes) -> str:
 
         reader = PdfReader(io.BytesIO(raw_bytes))
         pages_text = []
-        for page in reader.pages[:40]:
+        for page in reader.pages[:60]:
             page_str = page.extract_text() or ""
             if page_str.strip():
                 pages_text.append(page_str.strip())
@@ -596,7 +610,7 @@ def _extract_pdf_text(raw_bytes: bytes) -> str:
     except Exception as exc:
         logger.warning("pypdf extraction fallback triggered: %s", exc)
 
-    if not extracted:
+    if len(extracted) < 40:
         chunks = []
         streams = []
         for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", raw_bytes, flags=re.DOTALL):
@@ -617,27 +631,31 @@ def _extract_pdf_text(raw_bytes: bytes) -> str:
                             chunks.append(cleaned)
                     except Exception:
                         continue
-        extracted = " ".join(chunks)
+        fallback_txt = " ".join(chunks).strip()
+        if len(fallback_txt) > len(extracted):
+            extracted = fallback_txt
 
-    # Strip control/binary characters and verify high ratio of real readable characters
     extracted = "".join(ch for ch in extracted if ch.isprintable() or ch in "\n\r\t")
     extracted = re.sub(r"[ \t]{2,}", " ", extracted).strip()
     non_space = re.sub(r"\s+", "", extracted)
     if not non_space:
         return ""
-    readable_chars = re.findall(r"[A-Za-z0-9.,;:!?()'\"/%+=-]", non_space)
-    if (len(readable_chars) / len(non_space)) < 0.65:
+    readable_chars = [ch for ch in non_space if ch.isalnum() or ch in ".,;:!?()'\"/%+=-•–—°µαβγ≥≤±×÷[]{}&@#*$"]
+    if (len(readable_chars) / len(non_space)) < 0.50:
         return ""
     return extracted
 
 
 def _extract_document_text(document_base64: str, filename: str) -> tuple[str, str]:
+    b64_clean = (document_base64 or "").strip()
+    if "," in b64_clean[:120] and b64_clean.lower().startswith("data:"):
+        b64_clean = b64_clean.split(",", 1)[1].strip()
     try:
-        raw_bytes = base64.b64decode(document_base64)
+        raw_bytes = base64.b64decode(b64_clean)
     except Exception:
         return "", "Could not decode the uploaded document."
 
-    lower = (filename or "").lower()
+    lower = (filename or "").strip().lower()
     try:
         if lower.endswith(".docx"):
             text = _extract_docx_text(raw_bytes)
@@ -659,8 +677,8 @@ def _extract_document_text(document_base64: str, filename: str) -> tuple[str, st
     text = (text or "").strip()
     if len(text) < 25:
         return "", (
-            f"No selectable text was found inside '{filename}' (it may be a scanned image PDF). "
-            "Tip: Take a screenshot of the page and upload it as an image so the Visual AI can read it directly!"
+            f"No selectable text was found inside '{filename}' (it may be a scanned image PDF or image-only slides). "
+            "Tip: Take a screenshot of the page/slide and upload it as an image so the Visual AI can read it directly!"
         )
     return text[:14000], ""
 
