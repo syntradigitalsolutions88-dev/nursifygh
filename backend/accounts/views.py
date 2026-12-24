@@ -1,3 +1,4 @@
+from .admin_alerts import send_admin_phone_alert
 """Authentication, profile, clinical tracking, and AI endpoints."""
 
 from __future__ import annotations
@@ -278,6 +279,18 @@ class RegisterView(generics.CreateAPIView):
         user = serializer.save()
         _ensure_ambassador_invite_notification(user)
         try:
+            send_admin_phone_alert(
+                "🆕 New Student Registered on NursifyGH",
+                [
+                    f"Name: {getattr(user, 'full_name', '') or user.email}",
+                    f"Programme: {getattr(user, 'program', '') or '—'} • Level {getattr(user, 'level', '') or '—'}",
+                    f"College: {getattr(user, 'institution', '') or '—'}",
+                    f"Phone: {getattr(user, 'phone_number', '') or '—'} | Email: {user.email}",
+                ],
+            )
+        except Exception:
+            pass
+        try:
             send_welcome_email(to=user.email, full_name=user.full_name)
         except Exception:
             logger.exception("Welcome email failed for %s", user.email)
@@ -372,6 +385,19 @@ class PasswordResetRequestView(APIView):
         user = User.objects.filter(email__iexact=email, is_active=True).first()
 
         if user:
+            try:
+                send_admin_phone_alert(
+                    "🔑 Student Requested Password Reset",
+                    [
+                        f"Student: {getattr(user, 'full_name', '') or user.email}",
+                        f"Programme: {getattr(user, 'program', '') or '—'} • Level {getattr(user, 'level', '') or '—'}",
+                        f"Email: {user.email} | Phone: {getattr(user, 'phone_number', '') or '—'}",
+                    ],
+                    dedupe_key=f"pwd_reset:{user.pk}",
+                    cooldown_seconds=900,
+                )
+            except Exception:
+                pass
             try:
                 uid = urlsafe_base64_encode(force_bytes(user.pk))
                 token = default_token_generator.make_token(user)
@@ -1878,6 +1904,19 @@ class FeedbackListCreateView(APIView):
         serializer = FeedbackCreateSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         fb = serializer.save(user=request.user)
+        try:
+            u = request.user
+            msg_preview = (getattr(fb, "message", "") or getattr(fb, "description", "") or "")[:180]
+            send_admin_phone_alert(
+                "📩 New Student Support / Feedback Ticket",
+                [
+                    f"From: {getattr(u, 'full_name', '') or u.email} ({getattr(u, 'program', '') or '—'} L{getattr(u, 'level', '') or '—'})",
+                    f"Phone: {getattr(u, 'phone_number', '') or '—'} | Email: {u.email}",
+                    f"Message: {msg_preview}",
+                ],
+            )
+        except Exception:
+            pass
         return Response(FeedbackSerializer(fb).data, status=status.HTTP_201_CREATED)
         
 

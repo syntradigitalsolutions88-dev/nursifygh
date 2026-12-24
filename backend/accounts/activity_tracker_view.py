@@ -1,3 +1,4 @@
+from .admin_alerts import send_admin_phone_alert
 from django.apps import apps
 from django.contrib.auth import get_user_model
 
@@ -415,6 +416,31 @@ class TelemetryEventView(APIView):
                     summary=summary[:255],
                     program=prog,
                 )
+                sname = getattr(user, "full_name", "") or user.email
+                lvl = getattr(user, "level", "") or ""
+                phone = getattr(user, "phone_number", "") or "No phone"
+                if feature_key == "SUBSCRIBE_PAGE":
+                    send_admin_phone_alert(
+                        "💳 MoMo Checkout / Subscribe Page Opened",
+                        [
+                            f"Student: {sname} ({prog} L{lvl})",
+                            f"Phone: {phone} | Email: {user.email}",
+                            "Action: Check MoMo / Admin Activity if payment delays.",
+                        ],
+                        dedupe_key=f"sub_visit:{user.pk}",
+                        cooldown_seconds=1800,
+                    )
+                else:
+                    send_admin_phone_alert(
+                        "🟢 Student Active on NursifyGH",
+                        [
+                            f"Student: {sname} ({prog} L{lvl})",
+                            f"Opened: {label}",
+                            f"Phone: {phone}",
+                        ],
+                        dedupe_key=f"active_session:{user.pk}",
+                        cooldown_seconds=14400,
+                    )
 
         return Response({
             "ok": True,
@@ -1190,6 +1216,20 @@ class AutonomousHeartbeatView(APIView):
         try:
             total_users = User.objects.count()
             result = _run_autonomous_supervisor_engine(force=False)
+            if isinstance(result, dict):
+                pend = result.get("pending_payments", 0)
+                fb = result.get("open_feedback", 0)
+                if pend > 0 or fb > 0:
+                    send_admin_phone_alert(
+                        "⚠️ NursifyGH Items Need Your Attention",
+                        [
+                            f"Pending Payments: {pend}",
+                            f"Open Support/Feedback Tickets: {fb}",
+                            "Open Admin Control Center to review.",
+                        ],
+                        dedupe_key=f"attention:{pend}:{fb}",
+                        cooldown_seconds=3600,
+                    )
             return Response({
                 "status": "HEALTHY",
                 "db": "CONNECTED",
