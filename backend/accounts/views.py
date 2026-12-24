@@ -1,7 +1,7 @@
-from .admin_alerts import send_admin_phone_alert
 """Authentication, profile, clinical tracking, and AI endpoints."""
 
 from __future__ import annotations
+from .admin_alerts import send_admin_phone_alert
 from .permissions import IsSubscribed
 from academics.ghana_health_institutions import GHANA_HEALTH_INSTITUTIONS_KB, get_institution_grounding
 from django.core.cache import cache
