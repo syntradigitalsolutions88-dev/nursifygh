@@ -7,7 +7,7 @@ import AppShell from "../components/shell/AppShell"
 import FridayNmcBlitz from "../components/FridayNmcBlitz"
 import LiveAiQuizArena from "../components/LiveAiQuizArena"
 
-import { getProgramLabel, getRegulatoryCouncilCode } from "../types/api"
+import { ALLIED_HEALTH_PROGRAM_LIST, NURSING_PROGRAM_LIST, getProgramLabel, getProgramShortCode, getRegulatoryCouncilCode } from "../types/api"
 interface LeaderboardEntry {
     rank: number
     name: string
@@ -15,6 +15,8 @@ interface LeaderboardEntry {
     raw_average_score?: number
     total_quizzes: number
     total_questions?: number
+    program?: string
+    level?: number
     is_current_user: boolean
 }
 
@@ -33,6 +35,7 @@ function getInitials(maskedName: string): string {
 }
 
 function formatProgramLabel(program?: string): string {
+    if (String(program || "").toUpperCase() === "ALL") return "All Programmes (Global)"
     return getProgramLabel(program)
 }
 
@@ -59,16 +62,16 @@ export default function LeaderboardPage() {
     )
     const isAdmin = Boolean(user?.is_staff || user?.is_superuser)
     const [selectedProgram, setSelectedProgram] = useState<string>(() =>
-        isAdmin ? "GENERAL" : (user?.program || "GENERAL")
+        isAdmin ? "ALL" : (user?.program || "GENERAL")
     )
     const [selectedLevel, setSelectedLevel] = useState<string>(() =>
-        isAdmin ? "100" : String(user?.level || "100")
+        isAdmin ? "ALL" : String(user?.level || "100")
     )
 
     useEffect(() => {
         if (isAdmin) {
-            setSelectedProgram((prev) => prev || "GENERAL")
-            setSelectedLevel((prev) => prev || "100")
+            setSelectedProgram((prev) => prev || "ALL")
+            setSelectedLevel((prev) => prev || "ALL")
             return
         }
         if (user?.program) setSelectedProgram(user.program)
@@ -112,7 +115,7 @@ export default function LeaderboardPage() {
                         Arena &amp; Rankings
                     </h1>
                     <p className="text-gray-500 font-semibold text-xs sm:text-sm">
-                        {programLabel} • Level {activeLevel}
+                        {programLabel} • {activeLevel === "ALL" ? "All Levels" : `Level ${activeLevel}`}
                     </p>
                 </header>
 
@@ -212,21 +215,29 @@ export default function LeaderboardPage() {
                                     <div>
                                         <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">Programme</label>
                                         <select value={selectedProgram} onChange={(e) => setSelectedProgram(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900">
-                                            <option value="GENERAL">General Nursing (RGN)</option>
-                                            <option value="MIDWIFERY">Midwifery (RM)</option>
-                                            <option value="PSYCHIATRIC">Psychiatric Nursing (RPN)</option>
-                                            <option value="COMMUNITY">Community Health (CHN)</option>
-                                            <option value="NAC">Nurse Assistant Clinical (NAC)</option>
-                                            <option value="NAP">Nurse Assistant Preventive (NAP)</option>
+                                            <option value="ALL">All Programmes (Global)</option>
+                                            <optgroup label="Nursing & Midwifery (N&MC)">
+                                                {NURSING_PROGRAM_LIST.map((code) => (
+                                                    <option key={code} value={code}>{getProgramLabel(code)}</option>
+                                                ))}
+                                            </optgroup>
+                                            <optgroup label="Allied Health & Medical (AHPC / MDC)">
+                                                {ALLIED_HEALTH_PROGRAM_LIST.map((code) => (
+                                                    <option key={code} value={code}>{getProgramLabel(code)}</option>
+                                                ))}
+                                            </optgroup>
                                         </select>
                                     </div>
                                     <div>
                                         <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">Level</label>
                                         <select value={selectedLevel} onChange={(e) => setSelectedLevel(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900">
+                                            <option value="ALL">All Levels (100–600)</option>
                                             <option value="100">Level 100</option>
                                             <option value="200">Level 200</option>
                                             <option value="300">Level 300</option>
                                             <option value="400">Level 400</option>
+                                            <option value="500">Level 500</option>
+                                            <option value="600">Level 600</option>
                                         </select>
                                     </div>
                                 </div>
@@ -235,7 +246,7 @@ export default function LeaderboardPage() {
                             <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-xs flex flex-wrap items-center justify-between gap-2">
                                 <div>
                                     <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Your Cohort Board</p>
-                                    <p className="text-sm font-extrabold text-slate-900">{programLabel} • Level {activeLevel}</p>
+                                    <p className="text-sm font-extrabold text-slate-900">{programLabel} • {activeLevel === "ALL" ? "All Levels" : `Level ${activeLevel}`}</p>
                                 </div>
                                 <span className="rounded-full bg-brand-50 border border-brand-200 px-2.5 py-1 text-[11px] font-bold text-brand-800">Fair Mastery Rating</span>
                             </div>
@@ -425,7 +436,7 @@ export default function LeaderboardPage() {
                                                             )}
                                                         </p>
                                                         <p className="text-xs text-gray-500 font-medium">
-                                                            {entry.total_quizzes} {entry.total_quizzes === 1 ? "quiz" : "quizzes"}{entry.total_questions ? ` • ${entry.total_questions} Qs` : ""}
+                                                            {isAdmin && entry.program ? `${getProgramShortCode(entry.program)}${entry.level ? ` L${entry.level}` : ""} • ` : ""}{entry.total_quizzes} {entry.total_quizzes === 1 ? "quiz" : "quizzes"}{entry.total_questions ? ` • ${entry.total_questions} Qs` : ""}
                                                         </p>
                                                     </div>
                                                 </div>

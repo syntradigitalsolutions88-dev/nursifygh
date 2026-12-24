@@ -862,12 +862,15 @@ class LeaderboardView(APIView):
         is_admin = bool(getattr(request.user, "is_staff", False) or getattr(request.user, "is_superuser", False))
 
         if is_admin:
-            target_program = str(request.query_params.get("program") or request.user.program).strip().upper()
-            raw_level = str(request.query_params.get("level") or request.user.level).strip()
-            try:
-                target_level = int(raw_level)
-            except ValueError:
-                target_level = int(getattr(request.user, "level", 100) or 100)
+            target_program = str(request.query_params.get("program") or "ALL").strip().upper()
+            raw_level = str(request.query_params.get("level") or "ALL").strip().upper()
+            if raw_level == "ALL":
+                target_level = "ALL"
+            else:
+                try:
+                    target_level = int(raw_level)
+                except ValueError:
+                    target_level = "ALL"
         else:
             target_program = str(getattr(request.user, "program", "GENERAL")).strip().upper()
             target_level = int(getattr(request.user, "level", 100) or 100)
@@ -876,14 +879,18 @@ class LeaderboardView(APIView):
         if any(f.name == "role" for f in User._meta.fields):
             exclude_kwargs["role__iexact"] = "ADMIN"
 
+        filter_kwargs = {
+            "is_staff": False,
+            "is_superuser": False,
+            "quiz_attempts__completed_at__isnull": False,
+        }
+        if target_program != "ALL":
+            filter_kwargs["program__iexact"] = target_program
+        if target_level != "ALL":
+            filter_kwargs["level"] = target_level
+
         base_qs = (
-            User.objects.filter(
-                is_staff=False,
-                is_superuser=False,
-                program__iexact=target_program,
-                level=target_level,
-                quiz_attempts__completed_at__isnull=False,
-            )
+            User.objects.filter(**filter_kwargs)
             .exclude(**exclude_kwargs)
             .annotate(
                 total_quizzes=Count("quiz_attempts"),
@@ -924,6 +931,8 @@ class LeaderboardView(APIView):
                 "raw_average_score": raw_pct,
                 "total_quizzes": u.total_quizzes,
                 "total_questions": q_cnt,
+                "program": getattr(u, "program", ""),
+                "level": getattr(u, "level", None),
                 "is_current_user": u.id == request.user.id,
             }
             for idx, (u, w_score, raw_pct, q_cnt) in enumerate(scored[:20])
