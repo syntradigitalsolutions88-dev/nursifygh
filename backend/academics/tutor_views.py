@@ -287,10 +287,16 @@ def _generate_tutor_response(prompt_text: str) -> dict:
         return {
             "framework": "NANDA-I / NIC / NOC Structured Care Planning",
             "reply": (
-                "1. Assessment: Combine subjective symptoms with objective signs, vitals, and diagnostic findings.\n"
-                "2. Nursing Diagnosis (PES Format): Problem + related-to (etiology) + as-evidenced-by (defining characteristics).\n"
-                "3. SMART Outcome / Goal: Write a Specific, Measurable, Achievable, Relevant, and Time-bound patient outcome.\n"
-                "4. Interventions & Evaluation: State clear nursing actions with rationales, then evaluate against the goal."
+                "### 1. Clinical Assessment Data\n"
+                "Synthesize **subjective data** (client-reported symptoms and history) with **objective data** (vital signs, physical examination findings, and laboratory results).\n\n"
+                "### 2. NANDA-I Nursing Diagnosis (PES Format)\n"
+                "Formulate a standardized diagnostic statement combining **Problem** (NANDA-I label) + **Related to** (underlying aetiology) + **As evidenced by** (defining characteristics).\n\n"
+                "### 3. Expected Outcomes (NOC / SMART Criteria)\n"
+                "Establish a client-centred goal that is **Specific**, **Measurable**, **Achievable**, **Relevant**, and **Time-bound**.\n\n"
+                "### 4. Nursing Interventions (NIC), Rationales & Evaluation\n"
+                "1. **Prioritized Interventions:** Execute evidence-based nursing actions aligned with Ghana MoH Standard Treatment Guidelines.\n"
+                "2. **Scientific Rationales:** State the physiological or pharmacological basis for each intervention.\n"
+                "3. **Evaluation:** Reassess the client against the SMART outcome indicators to determine whether the goal was met, partially met, or unmet."
             ),
         }
 
