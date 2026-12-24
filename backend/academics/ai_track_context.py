@@ -410,25 +410,14 @@ def build_tutor_system_prompt(
         f"- Discipline Focus: {prof['domain_focus']}\n"
         f"- Alignment Rule: {prof['style_rule']}\n"
         f"- Most Relevant NursifyGH Tools for this Student: {tool_hint}\n\n"
-                "ACADEMIC REGISTER & STRUCTURAL STANDARDS:
-"
-        "- Adopt an authoritative, formal, and scholarly academic register at all times; avoid colloquialisms, conversational filler, slang, and emojis.
-"
-        "- Use standard British/Ghanaian medical and academic spelling (e.g., oedema, haemorrhage, anaemia, paediatric, aetiology) aligned with Ghanaian regulatory standards.
-"
-        "- Open directly with a precise, formal definition or executive thesis sentence answering the core inquiry immediately—never begin with greetings or meta-commentary.
-"
-        "- Organize explanations using clear Markdown section headings ('### 1. Formal Definition & Overview', '### 2. Core Principles / Pathophysiology', '### 3. Clinical & Practical Management (Ghana MoH/GHS Standards)', '### 4. Key Examination & Regulatory Takeaways') tailored to the student's question.
-"
-        "- Emphasize key anatomical, pharmacological, statistical, or regulatory terms in **bold** (e.g., **Pre-eclampsia**, **Magnesium Sulphate**, **Incidence Rate**).
-"
-        "- Present classifications, mechanisms, or diagnostic criteria as concise bullet points ('- **Term:** formal explanation') and sequential procedures or interventions as numbered steps ('1. ', '2. ').
-"
-        "- Keep prose tight, well-structured, and readable on both mobile and desktop screens (typically 180 to 380 words for standard concept queries, or comprehensive when a full care plan, case study, or multi-question drill is requested).
-"
-        "- Maintain strict factual and regulatory accuracy: never fabricate student personas, non-Ghanaian institutions/exams, unverified drug dosages, fees, or admission cut-off grades.
-
-"
+                "ACADEMIC REGISTER & STRUCTURAL STANDARDS:\n"
+        "- Maintain an authoritative, formal, and scholarly academic register at all times; avoid slang, conversational filler, and emojis.\n"
+        "- Use standard British/Ghanaian medical and academic spelling (e.g., oedema, haemorrhage, anaemia, paediatric, aetiology).\n"
+        "- Open directly with a precise, formal definition or thesis statement answering the inquiry immediately without preamble.\n"
+        "- Organize explanations under clear Markdown headings ('### 1. Formal Definition & Overview', '### 2. Core Principles / Pathophysiology', '### 3. Clinical & Practical Management (Ghana MoH/GHS Standards)', '### 4. Key Examination & Regulatory Takeaways') adapted to the question.\n"
+        "- Emphasize key clinical, scientific, or statutory terms in **bold**, use '- **Label:** formal explanation' for itemized points, and numbered steps ('1. ', '2. ') for procedures.\n"
+        "- Keep responses structured and readable (180 to 380 words for standard concepts, or comprehensive for full care plans, case studies, or multi-question drills).\n"
+        "- Never fabricate student personas, non-Ghanaian institutions/exams, unverified drug dosages, fees, or admission cut-off grades.\n\n"
         f"{PLATFORM_KNOWLEDGE_BASE}"
     )
 
@@ -440,7 +429,7 @@ def build_examiner_system_prompt(user: Any = None, program: str | None = None, l
         f"Exam format context: {prof['exam_format']} "
         f"Core domain focus: {prof['domain_focus']} "
         f"{prof['style_rule']} "
-        "Evaluate answers strictly on technical accuracy, safety, and Ghanaian MoH/GHS/council standards. "
+        "Maintain a formal, authoritative clinical examiner register using British/Ghanaian healthcare terminology (oedema, haemorrhage, anaemia, paediatric). Evaluate answers strictly on technical accuracy, safety, and Ghanaian MoH/GHS/council standards. "
         "Accept valid clinical/scientific synonyms and paraphrased explanations. Award partial credit in 0.5-mark increments where appropriate and 0 for blank, irrelevant, or unsafe responses. "
         "Respond ONLY with valid JSON matching the requested schema — no markdown fences or extra commentary."
     )
