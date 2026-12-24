@@ -158,6 +158,15 @@ def _build_grounded_system_prompt(base_prompt: str) -> str:
 
 
 
+STUDY_PACK_SYSTEM_PROMPT = (
+    "You are the NursifyGH Academic Study Pack Generator for Ghanaian tertiary health sciences students "
+    "(N&MC, AHPC, MDC, and Ghana Ministry of Health / GHS standards). "
+    "Produce scholarly, university-grade academic study notes written in formal, cohesive English prose with "
+    "clear numbered Markdown headings ('## 1. ...'), **bold** formal terminology, and structured analytical bullets. "
+    "Follow the user's exact delimiter format strictly without Markdown code fences."
+)
+
+
 def _call_live_llm(
     user_prompt: str,
     history: list[dict] | None = None,
@@ -167,55 +176,69 @@ def _call_live_llm(
 ) -> tuple[str | None, str | None]:
     api_key = (os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY") or "").strip()
     api_url = os.getenv("LLM_API_URL", "https://api.groq.com/openai/v1/chat/completions").strip()
-    model = os.getenv("LLM_MODEL", "openai/gpt-oss-120b").strip()
+    primary_model = os.getenv("LLM_MODEL", "openai/gpt-oss-120b").strip()
 
     if not api_key or not api_url:
         logger.warning("Live LLM skipped: LLM_API_KEY/GROQ_API_KEY or LLM_API_URL is not configured.")
         return None, None
 
+    candidate_models = [primary_model]
+    if "groq.com" in api_url:
+        for fb in ("llama-3.3-70b-versatile", "llama-3.1-8b-instant"):
+            if fb not in candidate_models:
+                candidate_models.append(fb)
+
     system_msg = (system_override or _build_grounded_system_prompt(SYSTEM_PROMPT)).strip()
-    payload = {
-        "model": model,
-        "temperature": 0.1 if "VERIFIED INSTITUTIONAL" in user_prompt or "VERIFIED GHANA HEALTH" in user_prompt else 0.25,
-        "max_tokens": max_tokens,
-        "frequency_penalty": 0.45,
-        "presence_penalty": 0.25,
-        "messages": [
-            {"role": "system", "content": system_msg},
-            *[{"role": ("assistant" if m.get("role") == "assistant" else "user"), "content": str(m.get("content") or "")[:1200]} for m in (history or [])[-6:] if str(m.get("content") or "").strip()],
-            {"role": "user", "content": user_prompt},
-        ],
-    }
+    hist_msgs = [
+        {"role": ("assistant" if m.get("role") == "assistant" else "user"), "content": str(m.get("content") or "")[:1200]}
+        for m in (history or [])[-6:]
+        if str(m.get("content") or "").strip()
+    ]
 
-    req = urllib.request.Request(
-        api_url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {api_key}",
-            "User-Agent": "NursifyGH-Tutor/1.0",
-        },
-        method="POST",
-    )
-
-    try:
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            choices = data.get("choices") or []
-            if choices:
-                content = ((choices[0].get("message") or {}).get("content") or "").strip()
-                if content:
-                    return _clean_ai_output(content, preserve_headings=preserve_headings), f"NursifyGH Live AI Tutor • {model}"
-            logger.warning("Live LLM returned empty choices from %s (model=%s)", api_url, model)
-    except urllib.error.HTTPError as exc:
-        body = ""
+    for idx, candidate in enumerate(candidate_models):
+        prompt_text = user_prompt if idx == 0 else user_prompt[:10500]
+        payload = {
+            "model": candidate,
+            "temperature": 0.1 if "VERIFIED INSTITUTIONAL" in prompt_text or "VERIFIED GHANA HEALTH" in prompt_text else 0.25,
+            "max_tokens": min(max_tokens, 3400) if idx > 0 else max_tokens,
+            "frequency_penalty": 0.35,
+            "presence_penalty": 0.2,
+            "messages": [
+                {"role": "system", "content": system_msg},
+                *hist_msgs,
+                {"role": "user", "content": prompt_text},
+            ],
+        }
+        req = urllib.request.Request(
+            api_url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key}",
+                "User-Agent": "NursifyGH-Tutor/1.0",
+            },
+            method="POST",
+        )
         try:
-            body = exc.read().decode("utf-8", errors="ignore")[:300]
-        except Exception:
-            pass
-        logger.warning("Live LLM HTTPError %s from %s: %s", exc.code, api_url, body)
-    except (urllib.error.URLError, TimeoutError, ValueError, KeyError, OSError) as exc:
-        logger.warning("Live LLM request failed (%s): %s", type(exc).__name__, exc)
+            with urllib.request.urlopen(req, timeout=40) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                choices = data.get("choices") or []
+                if choices:
+                    content = ((choices[0].get("message") or {}).get("content") or "").strip()
+                    if content:
+                        return _clean_ai_output(content, preserve_headings=preserve_headings), f"NursifyGH Live AI Tutor • {candidate}"
+                logger.warning("Live LLM returned empty choices from %s (model=%s)", api_url, candidate)
+        except urllib.error.HTTPError as exc:
+            body = ""
+            try:
+                body = exc.read().decode("utf-8", errors="ignore")[:300]
+            except Exception:
+                pass
+            logger.warning("Live LLM HTTPError %s from %s (model=%s): %s", exc.code, api_url, candidate, body)
+            if exc.code in (401, 403):
+                break
+        except (urllib.error.URLError, TimeoutError, ValueError, KeyError, OSError) as exc:
+            logger.warning("Live LLM request failed (%s, model=%s): %s", type(exc).__name__, candidate, exc)
 
     return None, None
 
@@ -680,7 +703,7 @@ def _extract_document_text(document_base64: str, filename: str) -> tuple[str, st
             f"No selectable text was found inside '{filename}' (it may be a scanned image PDF or image-only slides). "
             "Tip: Take a screenshot of the page/slide and upload it as an image so the Visual AI can read it directly!"
         )
-    return text[:14000], ""
+    return text[:8500], ""
 
 
 class TutorCoachView(APIView):
@@ -788,11 +811,15 @@ class TutorCoachView(APIView):
         tutor_system_prompt = (
             EXECUTIVE_ASSISTANT_PROMPT
             if use_executive
-            else _build_grounded_system_prompt(
-                build_tutor_system_prompt(
-                    user=request.user,
-                    program=department if (is_admin_user and department) else None,
-                    mode="student",
+            else (
+                STUDY_PACK_SYSTEM_PROMPT
+                if is_study_pack
+                else _build_grounded_system_prompt(
+                    build_tutor_system_prompt(
+                        user=request.user,
+                        program=department if (is_admin_user and department) else None,
+                        mode="student",
+                    )
                 )
             )
         )
