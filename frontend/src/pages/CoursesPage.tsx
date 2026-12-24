@@ -22,6 +22,34 @@ import Button from "../components/ui/Button"
 import EmptyState from "../components/ui/EmptyState"
 import { isAlliedHealthProgram, type Course } from "../types/api"
 
+const COHK_HIM_200_CODES = [
+  "HIM-211",
+  "HIM-212",
+  "HIM-213",
+  "HIM-214",
+  "HIM-215",
+  "BCOH 203",
+  "HIM-232",
+  "HIM-233",
+  "HIM-234",
+]
+const COHK_HIM_200_ORDER = new Map(COHK_HIM_200_CODES.map((code, idx) => [code, idx]))
+
+function isCohkHim200Course(code: string): boolean {
+  return COHK_HIM_200_ORDER.has(code.trim().toUpperCase())
+}
+
+function sortCohkFirst<T extends { code: string }>(list: T[]): T[] {
+  return [...list].sort((a, b) => {
+    const ia = COHK_HIM_200_ORDER.get(a.code.trim().toUpperCase())
+    const ib = COHK_HIM_200_ORDER.get(b.code.trim().toUpperCase())
+    if (ia !== undefined && ib !== undefined) return ia - ib
+    if (ia !== undefined) return -1
+    if (ib !== undefined) return 1
+    return a.code.localeCompare(b.code)
+  })
+}
+
 export default function CoursesPage() {
   const { user } = useAuth()
   const [selectedSemester, setSelectedSemester] = useState("ALL")
@@ -133,6 +161,11 @@ export default function CoursesPage() {
     .filter((c) => c.category === "N&MC Focus")
     .reduce((sum, c) => sum + c.question_count, 0)
 
+  const isHim200 = user.program?.toUpperCase() === "HIM" && Number(user.level) === 200
+  const cohkCourses = isHim200
+    ? sortCohkFirst(curriculumCourses.filter((c) => isCohkHim200Course(c.code)))
+    : []
+
   const grouped = groupBySemester(curriculumCourses)
   const q = search.trim().toLowerCase()
   const visibleGroups = q
@@ -146,9 +179,13 @@ export default function CoursesPage() {
           ),
         }))
         .filter((g) => g.courses.length > 0)
-    : selectedSemester === "ALL"
-      ? grouped
-      : grouped.filter((g) => g.semester === selectedSemester)
+    : selectedSemester === "COHK_200_S1"
+      ? cohkCourses.length > 0
+        ? [{ label: "COHK Level 200 — Semester 1 Courses", semester: "COHK_200_S1", courses: cohkCourses }]
+        : []
+      : selectedSemester === "ALL"
+        ? grouped
+        : grouped.filter((g) => g.semester === selectedSemester)
 
   const totalQuestions = allCourses.reduce((sum, c) => sum + c.question_count, 0)
   const courseCount = curriculumCourses.length
@@ -516,6 +553,22 @@ export default function CoursesPage() {
                     {courseCount}
                   </span>
                 </button>
+                {cohkCourses.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSemester("COHK_200_S1")}
+                    className={`relative px-4 py-3 rounded-t-lg text-sm font-bold whitespace-nowrap ${
+                      selectedSemester === "COHK_200_S1"
+                        ? "text-indigo-700"
+                        : "text-on-surface-muted hover:text-on-surface"
+                    }`}
+                  >
+                    COHK Sem 1
+                    <span className="ml-2 rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-bold text-indigo-700">
+                      {cohkCourses.length}
+                    </span>
+                  </button>
+                )}
                 {grouped.map((g) => (
                   <button
                     key={g.semester}
@@ -566,6 +619,7 @@ export default function CoursesPage() {
                           key={course.id}
                           course={course as CourseWithMeta}
                           isAdmin={Boolean((user as { is_superuser?: boolean }).is_superuser)}
+                          isCohkBadge={isHim200 && isCohkHim200Course(course.code)}
                           onRemoveOrHide={(cid) => removeOrHideMutation.mutate(cid)}
                           isRemoving={removeOrHideMutation.isPending}
                         />
@@ -607,11 +661,13 @@ function StatCard({
 function CourseCard({
   course,
   isAdmin,
+  isCohkBadge,
   onRemoveOrHide,
   isRemoving,
 }: {
   course: CourseWithMeta
   isAdmin?: boolean
+  isCohkBadge?: boolean
   onRemoveOrHide?: (courseId: string) => void
   isRemoving?: boolean
 }) {
@@ -635,6 +691,11 @@ function CourseCard({
           <span className={`text-xs font-bold tracking-wide ${hasContent ? "text-brand-600" : "text-on-surface-muted"}`}>
             {course.code}
           </span>
+          {isCohkBadge && (
+            <span className="inline-flex items-center rounded-full bg-indigo-50 border border-indigo-200 px-2 py-0.5 text-[10px] font-bold text-indigo-700">
+              COHK · Sem 1
+            </span>
+          )}
           {isExtra && (
             <span className="inline-flex items-center rounded-full bg-teal-50 border border-teal-200 px-2 py-0.5 text-[10px] font-bold text-teal-800">
               Added · {course.level_display}
@@ -740,5 +801,7 @@ function groupBySemester(courses: Course[]) {
     }
     map.get(groupKey)!.courses.push(course)
   }
-  return Array.from(map.values()).sort((a, b) => a.label.localeCompare(b.label))
+  return Array.from(map.values())
+    .map((group) => ({ ...group, courses: sortCohkFirst(group.courses) }))
+    .sort((a, b) => a.label.localeCompare(b.label))
 }
