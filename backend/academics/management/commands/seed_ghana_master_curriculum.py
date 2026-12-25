@@ -207,6 +207,9 @@ MASTER_COURSES = [
     ("HP", 100, "S2", "HP-123", "Health Education & Learning Theories", "HEALTH_PROMO", "Adult learning, HBM, TPB, stages of change, and participatory teaching methods."),
     ("HP", 200, "S1", "HP-212", "Community Health Needs Assessment", "HEALTH_PROMO", "Situational analysis, KAP surveys, stakeholder prioritization, and problem trees."),
     ("HP", 200, "S1", "HP-213", "Maternal, Child & Immunization Promotion (FANC / EPI)", "MATERNAL", "Demand generation for ANC, skilled delivery, EPI, malaria IPTp, and family planning."),
+    ("HP", 200, "S1", "HP-214", "Basic Medicine", "CLINICAL", "Foundational clinical medicine, common tropical conditions, vital sign interpretation, and referral criteria for health promotion officers."),
+    ("HP", 200, "S1", "HP-215", "Primary Health Care", "COMMUNITY", "Alma-Ata & Astana declarations, Ghana CHPS compound model, essential health packages, and community participation."),
+    ("HP", 200, "S1", "HP-216", "Team Building and Communication", "HEALTH_PROMO", "Interprofessional health team dynamics, conflict resolution, active listening, and organizational communication."),
     ("HP", 200, "S2", "HP-223", "Patient Education, Counselling & Wellness Desks", "HEALTH_PROMO", "Hospital wellness centres, lifestyle screening, and chronic disease self-care coaching."),
     ("HP", 200, "S2", "HP-224", "Healthy Public Policies & SDGs", "ETHICS", "Ottawa Charter, health-in-all-policies, tobacco/alcohol law, and SDG 3 targets."),
     ("HP", 300, "S1", "HP-313", "Healthy Lifestyle, Dietary Counselling & Growth Monitoring", "NUTRITION", "Physical activity, balanced diets, under-five growth promotion, and NCD prevention."),
@@ -286,6 +289,7 @@ MASTER_SHARED_MAPS = [
         ("NUT", 200, "S1", "GH-IMM201", "Nutritional / Basic Immunology I", 2),
         ("PA",  200, "S1", "GH-IMM201", "Clinical Immunology I", 2),
         ("HIM", 200, "S1", "GH-IMM201", "Immunology Basics", 2),
+        ("HP",  200, "S1", "GH-IMM201", "Immunology", 2),
     ]),
     # Behavioural Science (DCE has DCE-113; HP & CMH already have BHS-122-P)
     ("DCE-113", 100, "master-behavioural-sci", True, "ALL", [
@@ -298,6 +302,7 @@ MASTER_SHARED_MAPS = [
     ("DCE-114", 100, "master-health-soc", True, "ALL", [
         ("MLS", 100, "S1", "GH-SOC101", "Health / Medical Sociology", 2),
         ("NUT", 100, "S1", "GH-SOC101", "Medical Sociology", 2),
+        ("HP",  200, "S1", "GH-SOC201", "Health Sociology", 2),
     ]),
     # Computer Studies & Appreciation (DCE has DCE-116; HIM has HIM-112 & HIM-122)
     ("DCE-116", 100, "master-comp-studies", True, "ALL", [
@@ -355,6 +360,7 @@ MASTER_SHARED_MAPS = [
     ("PTP-211", 200, "master-pharmacology", True, "ALL", [
         ("MLS", 200, "S1", "GH-PHM201", "Pharmacology I", 2),
         ("HIM", 200, "S2", "GH-PHM201", "Pharmacology Basics", 2),
+        ("HP",  200, "S1", "GH-PHM201", "Pharmacology", 2),
     ]),
     # Research Methods I & II (HIM hosts HIM-319 & HIM-328)
     ("HIM-319", 300, "master-research-1", True, "ALL", [
@@ -372,6 +378,14 @@ MASTER_SHARED_MAPS = [
         ("NUT", 300, "S2", "GH-RES302", "Research Methods II", 3),
         ("CMH", 300, "S2", "GH-RES302", "Research Methods II", 3),
         ("PA",  300, "S2", "GH-RES302", "Research Methods II", 3),
+    ]),
+    # Disease Control (DCE hosts DCE-111)
+    ("DCE-111", 100, "master-disease-control", True, "ALL", [
+        ("HP",  200, "S1", "GH-DSC201", "Disease Control", 3),
+    ]),
+    # Basic Sign Language (HIM hosts BCOH 203)
+    ("BCOH 203", 200, "master-sign-language", True, "ALL", [
+        ("HP",  200, "S1", "GH-SGL201", "Sign Language", 2),
     ]),
     # Spoken French I & II (HP hosts HP-315 & HP-325)
     ("HP-315", 300, "master-french-1", True, "ALL", [
