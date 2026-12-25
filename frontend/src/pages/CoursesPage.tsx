@@ -35,14 +35,37 @@ const COHK_HIM_200_CODES = [
 ]
 const COHK_HIM_200_ORDER = new Map(COHK_HIM_200_CODES.map((code, idx) => [code, idx]))
 
+const COHK_HP_200_ORDER = new Map<string, number>([
+  ["GH-PHM201", 0],
+  ["PTP-211", 0],
+  ["HP-214", 1],
+  ["GH-SOC201", 2],
+  ["DCE-114", 2],
+  ["GH-IMM201", 3],
+  ["MLS-216", 3],
+  ["GH-DSC201", 4],
+  ["DCE-111", 4],
+  ["HP-215", 5],
+  ["GH-SGL201", 6],
+  ["BCOH 203", 6],
+  ["HP-216", 7],
+])
+
 function isCohkHim200Course(code: string): boolean {
   return COHK_HIM_200_ORDER.has(code.trim().toUpperCase())
 }
 
-function sortCohkFirst<T extends { code: string }>(list: T[]): T[] {
+function isCohkHp200Course(code: string): boolean {
+  return COHK_HP_200_ORDER.has(code.trim().toUpperCase())
+}
+
+function sortCohkFirst<T extends { code: string }>(
+  list: T[],
+  orderMap: Map<string, number> = COHK_HIM_200_ORDER
+): T[] {
   return [...list].sort((a, b) => {
-    const ia = COHK_HIM_200_ORDER.get(a.code.trim().toUpperCase())
-    const ib = COHK_HIM_200_ORDER.get(b.code.trim().toUpperCase())
+    const ia = orderMap.get(a.code.trim().toUpperCase())
+    const ib = orderMap.get(b.code.trim().toUpperCase())
     if (ia !== undefined && ib !== undefined) return ia - ib
     if (ia !== undefined) return -1
     if (ib !== undefined) return 1
@@ -161,10 +184,15 @@ export default function CoursesPage() {
     .filter((c) => c.category === "N&MC Focus")
     .reduce((sum, c) => sum + c.question_count, 0)
 
-  const isHim200 = user.program?.toUpperCase() === "HIM" && Number(user.level) === 200
+  const progUpper = user.program?.toUpperCase()
+  const levelNum = Number(user.level)
+  const isHim200 = progUpper === "HIM" && levelNum === 200
+  const isHp200 = progUpper === "HP" && levelNum === 200
   const cohkCourses = isHim200
-    ? sortCohkFirst(curriculumCourses.filter((c) => isCohkHim200Course(c.code)))
-    : []
+    ? sortCohkFirst(curriculumCourses.filter((c) => isCohkHim200Course(c.code)), COHK_HIM_200_ORDER)
+    : isHp200
+      ? sortCohkFirst(curriculumCourses.filter((c) => isCohkHp200Course(c.code)), COHK_HP_200_ORDER)
+      : []
 
   const grouped = groupBySemester(curriculumCourses)
   const q = search.trim().toLowerCase()
@@ -619,7 +647,7 @@ export default function CoursesPage() {
                           key={course.id}
                           course={course as CourseWithMeta}
                           isAdmin={Boolean((user as { is_superuser?: boolean }).is_superuser)}
-                          isCohkBadge={isHim200 && isCohkHim200Course(course.code)}
+                          isCohkBadge={(isHim200 && isCohkHim200Course(course.code)) || (isHp200 && isCohkHp200Course(course.code))}
                           onRemoveOrHide={(cid) => removeOrHideMutation.mutate(cid)}
                           isRemoving={removeOrHideMutation.isPending}
                         />
