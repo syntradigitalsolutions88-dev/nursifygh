@@ -215,7 +215,8 @@ class CourseListView(generics.ListAPIView):
 
     def get_queryset(self):
         user = self.request.user
-        if user.is_superuser:
+        scope_all = self.request.query_params.get("scope") == "all" and (user.is_staff or user.is_superuser)
+        if scope_all:
             qs = Course.objects.filter(is_published=True)
         elif getattr(user, "is_allied_health", False):
             hidden_ids = _hidden_course_ids(user)
@@ -261,7 +262,8 @@ class CourseListView(generics.ListAPIView):
     def list(self, request, *args, **kwargs):
         user = request.user
         include_hidden = request.query_params.get("include_hidden") == "1"
-        if not user.is_superuser and getattr(user, "is_allied_health", False):
+        scope_all = request.query_params.get("scope") == "all" and (user.is_staff or user.is_superuser)
+        if not scope_all and getattr(user, "is_allied_health", False):
             category = request.query_params.get("category")
             semester = request.query_params.get("semester")
             return Response(
