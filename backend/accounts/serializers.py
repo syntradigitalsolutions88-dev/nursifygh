@@ -108,11 +108,43 @@ class UserProfileSerializer(serializers.ModelSerializer):
             "momo_network", "momo_number", "momo_name",
         )
         read_only_fields = (
-            "id", "email", "is_subscribed", "has_paid", "is_on_trial",
+            "id", "is_subscribed", "has_paid", "is_on_trial",
             "subscription_expires_at", "has_active_subscription", "date_joined",
             "is_staff", "is_superuser",
             "is_ambassador", "referral_code",
         )
+
+    def validate_email(self, value):
+        cleaned = (value or "").strip().lower()
+        if not cleaned:
+            raise serializers.ValidationError("Email address is required.")
+        qs = User.objects.filter(email__iexact=cleaned)
+        if self.instance:
+            qs = qs.exclude(pk=self.instance.pk)
+        if qs.exists():
+            raise serializers.ValidationError("Another account is already registered with this email address.")
+        return cleaned
+
+    def validate_full_name(self, value):
+        cleaned = (value or "").strip()
+        if len(cleaned) < 2:
+            raise serializers.ValidationError("Please enter your full name.")
+        return cleaned
+
+    def validate_phone_number(self, value):
+        return (value or "").strip()
+
+    def validate_institution(self, value):
+        return (value or "").strip()
+
+    def validate(self, attrs):
+        user = self.instance
+        if user and not (user.is_staff or user.is_superuser):
+            if "program" in attrs and attrs["program"] != user.program:
+                raise serializers.ValidationError({
+                    "program": "Programme cannot be changed from your profile. Contact support if you registered under the wrong programme."
+                })
+        return super().validate(attrs)
 
 
 class PasswordChangeSerializer(serializers.Serializer):
