@@ -114,6 +114,7 @@ export default function AmbassadorPage() {
         if (stats.momo_network) setMomoNetwork(stats.momo_network)
         if (stats.momo_number) setMomoNumber(stats.momo_number)
         if (stats.momo_name) setMomoName(stats.momo_name)
+        setPayoutRequestedLocal(Boolean(stats.payout_requested_at))
     }, [stats])
 
     const saveMomoMutation = useMutation({
@@ -704,6 +705,54 @@ export default function AmbassadorPage() {
                                 </>
                             )}
                         </div>
+
+                        {(stats.payout_history && stats.payout_history.length > 0) && (
+                            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
+                                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                                    <div>
+                                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">
+                                            Settled Transfers
+                                        </span>
+                                        <h3 className="text-base font-bold text-slate-900">
+                                            MoMo Payout History
+                                        </h3>
+                                    </div>
+                                    <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-900">
+                                        Total Paid Out: GHS {paidOut.toFixed(2)}
+                                    </span>
+                                </div>
+                                <div className="divide-y divide-slate-100">
+                                    {stats.payout_history.map((ph, idx) => (
+                                        <div key={`${ph.settled_at}-${idx}`} className="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                                            <div>
+                                                <div className="font-bold text-slate-900">
+                                                    GHS {parseFloat(ph.amount_ghs || "0").toFixed(2)}{" "}
+                                                    <span className="text-xs font-normal text-slate-500">
+                                                        ({ph.referrals_count} referral{ph.referrals_count === 1 ? "" : "s"})
+                                                    </span>
+                                                </div>
+                                                <div className="text-xs text-slate-600">
+                                                    Sent to {ph.momo_network || "MoMo"} · <span className="font-mono">{ph.momo_number}</span>
+                                                    {ph.momo_name ? ` (${ph.momo_name})` : ""}
+                                                </div>
+                                            </div>
+                                            <div className="text-right">
+                                                <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-900">
+                                                    PAID OUT
+                                                </span>
+                                                <div className="text-[11px] text-slate-500 mt-0.5">
+                                                    {new Date(ph.settled_at).toLocaleDateString("en-GB", {
+                                                        day: "numeric",
+                                                        month: "short",
+                                                        year: "numeric",
+                                                    })}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
                     </div>
                 )}
 

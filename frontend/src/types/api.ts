@@ -442,6 +442,14 @@ export interface AmbassadorStats {
     cleared_amount: string             // NEW
     next_payout_date: string | null
     payout_requested_at?: string | null    // NEW
+    payout_history?: Array<{
+        settled_at: string
+        amount_ghs: string
+        referrals_count: number
+        momo_network: string
+        momo_number: string
+        momo_name: string
+    }>
     recent: {
         amount: string
         referred_email: string

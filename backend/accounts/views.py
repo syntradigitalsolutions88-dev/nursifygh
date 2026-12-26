@@ -867,6 +867,35 @@ class AmbassadorStatsView(APIView):
                 "commission_created": comm.created_at.isoformat() if comm else None,
             })
 
+        paid_comms = [c for c in commissions if c.is_paid_out]
+        payout_batches: dict[str, dict] = {}
+        for c in paid_comms:
+            settled_dt = getattr(c, "paid_out_at", None) or c.created_at
+            day_key = settled_dt.strftime("%Y-%m-%d %H:%M") if getattr(c, "paid_out_at", None) else settled_dt.strftime("%Y-%m-%d")
+            if day_key not in payout_batches:
+                payout_batches[day_key] = {
+                    "settled_at": settled_dt.isoformat(),
+                    "amount_ghs": Decimal("0.00"),
+                    "referrals_count": 0,
+                    "momo_network": user.momo_network or "MoMo",
+                    "momo_number": user.momo_number or user.phone_number or "",
+                    "momo_name": user.momo_name or user.full_name or "",
+                }
+            payout_batches[day_key]["amount_ghs"] += c.amount_ghs
+            payout_batches[day_key]["referrals_count"] += 1
+
+        payout_history = [
+            {
+                "settled_at": b["settled_at"],
+                "amount_ghs": f"{b['amount_ghs']:.2f}",
+                "referrals_count": b["referrals_count"],
+                "momo_network": b["momo_network"],
+                "momo_number": b["momo_number"],
+                "momo_name": b["momo_name"],
+            }
+            for b in sorted(payout_batches.values(), key=lambda x: x["settled_at"], reverse=True)
+        ]
+
         return Response({
             "referral_code": user.referral_code,
             "phone_number": user.phone_number or "",
@@ -889,6 +918,7 @@ class AmbassadorStatsView(APIView):
             "cleared_amount": str(cleared_amount),
             "next_payout_date": payout_date,
             "payout_requested_at": user.payout_requested_at.isoformat() if user.payout_requested_at else None,
+            "payout_history": payout_history,
             "plan_breakdown": {
                 "sprint_count": plan_counts["SPRINT_7"],
                 "monthly_count": plan_counts["MONTHLY_30"],
@@ -911,6 +941,22 @@ class AmbassadorStatsView(APIView):
             if not u.payout_requested_at:
                 u.payout_requested_at = timezone.now()
                 u.save(update_fields=["payout_requested_at"])
+                try:
+                    from accounts.models import UserNotification
+                    for adm in User.objects.filter(models.Q(is_staff=True) | models.Q(is_superuser=True)):
+                        UserNotification.objects.create(
+                            user=adm,
+                            title=f"Ambassador Payout Request: GHS {clr:.2f}",
+                            message=(
+                                f"{u.full_name or u.email} ({u.referral_code}) requested a MoMo payout of "
+                                f"GHS {clr:.2f} to {u.momo_network or 'MoMo'} {u.momo_number} ({u.momo_name})."
+                            ),
+                            notification_type="WARNING",
+                            action_url="/admin-commissions",
+                            action_label="Open Payouts",
+                        )
+                except Exception:
+                    pass
             return Response({"ok": True, "payout_requested_at": u.payout_requested_at.isoformat()})
         return self._save_payout_details(request)
 
@@ -1273,7 +1319,61 @@ class AdminCommissionsOverviewView(APIView):
                 "squad_unlocks_earned": sum(x["unlocks_earned"] for x in squad_inviters),
                 "gift_passes_total": gp_total, "gift_passes_redeemed": gp_redeemed,
             },
-            "ambassadors": ambassador_rows, "referrals": referral_ledger, "payments": payment_rows,
+            "ambassadors": ambassador_rows,
+            "payout_history": [
+                {
+                    "id": idx + 1,
+                    "ambassador_id": b["ambassador_id"],
+                    "ambassador_name": b["ambassador_name"],
+                    "ambassador_email": b["ambassador_email"],
+                    "referral_code": b["referral_code"],
+                    "momo_network": b["momo_network"],
+                    "momo_number": b["momo_number"],
+                    "momo_name": b["momo_name"],
+                    "amount_ghs": f"{b['amount_ghs']:.2f}",
+                    "referrals_count": b["referrals_count"],
+                    "settled_at": b["settled_at"],
+                }
+                for idx, b in enumerate(
+                    sorted(
+                        {
+                            f"{c.ambassador_id}_{(getattr(c, 'paid_out_at', None) or c.created_at).strftime('%Y-%m-%d %H:%M')}": {
+                                "ambassador_id": c.ambassador_id,
+                                "ambassador_name": c.ambassador.full_name or c.ambassador.email,
+                                "ambassador_email": c.ambassador.email,
+                                "referral_code": c.ambassador.referral_code or "",
+                                "momo_network": c.ambassador.momo_network or "MoMo",
+                                "momo_number": c.ambassador.momo_number or c.ambassador.phone_number or "",
+                                "momo_name": c.ambassador.momo_name or "",
+                                "settled_at": (getattr(c, "paid_out_at", None) or c.created_at).isoformat(),
+                                "amount_ghs": sum(
+                                    (
+                                        x.amount_ghs
+                                        for x in commissions
+                                        if x.is_paid_out
+                                        and x.ambassador_id == c.ambassador_id
+                                        and (getattr(x, "paid_out_at", None) or x.created_at).strftime("%Y-%m-%d %H:%M")
+                                        == (getattr(c, "paid_out_at", None) or c.created_at).strftime("%Y-%m-%d %H:%M")
+                                    ),
+                                    Decimal("0.00"),
+                                ),
+                                "referrals_count": sum(
+                                    1
+                                    for x in commissions
+                                    if x.is_paid_out
+                                    and x.ambassador_id == c.ambassador_id
+                                    and (getattr(x, "paid_out_at", None) or x.created_at).strftime("%Y-%m-%d %H:%M")
+                                    == (getattr(c, "paid_out_at", None) or c.created_at).strftime("%Y-%m-%d %H:%M")
+                                ),
+                            }
+                            for c in commissions
+                            if c.is_paid_out
+                        }.values(),
+                        key=lambda x: x["settled_at"],
+                        reverse=True,
+                    )
+                )
+            ], "referrals": referral_ledger, "payments": payment_rows,
             "squad_inviters": squad_inviters, "gift_passes": gift_passes,
         }
         cache.set(cache_key, payload, timeout=60)
@@ -1359,6 +1459,29 @@ class AdminCommissionsActionView(APIView):
                 updated += 1
             if ids:
                 User.objects.filter(id__in=ids).update(payout_requested_at=None)
+                try:
+                    from accounts.models import UserNotification
+                    for amb_u in User.objects.filter(id__in=ids):
+                        settled_amt = sum(
+                            (c.amount_ghs for c in AmbassadorCommission.objects.filter(ambassador=amb_u, is_paid_out=True, paid_out_at=now) if hasattr(c, "paid_out_at")),
+                            Decimal("0.00"),
+                        )
+                        first = ((amb_u.full_name or "").strip().split() or ["Ambassador"])[0]
+                        amt_txt = f" of GHS {settled_amt:.2f}" if settled_amt > 0 else ""
+                        UserNotification.objects.create(
+                            user=amb_u,
+                            title="Ambassador MoMo Payout Sent!",
+                            message=(
+                                f"Hi {first}! Your NursifyGH Ambassador commission payout{amt_txt} has been sent to "
+                                f"{amb_u.momo_network or 'MoMo'} ({amb_u.momo_number or amb_u.phone_number}). "
+                                "Your payout history has been updated!"
+                            ),
+                            notification_type="SUCCESS",
+                            action_url="/ambassador",
+                            action_label="View Payout History",
+                        )
+                except Exception:
+                    pass
             return Response({"ok": True, "action": action, "updated": updated})
 
         if action == "approve_payment":
