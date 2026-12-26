@@ -92,6 +92,19 @@ interface AdminOverviewResponse {
         gift_passes_total?: number
         gift_passes_redeemed?: number
     }
+    payout_history?: {
+        id: number
+        ambassador_id: number
+        ambassador_name: string
+        ambassador_email: string
+        referral_code: string
+        momo_network: string
+        momo_number: string
+        momo_name: string
+        amount_ghs: string
+        referrals_count: number
+        settled_at: string
+    }[]
     ambassadors: {
         id: number
         full_name: string
@@ -1922,6 +1935,56 @@ export default function AdminCommissionsPage() {
                                         </tbody>
                                     </table>
                                 </div>
+
+                                {(data?.payout_history && data.payout_history.length > 0) && (
+                                    <div className="rounded-2xl border border-emerald-200 bg-white shadow-sm overflow-x-auto">
+                                        <div className="px-4 py-3 border-b border-emerald-100 bg-emerald-50/60 flex flex-wrap items-center justify-between gap-2">
+                                            <div>
+                                                <h3 className="text-sm font-extrabold text-emerald-950">
+                                                    Settled MoMo Payout History ({data.payout_history.length})
+                                                </h3>
+                                                <p className="text-xs text-emerald-800">
+                                                    Permanent audit record of all cleared &amp; paid ambassador commission transfers.
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <table className="w-full text-left text-xs sm:text-sm">
+                                            <thead className="bg-surface-subtle text-on-surface-muted uppercase text-[11px]">
+                                                <tr>
+                                                    <th className="px-4 py-3">Ambassador</th>
+                                                    <th className="px-4 py-3">MoMo Account</th>
+                                                    <th className="px-4 py-3">Referrals</th>
+                                                    <th className="px-4 py-3">Amount Paid</th>
+                                                    <th className="px-4 py-3">Date Settled</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody className="divide-y divide-border">
+                                                {data.payout_history.map((ph) => (
+                                                    <tr key={ph.id} className="hover:bg-surface-subtle/40">
+                                                        <td className="px-4 py-3">
+                                                            <div className="font-bold text-on-surface">{ph.ambassador_name}</div>
+                                                            <div className="text-xs font-mono text-on-surface-muted">{ph.referral_code}</div>
+                                                        </td>
+                                                        <td className="px-4 py-3 text-xs">
+                                                            <span className="font-bold text-emerald-900">{ph.momo_network}</span> ·{" "}
+                                                            <span className="font-mono">{ph.momo_number}</span>
+                                                            {ph.momo_name ? <div className="text-on-surface-muted">{ph.momo_name}</div> : null}
+                                                        </td>
+                                                        <td className="px-4 py-3 font-semibold">
+                                                            {ph.referrals_count} referral{ph.referrals_count === 1 ? "" : "s"}
+                                                        </td>
+                                                        <td className="px-4 py-3 font-extrabold text-green-700">
+                                                            GHS {parseFloat(ph.amount_ghs || "0").toFixed(2)}
+                                                        </td>
+                                                        <td className="px-4 py-3 text-xs whitespace-nowrap text-on-surface-muted">
+                                                            {formatDateTime(ph.settled_at)}
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                )}
                             </div>
                         )}
 
