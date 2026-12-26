@@ -174,19 +174,55 @@ def _call_live_llm(
     max_tokens: int = 1600,
     preserve_headings: bool = True,
 ) -> tuple[str | None, str | None]:
-    api_key = (os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY") or "").strip()
-    api_url = os.getenv("LLM_API_URL", "https://api.groq.com/openai/v1/chat/completions").strip()
+    primary_url = os.getenv("LLM_API_URL", "https://api.groq.com/openai/v1/chat/completions").strip()
     primary_model = os.getenv("LLM_MODEL", "openai/gpt-oss-120b").strip()
 
-    if not api_key or not api_url:
-        logger.warning("Live LLM skipped: LLM_API_KEY/GROQ_API_KEY or LLM_API_URL is not configured.")
-        return None, None
+    groq_keys: list[str] = []
+    for env_name in ("LLM_API_KEY", "GROQ_API_KEY", "GROQ_API_KEY_2", "GROQ_API_KEY_3"):
+        val = (os.getenv(env_name) or "").strip()
+        if val and val not in groq_keys:
+            groq_keys.append(val)
 
-    candidate_models = [primary_model]
-    if "groq.com" in api_url:
-        for fb in ("llama-3.3-70b-versatile", "llama-3.1-8b-instant"):
-            if fb not in candidate_models:
-                candidate_models.append(fb)
+    groq_models: list[str] = []
+    for m in (
+        primary_model,
+        "llama-3.3-70b-versatile",
+        "qwen/qwen3.8-27b",
+        "openai/gpt-oss-20b",
+        "llama-3.1-8b-instant",
+    ):
+        if m and m not in groq_models:
+            groq_models.append(m)
+
+    endpoints: list[tuple[str, str, str, bool]] = []
+    if primary_url and "groq.com" not in primary_url and groq_keys:
+        endpoints.append((primary_url, groq_keys[0], primary_model, False))
+
+    for m in groq_models:
+        for k in groq_keys:
+            endpoints.append(("https://api.groq.com/openai/v1/chat/completions", k, m, False))
+
+    gemini_key = (os.getenv("GEMINI_API_KEY") or "").strip()
+    if gemini_key:
+        endpoints.append((
+            "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+            gemini_key,
+            "gemini-2.5-flash",
+            True,
+        ))
+
+    openrouter_key = (os.getenv("OPENROUTER_API_KEY") or "").strip()
+    if openrouter_key:
+        endpoints.append((
+            "https://openrouter.ai/api/v1/chat/completions",
+            openrouter_key,
+            "meta-llama/llama-3.3-70b-instruct:free",
+            False,
+        ))
+
+    if not endpoints:
+        logger.warning("Live LLM skipped: no API keys configured.")
+        return None, None
 
     system_msg = (system_override or _build_grounded_system_prompt(SYSTEM_PROMPT)).strip()
     hist_msgs = [
@@ -195,48 +231,59 @@ def _call_live_llm(
         if str(m.get("content") or "").strip()
     ]
 
-    for idx, candidate in enumerate(candidate_models):
-        prompt_text = user_prompt if idx == 0 else user_prompt[:10500]
-        payload = {
+    char_budget = len(user_prompt)
+    tok_budget = max_tokens
+
+    for idx, (ep_url, ep_key, candidate, is_gemini) in enumerate(endpoints):
+        prompt_text = user_prompt[:char_budget]
+        if idx >= 3 and char_budget > 6000:
+            prompt_text = user_prompt[:6000]
+        cur_max_tokens = min(tok_budget, 3000) if idx >= 2 else tok_budget
+
+        payload: dict = {
             "model": candidate,
             "temperature": 0.1 if "VERIFIED INSTITUTIONAL" in prompt_text or "VERIFIED GHANA HEALTH" in prompt_text else 0.25,
-            "max_tokens": min(max_tokens, 3400) if idx > 0 else max_tokens,
-            "frequency_penalty": 0.35,
-            "presence_penalty": 0.2,
+            "max_tokens": cur_max_tokens,
             "messages": [
                 {"role": "system", "content": system_msg},
                 *hist_msgs,
                 {"role": "user", "content": prompt_text},
             ],
         }
+        if not is_gemini:
+            payload["frequency_penalty"] = 0.35
+            payload["presence_penalty"] = 0.2
+
         req = urllib.request.Request(
-            api_url,
+            ep_url,
             data=json.dumps(payload).encode("utf-8"),
             headers={
                 "Content-Type": "application/json",
-                "Authorization": f"Bearer {api_key}",
-                "User-Agent": "NursifyGH-Tutor/1.0",
+                "Authorization": f"Bearer {ep_key}",
+                "User-Agent": "NursifyGH-Tutor/1.1",
             },
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=40) as resp:
+            with urllib.request.urlopen(req, timeout=45) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 choices = data.get("choices") or []
                 if choices:
                     content = ((choices[0].get("message") or {}).get("content") or "").strip()
                     if content:
                         return _clean_ai_output(content, preserve_headings=preserve_headings), f"NursifyGH Live AI Tutor • {candidate}"
-                logger.warning("Live LLM returned empty choices from %s (model=%s)", api_url, candidate)
+                logger.warning("Live LLM returned empty choices from %s (model=%s)", ep_url, candidate)
         except urllib.error.HTTPError as exc:
             body = ""
             try:
                 body = exc.read().decode("utf-8", errors="ignore")[:300]
             except Exception:
                 pass
-            logger.warning("Live LLM HTTPError %s from %s (model=%s): %s", exc.code, api_url, candidate, body)
-            if exc.code in (401, 403):
-                break
+            logger.warning("Live LLM HTTPError %s from %s (model=%s): %s", exc.code, ep_url, candidate, body)
+            if exc.code == 413:
+                # Shrink payload size for subsequent endpoints so large PDFs fit TPM limits
+                char_budget = min(char_budget, 4400)
+                tok_budget = min(tok_budget, 2600)
         except (urllib.error.URLError, TimeoutError, ValueError, KeyError, OSError) as exc:
             logger.warning("Live LLM request failed (%s, model=%s): %s", type(exc).__name__, candidate, exc)
 
@@ -760,7 +807,9 @@ class TutorCoachView(APIView):
                 {"detail": "Please provide a question, task, or image."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
-        if not is_pro:
+        def _commit_free_usage() -> None:
+            if is_pro:
+                return
             if is_pack_req:
                 request.user.lifetime_study_packs_used = int(getattr(request.user, "lifetime_study_packs_used", 0) or 0) + 1
                 request.user.save(update_fields=["lifetime_study_packs_used"])
@@ -827,6 +876,7 @@ class TutorCoachView(APIView):
         if image_data_url.startswith("data:image/"):
             vis_reply, vis_framework = _call_vision_llm(enriched, image_data_url, max_tokens=4096 if is_study_pack else 1800, preserve_headings=is_study_pack, system_override=tutor_system_prompt)
             if vis_reply and vis_framework:
+                _commit_free_usage()
                 if is_study_pack:
                     _log_study_pack_generation(request.user, prompt, "Photo/Image")
                 return Response(
@@ -879,6 +929,9 @@ class TutorCoachView(APIView):
             preserve_headings=is_study_pack,
         )
         if live_reply and live_framework:
+            _commit_free_usage()
+            if is_study_pack:
+                _log_study_pack_generation(request.user, prompt, document_name or "Document/Topic")
             return Response(
                 {
                     "reply": live_reply,
