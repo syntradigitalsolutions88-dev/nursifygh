@@ -57,7 +57,7 @@ const sidebarGroups: Array<{ title: string; items: NavItem[] }> = [
             { label: "Dashboard", to: "/dashboard", icon: <DashboardIcon />, end: true },
             { label: "Courses", to: "/courses", icon: <CoursesIcon /> },
             { label: "CBT Simulator", to: "/cbt-simulator", icon: <SimulatorIcon /> },
-            { label: "Theory & Practical", to: "/theory-practical", icon: <TheoryOsceIcon />, visibleFor: isNursingProgram },
+            { label: "Theory & Practical", to: "/theory-practical", icon: <TheoryOsceIcon /> },
             { label: "AI Tutor", to: "/ai-tutor", icon: <TutorIcon /> },
             { label: "Assignment Studio", to: "/assignments", icon: <CarePlansIcon /> },
             { label: "Smart Revision", to: "/revision", icon: <RevisionIcon /> },
@@ -126,11 +126,8 @@ function getVisibleSidebarGroups(program?: string | null, isAdmin = false) {
         .filter((group) => group.items.length > 0)
 }
 
-function getStudentMobileNavItems(program?: string | null, isAdmin = false): NavItem[] {
-    const fourthItem: NavItem =
-        isAdmin || isNursingProgram(program)
-            ? { label: "OSCE", to: "/theory-practical", icon: <TheoryOsceIcon /> }
-            : { label: "Lab", to: "/allied-lab", icon: <AnalyticsIcon /> }
+function getStudentMobileNavItems(_program?: string | null, _isAdmin = false): NavItem[] {
+    const fourthItem: NavItem = { label: "Theory", to: "/theory-practical", icon: <TheoryOsceIcon /> }
 
     return [
         { label: "Home", to: "/dashboard", icon: <DashboardIcon />, end: true },

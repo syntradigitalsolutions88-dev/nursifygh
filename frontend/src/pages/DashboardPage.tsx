@@ -1197,27 +1197,27 @@ export default function DashboardPage() {
                             </button>
 
                             <Link
-                                to={isAlliedHealth ? "/clinicals" : "/theory-practical"}
+                                to="/theory-practical"
                                 className="text-left rounded-2xl border border-slate-200 bg-white hover:border-teal-300 p-4 shadow-2xs transition-all flex flex-col justify-between gap-3"
                             >
                                 <div className="flex items-center justify-between gap-2">
                                     <div className="h-11 w-11 rounded-xl bg-rose-50 border border-rose-200/80 p-1.5 flex items-center justify-center shrink-0">
                                         <img
                                             src="/images/features/clinicals.svg"
-                                            alt={isAlliedHealth ? "Practicum Logbook" : "Theory and OSCE"}
+                                            alt="Theory and Practical"
                                             className="h-full w-full object-contain"
                                         />
                                     </div>
                                     <span className="rounded-full bg-rose-50 border border-rose-200 px-2.5 py-0.5 text-xs font-bold text-rose-800">
-                                        {isAlliedHealth ? "Logbook" : "OSCE"}
+                                        {isAlliedHealth ? "Theory & Lab" : "Theory & OSCE"}
                                     </span>
                                 </div>
                                 <div>
                                     <p className="text-base font-bold text-slate-900">
-                                        {isAlliedHealth ? "Practicum Logbook" : "Theory & OSCE"}
+                                        Theory &amp; Practical
                                     </p>
                                     <p className="text-sm font-semibold text-teal-700 mt-0.5">
-                                        {isAlliedHealth ? "Track attachment →" : "Practice guides →"}
+                                        Essays &amp; stations →
                                     </p>
                                 </div>
                             </Link>

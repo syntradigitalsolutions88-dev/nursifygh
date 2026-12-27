@@ -198,8 +198,8 @@ def call_llm_json(endpoints: list[dict], prompt: str) -> dict | None:
 
 def sample_course_topics(course: Course) -> list[str]:
     qs = list(
-        Question.objects.filter(course=course, is_approved=True)
-        .values_list("stem", flat=True)[:60]
+        Question.objects.filter(course=course, is_published=True)
+        .values_list("text", flat=True)[:60]
     )
     random.shuffle(qs)
     snippets = []
@@ -343,7 +343,7 @@ def main():
 
     tasks = []
     for c in courses:
-        raw_p = ALIAS.get(str(c.category or "").strip().upper(), str(c.category or "").strip().upper())
+        raw_p = ALIAS.get(str(c.program or "").strip().upper(), str(c.program or "").strip().upper())
         if raw_p not in target_progs:
             continue
         th_id = f"gen-{raw_p.lower()}-th-{c.code.lower()}"
