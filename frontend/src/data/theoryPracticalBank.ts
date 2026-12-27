@@ -1,4 +1,6 @@
-export type ProgramCode = "RGN" | "RM" | "RPN" | "CHN" | "NAC" | "NAP"
+import { ALLIED_THEORY_PRACTICAL_BANK } from "./alliedTheoryPracticalBank"
+
+export type ProgramCode = "RGN" | "RM" | "RPN" | "CHN" | "NAC" | "NAP" | "HIM" | "HP" | "DCE" | "NUT" | "MLS" | "CMH" | "PA"
 
 export interface TheorySubQuestion {
     id: string
@@ -1878,4 +1880,5 @@ export const THEORY_PRACTICAL_BANK: TheoryPracticalItem[] = [
             { id: "d2", stage: "Execution", text: "Measure standing height on an upright stadiometer for a 9-month-old infant", marks: 0, isDistractor: true, distractorReason: "Infants and children under 24 months must have recumbent length measured lying down." },
         ],
     },
+    ...ALLIED_THEORY_PRACTICAL_BANK,
 ]

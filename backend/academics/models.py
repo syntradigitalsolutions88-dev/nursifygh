@@ -512,7 +512,7 @@ class TheoryPracticalControlConfig(models.Model):
     osce_timer_enabled = models.BooleanField(default=True)
     enabled_programs = models.CharField(
         max_length=64,
-        default="RGN,RM,RPN,CHN,NAC,NAP",
+        default="RGN,RM,RPN,CHN,NAC,NAP,HIM,HP,DCE,NUT,MLS,CMH,PA",
         help_text="Comma-separated programme codes: RGN,RM,RPN,CHN,NAC,NAP",
     )
     default_theory_minutes = models.PositiveIntegerField(default=25)
@@ -531,10 +531,11 @@ class TheoryPracticalControlConfig(models.Model):
         return obj
 
     def programs_list(self):
-        valid = {"RGN", "RM", "RPN", "CHN", "NAC", "NAP"}
+        all_codes = ["RGN", "RM", "RPN", "CHN", "NAC", "NAP", "HIM", "HP", "DCE", "NUT", "MLS", "CMH", "PA"]
+        valid = set(all_codes)
         items = [p.strip().upper() for p in (self.enabled_programs or "").split(",") if p.strip()]
         filtered = [p for p in items if p in valid]
-        return filtered or ["RGN", "RM", "RPN", "CHN", "NAC", "NAP"]
+        return filtered or all_codes
 
     def to_dict(self):
         return {

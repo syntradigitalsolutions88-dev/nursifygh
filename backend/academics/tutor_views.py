@@ -1115,6 +1115,89 @@ class GradeScriptView(APIView):
         scenario = str(request.data.get("scenario") or "").strip()
         total_marks = float(request.data.get("total_marks") or 20)
 
+        if exam_type == "CUSTOM_THEORY":
+            custom_question = str(request.data.get("question") or "").strip()
+            reference_notes = str(request.data.get("reference_notes") or "").strip()
+            student_answer = str(request.data.get("student_answer") or "").strip()
+            total_marks = float(request.data.get("total_marks") or 20)
+            if total_marks <= 0 or total_marks > 100:
+                total_marks = 20.0
+
+            if not custom_question or not student_answer:
+                return Response({"ai_graded": False, "error": "Question and student answer are required."}, status=status.HTTP_200_OK)
+
+            prompt_lines = [
+                f"Programme: {program} | Student Self-Set Theory Question | Max Marks: {total_marks}",
+                f"Exam / Lecture Question: {custom_question}",
+            ]
+            if reference_notes:
+                prompt_lines.append(f"Lecturer Notes / Expected Marking Guide: {reference_notes}")
+            prompt_lines.extend([
+                "",
+                "Student Written Answer:",
+                student_answer,
+                "",
+                "First construct a realistic Ghanaian health-training examiner marking scheme totaling exactly "
+                f"{total_marks} marks (4 to 6 distinct marking points aligned with the question demand and any lecturer guide provided). "
+                "Then grade the student's written answer fairly against each marking point (awarding 0.5-mark partial credit where partly demonstrated). "
+                "Return JSON strictly in this format: "
+                '{"overall_feedback": "2 concise sentences on strengths, accuracy, and what to add for full marks", '
+                '"earned": 14.5, '
+                '"points": [{"point": "Marking scheme criterion (e.g., Definition & scope — 3 marks)", "max_marks": 3.0, "awarded": 2.5, "matched": true}]}',
+            ])
+
+            ai_data = _call_examiner_llm("\n".join(prompt_lines), system_override=build_examiner_system_prompt(user=request.user, program=program))
+            if not ai_data or not isinstance(ai_data.get("points"), list):
+                return Response({"ai_graded": False}, status=status.HTTP_200_OK)
+
+            normalized_points = []
+            sum_awarded = 0.0
+            for pt in ai_data["points"]:
+                if not isinstance(pt, dict):
+                    continue
+                p_text = str(pt.get("point") or "").strip()
+                if not p_text:
+                    continue
+                p_max = float(pt.get("max_marks") or 0)
+                p_aw = _round_half(pt.get("awarded", 0), p_max if p_max > 0 else total_marks)
+                sum_awarded += p_aw
+                normalized_points.append({
+                    "point": p_text,
+                    "maxMarks": p_max,
+                    "awarded": p_aw,
+                    "matched": bool(pt.get("matched")) or (p_aw > 0),
+                })
+
+            raw_total = ai_data.get("earned", sum_awarded)
+            earned_total = _round_half(sum_awarded if sum_awarded > 0 else raw_total, total_marks)
+            pct = round((earned_total / total_marks) * 100) if total_marks > 0 else 0
+            _record_tp_attempt(
+                request.user,
+                {
+                    "scenario_id": "custom-theory",
+                    "title": f"Custom Q: {custom_question[:120]}",
+                    "program": program,
+                    "mode": "THEORY",
+                },
+                "THEORY",
+                earned_total,
+                total_marks,
+                pct,
+                True,
+            )
+            return Response(
+                {
+                    "ai_graded": True,
+                    "model": ai_data.get("_model", ""),
+                    "earnedTotal": earned_total,
+                    "totalMarks": total_marks,
+                    "pct": pct,
+                    "overallFeedback": str(ai_data.get("overall_feedback") or "").strip(),
+                    "points": normalized_points,
+                },
+                status=status.HTTP_200_OK,
+            )
+
         if exam_type == "THEORY":
             sections = request.data.get("sections") or []
             if not isinstance(sections, list) or not sections:

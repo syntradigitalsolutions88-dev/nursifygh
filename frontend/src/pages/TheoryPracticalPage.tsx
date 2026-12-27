@@ -7,6 +7,7 @@ import OsceStationSimulator from "../components/OsceStationSimulator"
 import ClinicalDiagramsAtlas from "../components/ClinicalDiagramsAtlas"
 import CarePlanLogbookSuite from "../components/CarePlanLogbookSuite"
 import api from "../api/client"
+import { useAuth } from "../contexts/AuthContext"
 import {
     THEORY_PRACTICAL_BANK,
     type OsceStep,
@@ -17,10 +18,17 @@ import {
 } from "../data/theoryPracticalBank"
 
 const PROGRAMS: Array<{ code: "ALL" | ProgramCode; label: string }> = [
-    { code: "ALL", label: "All Programmes (6)" },
+    { code: "ALL", label: "All Programmes (13)" },
+    { code: "HIM", label: "HIM (Health Info)" },
+    { code: "HP", label: "HP (Health Promo)" },
+    { code: "DCE", label: "DCE (Disease Control)" },
+    { code: "NUT", label: "NUT (Nutrition)" },
+    { code: "MLS", label: "MLS (Medical Lab)" },
+    { code: "CMH", label: "CMH (Mental Health)" },
+    { code: "PA", label: "PA (Physician Asst)" },
     { code: "RGN", label: "RGN (General)" },
     { code: "RM", label: "RM (Midwifery)" },
-    { code: "RPN", label: "RPN (Mental Health)" },
+    { code: "RPN", label: "RPN (Psych Nursing)" },
     { code: "CHN", label: "CHN (Community)" },
     { code: "NAC", label: "NAC (Clinical)" },
     { code: "NAP", label: "NAP (Preventive)" },
@@ -220,6 +228,7 @@ function gradePracticalSequence(scenario: PracticalScenario, selectedIds: string
 }
 
 export default function TheoryPracticalPage() {
+    const { user } = useAuth()
     const [searchParams] = useSearchParams()
     const [activeToolTab, setActiveToolTab] = useState<"diagrams" | "careplan" | "osce">("diagrams")
 
@@ -232,7 +241,52 @@ export default function TheoryPracticalPage() {
             }, 100)
         }
     }, [searchParams])
-    const [programFilter, setProgramFilter] = useState<"ALL" | ProgramCode>("ALL")
+    const [programFilter, setProgramFilter] = useState<"ALL" | ProgramCode>(() => {
+        const up = String(user?.program || "").trim().toUpperCase()
+        const validCodes: ProgramCode[] = ["RGN", "RM", "RPN", "CHN", "NAC", "NAP", "HIM", "HP", "DCE", "NUT", "MLS", "CMH", "PA"]
+        return validCodes.includes(up as ProgramCode) ? (up as ProgramCode) : "ALL"
+    })
+    const [customOpen, setCustomOpen] = useState(false)
+    const [customQuestion, setCustomQuestion] = useState("")
+    const [customNotes, setCustomNotes] = useState("")
+    const [customAnswer, setCustomAnswer] = useState("")
+    const [customMarks, setCustomMarks] = useState<number>(20)
+    const [customGrading, setCustomGrading] = useState(false)
+    const [customResult, setCustomResult] = useState<{
+        earnedTotal: number
+        totalMarks: number
+        pct: number
+        overallFeedback: string
+        points: Array<{ point: string; maxMarks: number; awarded: number; matched: boolean }>
+    } | null>(null)
+
+    async function handleGradeCustomTheory() {
+        if (!customQuestion.trim() || !customAnswer.trim() || customGrading) return
+        setCustomGrading(true)
+        try {
+            const res = await api.post("/academics/tp-grade/", {
+                exam_type: "CUSTOM_THEORY",
+                program: programFilter !== "ALL" ? programFilter : (user?.program || "HEALTH"),
+                question: customQuestion.trim(),
+                reference_notes: customNotes.trim(),
+                student_answer: customAnswer.trim(),
+                total_marks: customMarks,
+            })
+            if (res?.data?.ai_graded) {
+                setCustomResult({
+                    earnedTotal: Number(res.data.earnedTotal ?? 0),
+                    totalMarks: Number(res.data.totalMarks ?? customMarks),
+                    pct: Number(res.data.pct ?? 0),
+                    overallFeedback: String(res.data.overallFeedback || ""),
+                    points: Array.isArray(res.data.points) ? res.data.points : [],
+                })
+            }
+        } catch {
+            // ignore network hiccup
+        } finally {
+            setCustomGrading(false)
+        }
+    }
     const [typeFilter, setTypeFilter] = useState<"ALL" | "THEORY" | "PRACTICAL">("ALL")
     const [searchQuery, setSearchQuery] = useState("")
     const [activeItem, setActiveItem] = useState<TheoryPracticalItem | null>(null)
@@ -577,6 +631,165 @@ export default function TheoryPracticalPage() {
 
                 {!activeItem ? (
                     <>
+                        {/* Student Self-Set Theory Question & AI Marking */}
+                        <div className="rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50/90 via-teal-50/70 to-white p-4 shadow-2xs">
+                            <div className="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                                        New · AI Examiner
+                                    </span>
+                                    <h2 className="mt-1 text-sm sm:text-base font-extrabold text-slate-900">
+                                        Set Your Own Theory Question &amp; Let AI Mark Your Answer
+                                    </h2>
+                                    <p className="text-xs text-slate-600">
+                                        Paste any lecturer past question or midsem essay, write your answer, and get an instant marking scheme + score.
+                                    </p>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => setCustomOpen((o) => !o)}
+                                    className="rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-emerald-800 transition"
+                                >
+                                    {customOpen ? "Hide Custom Question" : "+ Set & Grade My Question"}
+                                </button>
+                            </div>
+
+                            {customOpen && (
+                                <div className="mt-4 space-y-3 border-t border-emerald-200/80 pt-4">
+                                    <div className="grid gap-3 sm:grid-cols-4">
+                                        <div className="sm:col-span-3">
+                                            <label className="block text-xs font-bold text-slate-800 mb-1">
+                                                1. Your Exam / Lecture Question *
+                                            </label>
+                                            <textarea
+                                                rows={2}
+                                                value={customQuestion}
+                                                onChange={(e) => setCustomQuestion(e.target.value)}
+                                                placeholder="e.g., Outline five (5) steps in LHIMS outpatient registration and explain three (3) causes of NHIS claims rejection."
+                                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-emerald-600 focus:outline-none"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-bold text-slate-800 mb-1">
+                                                Total Marks
+                                            </label>
+                                            <select
+                                                value={customMarks}
+                                                onChange={(e) => setCustomMarks(Number(e.target.value))}
+                                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:border-emerald-600 focus:outline-none"
+                                            >
+                                                <option value={10}>10 Marks</option>
+                                                <option value={15}>15 Marks</option>
+                                                <option value={20}>20 Marks</option>
+                                                <option value={25}>25 Marks</option>
+                                                <option value={30}>30 Marks</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label className="block text-xs font-bold text-slate-800 mb-1">
+                                            2. Optional Lecturer Notes / Expected Marking Guide (Improves strictness)
+                                        </label>
+                                        <textarea
+                                            rows={2}
+                                            value={customNotes}
+                                            onChange={(e) => setCustomNotes(e.target.value)}
+                                            placeholder="Optional: Paste key points from your handout or marking scheme..."
+                                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-emerald-600 focus:outline-none"
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="block text-xs font-bold text-slate-800 mb-1">
+                                            3. Your Written Answer *
+                                        </label>
+                                        <textarea
+                                            rows={5}
+                                            value={customAnswer}
+                                            onChange={(e) => setCustomAnswer(e.target.value)}
+                                            placeholder="Write your full essay or numbered answer points here..."
+                                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-emerald-600 focus:outline-none"
+                                        />
+                                    </div>
+
+                                    <div className="flex flex-wrap items-center gap-2.5">
+                                        <button
+                                            type="button"
+                                            onClick={handleGradeCustomTheory}
+                                            disabled={customGrading || !customQuestion.trim() || !customAnswer.trim()}
+                                            className="rounded-xl bg-emerald-700 px-5 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-emerald-800 disabled:opacity-50"
+                                        >
+                                            {customGrading ? "AI Examiner Marking..." : "Submit & Mark My Answer"}
+                                        </button>
+                                        {customResult && (
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    setCustomResult(null)
+                                                    setCustomAnswer("")
+                                                }}
+                                                className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                                            >
+                                                Retry Answer
+                                            </button>
+                                        )}
+                                    </div>
+
+                                    {customResult && (
+                                        <div className="mt-3 rounded-2xl border border-emerald-300 bg-white p-4 space-y-3">
+                                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                                <div>
+                                                    <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                                                        AI Examiner Score
+                                                    </span>
+                                                    <p className="text-xl font-black text-slate-900">
+                                                        {customResult.earnedTotal} / {customResult.totalMarks} Marks ({customResult.pct}%)
+                                                    </p>
+                                                </div>
+                                                <span
+                                                    className={`rounded-full px-3 py-1 text-xs font-extrabold ${
+                                                        customResult.pct >= passThreshold
+                                                            ? "bg-emerald-100 text-emerald-800"
+                                                            : "bg-amber-100 text-amber-900"
+                                                    }`}
+                                                >
+                                                    {customResult.pct >= passThreshold ? "PASSED" : "NEEDS REVIEW"}
+                                                </span>
+                                            </div>
+                                            {customResult.overallFeedback && (
+                                                <p className="text-xs text-slate-700 bg-slate-50 rounded-xl p-3 border border-slate-200">
+                                                    {customResult.overallFeedback}
+                                                </p>
+                                            )}
+                                            <div className="space-y-1.5">
+                                                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                                    Examiner Marking Scheme Breakdown
+                                                </p>
+                                                {customResult.points.map((pt, idx) => (
+                                                    <div
+                                                        key={idx}
+                                                        className={`flex items-start justify-between gap-3 rounded-lg border px-3 py-2 text-xs ${
+                                                            pt.matched
+                                                                ? "border-emerald-200 bg-emerald-50/70 text-emerald-950"
+                                                                : "border-rose-200 bg-rose-50/60 text-rose-950"
+                                                        }`}
+                                                    >
+                                                        <span>
+                                                            {pt.matched ? "✅" : "❌"} {pt.point}
+                                                        </span>
+                                                        <span className="shrink-0 font-bold">
+                                                            {pt.awarded}/{pt.maxMarks}
+                                                        </span>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+
                         {/* Filters & Search */}
                         <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4">
                             <div className="flex flex-wrap gap-2">
