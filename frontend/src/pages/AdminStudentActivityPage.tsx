@@ -179,7 +179,9 @@ export default function AdminStudentActivityPage() {
     }
   })
   const [runningSupervisor, setRunningSupervisor] = useState<boolean>(false)
-  const [waQueueExpanded, setWaQueueExpanded] = useState<boolean>(true)
+  const [waQueueExpanded, setWaQueueExpanded] = useState<boolean>(false)
+  const [expiryQueueExpanded, setExpiryQueueExpanded] = useState<boolean>(false)
+  const [studentDirExpanded, setStudentDirExpanded] = useState<boolean>(false)
   const [supervisorReport, setSupervisorReport] = useState<{
     newbies_rescued: number
     expiry_alerts_sent: number
@@ -1277,6 +1279,18 @@ export default function AdminStudentActivityPage() {
                   >
                     Refresh Now
                   </button>
+                  <a
+                    href="#live-activity-log"
+                    className="rounded-lg bg-emerald-400 hover:bg-emerald-300 px-2.5 py-1 text-[11px] font-extrabold text-slate-950"
+                  >
+                    Live Visits ↓
+                  </a>
+                  <a
+                    href="#feature-popularity-card"
+                    className="rounded-lg border border-white/25 bg-white/10 hover:bg-white/20 px-2.5 py-1 text-[11px] font-bold text-white"
+                  >
+                    Feature Usage ↓
+                  </a>
                 </div>
               </div>
 
@@ -1534,7 +1548,7 @@ export default function AdminStudentActivityPage() {
             </div>
 
             {/* Most Visited Features Leaderboard */}
-            <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+            <div id="feature-popularity-card" className="bg-white rounded-xl border border-slate-200 overflow-hidden">
               <div className="px-4 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span className="font-bold text-slate-900">Where Students Visit Most (Feature Popularity)</span>
@@ -1685,10 +1699,28 @@ export default function AdminStudentActivityPage() {
                       >
                         In-App Message ({visibleExpiryQueue.length})
                       </button>
+                      <button
+                        type="button"
+                        onClick={() => setExpiryQueueExpanded((v) => !v)}
+                        className="rounded-lg border border-slate-300 bg-slate-900 text-white hover:bg-slate-800 px-3 py-1.5 font-bold"
+                      >
+                        {expiryQueueExpanded ? "Hide List" : `Show List (${visibleExpiryQueue.length})`}
+                      </button>
                     </div>
                   </div>
 
-                  {visibleExpiryQueue.length === 0 ? (
+                  {!expiryQueueExpanded ? (
+                    <div className="px-4 py-2.5 bg-amber-50/30 text-xs text-slate-600 flex items-center justify-between">
+                      <span>List hidden to save scrolling ({visibleExpiryQueue.length} students ready).</span>
+                      <button
+                        type="button"
+                        onClick={() => setExpiryQueueExpanded(true)}
+                        className="font-bold text-brand-700 hover:underline"
+                      >
+                        Expand →
+                      </button>
+                    </div>
+                  ) : visibleExpiryQueue.length === 0 ? (
                     <div className="p-5 text-center text-xs text-slate-600 space-y-2">
                       <p className="font-bold text-emerald-800">
                         All students in this cohort have been contacted!
@@ -1937,15 +1969,24 @@ export default function AdminStudentActivityPage() {
 
 
             {/* Registered Students with App Install Status, Multi-Select & Drilldown */}
-            <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+            <div id="student-directory-card" className="bg-white rounded-xl border border-slate-200 overflow-hidden">
               <div className="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <span className="font-semibold text-slate-900">
-                    Students - App Install Status &amp; Feature Activity ({data.filtered_students_count})
-                  </span>
-                  <p className="text-[11px] text-slate-500">
-                    Click any student to see every feature they visited &amp; send a message, or tick checkboxes to message multiple students.
-                  </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <div>
+                    <span className="font-semibold text-slate-900">
+                      Students - App Install Status &amp; Feature Activity ({data.filtered_students_count})
+                    </span>
+                    <p className="text-[11px] text-slate-500">
+                      Click any student to see every feature they visited &amp; send a message, or tick checkboxes to message multiple students.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setStudentDirExpanded((v) => !v)}
+                    className="rounded-lg bg-slate-900 hover:bg-slate-800 px-3 py-1.5 text-xs font-bold text-white"
+                  >
+                    {studentDirExpanded || query.trim() ? "Hide Students" : `Show Students (${displayedStudents.length})`}
+                  </button>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <div className="inline-flex items-center gap-1 rounded-lg bg-slate-100 p-0.5">
@@ -2041,6 +2082,19 @@ export default function AdminStudentActivityPage() {
                 </div>
               </div>
 
+              {!(studentDirExpanded || query.trim()) ? (
+                <div className="px-4 py-2.5 bg-slate-50/70 text-xs text-slate-600 flex items-center justify-between">
+                  <span>Directory collapsed ({displayedStudents.length} students) so you can reach Live Student Visits immediately.</span>
+                  <button
+                    type="button"
+                    onClick={() => setStudentDirExpanded(true)}
+                    className="font-bold text-brand-700 hover:underline"
+                  >
+                    Expand →
+                  </button>
+                </div>
+              ) : (
+                <>
               {/* Quick Multi-Select & Bulk Outreach Bar */}
               <div className="px-4 py-2.5 bg-slate-50/90 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -2389,10 +2443,12 @@ export default function AdminStudentActivityPage() {
                   </tbody>
                 </table>
               </div>
+                </>
+              )}
             </div>
 
             {/* Live Feature & Action Stream */}
-            <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+            <div id="live-activity-log" className="bg-white rounded-xl border border-slate-200 overflow-hidden">
               <div className="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <span className="font-semibold text-slate-900">Live Student Visits &amp; Actions Log</span>
                 {actions.length > 0 && (
