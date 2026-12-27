@@ -82,6 +82,7 @@ export default function CoursesPage() {
   const [browseLevel, setBrowseLevel] = useState<string>("")
   const [showHidden, setShowHidden] = useState(false)
   const [missingOpen, setMissingOpen] = useState(false)
+  const [customizeOpen, setCustomizeOpen] = useState(false)
   const [missingCode, setMissingCode] = useState("")
   const [missingTitle, setMissingTitle] = useState("")
   const queryClient = useQueryClient()
@@ -222,14 +223,33 @@ export default function CoursesPage() {
   return (
     <AppShell>
       <div className="space-y-6 max-w-7xl mx-auto pb-10 w-full min-w-0 overflow-x-hidden">
-        <header>
-          <p className="text-xs font-bold text-brand-700 uppercase tracking-wider">
-            Your Curriculum
-          </p>
-          <h1 className="mt-1 text-h1">{user.level_display} Courses</h1>
-          <p className="mt-1 text-body-sm text-on-surface-muted">
-            {user.program_display} · {courseCount} courses available
-          </p>
+        <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-bold text-brand-700 uppercase tracking-wider">
+              Your Curriculum
+            </p>
+            <h1 className="mt-1 text-h1">{user.level_display} Courses</h1>
+            <p className="mt-1 text-body-sm text-on-surface-muted">
+              {user.program_display} · {courseCount} main semester courses
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {!isAlliedHealth && (
+              <a
+                href="#nmc-focus-hub"
+                className="rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 px-3 py-2 text-xs font-extrabold text-brand-800"
+              >
+                N&amp;MC Focus Hub ↓
+              </a>
+            )}
+            <button
+              type="button"
+              onClick={() => setCustomizeOpen((v) => !v)}
+              className="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800"
+            >
+              {customizeOpen ? "Hide Course Customizer" : "+ Add / Customize Courses"}
+            </button>
+          </div>
         </header>
         {!isPro && (
           <div className="rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-50 to-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -280,9 +300,8 @@ export default function CoursesPage() {
           />
         )}
 
-        {!isLoading && !isAlliedHealth && <NmcFocusHub courses={courses ?? []} />}
-
-                                      <div className="rounded-2xl border-2 border-brand-200 bg-gradient-to-br from-brand-50/80 via-white to-teal-50/40 p-4 sm:p-5 shadow-xs space-y-3.5">
+        {customizeOpen && (
+          <div className="rounded-2xl border-2 border-brand-200 bg-gradient-to-br from-brand-50/80 via-white to-teal-50/40 p-4 sm:p-5 shadow-xs space-y-3.5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full bg-brand-700 px-2.5 py-0.5 text-[11px] font-bold text-white">
@@ -562,6 +581,7 @@ export default function CoursesPage() {
               </div>
             )}
           </div>
+        )}
 
           {!isLoading && grouped.length > 0 && (
           <div className="space-y-6">
@@ -657,6 +677,12 @@ export default function CoursesPage() {
                 ))}
               </div>
             )}
+          </div>
+        )}
+
+        {!isLoading && !isAlliedHealth && (
+          <div id="nmc-focus-hub" className="pt-2">
+            <NmcFocusHub courses={courses ?? []} />
           </div>
         )}
       </div>
