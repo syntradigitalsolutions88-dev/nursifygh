@@ -272,6 +272,7 @@ export default function TheoryPracticalPage() {
     const [customAnswer, setCustomAnswer] = useState("")
     const [customMarks, setCustomMarks] = useState<number>(20)
     const [customGrading, setCustomGrading] = useState(false)
+    const [customError, setCustomError] = useState<string | null>(null)
     const [customResult, setCustomResult] = useState<{
         earnedTotal: number
         totalMarks: number
@@ -281,7 +282,12 @@ export default function TheoryPracticalPage() {
     } | null>(null)
 
     async function handleGradeCustomTheory() {
-        if (!customQuestion.trim() || !customAnswer.trim() || customGrading) return
+        if (customGrading) return
+        if (!customQuestion.trim() || !customAnswer.trim()) {
+            setCustomError("Please enter both your exam question and your written answer.")
+            return
+        }
+        setCustomError(null)
         setCustomGrading(true)
         try {
             const res = await api.post("/academics/grade-script/", {
@@ -291,7 +297,7 @@ export default function TheoryPracticalPage() {
                 reference_notes: customNotes.trim(),
                 student_answer: customAnswer.trim(),
                 total_marks: customMarks,
-            })
+            }, { timeout: 30000 })
             if (res?.data?.ai_graded) {
                 setCustomResult({
                     earnedTotal: Number(res.data.earnedTotal ?? 0),
@@ -300,9 +306,19 @@ export default function TheoryPracticalPage() {
                     overallFeedback: String(res.data.overallFeedback || ""),
                     points: Array.isArray(res.data.points) ? res.data.points : [],
                 })
+            } else {
+                setCustomError(
+                    String(res?.data?.error || "AI Examiner could not grade this response right now. Please try again.")
+                )
             }
-        } catch {
-            // ignore network hiccup
+        } catch (err: any) {
+            const msg =
+                err?.response?.data?.error ||
+                err?.response?.data?.detail ||
+                (err?.code === "ECONNABORTED"
+                    ? "Grading timed out after 30s. Please try again."
+                    : "Could not reach the AI Examiner. Check your connection and try again.")
+            setCustomError(String(msg))
         } finally {
             setCustomGrading(false)
         }
@@ -754,6 +770,7 @@ export default function TheoryPracticalPage() {
                                         >
                                             {customGrading ? "AI Examiner Marking..." : "Submit & Mark My Answer"}
                                         </button>
+                                        {customError && <p className="w-full rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">{customError}</p>}
                                         {customResult && (
                                             <button
                                                 type="button"
