@@ -1,5 +1,4 @@
 import { ALLIED_THEORY_PRACTICAL_BANK } from "./alliedTheoryPracticalBank"
-import { GENERATED_THEORY_PRACTICAL_BANK } from "./generatedTheoryPracticalBank"
 
 export type ProgramCode = "RGN" | "RM" | "RPN" | "CHN" | "NAC" | "NAP" | "HIM" | "HP" | "DCE" | "NUT" | "MLS" | "CMH" | "PA"
 
@@ -1882,5 +1881,4 @@ export const THEORY_PRACTICAL_BANK: TheoryPracticalItem[] = [
         ],
     },
     ...ALLIED_THEORY_PRACTICAL_BANK,
-    ...GENERATED_THEORY_PRACTICAL_BANK,
 ]

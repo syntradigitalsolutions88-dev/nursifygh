@@ -381,10 +381,29 @@ export default function TheoryPracticalPage() {
 
     const isAlliedTrack = activeProgram !== "ALL" && ["HIM", "HP", "DCE", "NUT", "MLS", "CMH", "PA"].includes(activeProgram)
 
+    const [generatedBank, setGeneratedBank] = useState<TheoryPracticalItem[]>([])
+    useEffect(() => {
+        let alive = true
+        import("../data/generatedTheoryPracticalBank")
+            .then((m) => {
+                if (alive && Array.isArray(m.GENERATED_THEORY_PRACTICAL_BANK)) {
+                    setGeneratedBank(m.GENERATED_THEORY_PRACTICAL_BANK)
+                }
+            })
+            .catch(() => {})
+        return () => { alive = false }
+    }, [])
+
+    const fullBank = useMemo(() => {
+        if (!generatedBank.length) return THEORY_PRACTICAL_BANK
+        const seen = new Set(THEORY_PRACTICAL_BANK.map((i) => i.id))
+        return [...THEORY_PRACTICAL_BANK, ...generatedBank.filter((i) => !seen.has(i.id))]
+    }, [generatedBank])
+
     const programmeBank = useMemo(() => {
-        if (activeProgram === "ALL") return THEORY_PRACTICAL_BANK
-        return THEORY_PRACTICAL_BANK.filter((i) => i.program === activeProgram)
-    }, [activeProgram])
+        if (activeProgram === "ALL") return fullBank
+        return fullBank.filter((i) => i.program === activeProgram)
+    }, [activeProgram, fullBank])
 
     const theoryCount = useMemo(
         () => programmeBank.filter((i) => i.examType === "THEORY").length,
@@ -630,7 +649,7 @@ export default function TheoryPracticalPage() {
                                     {isAlliedTrack ? "AI Semantic Examiner + CoHK / AHPC Rubric" : "AI Semantic Examiner + N&MC Rubric"}
                                 </span>
                                 <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-semibold text-slate-700">
-                                    Completed: {statsSummary.completed}/{THEORY_PRACTICAL_BANK.length} • Passed:{" "}
+                                    Completed: {statsSummary.completed}/{statsSummary.total} • Passed:{" "}
                                     {statsSummary.passed}
                                 </span>
                             </div>
