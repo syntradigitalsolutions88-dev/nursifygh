@@ -409,31 +409,80 @@ def _generate_tutor_response(prompt_text: str) -> dict:
             ),
         }
 
-    if any(k in q for k in ["nursify", "feature", "features", "what can you do", "how does this app", "platform"]):
+    if any(k in q for k in ["register", "sign up", "signup", "create account", "join", "how to start", "get started", "login", "log in"]):
+        return {
+            "framework": "NursifyGH Registration & Getting Started Guide",
+            "reply": (
+                "Getting started on **NursifyGH** takes less than 30 seconds and starts **100% free**:\n"
+                "1. **Create Your Free Account:** Tap **Get Started Free** (or visit `/register`), enter your full name, email, active WhatsApp phone number, institution, programme, and current level (Level 100–600).\n"
+                "2. **Instant Free Access:** Every new student immediately unlocks free daily N&MC / semester practice questions with instant rationales, Cohort Leaderboard rank tracking, Vibe Study Hub, and free previews of the AI Tutor & Snap-to-Study-Pack.\n"
+                "3. **Install as an App (Optional):** Open NursifyGH in Chrome or Safari and tap **Add to Home Screen** / **Install App** for fast offline-ready access."
+            ),
+        }
+
+    if any(k in q for k in ["founder", "who created", "who made", "who built", "owner", "developer", "syntra", "divine", "ceo"]):
+        return {
+            "framework": "About NursifyGH & Founder",
+            "reply": (
+                "**NursifyGH** was founded and engineered by **Divine Abraham** through **Syntra Digital Solutions** in Ghana.\n"
+                "• **Mission:** Built specifically for Ghanaian Nursing, Midwifery, and Allied Health students (NMTCs and Health Training Institutions nationwide) to bridge the gap between lecture notes, semester exams, and N&MC / professional licensure readiness.\n"
+                "• **Contact & Student Support:** You can reach the NursifyGH team directly via WhatsApp on **055 602 5786** or through the in-app **Help & Support** desk."
+            ),
+        }
+
+    if any(k in q for k in ["price", "pricing", "cost", "how much", "pay", "payment", "momo", "mobile money", "subscribe", "subscription", "semester pass", "free"]):
+        return {
+            "framework": "NursifyGH Plans & Mobile Money Guide",
+            "reply": (
+                "**NursifyGH** has both a free daily tier and affordable student passes (no auto-renewals):\n"
+                "• **Free Tier (GHS 0):** Free daily practice questions with instant rationales, progress tracking, Vibe Study Hub, and AI Tutor / Study Pack previews.\n"
+                "• **7-Day Exam Sprint — GHS 12:** Full unlimited access for 7 days.\n"
+                "• **30-Day Monthly Pass — GHS 30:** Full unlimited access for 30 days.\n"
+                "• **120-Day Semester Pass — GHS 80 (Best Value):** Unlocks all 25,000+ MCQs, 60-minute CBT mock exams, unlimited AI Tutor, Snap-to-Study-Pack, NANDA Care Plans, OSCE Logbook, and Assignment Studio for the whole semester.\n"
+                "• **Payment Methods:** Pay easily with **MTN MoMo**, **Telecel Cash**, or **AT Money** at `/subscribe`."
+            ),
+        }
+
+    if any(k in q for k in ["program", "programme", "course", "courses", "rgn", "rm", "rpn", "chn", "nac", "nap", "him", "mls", "pa", "cmh", "dce", "nutrition", "allied"]):
+        return {
+            "framework": "Supported Nursing, Midwifery & Allied Health Programmes",
+            "reply": (
+                "**NursifyGH** supports both **N&MC Nursing/Midwifery cadres** and **Allied Health programmes** across Levels 100–600:\n"
+                "• **Nursing & Midwifery:** Registered General Nursing (RGN), Registered Midwifery (RM), Registered Mental Health Nursing (RPN), Community Health Nursing (CHN), Nurse Assistant Clinical (NAC), and Nurse Assistant Preventive (NAP).\n"
+                "• **Allied Health:** Health Information Management (HIM), Disease Control & Epidemiology (DCE), Health Promotion (HP), Nutrition (NUT), Medical Laboratory Science (MLS), Community Mental Health (CMH), and Physician Assistantship (PA)."
+            ),
+        }
+
+    if any(k in q for k in ["contact", "whatsapp", "support", "help", "number", "phone"]):
+        return {
+            "framework": "NursifyGH Student Support",
+            "reply": (
+                "Need help with registration, your programme courses, or Mobile Money activation?\n"
+                "• **WhatsApp Support:** Message **055 602 5786** directly for fast assistance.\n"
+                "• **In-App Support:** Sign in and open **Help & Support** (`/support`) anytime."
+            ),
+        }
+
+    if any(k in q for k in ["nursify", "feature", "features", "what can you do", "how does this app", "platform", "hi", "hello", "hey"]):
         return {
             "framework": "NursifyGH Platform & Study Ecosystem Guide",
             "reply": (
-                "NursifyGH is an all-in-one nursing and health sciences learning platform built for Ghanaian students:\n"
-                "• AI Nursing & Science Tutor (/ai-tutor): Instant explanations across anatomy, physiology, chemistry, pharmacology, "
-                "and clinical priorities-including one-click case stage tutoring.\n"
-                "• CBT Licensure Simulator & Question Bank (/cbt-simulator): Timed licensure-style practice exams with instant rationales.\n"
-                "• Interactive Clinical Case Studies (/cases): Step-by-step Ghanaian patient scenarios with vitals and triage decisions.\n"
-                "• Flashcards & Revision Decks (/revision): Active-recall study cards for rapid exam preparation.\n"
-                "• Programme Labs, Calculators & Progress Tracking: Tools tailored to your programme to sharpen exam readiness."
+                "Welcome to **NursifyGH** — an all-in-one study and exam prep platform built for Ghanaian Nursing, Midwifery, and Allied Health students:\n"
+                "• **25,000+ Course & Licensure MCQs (/courses & /cbt-simulator):** Semester-by-semester past questions and timed 60-minute CBT mocks with instant rationales.\n"
+                "• **AI Tutor & Snap-to-Study-Pack (/ai-tutor & /study-pack):** Upload lecture slides/PDFs or ask any clinical/science question for instant step-by-step explanations.\n"
+                "• **Clinical & Ward Tools (/careplans, /clinicals, /allied-lab):** NANDA Care Plans, OSCE Logbooks, Ward Language Bridge, and Allied Health Clinical Labs.\n"
+                "• **How to Start:** Tap **Get Started Free** to create your free account in 30 seconds."
             ),
         }
 
     return {
-        "framework": "Structured Academic & Clinical Reasoning Framework",
+        "framework": "NursifyGH AI Study & Platform Assistant",
         "reply": (
-            f'Topic Under Review: "{trimmed}"\n'
-            "1. Formal Concept & Context: Define the core concept clearly and identify the scientific, clinical, or academic setting.\n"
-            "2. Key Mechanisms / Principles: Break down the underlying physiology, chemistry, protocol, or analytical rule step by step.\n"
-            "3. Nursing / Professional Application: Specify priority assessments, safe interventions, and red flags to avoid.\n"
-            "4. Exam & Practice Check: Reinforce recall with flashcards (/revision), clinical cases (/cases), or CBT questions (/cbt-simulator)."
+            f'Here is how I can help with **"{trimmed}"**:\n'
+            '• **Platform & Registration Help:** Ask me *"How can I register?"*, *"How much is the Semester Pass?"*, *"Which programmes are supported?"*, or *"Who is the founder?"*.\n'
+            '• **Clinical & Exam Questions:** Ask any Nursing, Midwifery, Anatomy, Physiology, Pharmacology, or Allied Health topic (for example: *"Explain preeclampsia management"* or *"How do I write a NANDA care plan?"*) for a structured clinical breakdown.'
         ),
     }
-
 
 
 def _ocr_space_extract(image_data_url: str) -> str:

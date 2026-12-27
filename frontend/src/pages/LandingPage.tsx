@@ -150,7 +150,11 @@ const faqs = [
     },
     {
         q: "Is NursifyGH an official NMC platform?",
-        a: "No. NursifyGH is an independent study platform built for Ghanaian nursing and midwifery students. It is not affiliated with, endorsed by, or connected to the Nursing and Midwifery Council (NMC) of Ghana.",
+        a: "No. NursifyGH is an independent study platform built for Ghanaian nursing, midwifery, and allied health students. It is not affiliated with, endorsed by, or connected to the Nursing and Midwifery Council (NMC) of Ghana.",
+    },
+    {
+        q: "Who built NursifyGH and how do I get support?",
+        a: "NursifyGH was founded and built in Ghana by Divine Abraham (Syntra Digital Solutions) to help health trainees master semester courses and licensure exams. For quick help, message WhatsApp 055 602 5786 or use the in-app Support desk.",
     },
 ]
 
