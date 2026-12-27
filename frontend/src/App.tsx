@@ -359,13 +359,11 @@ export default function App() {
             </ProgramGate>
           </ProtectedRoute>
         } />
-                      <Route path="/theory-practical" element={
+        <Route path="/theory-practical" element={
           <ProtectedRoute>
-            <ProgramGate allow={isNursingProgram} feature="Theory & Practical OSCE Simulator">
-              <PaywallGate feature="Theory & Practical OSCE Simulator" description="Practice N&MC theory and practical stations with AI examiner grading.">
+            <PaywallGate feature="Theory & Practical Simulator" description="Practice programme-specific theory essays and practical stations with AI examiner grading.">
               <TheoryPracticalPage />
             </PaywallGate>
-            </ProgramGate>
           </ProtectedRoute>
         } />
             </Routes>
