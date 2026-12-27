@@ -25,39 +25,69 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined)
 
+const USER_CACHE_KEY = "nursify.user_cache"
+
+function readCachedUser(): User | null {
+    try {
+        if (!tokenStore.access && !tokenStore.refresh) return null
+        const raw = localStorage.getItem(USER_CACHE_KEY)
+        return raw ? (JSON.parse(raw) as User) : null
+    } catch {
+        return null
+    }
+}
+
+function writeCachedUser(u: User | null) {
+    try {
+        if (u) localStorage.setItem(USER_CACHE_KEY, JSON.stringify(u))
+        else localStorage.removeItem(USER_CACHE_KEY)
+    } catch {}
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
-    const [user, setUser] = useState<User | null>(null)
-    const [isLoading, setIsLoading] = useState<boolean>(true)
+    const [user, setUserState] = useState<User | null>(() => readCachedUser())
+    const [isLoading, setIsLoading] = useState<boolean>(() => !readCachedUser())
     const queryClient = useQueryClient()
 
+    const setUser = useCallback((u: User | null) => {
+        setUserState(u)
+        writeCachedUser(u)
+    }, [])
+
     const refreshUser = useCallback(async () => {
-        if (!tokenStore.access) {
+        if (!tokenStore.access && !tokenStore.refresh) {
             setUser(null)
             return
         }
         try {
             const me = await authApi.getCurrentUser()
             setUser(me)
-        } catch {
-            // If token is expired or user is deleted, force logout
-            tokenStore.clear()
-            setUser(null)
+        } catch (err: any) {
+            const st = err?.response?.status
+            if (st === 401 || st === 403 || (!tokenStore.access && !tokenStore.refresh)) {
+                tokenStore.clear()
+                setUser(null)
+            }
         }
-    }, [])
+    }, [setUser])
 
     // On mount: if we have a token, try to fetch the user
     useEffect(() => {
         let cancelled = false
         async function bootstrap() {
-            if (!tokenStore.access) {
+            if (!tokenStore.access && !tokenStore.refresh) {
                 setIsLoading(false)
                 return
             }
             try {
                 const me = await authApi.getCurrentUser()
                 if (!cancelled) setUser(me)
-            } catch {
-                tokenStore.clear()
+            } catch (err: any) {
+                const st = err?.response?.status
+                if (st === 401 || st === 403 || (!tokenStore.access && !tokenStore.refresh)) {
+                    tokenStore.clear()
+                    if (!cancelled) setUser(null)
+                }
             } finally {
                 if (!cancelled) setIsLoading(false)
             }
@@ -66,7 +96,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return () => {
             cancelled = true
         }
-    }, [])
+    }, [setUser])
 
     // Re-fetch user data every 5 minutes so that trial expirations and
     // subscription changes take effect without needing a manual reload.

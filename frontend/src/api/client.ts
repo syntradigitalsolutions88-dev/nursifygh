@@ -51,12 +51,12 @@ async function refreshAccessToken(): Promise<string> {
     if (!refresh) {
         throw new Error("No refresh token available")
     }
-    const resp = await axios.post<{ access: string }>(
+    const resp = await axios.post<{ access: string; refresh?: string }>(
         `${API_BASE}/accounts/token/refresh/`,
         { refresh },
         { headers: { "Content-Type": "application/json" } },
     )
-    tokenStore.set(resp.data.access)
+    tokenStore.set(resp.data.access, resp.data.refresh)
     return resp.data.access
 }
 
@@ -88,9 +88,11 @@ api.interceptors.response.use(
                 const newAccess = await refreshPromise
                 original.headers.set("Authorization", `Bearer ${newAccess}`)
                 return api(original)
-            } catch (refreshError) {
-                tokenStore.clear()
-                // Let the app decide what to do (ProtectedRoute will redirect)
+            } catch (refreshError: any) {
+                const rStatus = refreshError?.response?.status
+                if (rStatus === 400 || rStatus === 401 || rStatus === 403) {
+                    tokenStore.clear()
+                }
                 return Promise.reject(refreshError)
             }
         }
