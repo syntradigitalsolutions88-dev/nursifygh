@@ -420,11 +420,11 @@ def _generate_tutor_response(prompt_text: str) -> dict:
             ),
         }
 
-    if any(k in q for k in ["founder", "who created", "who made", "who built", "owner", "developer", "syntra", "divine", "ceo"]):
+    if any(k in q for k in ["founder", "who created", "who made", "who built", "owner", "developer", "syntra", "ceo"]):
         return {
             "framework": "About NursifyGH & Founder",
             "reply": (
-                "**NursifyGH** was founded and engineered by **Divine Abraham** through **Syntra Digital Solutions** in Ghana.\n"
+                "**NursifyGH** is built and maintained by **Syntra Digital Solutions**, a Ghanaian edtech and health-training software team.\n"
                 "• **Mission:** Built specifically for Ghanaian Nursing, Midwifery, and Allied Health students (NMTCs and Health Training Institutions nationwide) to bridge the gap between lecture notes, semester exams, and N&MC / professional licensure readiness.\n"
                 "• **Contact & Student Support:** You can reach the NursifyGH team directly via WhatsApp on **055 602 5786** or through the in-app **Help & Support** desk."
             ),

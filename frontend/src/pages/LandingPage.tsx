@@ -154,7 +154,7 @@ const faqs = [
     },
     {
         q: "Who built NursifyGH and how do I get support?",
-        a: "NursifyGH was founded and built in Ghana by Divine Abraham (Syntra Digital Solutions) to help health trainees master semester courses and licensure exams. For quick help, message WhatsApp 055 602 5786 or use the in-app Support desk.",
+        a: "NursifyGH is built and maintained in Ghana by Syntra Digital Solutions to help health trainees master semester courses and licensure exams. For quick help, message WhatsApp 055 602 5786 or use the in-app Support desk.",
     },
 ]
 
