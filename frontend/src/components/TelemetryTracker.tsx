@@ -49,16 +49,25 @@ async function checkAndroidRelatedAppInstalled(): Promise<boolean | null> {
     return null
 }
 
-function mapRouteToFeature(pathname: string): { key: string; label: string } | null {
+function mapRouteToFeature(pathname: string, search = ""): { key: string; label: string } | null {
     const p = pathname.toLowerCase()
+    const s = search.toLowerCase()
     if (p === "/dashboard") return { key: "DASHBOARD", label: "Student Dashboard" }
     if (p === "/courses" || p.endsWith("/upload")) return { key: "COURSES", label: "Courses & Past Questions" }
-    if (p.startsWith("/quizzes/")) return { key: "QUIZ_PRACTICE", label: "Practice Quiz & Results" }
+    if (p.startsWith("/quizzes/results/")) return { key: "QUIZ_RESULTS", label: "Quiz Results & Review" }
+    if (p.startsWith("/quizzes/")) return { key: "QUIZ_PRACTICE", label: "Practice Quiz & Questions" }
     if (p === "/cbt-simulator") return { key: "CBT_SIMULATOR", label: "CBT Examination Simulator" }
     if (p === "/mock-exam") return { key: "MOCK_EXAM", label: "60-Min Mock Exam" }
-    if (p === "/ai-tutor") return { key: "AI_TUTOR", label: "AI Nursing Tutor" }
+    if (p === "/ai-tutor") return { key: "AI_TUTOR", label: "AI Nursing & Health Tutor" }
     if (p === "/study-pack") return { key: "SNAP_STUDY_PACK", label: "Snap-to-Study-Pack Generator" }
-    if (p === "/vibe-hub") return { key: "VIBE_STUDY_HUB", label: "Vibe Study Hub" }
+    if (p === "/vibe-hub") {
+        if (s.includes("viva") || s.includes("oral")) return { key: "VOICE_ORAL_VIVA", label: "Voice AI Oral Viva" }
+        if (s.includes("lang") || s.includes("twi")) return { key: "WARD_LANGUAGE_BRIDGE", label: "Ward Language Bridge" }
+        if (s.includes("ward") || s.includes("unfolding")) return { key: "UNFOLDING_WARD_CASES", label: "Unfolding Ward Simulations" }
+        return { key: "VIBE_STUDY_HUB", label: "Vibe Study Hub" }
+    }
+    if (p === "/allied-lab") return { key: "ALLIED_CLINICAL_LAB", label: "Allied Health Clinical Lab" }
+    if (p === "/reference-atlas") return { key: "REFERENCE_ATLAS", label: "Clinical Reference & Diagram Atlas" }
     if (p === "/assignments") return { key: "ASSIGNMENT_STUDIO", label: "Assignment & Academic Studio" }
     if (p === "/careplans" || p.startsWith("/careplans/")) return { key: "CARE_PLANS", label: "NANDA Care Plans" }
     if (p === "/clinicals") return { key: "CLINICAL_LOGBOOK", label: "Clinical & OSCE Logbook" }
@@ -67,11 +76,14 @@ function mapRouteToFeature(pathname: string): { key: string; label: string } | n
     if (p === "/revision") return { key: "SMART_REVISION", label: "Smart Revision & Flashcards" }
     if (p === "/study-planner") return { key: "STUDY_PLANNER", label: "Smart Study Planner" }
     if (p === "/analytics") return { key: "ANALYTICS", label: "Performance Analytics" }
-    if (p === "/leaderboard") return { key: "LEADERBOARD", label: "Cohort Leaderboard" }
+    if (p === "/leaderboard") return { key: "LEADERBOARD", label: "Cohort Leaderboard & Blitz" }
     if (p === "/library" || p.startsWith("/library/")) return { key: "COMMUNITY_LIBRARY", label: "Community NCP Library" }
     if (p === "/theory-practical") return { key: "THEORY_PRACTICAL", label: "Theory & Practical Hub" }
     if (p === "/ambassador") return { key: "AMBASSADOR_HUB", label: "Ambassador Dashboard" }
+    if (p === "/my-submissions") return { key: "MY_SUBMISSIONS", label: "My Question Submissions" }
     if (p === "/subscribe") return { key: "SUBSCRIBE_PAGE", label: "Subscription & Pass Page" }
+    if (p === "/checkout/callback") return { key: "MOMO_CHECKOUT", label: "MoMo Payment Verification" }
+    if (p.startsWith("/shared/")) return { key: "SHARED_PLAN", label: "Shared Study/Care Plan" }
     if (p === "/profile") return { key: "PROFILE", label: "Student Profile" }
     if (p.startsWith("/support")) return { key: "SUPPORT", label: "Help & Support" }
     return null
@@ -227,7 +239,7 @@ export default function TelemetryTracker() {
     useEffect(() => {
         if (!user?.id || user.is_staff || user.is_superuser) return
 
-        const feat = mapRouteToFeature(location.pathname)
+        const feat = mapRouteToFeature(location.pathname, location.search)
         if (!feat) return
 
         const stampKey = `${user.id}:${feat.key}:${location.pathname}`
@@ -236,7 +248,7 @@ export default function TelemetryTracker() {
             const raw = sessionStorage.getItem(LAST_VISIT_KEY)
             if (raw) {
                 const parsed = JSON.parse(raw) as { key: string; ts: number }
-                if (parsed.key === stampKey && now - parsed.ts < 120_000) {
+                if (parsed.key === stampKey && now - parsed.ts < 25_000) {
                     return
                 }
             }
@@ -262,7 +274,7 @@ export default function TelemetryTracker() {
                     inFlightRef.current = ""
                 }
             })
-    }, [user?.id, user?.is_staff, user?.is_superuser, location.pathname])
+    }, [user?.id, user?.is_staff, user?.is_superuser, location.pathname, location.search])
 
     return null
 }

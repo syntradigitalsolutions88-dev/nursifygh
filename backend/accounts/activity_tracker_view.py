@@ -13,7 +13,13 @@ from rest_framework.views import APIView
 FEATURE_LABELS = {
     "DASHBOARD": "Student Dashboard",
     "COURSES": "Courses & Past Questions",
-    "QUIZ_PRACTICE": "Practice Quiz & Results",
+    "QUIZ_PRACTICE": "Practice Quiz & Questions",
+    "QUIZ_RESULTS": "Quiz Results & Review",
+    "ALLIED_CLINICAL_LAB": "Allied Health Clinical Lab",
+    "REFERENCE_ATLAS": "Clinical Reference & Diagram Atlas",
+    "MY_SUBMISSIONS": "My Question Submissions",
+    "MOMO_CHECKOUT": "MoMo Payment Verification",
+    "SHARED_PLAN": "Shared Study/Care Plan",
     "CBT_SIMULATOR": "CBT Examination Simulator",
     "MOCK_EXAM": "60-Min Mock Exam",
     "AI_TUTOR": "AI Nursing Tutor",
@@ -468,7 +474,11 @@ class AdminStudentActivityOverviewView(APIView):
                     "date_joined": u.date_joined,
                 })
 
-        students_qs = base_students.order_by("-last_seen_at", "-last_login", "-date_joined")
+        from django.db.models import F
+        students_qs = base_students.order_by(
+            F("date_joined").desc(nulls_last=True),
+            F("last_seen_at").desc(nulls_last=True),
+        )
         level_param = request.query_params.get("level", "").strip()
         if program and _has_field(User, "program"):
             variants = _program_variants(program)
@@ -664,7 +674,7 @@ class AdminStudentActivityOverviewView(APIView):
                 feature_leaderboard = []
 
         students_list = []
-        for u in students_qs[:2000]:
+        for u in students_qs[:600]:
             vinfo = student_visit_stats.get(u.pk, {"total": 0, "top_key": None})
             top_key = vinfo["top_key"]
             students_list.append({
@@ -768,16 +778,28 @@ class AdminStudentActivityOverviewView(APIView):
 
         new_features_tracker = []
         TRACKED_FEATURE_SPECS = [
+            ("QUIZ_PRACTICE", "Practice Quiz & MCQs", "N&MC & CoHK course MCQs", "✅"),
+            ("CBT_SIMULATOR", "CBT Exam Simulator", "Timed licensure exam simulations", "🖥️"),
+            ("MOCK_EXAM", "60-Min Mock Exam", "Full timed mock exams", "⏱️"),
+            ("AI_TUTOR", "AI Nursing & Health Tutor", "24/7 clinical & exam explanations", "🤖"),
+            ("SNAP_STUDY_PACK", "Snap-to-Study-Pack", "Lecture slides & PDFs to AI Study Packs", "📸"),
+            ("SMART_REVISION", "Smart Revision & Flashcards", "Active recall decks & missed questions", "🃏"),
+            ("ASSIGNMENT_STUDIO", "Assignment Studio", "Structured academic & clinical write-ups", "📝"),
+            ("CARE_PLANS", "NANDA Care Plans", "Nursing care plan builder & library", "🩺"),
+            ("CLINICAL_LOGBOOK", "OSCE & Clinical Logbook", "OSCE stations & ward procedures", "📋"),
+            ("ALLIED_CLINICAL_LAB", "Allied Health Clinical Lab", "Lab, PA, HIM, Nutrition & HP drills", "🔬"),
+            ("REFERENCE_ATLAS", "Clinical Reference Atlas", "Anatomy, ECG & clinical reference charts", "🗺️"),
+            ("PHARMACOLOGY", "Pharmacology & Drug Calc", "Dosage calculations & drug cards", "💊"),
+            ("CLINICAL_CASES", "Clinical Case Studies", "Interactive diagnostic case scenarios", "🏥"),
+            ("VIBE_STUDY_HUB", "Vibe Study Hub", "Peer study lounge & live quiz battles", "💬"),
             ("VOICE_ORAL_VIVA", "Voice AI Oral Viva", "Audio panel questions & spoken answers", "🎙️"),
             ("WARD_LANGUAGE_BRIDGE", "Ward Language Bridge", "Hospital Twi, Ga, Ewe & Hausa + audio", "🗣️"),
-            ("UNFOLDING_WARD_CASES", "Unfolding Ward Cases", "Eclampsia, DKA, PPH & Severe Malaria", "🩺"),
-            ("SNAP_STUDY_PACK", "Snap-to-Study-Pack", "Lecture slides & PDFs to AI Study Packs", "📸"),
-            ("AI_TUTOR", "AI Nursing Tutor", "24/7 clinical & exam explanations", "🤖"),
-            ("CLINICAL_LOGBOOK", "OSCE & Clinical Logbook", "OSCE stations & ward procedures", "📋"),
-            ("QUIZ_PRACTICE", "Free Daily Practice", "N&MC RGN, RM, RPN, CHN & NAC/NAP MCQs", "✅"),
-            ("CBT_SIMULATOR", "CBT & Mock Exams", "Timed licensure exam simulations", "🖥️"),
-            ("LEADERBOARD", "Cohort Leaderboard & Blitz", "Inter-school rankings & live quiz battles", "🔥"),
-            ("VIBE_STUDY_HUB", "Vibe Study Hub", "Peer study lounge & clinical discussions", "💬"),
+            ("UNFOLDING_WARD_CASES", "Unfolding Ward Cases", "Eclampsia, DKA, PPH & Severe Malaria", "🚑"),
+            ("STUDY_PLANNER", "Smart Study Planner", "Personalized exam timetable & reminders", "📅"),
+            ("ANALYTICS", "Performance Analytics", "Weak-topic & mastery breakdown", "📊"),
+            ("LEADERBOARD", "Cohort Leaderboard", "Inter-school rankings & XP", "🔥"),
+            ("THEORY_PRACTICAL", "Theory & Practical Hub", "Essay & practical viva guides", "📚"),
+            ("AMBASSADOR_HUB", "Ambassador Dashboard", "Student referral & commission portal", "🤝"),
         ]
         if ActivityLog and _has_field(ActivityLog, "feature_key"):
             try:
