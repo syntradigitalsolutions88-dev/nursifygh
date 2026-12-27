@@ -241,11 +241,31 @@ export default function TheoryPracticalPage() {
             }, 100)
         }
     }, [searchParams])
-    const [programFilter, setProgramFilter] = useState<"ALL" | ProgramCode>(() => {
-        const up = String(user?.program || "").trim().toUpperCase()
+    const isAdminUser = Boolean(user?.is_staff || user?.is_superuser)
+    const userProgramCode = useMemo<ProgramCode | null>(() => {
+        const raw = String(user?.program || "").trim().toUpperCase()
+        const alias: Record<string, ProgramCode> = {
+            GENERAL: "RGN",
+            MIDWIFERY: "RM",
+            PSYCHIATRIC: "RPN",
+            COMMUNITY: "CHN",
+            HEP: "HP",
+            MLT: "MLS",
+        }
+        const normalized = (alias[raw] || raw) as ProgramCode
         const validCodes: ProgramCode[] = ["RGN", "RM", "RPN", "CHN", "NAC", "NAP", "HIM", "HP", "DCE", "NUT", "MLS", "CMH", "PA"]
-        return validCodes.includes(up as ProgramCode) ? (up as ProgramCode) : "ALL"
-    })
+        return validCodes.includes(normalized) ? normalized : null
+    }, [user?.program])
+
+    const [programFilter, setProgramFilter] = useState<"ALL" | ProgramCode>("ALL")
+
+    useEffect(() => {
+        if (!isAdminUser && userProgramCode) {
+            setProgramFilter(userProgramCode)
+        } else if (isAdminUser && userProgramCode && programFilter === "ALL") {
+            setProgramFilter("ALL")
+        }
+    }, [isAdminUser, userProgramCode])
     const [customOpen, setCustomOpen] = useState(false)
     const [customQuestion, setCustomQuestion] = useState("")
     const [customNotes, setCustomNotes] = useState("")
@@ -264,7 +284,7 @@ export default function TheoryPracticalPage() {
         if (!customQuestion.trim() || !customAnswer.trim() || customGrading) return
         setCustomGrading(true)
         try {
-            const res = await api.post("/academics/tp-grade/", {
+            const res = await api.post("/academics/grade-script/", {
                 exam_type: "CUSTOM_THEORY",
                 program: programFilter !== "ALL" ? programFilter : (user?.program || "HEALTH"),
                 question: customQuestion.trim(),
@@ -341,19 +361,25 @@ export default function TheoryPracticalPage() {
         return () => window.clearInterval(id)
     }, [activeItem, isSubmitted, timerPaused, secondsLeft])
 
+    const activeProgram = !isAdminUser && userProgramCode ? userProgramCode : programFilter
+
+    const programmeBank = useMemo(() => {
+        if (activeProgram === "ALL") return THEORY_PRACTICAL_BANK
+        return THEORY_PRACTICAL_BANK.filter((i) => i.program === activeProgram)
+    }, [activeProgram])
+
     const theoryCount = useMemo(
-        () => THEORY_PRACTICAL_BANK.filter((i) => i.examType === "THEORY").length,
-        []
+        () => programmeBank.filter((i) => i.examType === "THEORY").length,
+        [programmeBank]
     )
     const practicalCount = useMemo(
-        () => THEORY_PRACTICAL_BANK.filter((i) => i.examType === "PRACTICAL").length,
-        []
+        () => programmeBank.filter((i) => i.examType === "PRACTICAL").length,
+        [programmeBank]
     )
 
     const filteredItems = useMemo(() => {
         const q = searchQuery.trim().toLowerCase()
-        return THEORY_PRACTICAL_BANK.filter((item) => {
-            if (programFilter !== "ALL" && item.program !== programFilter) return false
+        return programmeBank.filter((item) => {
             if (typeFilter !== "ALL" && item.examType !== typeFilter) return false
             if (!q) return true
             const body = item.examType === "THEORY" ? item.scenarioText : item.stationPrompt
@@ -363,7 +389,7 @@ export default function TheoryPracticalPage() {
                 body.toLowerCase().includes(q)
             )
         })
-    }, [programFilter, typeFilter, searchQuery])
+    }, [programmeBank, typeFilter, searchQuery])
 
     const statsSummary = useMemo(() => {
         const entries = Object.values(progress)
@@ -792,28 +818,42 @@ export default function TheoryPracticalPage() {
 
                         {/* Filters & Search */}
                         <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4">
-                            <div className="flex flex-wrap gap-2">
-                                {PROGRAMS.map((p) => (
-                                    <button
-                                        key={p.code}
-                                        type="button"
-                                        onClick={() => setProgramFilter(p.code)}
-                                        className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                                            programFilter === p.code
-                                                ? "bg-emerald-700 text-white"
-                                                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                                        }`}
-                                    >
-                                        {p.label}
-                                    </button>
-                                ))}
-                            </div>
+                            {isAdminUser ? (
+                                <div className="flex flex-wrap gap-2">
+                                    {PROGRAMS.map((p) => (
+                                        <button
+                                            key={p.code}
+                                            type="button"
+                                            onClick={() => setProgramFilter(p.code)}
+                                            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                                                programFilter === p.code
+                                                    ? "bg-emerald-700 text-white"
+                                                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                                            }`}
+                                        >
+                                            {p.label}
+                                        </button>
+                                    ))}
+                                </div>
+                            ) : (
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <div className="inline-flex items-center gap-2 rounded-full bg-emerald-900 px-3.5 py-1 text-xs font-bold text-white">
+                                        <span>Programme Track:</span>
+                                        <span className="text-amber-300">
+                                            {PROGRAMS.find((p) => p.code === activeProgram)?.label || activeProgram}
+                                        </span>
+                                    </div>
+                                    <span className="text-[11px] text-slate-500">
+                                        Showing only Theory &amp; Practical stations tailored to your programme
+                                    </span>
+                                </div>
+                            )}
 
                             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
                                 <div className="flex flex-wrap gap-2">
                                     {(
                                         [
-                                            { code: "ALL", label: `All Modes (${THEORY_PRACTICAL_BANK.length})` },
+                                            { code: "ALL", label: `All Modes (${programmeBank.length})` },
                                             { code: "THEORY", label: `Theory & Care Plans (${theoryCount})` },
                                             { code: "PRACTICAL", label: `Practical / OSCE (${practicalCount})` },
                                         ] as const
