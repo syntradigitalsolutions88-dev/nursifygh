@@ -14581,5 +14581,3777 @@ export const GENERATED_THEORY_PRACTICAL_BANK: TheoryPracticalItem[] = [
                 "marks": 3
             }
         ]
+    },
+    {
+        "id": "gen-rgn-th-adj-111",
+        "examType": "THEORY",
+        "program": "RGN",
+        "courseTag": "ADJ-111 · Professional Adjustment in Nursing",
+        "title": "Explaining Elevated HbA1c to a Diabetic Patient",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always link your answer to the Ghanaian Nursing and Midwifery Council Code of Conduct and the principles of patient-centred care.",
+        "scenarioText": "At the Accra Regional Hospital, a 45‑year‑old woman with type 2 diabetes is waiting for her laboratory results. Her HbA1c is 9.2%, indicating poor glycaemic control. She asks the nurse if this means she has a serious illness and how it might affect her future health. The nurse must explain the findings, provide respectful care, and maintain professional boundaries while ensuring the patient feels supported.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Explain how you would communicate the laboratory result to the patient (6 Marks)",
+                "prompt": "Describe three distinct points you would cover when explaining the HbA1c result to the patient, ensuring clarity, empathy, and professional competence.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "lab interpretation",
+                        "patient education"
+                    ],
+                    [
+                        "cultural sensitivity",
+                        "communication"
+                    ],
+                    [
+                        "clinical implications",
+                        "care planning"
+                    ]
+                ],
+                "modelPoints": [
+                    "Clarify the meaning of HbA1c and its clinical significance (2 marks)",
+                    "Use simple, culturally appropriate language and check for understanding (2 marks)",
+                    "Explain the implications for future health and outline next steps in management (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Identify and explain four professional responsibilities that guide your actions in this scenario (8 Marks)",
+                "prompt": "List four distinct professional responsibilities that a registered nurse must uphold when dealing with a patient’s lab results and personal inquiries, and explain why each is important.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Nursing Council",
+                        "ethics"
+                    ],
+                    [
+                        "confidentiality",
+                        "privacy"
+                    ],
+                    [
+                        "competence",
+                        "evidence-based practice"
+                    ],
+                    [
+                        "cultural sensitivity",
+                        "respect"
+                    ]
+                ],
+                "modelPoints": [
+                    "Adherence to the Nursing and Midwifery Council Code of Conduct (2 marks)",
+                    "Maintaining patient confidentiality and privacy (2 marks)",
+                    "Providing evidence‑based, competent care (2 marks)",
+                    "Demonstrating cultural sensitivity and respect for diversity (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Discuss the importance of accurate clinical documentation in this context (6 Marks)",
+                "prompt": "Explain three key reasons why accurate and timely documentation is essential when recording a patient’s lab results and the nurse’s communication with the patient.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "documentation",
+                        "continuity of care"
+                    ],
+                    [
+                        "legal protection",
+                        "professional accountability"
+                    ],
+                    [
+                        "audit",
+                        "quality improvement"
+                    ]
+                ],
+                "modelPoints": [
+                    "Ensures continuity of care and informs future clinical decisions (2 marks)",
+                    "Provides legal protection for both nurse and patient (2 marks)",
+                    "Facilitates audit, quality improvement, and accountability (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-chn-th-adj-111-c",
+        "examType": "THEORY",
+        "program": "CHN",
+        "courseTag": "ADJ-111-C · Professional Adjustment in Nursing",
+        "title": "Referral and Ethical Decision‑Making in a Rural CHPS Setting",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always anchor your answers in the Ghana Nursing and Midwifery Council code and the specific community health context.",
+        "scenarioText": "At the Kete Kofi CHPS compound, a 3‑year‑old child presents with severe dehydration and is prepared for referral to the district hospital. The local chief approaches the nurse requesting the names of residents diagnosed with tuberculosis, while the child's mother’s sister asks for the child's diagnosis without consent. Simultaneously, several households complain that the CHPS compound is too far and report an increase in diarrhoeal disease among children.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Critical Referral Information (6 Marks)",
+                "prompt": "Identify three essential pieces of information the nurse must include when referring the dehydrated child to the district hospital.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "referral",
+                        "patient ID"
+                    ],
+                    [
+                        "clinical status",
+                        "vital signs"
+                    ],
+                    [
+                        "interventions",
+                        "urgency"
+                    ]
+                ],
+                "modelPoints": [
+                    "Patient identifiers and age (2 marks)",
+                    "Clinical status and vital signs (2 marks)",
+                    "Interventions given and urgency of transfer (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Ethical and Legal Responsibilities (8 Marks)",
+                "prompt": "Discuss four key considerations the nurse must address when (i) a chief requests TB patient names, (ii) a family asks for a client’s diagnosis without consent, and (iii) deciding whether the situation constitutes professional misconduct.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "confidentiality",
+                        "legal term"
+                    ],
+                    [
+                        "client consent",
+                        "autonomy"
+                    ],
+                    [
+                        "professional misconduct",
+                        "ethical breach"
+                    ],
+                    [
+                        "NMC code",
+                        "ethical principle"
+                    ]
+                ],
+                "modelPoints": [
+                    "Maintain confidentiality and cite the legal term negligence if breached (2 marks)",
+                    "Obtain client consent before disclosure; respect autonomy (2 marks)",
+                    "Recognise that releasing information without consent is professional misconduct (2 marks)",
+                    "Reference the Nursing and Midwifery Council code on confidentiality and ethical principles (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Community‑Oriented Professional Action (6 Marks)",
+                "prompt": "Outline three appropriate professional actions the nurse should take in response to (i) community complaints about CHPS distance, (ii) rising diarrhoeal cases, and (iii) the need for continuing professional development.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "community mapping",
+                        "advocacy"
+                    ],
+                    [
+                        "health education",
+                        "low literacy"
+                    ],
+                    [
+                        "CPD",
+                        "disease surveillance"
+                    ]
+                ],
+                "modelPoints": [
+                    "Conduct community mapping and advocate for outreach services (2 marks)",
+                    "Initiate a health‑education campaign using low‑literacy materials (2 marks)",
+                    "Enroll in CPD activities related to disease surveillance and health promotion (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-rgn-pr-adj-111",
+        "examType": "PRACTICAL",
+        "program": "RGN",
+        "courseTag": "ADJ-111 · Professional Adjustment in Nursing",
+        "title": "Explaining Laboratory Results and Documenting the Interaction",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a registered nurse in a Ghanaian district hospital. Mr. Kofi, a 45‑year‑old patient, has just received a laboratory report showing a fasting blood glucose of 210 mg/dL. He asks whether this indicates a serious illness. Explain the result, discuss potential complications, provide information about the proposed treatment, and document the interaction in the patient’s record. Additionally, Mr. Kofi has sent you a friend request on a personal social media account; respond appropriately.",
+        "examinerPearl": "Always obtain the patient’s consent before discussing sensitive information and record all communication accurately in the official patient file.",
+        "steps": [
+            {
+                "id": "gen-rgn-pr-adj-111-s1",
+                "stage": "Preparation",
+                "text": "Retrieve Mr. Kofi’s laboratory report and patient record from the ward filing system.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rgn-pr-adj-111-s2",
+                "stage": "Preparation",
+                "text": "Ask Mr. Kofi for verbal consent to discuss his laboratory results in a private area.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rgn-pr-adj-111-s3",
+                "stage": "Preparation",
+                "text": "Read the laboratory result aloud to the entire ward and discuss it with other staff.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Breaches patient confidentiality and is inappropriate."
+            },
+            {
+                "id": "gen-rgn-pr-adj-111-s4",
+                "stage": "Execution",
+                "text": "Explain the meaning of a fasting blood glucose of 210 mg/dL in simple, culturally appropriate terms, noting that it indicates hyperglycaemia and may be a sign of diabetes.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rgn-pr-adj-111-s5",
+                "stage": "Execution",
+                "text": "Discuss possible complications such as neuropathy, retinopathy, and cardiovascular disease, and outline the proposed treatment plan including lifestyle changes and medication.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rgn-pr-adj-111-s6",
+                "stage": "Execution",
+                "text": "Document the explanation and proposed plan in the patient’s official record, including the date, time, and your signature.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Failing to document the interaction is a breach of professional accountability."
+            },
+            {
+                "id": "gen-rgn-pr-adj-111-s7",
+                "stage": "Post-Procedure",
+                "text": "Provide Mr. Kofi with a written summary of the discussion and schedule a follow‑up appointment to review his glucose monitoring.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rgn-pr-adj-111-s8",
+                "stage": "Post-Procedure",
+                "text": "Politely decline Mr. Kofi’s friend request on your personal social media account, explaining that professional boundaries must be maintained.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-rpn-pr-adj-111-p",
+        "examType": "PRACTICAL",
+        "program": "RPN",
+        "courseTag": "ADJ-111-P · Professional Adjustment in Mental Health Nursing",
+        "title": "Informed Consent Assessment for Long-Term Antipsychotic Therapy",
+        "timeMinutes": 10,
+        "totalMarks": 24,
+        "stationPrompt": "You are an RPN at the medical records and intake section of Ankaful Psychiatric Hospital. A 35-year-old voluntary inpatient with schizophrenia has been recommended for a new long-term antipsychotic medication. The Medical Officer has requested your assessment of the patient's capacity to provide valid informed consent under the Mental Health Act, 2012 (Act 846). Review the provided case file and the patient's current mental state notes to determine if the patient meets the legal prerequisites for valid consent. Document your findings and the specific elements of consent that must be verified.",
+        "examinerPearl": "Under Act 846, valid informed consent for treatment requires that the patient has the capacity to understand the nature, purpose, and risks of the treatment, and that the consent is given voluntarily without coercion.",
+        "steps": [
+            {
+                "id": "gen-rpn-pr-adj-111-p-s1",
+                "stage": "Preparation",
+                "text": "Review the patient's admission notes, current mental state examination (MSE) report, and the specific treatment plan proposed by the psychiatrist.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rpn-pr-adj-111-p-s2",
+                "stage": "Preparation",
+                "text": "Identify the patient's legal status (voluntary vs. involuntary) and confirm that the patient is not currently under an emergency treatment order that bypasses standard consent procedures.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rpn-pr-adj-111-p-s3",
+                "stage": "Preparation",
+                "text": "Assume the patient is currently experiencing acute psychosis with severe disorganized thinking and hallucinations, and proceed to sign the consent form on their behalf as a proxy.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Act 846 requires the patient to have the capacity to consent. If the patient lacks capacity due to acute symptoms, the RPN cannot provide proxy consent; a legal guardian or court order is required, or treatment may proceed under emergency provisions if life-threatening, but not via RPN proxy signature."
+            },
+            {
+                "id": "gen-rpn-pr-adj-111-p-s4",
+                "stage": "Execution",
+                "text": "Assess the patient's capacity to understand the information: verify that the patient can comprehend the name of the medication, its purpose, potential side effects, and the consequences of refusing treatment.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rpn-pr-adj-111-p-s5",
+                "stage": "Execution",
+                "text": "Verify that the consent is voluntary: ensure there is no evidence of coercion, undue influence, or duress from family members, staff, or the patient's own delusional beliefs influencing the decision.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rpn-pr-adj-111-p-s6",
+                "stage": "Execution",
+                "text": "Record that the patient has the right to withdraw consent at any time, and document that this right has been clearly explained to the patient in a language they understand.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rpn-pr-adj-111-p-s7",
+                "stage": "Execution",
+                "text": "Sign the consent form yourself as the RPN, stating 'Consent obtained by nurse,' without obtaining the patient's actual signature or verbal confirmation of understanding.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Informed consent must be given by the patient (or their legal representative). The RPN's role is to assess capacity and witness/document the process, not to substitute for the patient's decision or signature."
+            },
+            {
+                "id": "gen-rpn-pr-adj-111-p-s8",
+                "stage": "Post-Procedure",
+                "text": "Document the assessment of capacity, the information provided, the patient's questions and answers, and the final decision (consent or refusal) in the patient's medical record.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rpn-pr-adj-111-p-s9",
+                "stage": "Post-Procedure",
+                "text": "Notify the treating psychiatrist and the patient's next of kin (if applicable and with patient's permission) of the consent status to ensure continuity of care and legal compliance.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-nap-pr-epi-111-nap",
+        "examType": "PRACTICAL",
+        "program": "NAP",
+        "courseTag": "EPI-111-NAP · Expanded Programme on Immunization (EPI) & Cold Chain",
+        "title": "Cold Chain Audit & Vaccine Vial Monitoring Station",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a cold‑chain officer at a district health centre in Ghana. The centre has just completed a 24‑hour temperature excursion audit. You are provided with a temperature log sheet, a vaccine vial (showing a VVM with a darkened upper half and clear lower half), the EPI schedule chart, and a short‑answer worksheet. Using the materials, demonstrate how you would assess the vaccine’s status, decide on appropriate actions, and complete the audit documentation according to Ghanaian EPI SOPs.",
+        "examinerPearl": "Always cross‑check the VVM reading against the temperature log before deciding to use or discard a vaccine vial.",
+        "steps": [
+            {
+                "id": "gen-nap-pr-epi-111-nap-s1",
+                "stage": "Preparation",
+                "text": "Collect the temperature log, VVM‑labelled vial, EPI schedule chart and the audit worksheet; verify that the digital fridge thermometer is calibrated.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nap-pr-epi-111-nap-s2",
+                "stage": "Preparation",
+                "text": "Review the 24‑hour log to identify any period where temperature rose above 8 °C and note the duration of the excursion.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nap-pr-epi-111-nap-s3",
+                "stage": "Preparation",
+                "text": "Ignore the temperature log and assume the vaccine is still usable because it looks clear.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The log provides objective evidence; visual inspection alone cannot confirm safety after an excursion."
+            },
+            {
+                "id": "gen-nap-pr-epi-111-nap-s4",
+                "stage": "Execution",
+                "text": "Interpret the VVM: a darkened upper half with a clear lower half indicates the vaccine has reached the discard point – record this on the worksheet.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nap-pr-epi-111-nap-s5",
+                "stage": "Execution",
+                "text": "Compare the VVM result with the log (10 °C for 24 h). Since the temperature exceeded 8 °C for more than 1 h, classify the vial as compromised and recommend disposal according to SOP.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nap-pr-epi-111-nap-s6",
+                "stage": "Execution",
+                "text": "Place the compromised vial back into the refrigerator to keep other vaccines cold while awaiting disposal.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Re‑storing a compromised vial risks cross‑contamination and violates disposal protocol."
+            },
+            {
+                "id": "gen-nap-pr-epi-111-nap-s7",
+                "stage": "Post-Procedure",
+                "text": "Complete the audit report: document the excursion, VVM finding, action taken, and notify the district vaccine manager.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nap-pr-epi-111-nap-s8",
+                "stage": "Post-Procedure",
+                "text": "Provide a brief verbal hand‑over to the nursing staff, emphasizing that HepB birth dose, BCG, OPV, and PCV must remain in the 2 °C‑8 °C range and that any vial with a VVM beyond the discard point must not be used.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-rgn-pr-eth-111",
+        "examType": "PRACTICAL",
+        "program": "RGN",
+        "courseTag": "ETH-111 · Nursing Ethics & Professional Conduct",
+        "title": "Managing Unprescribed Herbal Concoctions in the ICU",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a newly qualified registered nurse in the Intensive Care Unit of a tertiary hospital in Ghana. A family member has brought an unprescribed herbal concoction for a ventilated patient. Demonstrate how you would ethically respond, communicate with the family, and document the incident in the patient’s record.",
+        "examinerPearl": "Always verify any medication or supplement, including herbal, before administration to prevent adverse interactions.",
+        "steps": [
+            {
+                "id": "gen-rgn-pr-eth-111-s1",
+                "stage": "Preparation",
+                "text": "Review the hospital policy on herbal medicines and the patient’s consent form.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rgn-pr-eth-111-s2",
+                "stage": "Preparation",
+                "text": "Identify the patient’s current medication list and any known allergies.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rgn-pr-eth-111-s3",
+                "stage": "Preparation",
+                "text": "Ignore the policy and give the herbal concoction to the patient.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Violates policy and risks patient safety."
+            },
+            {
+                "id": "gen-rgn-pr-eth-111-s4",
+                "stage": "Execution",
+                "text": "Politely explain to the family that the ICU has a strict policy against unprescribed substances and that you cannot administer the herbal concoction.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rgn-pr-eth-111-s5",
+                "stage": "Execution",
+                "text": "Offer to arrange for a pharmacist or clinical dietitian to evaluate the herbal concoction for safety and potential interactions.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rgn-pr-eth-111-s6",
+                "stage": "Execution",
+                "text": "Administer the herbal concoction to the patient without consulting the pharmacist.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Breach of safety protocol and potential harm."
+            },
+            {
+                "id": "gen-rgn-pr-eth-111-s7",
+                "stage": "Post-Procedure",
+                "text": "Document the incident in the patient’s chart, noting the family’s request, your response, and the decision not to administer the herbal product.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rgn-pr-eth-111-s8",
+                "stage": "Post-Procedure",
+                "text": "Notify the Ward In-Charge and the clinical ethics committee of the incident for further review.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-rm-th-eth-111-m",
+        "examType": "THEORY",
+        "program": "RM",
+        "courseTag": "ETH-111-M · Nursing Ethics & Professional Conduct",
+        "title": "Ethical Dilemmas in a Busy District Hospital Ward",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always remember that the nurse’s first duty is to the patient’s safety and informed consent, even when pressure from the ward environment is high.",
+        "scenarioText": "In a busy district hospital in Accra, a 48‑year‑old man presents with fever, neck stiffness and altered consciousness, raising suspicion of meningitis. The ward is understaffed and the senior nurse is on leave, so the student nurse is asked to perform a lumbar puncture alone. Meanwhile, a family member brings a herbal concoction to the ICU for a ventilated patient, claiming it will aid recovery. The student nurse must navigate patient safety, professional conduct and inter‑disciplinary respect while managing these competing demands.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Sub-question heading (6 Marks)",
+                "prompt": "Identify three ethical principles that guide a nurse’s decision when asked to perform a lumbar puncture without supervision.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "patient safety",
+                        "competence"
+                    ],
+                    [
+                        "supervision",
+                        "documentation"
+                    ],
+                    [
+                        "informed consent",
+                        "procedural ethics"
+                    ]
+                ],
+                "modelPoints": [
+                    "Prioritise patient safety and competence (2 marks)",
+                    "Seek supervisory consent and proper documentation (2 marks)",
+                    "Advocate for informed consent and procedural standards (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Sub-question heading (8 Marks)",
+                "prompt": "Explain four key elements that should be included in a hospital protocol to prevent conflicts of interest in organ transplantation decisions.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "transplant ethics",
+                        "independence"
+                    ],
+                    [
+                        "transparency",
+                        "criteria"
+                    ],
+                    [
+                        "conflict of interest",
+                        "disclosure"
+                    ],
+                    [
+                        "equity",
+                        "confidentiality"
+                    ]
+                ],
+                "modelPoints": [
+                    "Establish an independent transplant committee (2 marks)",
+                    "Implement transparent donor selection criteria (2 marks)",
+                    "Require disclosure of financial or personal ties (2 marks)",
+                    "Ensure equitable allocation and maintain patient confidentiality (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Sub-question heading (6 Marks)",
+                "prompt": "Describe three actions a nurse should take upon discovering a family member bringing unprescribed herbal concoctions into the ICU for a ventilated patient.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "herbal medicine",
+                        "drug interactions"
+                    ],
+                    [
+                        "patient safety",
+                        "education"
+                    ],
+                    [
+                        "documentation",
+                        "reporting"
+                    ]
+                ],
+                "modelPoints": [
+                    "Assess potential drug interactions and safety risks (2 marks)",
+                    "Provide evidence‑based education to the family about risks and alternatives (2 marks)",
+                    "Document the incident and report to the clinical team and infection control (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-nac-th-fnp-111-nac",
+        "examType": "THEORY",
+        "program": "NAC",
+        "courseTag": "FNP-111-NAC · Basic Nursing Principles & Bedside Care",
+        "title": "Management of Irregular Pulse and Bed Preparation at Korle-Bu Teaching Hospital",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Examiners expect you to distinguish between a 'closed' bed (for a new patient) and an 'open' bed (for a returning patient), and to emphasize the immediate reporting of irregular rhythms to the nurse-in-charge rather than just recording the rate.",
+        "scenarioText": "A Nurse Assistant Clinical (NAC) assigned to the Medical Ward at Korle-Bu Teaching Hospital is conducting routine vital signs for a 65-year-old male patient admitted with hypertension. Upon palpating the radial pulse, the NAC notices an irregular rhythm and a rate of 110 beats per minute. The patient is currently resting in a temporary chair as the assigned bed is still being prepared for final admission. The NAC must immediately address the pulse irregularity and correctly prepare the unoccupied bed to ensure patient safety and comfort.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Correct Procedure for Irregular Radial Pulse (6 Marks)",
+                "prompt": "Describe the three specific actions the NAC should take immediately upon detecting an irregular radial pulse rhythm in this patient.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "radial pulse",
+                        "palpation technique",
+                        "60-second count"
+                    ],
+                    [
+                        "reporting protocol",
+                        "nurse-in-charge",
+                        "clinical escalation"
+                    ],
+                    [
+                        "documentation",
+                        "observation chart",
+                        "clinical record"
+                    ]
+                ],
+                "modelPoints": [
+                    "Stop the measurement and re-palpate the pulse at the radial site for a full 60 seconds to confirm the irregularity and obtain an accurate rate (2 marks).",
+                    "Notify the Nurse-in-Charge or the supervising nurse immediately, providing the patient's details, the nature of the irregularity, and the recorded pulse rate (2 marks).",
+                    "Document the findings accurately in the patient's observation chart, noting the time, rhythm, rate, and the action taken (2 marks)."
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Preparing an Unoccupied Bed for a New Patient (8 Marks)",
+                "prompt": "Outline the four key steps involved in preparing a closed (unoccupied) bed for a newly admitted patient in a Ghanaian hospital setting.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "linen removal",
+                        "mattress inspection",
+                        "hygiene"
+                    ],
+                    [
+                        "sheet placement",
+                        "center line alignment",
+                        "tucking technique"
+                    ],
+                    [
+                        "top sheet folding",
+                        "blanket arrangement",
+                        "V-fold"
+                    ],
+                    [
+                        "bed safety",
+                        "low position",
+                        "side rails"
+                    ]
+                ],
+                "modelPoints": [
+                    "Remove all soiled linen from the bed and inspect the mattress for stains or damage, applying a fresh sheet if necessary (2 marks).",
+                    "Place the clean sheet on the bed with the center line aligned with the center of the mattress, ensuring the top edge is tucked under the head of the bed (2 marks).",
+                    "Fold the top sheet down to the foot of the bed, then fold the blanket or comforter over it, leaving a V-shaped fold at the top to facilitate patient entry (2 marks).",
+                    "Ensure the bed is made tight and smooth without wrinkles, and position the bed in a low position with side rails up for safety before the patient enters (2 marks)."
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Rationale for Bed Preparation and Patient Safety (6 Marks)",
+                "prompt": "Explain three reasons why proper preparation of an unoccupied bed is critical for the newly admitted patient at Korle-Bu Teaching Hospital.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "infection control",
+                        "hygiene",
+                        "cross-contamination"
+                    ],
+                    [
+                        "patient comfort",
+                        "rest",
+                        "ergonomics"
+                    ],
+                    [
+                        "fall prevention",
+                        "safety measures",
+                        "side rails"
+                    ]
+                ],
+                "modelPoints": [
+                    "To maintain hygiene and prevent cross-infection by ensuring the bed surface is clean and free from previous patients' contaminants (2 marks).",
+                    "To provide comfort and promote rest by ensuring the bed is smooth, free of wrinkles, and properly arranged for the patient's physical needs (2 marks).",
+                    "To enhance patient safety by ensuring the bed is in a secure, low position with functional side rails to prevent falls during admission (2 marks)."
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-rgn-th-mip-111",
+        "examType": "THEORY",
+        "program": "RGN",
+        "courseTag": "MIP-111 · Microbiology & Infection Prevention",
+        "title": "Sterilisation and Infection Control in a District Hospital Operating Theatre",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always link each step of infection control to the underlying microbiological principle.",
+        "scenarioText": "During a caesarean section at the Kumasi Metropolitan Hospital, a reusable stainless‑steel scalpel is used and must be prepared for a subsequent emergency laparotomy. Later that day, a patient with suspected pulmonary tuberculosis is placed in a poorly ventilated recovery bay due to limited isolation rooms. The hospital also reports an increase in post‑operative wound infections and a case of malaria among staff returning from a field clinic.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Chain of infection and instrument cleaning (6 Marks)",
+                "prompt": "Describe the correct sequence of the chain of infection and explain why cleaning a reusable instrument is required before disinfection or sterilisation, giving three distinct points.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "chain of infection",
+                        "reservoir"
+                    ],
+                    [
+                        "cleaning",
+                        "organic debris"
+                    ],
+                    [
+                        "disinfection",
+                        "sterilisation"
+                    ]
+                ],
+                "modelPoints": [
+                    "Identification of the six links in the chain of infection (2 marks)",
+                    "Explanation that cleaning removes organic debris, reducing microbial load (2 marks)",
+                    "Linking cleaning to interruption of the chain by eliminating the reservoir and portal of exit (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Selection of sterilisation method and TB precautions (8 Marks)",
+                "prompt": "Select the most appropriate sterilisation method for heat‑resistant surgical instruments and outline four infection‑control measures for caring for the tuberculosis patient, providing four distinct points.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "autoclave",
+                        "steam sterilisation"
+                    ],
+                    [
+                        "airborne precautions",
+                        "N95"
+                    ],
+                    [
+                        "ventilation",
+                        "HEPA"
+                    ],
+                    [
+                        "cough etiquette",
+                        "patient masking"
+                    ]
+                ],
+                "modelPoints": [
+                    "Use of autoclaving (saturated steam under pressure) for heat‑resistant instruments (2 marks)",
+                    "Implementation of airborne precautions (N95 respirator, negative pressure if available) (2 marks)",
+                    "Ensuring proper ventilation or use of a portable HEPA fan in the recovery bay (2 marks)",
+                    "Educating staff on cough etiquette and patient masking (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Nosocomial, vector‑borne and protozoan pathogens (6 Marks)",
+                "prompt": "Identify one nosocomial infection, one vector‑borne disease and the protozoan parasite that causes malaria, giving three distinct points.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Clostridioides difficile",
+                        "nosocomial"
+                    ],
+                    [
+                        "Dengue",
+                        "vector‑borne"
+                    ],
+                    [
+                        "Plasmodium falciparum",
+                        "malaria"
+                    ]
+                ],
+                "modelPoints": [
+                    "Clostridioides difficile infection as a common nosocomial infection (2 marks)",
+                    "Dengue fever as an example of a vector‑borne disease transmitted by Aedes mosquitoes (2 marks)",
+                    "Plasmodium falciparum as the protozoan parasite responsible for malaria (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-rpn-pr-law-111-p",
+        "examType": "PRACTICAL",
+        "program": "RPN",
+        "courseTag": "LAW-111-P · Health Law & Nursing Jurisprudence",
+        "title": "Confidentiality in a Phone Call: Handling a Suspected Police Inquiry",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a registered nurse in the medical ward. A caller claims to be a police officer and requests the HIV status of patient X. Demonstrate how you would handle this situation in accordance with Ghanaian law and hospital policy.",
+        "examinerPearl": "Always verify caller identity and protect patient confidentiality before disclosing any medical information.",
+        "steps": [
+            {
+                "id": "gen-rpn-pr-law-111-p-s1",
+                "stage": "Preparation",
+                "text": "Retrieve patient X’s electronic medical record and confirm the patient’s identity is verified.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rpn-pr-law-111-p-s2",
+                "stage": "Preparation",
+                "text": "Review the hospital’s confidentiality policy and the legal requirements under the 1992 Constitution and the HIV/AIDS Act.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rpn-pr-law-111-p-s3",
+                "stage": "Preparation",
+                "text": "Assume the caller is a police officer and proceed to disclose the HIV status.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Violates patient confidentiality and legal duty."
+            },
+            {
+                "id": "gen-rpn-pr-law-111-p-s4",
+                "stage": "Execution",
+                "text": "Politely ask the caller for identification and verify their authority by requesting a police badge number or official documentation.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rpn-pr-law-111-p-s5",
+                "stage": "Execution",
+                "text": "Explain to the caller that patient confidentiality is protected by law and that the hospital cannot disclose HIV status without written consent.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rpn-pr-law-111-p-s6",
+                "stage": "Execution",
+                "text": "Offer to provide the HIV status after the caller claims to be a police officer.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Violates patient confidentiality and legal duty."
+            },
+            {
+                "id": "gen-rpn-pr-law-111-p-s7",
+                "stage": "Post-Procedure",
+                "text": "Document the call details in the patient’s record, noting the caller’s request and the nurse’s response.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rpn-pr-law-111-p-s8",
+                "stage": "Post-Procedure",
+                "text": "Report the incident to the unit supervisor and file an incident report as per hospital policy.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-chn-th-mip-111-c",
+        "examType": "THEORY",
+        "program": "CHN",
+        "courseTag": "MIP-111-C · Microbiology & Infection Prevention",
+        "title": "Diarrhoea Outbreak at a Rural Community Gathering",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember to link each control point to the specific stage of the infection chain.",
+        "scenarioText": "During a community festival in the rural district of Kintampo, several residents developed acute watery diarrhoea within 24 hours of attending a shared meal. The local health post reports a spike in cases and suspects a foodborne pathogen. The community health nurse is called to investigate the source, advise on immediate control measures, and coordinate with the district health authority for further action.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Chain of Infection and Control Measures (6 Marks)",
+                "prompt": "Identify the six stages of the chain of infection and list one control measure for each stage relevant to the diarrhoea outbreak. Provide three distinct points.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "source",
+                        "reservoir"
+                    ],
+                    [
+                        "mode of transmission",
+                        "prevention"
+                    ],
+                    [
+                        "hand hygiene",
+                        "water treatment"
+                    ]
+                ],
+                "modelPoints": [
+                    "1. Identify the source (e.g., contaminated food) and suggest source control such as safe food handling (2 marks)",
+                    "2. Identify the reservoir (e.g., contaminated water) and recommend water treatment or safe storage (2 marks)",
+                    "3. Identify the mode of transmission (e.g., fecal‑oral) and propose personal hygiene measures like handwashing (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Donning and Doffing PPE (8 Marks)",
+                "prompt": "Outline the correct sequence for donning and doffing personal protective equipment in a clinical setting and explain why this order is critical. Provide four distinct points.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "gloves",
+                        "first",
+                        "protect",
+                        "hands",
+                        "marks"
+                    ],
+                    [
+                        "gown",
+                        "next",
+                        "protect",
+                        "clothing",
+                        "marks"
+                    ],
+                    [
+                        "mask",
+                        "respirator",
+                        "before",
+                        "protection",
+                        "marks"
+                    ],
+                    [
+                        "doff",
+                        "gloves",
+                        "first",
+                        "then",
+                        "gown"
+                    ]
+                ],
+                "modelPoints": [
+                    "1. Don gloves first to protect hands (2 marks)",
+                    "2. Don gown next to protect clothing (2 marks)",
+                    "3. Put on mask or respirator before eye protection (2 marks)",
+                    "4. Doff gloves first, then gown, mask, and eye protection, following a safe disposal protocol (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) TB Patient Advice (6 Marks)",
+                "prompt": "A patient newly diagnosed with pulmonary tuberculosis attends a CHPS compound for follow-up. What three pieces of advice should be given to reduce transmission to others? Provide three distinct points.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "mask usage",
+                        "cough etiquette"
+                    ],
+                    [
+                        "social distancing",
+                        "treatment adherence"
+                    ],
+                    [
+                        "TB transmission",
+                        "public health"
+                    ]
+                ],
+                "modelPoints": [
+                    "1. Wear a surgical mask when leaving the compound to contain droplets (2 marks)",
+                    "2. Maintain a minimum of 1.5 m distance from others and practice cough etiquette (2 marks)",
+                    "3. Adhere to the full course of anti‑tuberculosis therapy and attend all follow‑up appointments (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-nap-pr-nap-101",
+        "examType": "PRACTICAL",
+        "program": "NAP",
+        "courseTag": "NAP-101 · Primary Health Care, EPI & Cold Chain",
+        "title": "Cold Chain Integrity & Vaccine Vial Monitors (VVM) Assessment",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a Nurse Assistant Preventive (NAP) at an outreach Child Welfare Clinic (CWC) in Tamale. You are preparing to administer Measles-Rubella (MR) vaccine. Before opening the vaccine vial, you must assess the integrity of the cold chain and the remaining vaccine dose. Using the provided MR vaccine vial with a visible Vaccine Vial Monitor (VVM) and the Ghana Health Service EPI guidelines, perform the necessary checks to determine if the vaccine is safe for administration. Document your findings on the provided EPI Register entry form.",
+        "examinerPearl": "Never administer a vaccine if the VVM center color has changed to match the outer ring, as this indicates irreversible heat exposure and loss of potency.",
+        "steps": [
+            {
+                "id": "gen-nap-pr-nap-101-s1",
+                "stage": "Preparation",
+                "text": "Perform hand hygiene using alcohol-based hand rub and don clean gloves to ensure aseptic handling of the vaccine vial.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nap-pr-nap-101-s2",
+                "stage": "Preparation",
+                "text": "Retrieve the Measles-Rubella vaccine vial from the vaccine carrier and visually inspect the Vial Label for the expiry date and batch number.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nap-pr-nap-101-s3",
+                "stage": "Preparation",
+                "text": "Shake the vial vigorously to mix the adsorbed antigen before inspecting the VVM.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Shaking an adsorbed vaccine can cause clumping or precipitation, rendering it unusable; it should be gently inverted, not shaken."
+            },
+            {
+                "id": "gen-nap-pr-nap-101-s4",
+                "stage": "Execution",
+                "text": "Inspect the Vaccine Vial Monitor (VVM) on the vial label. Compare the color of the central circle to the surrounding ring. If the center is lighter than the ring, the vaccine is acceptable; if they match, discard it.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nap-pr-nap-101-s5",
+                "stage": "Execution",
+                "text": "Check the liquid level in the vial against the 'Minimum Fill Line' (MFL) marked on the glass to ensure sufficient volume remains for the required number of doses.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nap-pr-nap-101-s6",
+                "stage": "Execution",
+                "text": "Administer the vaccine immediately after opening the vial without checking the VVM, assuming the carrier was cold.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The VVM must be checked before every dose administration; visual inspection of the carrier temperature is not a substitute for the VVM indicator."
+            },
+            {
+                "id": "gen-nap-pr-nap-101-s7",
+                "stage": "Post-Procedure",
+                "text": "If the vaccine is acceptable, record the vial opening time in the EPI Register and mark the vial with the time of opening using a permanent marker.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nap-pr-nap-101-s8",
+                "stage": "Post-Procedure",
+                "text": "If the VVM indicates heat damage, place the vial in the 'Discard' box and report the incident to the Health Facility In-Charge for cold chain investigation.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-rm-th-tcm-111-m",
+        "examType": "THEORY",
+        "program": "RM",
+        "courseTag": "TCM-111-M · Therapeutic Communication",
+        "title": "Therapeutic Communication in Antenatal Care: A Ghanaian Clinic Scenario",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Link each response directly to a therapeutic communication principle to earn full marks.",
+        "scenarioText": "At the Antenatal Clinic of a district hospital in the Ashanti Region, Ama, a 28‑year‑old gravida 2 para 1, expresses that she feels her husband does not want the pregnancy. She also confides that she sometimes thinks \"my family would be better off without me\" and appears visibly distressed. Ama requests a traditional herbal preparation her mother believes will prevent a difficult labour, and she mentions that she has difficulty hearing the midwife’s instructions.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Identify three key components of therapeutic communication demonstrated in the midwife’s interaction with Ama (6 Marks)",
+                "prompt": "List three distinct components, giving a brief explanation of how each is applied in the scenario.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "active listening",
+                        "paraphrasing"
+                    ],
+                    [
+                        "empathy",
+                        "validation"
+                    ],
+                    [
+                        "clarification",
+                        "open‑ended questions"
+                    ]
+                ],
+                "modelPoints": [
+                    "Active listening – the midwife maintains eye contact, nods, and paraphrases Ama’s concerns (2 marks)",
+                    "Empathy – the midwife acknowledges Ama’s feelings about her husband and suicidal thoughts (2 marks)",
+                    "Clarification and open‑ended questioning – the midwife asks Ama to elaborate on her herbal request and hearing difficulty (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Using the SBAR framework, outline the information the midwife should include when reporting Ama’s severe hypertension to the doctor (8 Marks)",
+                "prompt": "Provide four distinct points, one for each SBAR element, and indicate the essential data for each.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Situation",
+                        "patient identifier"
+                    ],
+                    [
+                        "Background",
+                        "medical history"
+                    ],
+                    [
+                        "Assessment",
+                        "clinical findings"
+                    ],
+                    [
+                        "Recommendation",
+                        "action needed"
+                    ]
+                ],
+                "modelPoints": [
+                    "Situation – \"I am calling about Ama, 28 years, 32 weeks gestation, presenting with severe hypertension (BP 170/110)\" (2 marks)",
+                    "Background – \"Previous pregnancy uncomplicated, no known chronic illness, current antihypertensive therapy started today\" (2 marks)",
+                    "Assessment – \"She reports headache, visual disturbances, and proteinuria; fetal heart rate 140 bpm\" (2 marks)",
+                    "Recommendation – \"Request urgent review and decision on antihypertensive regimen and possible admission\" (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Discuss three appropriate communication strategies the midwife should employ when addressing Ama’s request for herbal medicine, her expressed suicidal ideation, and her hearing impairment (6 Marks)",
+                "prompt": "State three distinct strategies, each linked to one of the issues presented.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "cultural sensitivity",
+                        "herbal medicine"
+                    ],
+                    [
+                        "suicidal ideation",
+                        "risk assessment"
+                    ],
+                    [
+                        "hearing impairment",
+                        "visual aids"
+                    ]
+                ],
+                "modelPoints": [
+                    "Culturally sensitive exploration – ask Ama about the herbal preparation, explain evidence‑based risks and benefits, and involve a trusted family member if appropriate (2 marks)",
+                    "Safety‑focused therapeutic response – acknowledge suicidal thoughts, conduct a risk assessment, and arrange immediate mental‑health referral (2 marks)",
+                    "Adapted communication for hearing loss – use face‑to‑face positioning, speak clearly, supplement with written or pictorial information, and confirm understanding (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-chn-pr-tcm-111-c",
+        "examType": "PRACTICAL",
+        "program": "CHN",
+        "courseTag": "TCM-111-C · Therapeutic Communication",
+        "title": "Assessment of Herbal Medicine Use and Referral in a Community Setting",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a Community Health Nurse (CHN) conducting a home visit in a rural community. The patient stores several herbal preparations in unlabeled reused bottles, has a suspected closed fracture and has visited a traditional bone setter, and a local traditional practitioner displays a valid licence but is operating without registration. Your tasks are: (1) identify a potential drug‑herb interaction relevant to the patient’s prescribed medication; (2) advise the patient on safe use and storage of herbal preparations; (3) provide appropriate referral advice; and (4) assess the practitioner’s compliance with Ghanaian legislation. Record your findings and recommendations in the patient record.",
+        "examinerPearl": "Always verify the authenticity of herbal product labels and confirm that traditional practitioners hold current registration before incorporating them into the patient care pathway.",
+        "steps": [
+            {
+                "id": "gen-chn-pr-tcm-111-c-s1",
+                "stage": "Preparation",
+                "text": "Review the patient’s medication list to identify any potential drug‑herb interactions.",
+                "marks": 3
+            },
+            {
+                "id": "gen-chn-pr-tcm-111-c-s2",
+                "stage": "Preparation",
+                "text": "Inspect the herbal preparations for labeling, storage conditions, and potential contamination.",
+                "marks": 3
+            },
+            {
+                "id": "gen-chn-pr-tcm-111-c-s3",
+                "stage": "Preparation",
+                "text": "Dispose of the herbal preparations immediately without documenting the action.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This action disregards patient autonomy and fails to record important information for continuity of care."
+            },
+            {
+                "id": "gen-chn-pr-tcm-111-c-s4",
+                "stage": "Execution",
+                "text": "Use open‑ended questions to explore the patient’s use of herbal medicines and explain the risks of drug‑herb interactions.",
+                "marks": 4
+            },
+            {
+                "id": "gen-chn-pr-tcm-111-c-s5",
+                "stage": "Execution",
+                "text": "Advise the patient on safe storage, labeling, and potential interactions with their prescribed medication.",
+                "marks": 4
+            },
+            {
+                "id": "gen-chn-pr-tcm-111-c-s6",
+                "stage": "Execution",
+                "text": "Recommend that the patient stop all herbal medicines immediately.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This is overly restrictive and may not be necessary; patient should be educated rather than abruptly stopped."
+            },
+            {
+                "id": "gen-chn-pr-tcm-111-c-s7",
+                "stage": "Post-Procedure",
+                "text": "Document the findings, recommendations, and referral advice in the patient record, including the patient’s consent.",
+                "marks": 3
+            },
+            {
+                "id": "gen-chn-pr-tcm-111-c-s8",
+                "stage": "Post-Procedure",
+                "text": "Verify that the traditional practitioner’s licence is valid and that they are registered under the Traditional Medicine Practitioners Act 2013; if not, refer them to the Ministry of Health.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-rm-pr-tcm-111-m",
+        "examType": "PRACTICAL",
+        "program": "RM",
+        "courseTag": "TCM-111-M · Therapeutic Communication",
+        "title": "Managing Suicidal Ideation in a Pregnant Woman During Antenatal Consultation",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a midwife in a community health clinic in Accra. A 28‑year‑old, 22‑week pregnant woman presents for a routine antenatal check‑up. During the interview she says, ‘My family would be better off without me.’ She looks distressed and avoids eye contact. Demonstrate how you would use therapeutic communication to assess her safety, provide appropriate support, and document the encounter in the patient record.",
+        "examinerPearl": "Always assess for safety and involve a supervisor or mental‑health team if suicidal ideation is expressed.",
+        "steps": [
+            {
+                "id": "gen-rm-pr-tcm-111-m-s1",
+                "stage": "Preparation",
+                "text": "Review the patient’s antenatal chart, previous notes on mood and any prior mental health concerns.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rm-pr-tcm-111-m-s2",
+                "stage": "Preparation",
+                "text": "Arrange a private, quiet space in the clinic to ensure confidentiality and reduce distractions.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rm-pr-tcm-111-m-s3",
+                "stage": "Preparation",
+                "text": "Ask the patient to sign a consent form for a mental‑health evaluation before proceeding.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Consent is not required before a brief safety assessment and may delay timely intervention."
+            },
+            {
+                "id": "gen-rm-pr-tcm-111-m-s4",
+                "stage": "Execution",
+                "text": "Use open‑ended, empathic questions to explore the patient’s feelings and identify any immediate risk factors (e.g., plans, means, prior attempts).",
+                "marks": 4
+            },
+            {
+                "id": "gen-rm-pr-tcm-111-m-s5",
+                "stage": "Execution",
+                "text": "Apply the SBAR format to report to the supervising doctor: Situation – suicidal thoughts; Background – history of depression; Assessment – current risk level and protective factors; Recommendation – immediate referral to the mental‑health team and safety plan.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rm-pr-tcm-111-m-s6",
+                "stage": "Execution",
+                "text": "Advise the patient to ignore her feelings and continue with routine care.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This dismisses the patient’s expression and violates therapeutic communication principles."
+            },
+            {
+                "id": "gen-rm-pr-tcm-111-m-s7",
+                "stage": "Post-Procedure",
+                "text": "Document the encounter in the patient record, noting the statement, risk assessment, SBAR report, and the plan for follow‑up.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rm-pr-tcm-111-m-s8",
+                "stage": "Post-Procedure",
+                "text": "Arrange a follow‑up appointment with the mental‑health team and inform the patient’s primary midwife of the referral.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-rm-pr-bhs-122-m",
+        "examType": "PRACTICAL",
+        "program": "RM",
+        "courseTag": "BHS-122-M · Behavioral Sciences",
+        "title": "Application of Behavioral Theories in Antenatal Care: Assessment and Counseling",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a 100-level Midwifery student at Korle-Bu Teaching Hospital Antenatal Clinic. A 28-year-old primigravida (G1P0) at 32 weeks gestation presents for routine ANC. She reports feeling 'tearful and emotionally sensitive' for the past 3 days but is able to care for herself. She admits she is afraid to disclose deeper emotional difficulties due to fear of judgment by health workers. She has consistently attended all previous appointments and maintains a healthy diet. Using the provided case notes, perform a behavioral assessment and counseling session. You must: 1) Identify the specific behavioral stage and motivational type based on her history. 2) Differentiate her current emotional state from pathological conditions. 3) Apply appropriate communication techniques to address her fear of judgment. 4) Document your findings in the provided ANC record.",
+        "examinerPearl": "Ensure you distinguish between normal postpartum/late-pregnancy mood fluctuations and clinical depression by specifically assessing for functional impairment and suicidal ideation before labeling the behavior.",
+        "steps": [
+            {
+                "id": "gen-rm-pr-bhs-122-m-s1",
+                "stage": "Preparation",
+                "text": "Review the patient's ANC card to confirm consistent attendance history and check for any previous notes on dietary or lifestyle changes.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rm-pr-bhs-122-m-s2",
+                "stage": "Preparation",
+                "text": "Prepare a private, quiet space for the counseling session and ensure the patient has a comfortable seat, respecting her privacy and dignity.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rm-pr-bhs-122-m-s3",
+                "stage": "Preparation",
+                "text": "Immediately administer a clinical depression screening tool (e.g., EPDS) without first establishing rapport or allowing the patient to express her fears.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This is incorrect because it bypasses the essential step of building trust and addressing the patient's stated fear of judgment, which is the primary barrier to accurate self-disclosure in this scenario."
+            },
+            {
+                "id": "gen-rm-pr-bhs-122-m-s4",
+                "stage": "Execution",
+                "text": "Identify and verbally state that the patient is in the 'Maintenance' stage of the Transtheoretical Model due to her 8-month consistency in healthy behaviors, and that her motivation is 'Intrinsic' as she is acting to protect her own and baby's health.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rm-pr-bhs-122-m-s5",
+                "stage": "Execution",
+                "text": "Assess the patient's emotional state by asking about sleep, appetite, and any thoughts of self-harm, and correctly identify her current symptoms as 'Baby Blues' (normal transient emotional sensitivity) rather than Postpartum Depression or PTSD, given the absence of trauma triggers or functional impairment.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rm-pr-bhs-122-m-s6",
+                "stage": "Execution",
+                "text": "Use a judgmental tone to tell the patient that her fears are 'irrational' and that health workers are only interested in medical data, not her feelings.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This is unsafe and incorrect because it validates the patient's fear of judgment, breaks therapeutic rapport, and violates the ethical principle of non-judgmental care required in behavioral health counseling."
+            },
+            {
+                "id": "gen-rm-pr-bhs-122-m-s7",
+                "stage": "Post-Procedure",
+                "text": "Apply active listening and empathetic communication techniques to reassure the patient that her feelings are normal and that the clinic is a safe, non-judgmental space for discussing emotional health.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rm-pr-bhs-122-m-s8",
+                "stage": "Post-Procedure",
+                "text": "Document the behavioral assessment findings, including the identified stage of change (Maintenance), motivation type (Intrinsic), and the clinical impression of normal emotional adjustment (Baby Blues) in the patient's ANC record.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-nac-th-ipc-122-nac",
+        "examType": "THEORY",
+        "program": "NAC",
+        "courseTag": "IPC-122-NAC · Infection Prevention, Control & First Aid",
+        "title": "Disposal of Blood‑Soaked Gauze in a Rural Health Centre",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always double‑check the colour‑coded waste bins before discarding any contaminated material.",
+        "scenarioText": "At the Kintampo Community Health Centre, a 45‑year‑old farmer presents with a deep laceration on his forearm after a machete injury. The attending nurse applies gauze to control bleeding, which becomes heavily blood‑soaked. After the procedure, the nurse must dispose of the used gauze according to Ghana Health Service IPC colour‑coding guidelines while ensuring the patient’s safety and maintaining a clean environment.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Correct disposal of used blood‑soaked gauze (6 Marks)",
+                "prompt": "State three distinct steps for disposing of the used blood‑soaked gauze in accordance with GHS IPC colour‑coding.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "blood‑soaked gauze",
+                        "red bag"
+                    ],
+                    [
+                        "seal",
+                        "label",
+                        "infectious waste"
+                    ],
+                    [
+                        "hazardous waste",
+                        "collection point"
+                    ]
+                ],
+                "modelPoints": [
+                    "Place the gauze directly into the red‑coded clinical waste bag (2 marks)",
+                    "Seal the bag securely and label it as infectious waste (2 marks)",
+                    "Ensure the sealed bag is transferred to the designated hazardous waste collection point (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Importance of waste segregation (8 Marks)",
+                "prompt": "List four distinct reasons why strict segregation of clinical waste is essential in Ghanaian health facilities.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "cross‑contamination",
+                        "patients",
+                        "staff"
+                    ],
+                    [
+                        "occupational exposure",
+                        "pathogens"
+                    ],
+                    [
+                        "waste treatment",
+                        "disposal methods"
+                    ],
+                    [
+                        "IPC regulations",
+                        "legal penalties"
+                    ]
+                ],
+                "modelPoints": [
+                    "Prevents cross‑contamination between patients and staff (2 marks)",
+                    "Reduces the risk of occupational exposure to pathogens (2 marks)",
+                    "Facilitates appropriate treatment and disposal of each waste type (2 marks)",
+                    "Complies with national IPC regulations and avoids legal penalties (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Immediate first‑aid for a needle‑stick injury (6 Marks)",
+                "prompt": "Outline three distinct immediate actions a health worker should take after sustaining a needle‑stick injury.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "soap",
+                        "running water",
+                        "wash site"
+                    ],
+                    [
+                        "report",
+                        "supervisor",
+                        "documentation"
+                    ],
+                    [
+                        "post‑exposure prophylaxis",
+                        "PEP",
+                        "facility guidelines"
+                    ]
+                ],
+                "modelPoints": [
+                    "Wash the puncture site with soap and running water for at least 30 seconds (2 marks)",
+                    "Report the incident to the supervisor and complete the exposure documentation form (2 marks)",
+                    "Initiate post‑exposure prophylaxis protocol as per facility guidelines (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-rpn-pr-hap-122-p",
+        "examType": "PRACTICAL",
+        "program": "RPN",
+        "courseTag": "HAP-122-P · Human Anatomy & Physiology II",
+        "title": "Lithium Toxicity Assessment and Management",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a nurse in Accra Psychiatric Hospital’s medical ward. A 40‑year‑old woman on lithium therapy presents with tremor, confusion, and a serum lithium level of 1.9 mmol/L. Demonstrate how you would manage this situation, including assessment, laboratory investigation, interpretation, and patient counseling.",
+        "examinerPearl": "Always verify patient identity and obtain written consent before drawing blood to ensure safety and legal compliance.",
+        "steps": [
+            {
+                "id": "gen-rpn-pr-hap-122-p-s1",
+                "stage": "Preparation",
+                "text": "Check the patient’s identification band and obtain written consent for blood draw.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rpn-pr-hap-122-p-s2",
+                "stage": "Preparation",
+                "text": "Gather a clean‑injection kit, a 5 mL syringe, and a specimen label; prepare the laboratory requisition form.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rpn-pr-hap-122-p-s3",
+                "stage": "Preparation",
+                "text": "Skip patient consent and proceed with the blood draw.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Consent is a legal and ethical requirement; skipping it can lead to patient harm and disciplinary action."
+            },
+            {
+                "id": "gen-rpn-pr-hap-122-p-s4",
+                "stage": "Execution",
+                "text": "Perform a venipuncture using aseptic technique, draw 5 mL of venous blood, and place it in the appropriate lithium‑specific tube.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rpn-pr-hap-122-p-s5",
+                "stage": "Execution",
+                "text": "Label the specimen correctly, complete the requisition form, and send the sample to the laboratory within the recommended time frame.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rpn-pr-hap-122-p-s6",
+                "stage": "Execution",
+                "text": "Use a non‑lithium‑specific tube for the blood sample.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Lithium is unstable in non‑specific tubes and can give inaccurate results."
+            },
+            {
+                "id": "gen-rpn-pr-hap-122-p-s7",
+                "stage": "Post-Procedure",
+                "text": "Document the procedure, including patient consent, time of draw, and any adverse events, in the patient’s medical record.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rpn-pr-hap-122-p-s8",
+                "stage": "Post-Procedure",
+                "text": "Counsel the patient on signs of lithium toxicity, advise dietary sodium restrictions, and arrange for dose adjustment or additional monitoring as per protocol.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-nac-pr-ipc-122-nac",
+        "examType": "PRACTICAL",
+        "program": "NAC",
+        "courseTag": "IPC-122-NAC · Infection Prevention, Control & First Aid",
+        "title": "Disposal of Blood‑Soaked Gauze – IPC Color‑Coding",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a clinical assistant in a Ghanaian district hospital ward. A patient has just had a blood draw and the gauze is soaked with blood. Dispose of the used gauze following the Ghana Health Service Infection Prevention and Control (IPC) color‑coding guidelines. Show the correct disposal method and explain your steps.",
+        "examinerPearl": "Always double‑check the color of the waste bag before disposal to ensure compliance with IPC guidelines.",
+        "steps": [
+            {
+                "id": "gen-nac-pr-ipc-122-nac-s1",
+                "stage": "Preparation",
+                "text": "Put on gloves and a face mask before handling the used gauze.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nac-pr-ipc-122-nac-s2",
+                "stage": "Preparation",
+                "text": "Identify the red biohazard waste bag on the disposal cart.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nac-pr-ipc-122-nac-s3",
+                "stage": "Preparation",
+                "text": "Place the gauze in the yellow sharps bag.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Yellow bag is for sharps, not for infectious waste."
+            },
+            {
+                "id": "gen-nac-pr-ipc-122-nac-s4",
+                "stage": "Execution",
+                "text": "Gently squeeze the gauze to remove excess blood, then place it inside the red bag.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nac-pr-ipc-122-nac-s5",
+                "stage": "Execution",
+                "text": "Secure the bag by tying or using the built‑in closure.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nac-pr-ipc-122-nac-s6",
+                "stage": "Execution",
+                "text": "Dispose of the bag in an open waste bin.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Open bin is not a sealed biohazard container, risking contamination."
+            },
+            {
+                "id": "gen-nac-pr-ipc-122-nac-s7",
+                "stage": "Post-Procedure",
+                "text": "Label the bag with 'Biohazard' and 'Blood' if required.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nac-pr-ipc-122-nac-s8",
+                "stage": "Post-Procedure",
+                "text": "Return the empty bag to the designated biohazard disposal area.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-nac-th-nac-124",
+        "examType": "THEORY",
+        "program": "NAC",
+        "courseTag": "NAC-124 · Introductory Nursing II (Elimination, Nutrition & Specimen Care)",
+        "title": "Managing Elimination and Nutrition in a Chronic Constipation Case",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "When discussing dietary advice, always refer to the Ghana Health Service’s local nutrition guidelines and incorporate traditional foods that are high in fibre.",
+        "scenarioText": "Mrs. Yaa, a 52‑year‑old woman from Kumasi, presents to the outpatient department with a 3‑month history of constipation, weight loss, and frequent urinary urgency. She is on antihypertensive medication and has a history of type 2 diabetes. The nurse is required to assess her elimination patterns, provide a culturally appropriate dietary plan, and collect both stool and urine specimens for laboratory analysis.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Sub-question heading (6 Marks)",
+                "prompt": "List and explain three essential steps in preparing a patient for a stool specimen collection.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "specimen collection",
+                        "stool",
+                        "patient education"
+                    ],
+                    [
+                        "clean container",
+                        "hand hygiene"
+                    ],
+                    [
+                        "labeling",
+                        "transport",
+                        "lab"
+                    ]
+                ],
+                "modelPoints": [
+                    "Explain the importance of patient education on diet and bowel habits prior to collection (2 marks)",
+                    "Describe the use of a clean, dry collection container and proper hand hygiene (2 marks)",
+                    "Detail the procedure for labeling the specimen and ensuring timely transport to the lab (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Sub-question heading (8 Marks)",
+                "prompt": "Describe four key nutritional interventions for a patient with chronic constipation in a Ghanaian context.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "dietary fibre",
+                        "plantain",
+                        "cassava",
+                        "beans"
+                    ],
+                    [
+                        "fluid intake",
+                        "water",
+                        "herbal teas"
+                    ],
+                    [
+                        "balanced meal",
+                        "protein",
+                        "vitamins"
+                    ],
+                    [
+                        "meal timing",
+                        "bowel regularity"
+                    ]
+                ],
+                "modelPoints": [
+                    "Increase dietary fibre through local foods such as plantain, cassava, and beans (2 marks)",
+                    "Encourage adequate fluid intake, especially water and herbal teas, to soften stool (2 marks)",
+                    "Recommend a balanced meal plan that includes adequate protein and essential vitamins (2 marks)",
+                    "Advise on timing and frequency of meals to promote regular bowel movements (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Sub-question heading (6 Marks)",
+                "prompt": "Identify and explain three methods for monitoring urinary output in a patient with urinary urgency.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "urinary output",
+                        "calibrated bag"
+                    ],
+                    [
+                        "urinary diary",
+                        "frequency",
+                        "volume"
+                    ],
+                    [
+                        "bladder scan",
+                        "residual volume"
+                    ]
+                ],
+                "modelPoints": [
+                    "Use a calibrated urinary collection bag for accurate measurement (2 marks)",
+                    "Record frequency and volume of voids in a urinary diary (2 marks)",
+                    "Apply bladder scan technology to assess residual volume post‑void (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-rpn-th-npn-122-p",
+        "examType": "THEORY",
+        "program": "RPN",
+        "courseTag": "NPN-122-P · Nursing Process in Mental Health",
+        "title": "Nursing Process Application in Acute Mania Management at Pantang Hospital",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "In Ghanaian psychiatric nursing exams, always prioritize physiological stability (hydration/nutrition) and safety in acute mania before addressing psychosocial interventions, and cite the 'least restrictive' principle as per the Mental Health Act.",
+        "scenarioText": "A 28-year-old male client is admitted to the acute psychiatric unit of Pantang Hospital with a diagnosis of Bipolar I Disorder, currently experiencing an episode of acute mania. The client is highly agitated, pacing the ward, refusing to eat or drink, and has not slept for three days. The psychiatric nurse is tasked with initiating the nursing process to stabilize the client's physiological needs and reduce agitation within the first 24 hours. The care plan must integrate safety protocols specific to the Ghanaian psychiatric setting, including the use of the least restrictive interventions before considering pharmacological assistance.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Assessment Phase (6 Marks)",
+                "prompt": "Identify and explain three (3) priority assessment parameters the nurse must conduct during the initial 24-hour assessment of this client with acute mania.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "fluid balance",
+                        "dehydration"
+                    ],
+                    [
+                        "risk assessment",
+                        "safety"
+                    ],
+                    [
+                        "mental status",
+                        "sleep deprivation"
+                    ]
+                ],
+                "modelPoints": [
+                    "Assessment of fluid and electrolyte balance (2 marks): Evaluating signs of dehydration (e.g., dry mucous membranes, tachycardia) due to refusal to drink and high metabolic rate, which is a critical physiological priority in acute mania.",
+                    "Assessment of suicide and violence risk (2 marks): Conducting a formal risk assessment (e.g., using the Columbia Suicide Severity Rating Scale or local equivalent) to determine the immediate risk of self-harm or aggression towards staff and other patients.",
+                    "Assessment of sleep deprivation and mental status (2 marks): Documenting the duration of sleeplessness and evaluating orientation, thought process (flight of ideas), and level of agitation to establish a baseline for treatment response."
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Planning and Implementation Phase (8 Marks)",
+                "prompt": "Formulate four (4) specific, measurable, achievable, relevant, and time-bound (SMART) nursing interventions to be implemented in the first 24 hours to manage the client's agitation and physiological needs.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "low-stimulation",
+                        "environment"
+                    ],
+                    [
+                        "hydration",
+                        "nutrition"
+                    ],
+                    [
+                        "pharmacology",
+                        "medication administration"
+                    ],
+                    [
+                        "safety monitoring",
+                        "behavioral limits"
+                    ]
+                ],
+                "modelPoints": [
+                    "Implement a low-stimulation environment (2 marks): Assigning the client to a quiet room away from high-traffic areas and reducing sensory input (noise, bright lights) to minimize agitation triggers.",
+                    "Provide oral rehydration and nutritional support (2 marks): Offering small, frequent sips of fluids and soft, high-calorie foods to prevent dehydration and maintain energy levels, documenting intake output accurately.",
+                    "Administer prescribed pharmacological interventions (2 marks): Giving mood stabilizers or antipsychotics as ordered by the psychiatrist, monitoring for side effects such as sedation or extrapyramidal symptoms, and ensuring informed consent is obtained.",
+                    "Establish a structured routine and safety monitoring (2 marks): Implementing 1:1 observation or close monitoring to prevent elopement or self-harm, and setting clear, simple behavioral limits to maintain ward order."
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Evaluation Phase (6 Marks)",
+                "prompt": "Describe three (3) criteria the nurse will use to evaluate the effectiveness of the care plan after 24 hours of intervention.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "agitation reduction",
+                        "calmness"
+                    ],
+                    [
+                        "vital signs",
+                        "fluid intake"
+                    ],
+                    [
+                        "sleep onset",
+                        "rest"
+                    ]
+                ],
+                "modelPoints": [
+                    "Reduction in agitation and restlessness (2 marks): The client is observed to be sitting calmly, no longer pacing, and responding to verbal cues without escalating aggression or anxiety.",
+                    "Improved physiological status (2 marks): The client has consumed at least 1,000ml of fluid and a small amount of food, with vital signs (heart rate, blood pressure) returning to within normal limits.",
+                    "Demonstrated sleep onset (2 marks): The client has fallen asleep for at least 4-6 hours, indicating a reduction in the manic drive and effectiveness of pharmacological and environmental interventions."
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-nap-pr-hpr-211-nap",
+        "examType": "PRACTICAL",
+        "program": "NAP",
+        "courseTag": "HPR-211-NAP · Health Promotion, BCC & School Health Services",
+        "title": "Design a Peer‑Educator BCC Campaign for Malaria Prevention in a Secondary School",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a district health promotion officer. The district education office has asked you to develop a Behaviour Change Communication (BCC) activity using a peer‑educator model to reduce malaria‑related behaviours among secondary school students. Using the supplied school health record sheet and BCC planning template, outline the key steps you would take to plan, implement, and record the campaign.",
+        "examinerPearl": "Always maintain confidentiality of student health records and perform hand hygiene before handling any paper forms.",
+        "steps": [
+            {
+                "id": "gen-nap-pr-hpr-211-nap-s1",
+                "stage": "Preparation",
+                "text": "Review the school's demographic data and the latest malaria incidence report to understand the local burden.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nap-pr-hpr-211-nap-s2",
+                "stage": "Preparation",
+                "text": "Identify the primary behavioural determinant to target first (e.g., inconsistent use of insecticide‑treated nets).",
+                "marks": 3
+            },
+            {
+                "id": "gen-nap-pr-hpr-211-nap-s3",
+                "stage": "Preparation",
+                "text": "Skip reviewing the school's malaria data and assume all students have the same knowledge level.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Without data the campaign may target the wrong behaviour and waste resources."
+            },
+            {
+                "id": "gen-nap-pr-hpr-211-nap-s4",
+                "stage": "Execution",
+                "text": "Select peer‑educator criteria (age 15‑18, good communication skills, respected by peers) and recruit five suitable students.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nap-pr-hpr-211-nap-s5",
+                "stage": "Execution",
+                "text": "Draft a positively‑framed BCC message for net use (e.g., \"Sleep safe, stay strong – use your net every night\") and record it on the BCC template.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nap-pr-hpr-211-nap-s6",
+                "stage": "Execution",
+                "text": "Deliver the message using fear‑based statistics about malaria deaths.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Fear‑based messages contradict the principle of positive framing and may alienate adolescents."
+            },
+            {
+                "id": "gen-nap-pr-hpr-211-nap-s7",
+                "stage": "Post-Procedure",
+                "text": "Outline a monitoring plan: weekly peer‑educator observation logs, pre‑ and post‑intervention KAP surveys, and a mid‑term review meeting with the school head.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nap-pr-hpr-211-nap-s8",
+                "stage": "Post-Procedure",
+                "text": "Document the complete campaign plan and monitoring schedule in the school health record book, sign it, and ensure the file is stored securely.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-nap-th-hvt-211-nap",
+        "examType": "THEORY",
+        "program": "NAP",
+        "courseTag": "HVT-211-NAP · Home Visiting, Family Health & Community Mobilization",
+        "title": "Home Visiting Strategy for Maternal Health in a Rural District",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember, the Ghanaian guidelines emphasise that the first visit should be within 48 hours of birth.",
+        "scenarioText": "In the rural district of Kintampo, a newly formed Community Health Volunteer team is tasked with implementing a home visiting programme for mothers with newborns. The team has identified 30 households with pregnant women and 15 with infants under six months. They must plan visits, mobilise the community, and monitor outcomes over a 12‑month period. The district health office expects evidence of improved immunisation coverage and reduced neonatal mortality.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Sub-question heading (6 Marks)",
+                "prompt": "Identify the three key components a nurse should assess during the planning phase of a home visiting programme for maternal health.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "planning",
+                        "assessment"
+                    ],
+                    [
+                        "high‑risk",
+                        "pregnancy"
+                    ],
+                    [
+                        "mapping",
+                        "health workers"
+                    ]
+                ],
+                "modelPoints": [
+                    "Assessment of household resources (2 marks)",
+                    "Identification of high‑risk pregnancies (2 marks)",
+                    "Mapping of community health workers (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Sub-question heading (8 Marks)",
+                "prompt": "Explain four actions that demonstrate the role of a Health Volunteer in community mobilisation during a home visiting intervention.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "durbars",
+                        "health messages"
+                    ],
+                    [
+                        "chiefs",
+                        "endorsement"
+                    ],
+                    [
+                        "peer groups",
+                        "support"
+                    ],
+                    [
+                        "feedback",
+                        "service adaptation"
+                    ]
+                ],
+                "modelPoints": [
+                    "Organising community durbars to disseminate health messages (2 marks)",
+                    "Engaging local chiefs to endorse visits (2 marks)",
+                    "Facilitating peer‑support groups among mothers (2 marks)",
+                    "Collecting community feedback to adapt services (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Sub-question heading (6 Marks)",
+                "prompt": "List three indicators that would signal a successful home‑visiting programme in this district.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "breastfeeding",
+                        "rates"
+                    ],
+                    [
+                        "neonatal mortality",
+                        "reduction"
+                    ],
+                    [
+                        "immunisation",
+                        "coverage"
+                    ]
+                ],
+                "modelPoints": [
+                    "Increase in exclusive breastfeeding rates to 80% (2 marks)",
+                    "Reduction in neonatal mortality by 30% (2 marks)",
+                    "Improved immunisation coverage to 95% (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-nac-pr-mch-211-nac",
+        "examType": "PRACTICAL",
+        "program": "NAC",
+        "courseTag": "MCH-211-NAC · Introductory Maternal & Child Health Nursing",
+        "title": "Basic Antenatal Assessment: Maternal Vital Signs and Fundal Height",
+        "timeMinutes": 10,
+        "totalMarks": 27,
+        "stationPrompt": "You are a Level 200 MCH nurse in a district hospital antenatal clinic. A 28‑year‑old pregnant woman, 28 weeks gestation, has come for a routine visit. Perform a basic antenatal assessment: record her blood pressure, weight, fundal height, and fetal heart rate. Demonstrate correct technique, maintain patient privacy, and record all findings accurately.",
+        "examinerPearl": "Always verify the cuff size and place it correctly on the patient’s arm to avoid inaccurate blood pressure readings.",
+        "steps": [
+            {
+                "id": "gen-nac-pr-mch-211-nac-s1",
+                "stage": "Preparation",
+                "text": "Identify the patient using two identifiers and explain the procedure in simple terms.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nac-pr-mch-211-nac-s2",
+                "stage": "Preparation",
+                "text": "Gather all necessary equipment: blood pressure cuff, weighing scale, measuring tape, Doppler fetal monitor, gloves, and a clean chart for documentation.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nac-pr-mch-211-nac-s3",
+                "stage": "Preparation",
+                "text": "Place a small, non‑sterile gauze pad over the blood pressure cuff to prevent skin irritation.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nac-pr-mch-211-nac-s4",
+                "stage": "Preparation",
+                "text": "Incorrectly use a cuff designed for adults on a small arm to save time.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Using an inappropriate cuff size leads to inaccurate blood pressure readings."
+            },
+            {
+                "id": "gen-nac-pr-mch-211-nac-s5",
+                "stage": "Execution",
+                "text": "Measure the patient’s blood pressure using the appropriate cuff size, ensuring the cuff is snug and the arm is supported at heart level.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nac-pr-mch-211-nac-s6",
+                "stage": "Execution",
+                "text": "Weigh the patient using a calibrated scale, recording the weight to the nearest 0.5 kg.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nac-pr-mch-211-nac-s7",
+                "stage": "Execution",
+                "text": "Measure fundal height from the top of the pubic symphysis to the highest point of the uterine fundus using a flexible measuring tape.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nac-pr-mch-211-nac-s8",
+                "stage": "Execution",
+                "text": "Attempt to auscultate fetal heart rate using a stethoscope instead of a Doppler, assuming the stethoscope is sufficient.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "A stethoscope cannot reliably detect fetal heart rate; a Doppler is required for accurate measurement."
+            },
+            {
+                "id": "gen-nac-pr-mch-211-nac-s9",
+                "stage": "Post-Procedure",
+                "text": "Record all vital signs and fundal height measurements on the antenatal record sheet, noting any deviations from expected values.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nac-pr-mch-211-nac-s10",
+                "stage": "Post-Procedure",
+                "text": "Dispose of used gauze and gloves in the biohazard container, perform hand hygiene, and provide the patient with a summary of her results.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-nac-pr-nac-211",
+        "examType": "PRACTICAL",
+        "program": "NAC",
+        "courseTag": "NAC-211 · Introductory Medical Nursing",
+        "title": "Administration of Oral Paracetamol and Documentation in a Medical Ward",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a nursing student on the Medical Surgical Ward of Korle Bu Teaching Hospital. A 45-year-old male patient, Mr. Mensah, admitted with Typhoid Fever, has a temperature of 38.5°C and a doctor's order for Paracetamol 500mg PO stat. You are required to administer the medication to the patient and document the administration in the patient's care plan and medication chart. Use the provided mannequin and mock patient records.",
+        "examinerPearl": "Always verify the '5 Rights' (Right Patient, Right Drug, Right Dose, Right Route, Right Time) and ensure the patient is sitting upright to prevent aspiration before administering oral medication.",
+        "steps": [
+            {
+                "id": "gen-nac-pr-nac-211-s1",
+                "stage": "Preparation",
+                "text": "Wash hands with soap and water or use alcohol-based hand rub for at least 20 seconds.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nac-pr-nac-211-s2",
+                "stage": "Preparation",
+                "text": "Check the patient's identity using two identifiers (Name and Hospital Number) against the wristband and the drug prescription chart.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nac-pr-nac-211-s3",
+                "stage": "Preparation",
+                "text": "Administer the medication without checking the patient's wristband or asking for their name.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This violates the fundamental safety protocol of patient identification, risking medication error."
+            },
+            {
+                "id": "gen-nac-pr-nac-211-s4",
+                "stage": "Execution",
+                "text": "Explain the procedure to the patient, obtain verbal consent, and position the patient in a high-Fowler's or semi-recumbent position to prevent aspiration.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nac-pr-nac-211-s5",
+                "stage": "Execution",
+                "text": "Open the Paracetamol 500mg tablet, place it in the patient's mouth, and provide a small amount of water to assist swallowing. Observe the patient to ensure the medication is swallowed.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nac-pr-nac-211-s6",
+                "stage": "Execution",
+                "text": "Force the medication down the patient's throat if they do not swallow immediately.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This is unsafe and can cause choking, aspiration, or airway obstruction."
+            },
+            {
+                "id": "gen-nac-pr-nac-211-s7",
+                "stage": "Post-Procedure",
+                "text": "Document the administration in the medication chart and care plan, including the time, dose, drug name, and your signature/initials.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nac-pr-nac-211-s8",
+                "stage": "Post-Procedure",
+                "text": "Dispose of the empty blister pack and any waste in the appropriate sharps or general waste bin, and perform hand hygiene again.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-rpn-th-pfc-211-p",
+        "examType": "THEORY",
+        "program": "RPN",
+        "courseTag": "PFC-211-P · Psychiatric Patient/Family-Centred Care Study I",
+        "title": "Involuntary Detention and Family‑Centred Care Planning at Komfo Anokye Teaching Hospital",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always link each ethical or legal point to the specific Ghanaian Mental Health Act provision to earn full marks.",
+        "scenarioText": "Kofi Mensah, a 34‑year‑old male, has been admitted under involuntary detention to the psychiatric unit of Komfo Anokye Teaching Hospital following a severe psychotic episode. His wife and mother are present in the waiting area, visibly anxious about the legal implications and the impact on his employment. A Level 200 student nurse, Ama, has been assigned to develop a Family‑Centred Care Study for Kofi, incorporating a SMART evaluation plan and ensuring confidentiality of the written manuscript. Ama must also consider Ghana’s NHIS reimbursement policies while preparing the study’s literature review on family interventions for schizophrenia.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Legal and Ethical Considerations (6 Marks)",
+                "prompt": "Identify three distinct legal or ethical actions the student nurse must take when the client is under involuntary detention and the family is anxious about the process.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Mental Health Act",
+                        "client rights"
+                    ],
+                    [
+                        "informed consent",
+                        "family participation"
+                    ],
+                    [
+                        "confidentiality",
+                        "identity protection"
+                    ]
+                ],
+                "modelPoints": [
+                    "Explain the duty to inform the family of the client’s rights under the Ghana Mental Health Act (2 marks)",
+                    "Describe how to obtain informed consent for family participation while respecting the client’s autonomy (2 marks)",
+                    "Outline steps to ensure confidentiality and protect client identity in all communications (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Designing a SMART Evaluation Plan (8 Marks)",
+                "prompt": "List four essential components Ama should include in the SMART evaluation plan for Kofi’s Major Depressive Disorder care study.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Specific",
+                        "behaviour change"
+                    ],
+                    [
+                        "Measurable",
+                        "assessment tool"
+                    ],
+                    [
+                        "Achievable",
+                        "feasibility"
+                    ],
+                    [
+                        "Relevant",
+                        "family goals",
+                        "NHIS reimbursement"
+                    ]
+                ],
+                "modelPoints": [
+                    "Specific – define the exact behaviour change targeted (e.g., increase daily activity levels) (2 marks)",
+                    "Measurable – state the instrument or scale to quantify progress (2 marks)",
+                    "Achievable – justify feasibility given Kofi’s current functioning and resources (2 marks)",
+                    "Relevant – link the outcome to family‑centred goals and NHIS‑covered services (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Family Education on Early Warning Signs (6 Marks)",
+                "prompt": "During a home visit, the nurse must educate Kofi’s spouse about three early warning signs of relapse in Bipolar I Disorder and suggest one supportive action for each sign.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "elevated mood",
+                        "sleep hygiene"
+                    ],
+                    [
+                        "irritability",
+                        "communication breaks"
+                    ],
+                    [
+                        "medication adherence",
+                        "joint calendar"
+                    ]
+                ],
+                "modelPoints": [
+                    "Identify elevated mood or decreased need for sleep as a warning sign and advise regular sleep‑hygiene monitoring (2 marks)",
+                    "Identify increased irritability or agitation and recommend structured communication breaks with the spouse (2 marks)",
+                    "Identify sudden change in medication adherence and suggest a joint medication‑taking calendar (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-rpn-pr-pfc-211-p",
+        "examType": "PRACTICAL",
+        "program": "RPN",
+        "courseTag": "PFC-211-P · Psychiatric Patient/Family-Centred Care Study I",
+        "title": "Managing Involuntary Detention: Communicating Legal Rights and Family Support",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a Level 200 RPN student at Komfo Anokye Teaching Hospital. A client with Major Depressive Disorder has been admitted under involuntary detention. The client’s family is anxious about the legal implications. You are required to prepare and deliver a brief communication to the family, ensuring confidentiality, explaining the legal framework, and documenting the interaction appropriately.",
+        "examinerPearl": "Always confirm the client’s legal status before discussing discharge plans to avoid breaching involuntary detention protocols.",
+        "steps": [
+            {
+                "id": "gen-rpn-pr-pfc-211-p-s1",
+                "stage": "Preparation",
+                "text": "Review the Ghana Mental Health Act and hospital policy on involuntary detention to understand the client’s legal status and the rights of the family.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rpn-pr-pfc-211-p-s2",
+                "stage": "Preparation",
+                "text": "Gather the client’s admission record, legal detention documentation, and the family contact information for reference during the discussion.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rpn-pr-pfc-211-p-s3",
+                "stage": "Preparation",
+                "text": "Draft a concise briefing note summarising the client’s legal status, the purpose of detention, and the family’s role in support and monitoring.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Drafting a briefing note for the family is unnecessary and may lead to disclosure of confidential information."
+            },
+            {
+                "id": "gen-rpn-pr-pfc-211-p-s4",
+                "stage": "Execution",
+                "text": "Explain to the family in clear, non-technical language that the client is under involuntary detention, the legal basis for this, and the expected duration of stay.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rpn-pr-pfc-211-p-s5",
+                "stage": "Execution",
+                "text": "Reassure the family that the client’s confidentiality will be maintained and outline the steps the nurse will take to keep them informed of the client’s progress.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rpn-pr-pfc-211-p-s6",
+                "stage": "Execution",
+                "text": "Ask the family to sign a consent form for the nurse to share updates with them, ensuring the form is appropriate for an involuntary detention scenario.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Obtaining a consent form for updates is inappropriate as the client is under involuntary detention and the family’s consent is not required for routine updates."
+            },
+            {
+                "id": "gen-rpn-pr-pfc-211-p-s7",
+                "stage": "Post-Procedure",
+                "text": "Document the family meeting in the client’s record, noting the information provided, family concerns, and any agreed follow-up actions.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rpn-pr-pfc-211-p-s8",
+                "stage": "Post-Procedure",
+                "text": "Arrange for a follow-up discussion with the legal and psychiatric team to review the client’s progress and any changes to the detention status.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-rgn-pr-ptp-211",
+        "examType": "PRACTICAL",
+        "program": "RGN",
+        "courseTag": "PTP-211 · Pharmacology & Therapeutics I",
+        "title": "Adjusting Metformin Dose Based on Renal Function",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a nurse in a rural health facility. A 55‑year‑old patient with type 2 diabetes has a serum creatinine of 2.5 mg/dL and an eGFR of 25 mL/min/1.73m². The patient is currently on 2000 mg metformin daily. Demonstrate how you would interpret the laboratory result, adjust the medication dosage, and document your decision in the patient’s chart.",
+        "examinerPearl": "Always verify the laboratory reference ranges and the patient’s renal function before adjusting medication to avoid nephrotoxicity.",
+        "steps": [
+            {
+                "id": "gen-rgn-pr-ptp-211-s1",
+                "stage": "Preparation",
+                "text": "Retrieve the patient’s latest laboratory report, medication chart, and the national guideline for metformin dosing in renal impairment.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rgn-pr-ptp-211-s2",
+                "stage": "Preparation",
+                "text": "Calculate the estimated glomerular filtration rate (eGFR) if not provided and compare it with the guideline thresholds for metformin use.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rgn-pr-ptp-211-s3",
+                "stage": "Preparation",
+                "text": "Prescribe a higher dose of metformin to compensate for low kidney function.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Increasing the dose in renal impairment increases the risk of lactic acidosis."
+            },
+            {
+                "id": "gen-rgn-pr-ptp-211-s4",
+                "stage": "Execution",
+                "text": "Determine the appropriate dosage adjustment (e.g., reduce to 500 mg once daily or discontinue if eGFR < 30 mL/min/1.73m²) and communicate the change to the prescriber.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rgn-pr-ptp-211-s5",
+                "stage": "Execution",
+                "text": "Document the new dosage, the rationale based on the eGFR, and the date of the decision in the patient’s electronic or paper chart.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rgn-pr-ptp-211-s6",
+                "stage": "Execution",
+                "text": "Ignore the patient’s current medication list and proceed with the original 2000 mg dose.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Failing to adjust the dose disregards the patient’s renal function and can lead to toxicity."
+            },
+            {
+                "id": "gen-rgn-pr-ptp-211-s7",
+                "stage": "Post-Procedure",
+                "text": "Arrange for a repeat serum creatinine and eGFR in 4 weeks to monitor renal function and adjust the dose if necessary.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rgn-pr-ptp-211-s8",
+                "stage": "Post-Procedure",
+                "text": "Educate the patient on signs of metformin toxicity and the importance of reporting any new symptoms promptly.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-nap-pr-dhm-222-nap",
+        "examType": "PRACTICAL",
+        "program": "NAP",
+        "courseTag": "DHM-222-NAP · CHPS Administration, DHIMS2 Reporting & Health Law",
+        "title": "DHIMS2 Data Quality Assurance & CHPS Register Audit",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are the District Health Information Officer (DHIO) conducting a monthly audit of a CHPS compound in the Ashanti Region. You are provided with a sample CHPS Register (antenatal care section) and a DHIMS2 interface simulation. Your task is to: 1) Verify the completeness of data for a specific patient's first ANC visit against the standard CHPS register requirements. 2) Identify the correct DHIMS2 indicator for 'Measles Immunisations' and 'ANC Visits'. 3) Perform the mandatory data quality check step before submitting the monthly report. 4) Document the required action if a stockout of essential drugs is identified in the register.",
+        "examinerPearl": "Always perform the 'double-entry' verification and logical consistency check (e.g., number of ANC visits cannot exceed number of unique patients) in DHIMS2 before final submission to prevent data rejection by the National Health Information System.",
+        "steps": [
+            {
+                "id": "gen-nap-pr-dhm-222-nap-s1",
+                "stage": "Preparation",
+                "text": "Review the CHPS register for Patient ID 001 (First ANC visit). Confirm that the entry includes the patient's full name, age, LGA (Local Government Area), and the date of the first visit, as these are mandatory fields for the 'ANC visits' indicator.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nap-pr-dhm-222-nap-s2",
+                "stage": "Preparation",
+                "text": "Identify the specific DHIMS2 indicator code for 'Measles Immunisations Administered' from the provided indicator list, distinguishing it from 'Measles Cases Reported' or 'Measles Deaths'.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nap-pr-dhm-222-nap-s3",
+                "stage": "Preparation",
+                "text": "Enter the number of ANC visits directly into the 'Measles Immunisations' field in the DHIMS2 simulation to save time.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This is a critical data entry error; mixing indicators corrupts the dataset and leads to inaccurate national health statistics and resource allocation."
+            },
+            {
+                "id": "gen-nap-pr-dhm-222-nap-s4",
+                "stage": "Execution",
+                "text": "Locate the 'Stockout' indicator in the DHIMS2 interface. Based on the CHPS register showing zero stock of Amoxicillin for 3 days, input the correct stockout duration and drug name to trigger the supply chain alert.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nap-pr-dhm-222-nap-s5",
+                "stage": "Execution",
+                "text": "Perform the mandatory 'Data Quality Check' step in DHIMS2 by running the system's built-in validation tool to check for missing values, outliers, and logical inconsistencies (e.g., total ANC visits vs. total deliveries) before clicking 'Submit'.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nap-pr-dhm-222-nap-s6",
+                "stage": "Execution",
+                "text": "Submit the DHIMS2 report immediately without running the validation check, assuming the data is correct because it was entered manually.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Skipping the validation step violates the SOP for data quality assurance, leading to potential rejection of the district's monthly report and loss of funding allocations."
+            },
+            {
+                "id": "gen-nap-pr-dhm-222-nap-s7",
+                "stage": "Post-Procedure",
+                "text": "Document the required immediate action for the identified drug stockout: notify the District Supply Chain Officer and the Community Health Volunteer (CHV) to initiate the emergency procurement or transfer protocol as per the CHPS logistics guidelines.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nap-pr-dhm-222-nap-s8",
+                "stage": "Post-Procedure",
+                "text": "File the audited CHPS register and the DHIMS2 submission confirmation slip in the district health directorate's records folder, ensuring the chain of custody for health records is maintained for legal and audit purposes.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-rpn-th-nur-222-p",
+        "examType": "THEORY",
+        "program": "RPN",
+        "courseTag": "NUR-222-P · Nursing Research & Biostatistics",
+        "title": "Designing and Evaluating Psychiatric Nursing Research in Ghana",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always link each methodological choice back to the Ghanaian clinical context and resource realities.",
+        "scenarioText": "At Accra Psychiatric Hospital, a senior nurse researcher is preparing a randomized controlled trial (RCT) to compare a new cognitive‑behavioural therapy (CBT) protocol with standard care for patients diagnosed with schizophrenia. Simultaneously, at Ankaful Psychiatric Hospital, a pilot study is being conducted to test the feasibility of a stigma‑reduction questionnaire before a full‑scale survey across multiple psychiatric facilities. The researcher must decide on variables, sampling, ethical safeguards and how to interpret emerging statistical results.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Identify key variables and design elements in the Accra RCT (6 Marks)",
+                "prompt": "List three distinct points that define the independent variable, dependent variable, and primary outcome measure for the CBT trial.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "independent variable",
+                        "intervention"
+                    ],
+                    [
+                        "dependent variable",
+                        "outcome"
+                    ],
+                    [
+                        "primary outcome",
+                        "PANSS"
+                    ]
+                ],
+                "modelPoints": [
+                    "Independent variable: the new CBT protocol versus standard care (2 marks)",
+                    "Dependent variable: change in Positive and Negative Syndrome Scale (PANSS) scores (2 marks)",
+                    "Primary outcome measure: mean difference in PANSS scores at 12 weeks post‑intervention (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Sampling, confidentiality and pilot study considerations (8 Marks)",
+                "prompt": "Provide four distinct points covering (i) the most appropriate sampling technique for a multi‑site anxiety prevalence study, (ii) two strategies to ensure confidentiality of patient data in the psychiatric ward, (iii) the main purpose of the pilot study at Ankaful, and (iv) one limitation of pilot studies.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "stratified sampling",
+                        "age groups"
+                    ],
+                    [
+                        "coded IDs",
+                        "data security"
+                    ],
+                    [
+                        "feasibility",
+                        "questionnaire reliability"
+                    ],
+                    [
+                        "sample size",
+                        "generalizability"
+                    ]
+                ],
+                "modelPoints": [
+                    "Stratified random sampling by age group across sites ensures representation (2 marks)",
+                    "Use of coded ID numbers and locked electronic databases protects confidentiality (2 marks)",
+                    "Pilot study assesses feasibility, acceptability and reliability of the stigma questionnaire (2 marks)",
+                    "Small sample size limits generalisability of pilot findings (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Interpreting statistical results and next steps (6 Marks)",
+                "prompt": "State three distinct points explaining (i) what a p‑value of 0.07 indicates for the primary outcome, (ii) whether the result is statistically significant at the conventional 0.05 level, and (iii) one appropriate next step for the researcher.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "p‑value",
+                        "trend"
+                    ],
+                    [
+                        "statistical significance",
+                        "null hypothesis"
+                    ],
+                    [
+                        "future study",
+                        "sample size"
+                    ]
+                ],
+                "modelPoints": [
+                    "p‑value of 0.07 suggests a trend but does not meet the 0.05 threshold for significance (2 marks)",
+                    "Result is not statistically significant; the null hypothesis cannot be rejected (2 marks)",
+                    "Recommend conducting a larger powered study or performing a meta‑analysis to clarify effect (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-rm-pr-nur-222-m",
+        "examType": "PRACTICAL",
+        "program": "RM",
+        "courseTag": "NUR-222-M · Nursing Research",
+        "title": "Drafting a Research Ethics Application for a Quantitative Study on Medication Administration Errors",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a Level 200 nursing student assigned to prepare a research ethics application for a quantitative study investigating the effect of ward nurse‑to‑patient staffing ratios on medication administration error rates in a Ghanaian district hospital. You have access to the hospital’s research ethics committee guidelines and the study protocol outline. Demonstrate how you would prepare the ethics application, ensuring all required sections are completed correctly.",
+        "examinerPearl": "Always double‑check that the consent form language is culturally appropriate and understandable to participants.",
+        "steps": [
+            {
+                "id": "gen-rm-pr-nur-222-m-s1",
+                "stage": "Preparation",
+                "text": "Review the study protocol and identify the research question, hypothesis, independent and dependent variables, and expected outcomes.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rm-pr-nur-222-m-s2",
+                "stage": "Preparation",
+                "text": "Determine the study population, calculate the required sample size, and select the appropriate sampling method (e.g., simple random sampling).",
+                "marks": 3
+            },
+            {
+                "id": "gen-rm-pr-nur-222-m-s3",
+                "stage": "Preparation",
+                "text": "Omit the inclusion of the study’s potential risks and benefits in the ethics application.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Omitting risks and benefits is a major ethical oversight."
+            },
+            {
+                "id": "gen-rm-pr-nur-222-m-s4",
+                "stage": "Execution",
+                "text": "Draft a clear and concise informed consent form, including purpose, procedures, risks, benefits, confidentiality measures, and voluntary participation statement.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rm-pr-nur-222-m-s5",
+                "stage": "Execution",
+                "text": "Prepare a data management plan detailing how data will be stored, accessed, and protected to ensure confidentiality and integrity.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rm-pr-nur-222-m-s6",
+                "stage": "Execution",
+                "text": "Submit the ethics application without attaching the study protocol outline.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The protocol outline is required for review."
+            },
+            {
+                "id": "gen-rm-pr-nur-222-m-s7",
+                "stage": "Post-Procedure",
+                "text": "Review the ethics committee’s feedback and revise the application accordingly, addressing any concerns raised.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rm-pr-nur-222-m-s8",
+                "stage": "Post-Procedure",
+                "text": "Submit the final ethics application and keep a copy for your records.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-chn-th-pad-222-c",
+        "examType": "THEORY",
+        "program": "CHN",
+        "courseTag": "PAD-222-C · Paediatric Nursing II",
+        "title": "Acute Asthma Exacerbation in a Child with Congenital Heart Disease",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always link the clinical presentation to the underlying pathophysiology before deciding on nursing actions.",
+        "scenarioText": "In the paediatric ward of Kumasi South Municipal Hospital, a 9‑year‑old boy, Kwame, presents with an acute asthma exacerbation, marked by wheeze, use of accessory muscles, and a peak expiratory flow rate of 55% predicted. He has a history of mild congenital heart disease and is currently on furosemide, with a recent serum potassium of 3.2 mmol/L. The nurse is also scheduled to administer digoxin for his heart failure, with a prescribed dose of 6 µg/kg orally once daily. Kwame’s parents are anxious and request information on how to manage his symptoms at home.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Identify three nursing actions to manage Kwame’s acute asthma exacerbation (6 Marks)",
+                "prompt": "Describe three distinct nursing actions that should be taken immediately to manage Kwame’s acute asthma exacerbation, explaining the rationale for each action.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "bronchodilator",
+                        "inhaler"
+                    ],
+                    [
+                        "oxygen therapy",
+                        "respiratory monitoring"
+                    ],
+                    [
+                        "PEFR",
+                        "assessment"
+                    ]
+                ],
+                "modelPoints": [
+                    "Administer a short‑acting β2‑agonist via metered‑dose inhaler with spacer to relieve bronchospasm (2 marks)",
+                    "Provide supplemental oxygen and monitor SpO2 and respiratory rate to prevent hypoxia (2 marks)",
+                    "Re‑assess peak expiratory flow rate after 15 minutes to evaluate response to treatment (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Calculate Kwame’s digoxin dose and identify two precautions and two monitoring parameters (8 Marks)",
+                "prompt": "Using Kwame’s weight of 12 kg, calculate the total oral digoxin dose for the day. Then, list two precautions the nurse must observe before administration and two monitoring parameters to assess for digoxin toxicity.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "digoxin dosing",
+                        "µg/kg"
+                    ],
+                    [
+                        "renal function",
+                        "dose adjustment"
+                    ],
+                    [
+                        "serum digoxin",
+                        "monitoring"
+                    ],
+                    [
+                        "arrhythmia",
+                        "cardiac monitoring"
+                    ]
+                ],
+                "modelPoints": [
+                    "Total dose = 12 kg × 6 µg/kg = 72 µg (2 marks)",
+                    "Ensure renal function is adequate and adjust dose if creatinine clearance is low (2 marks)",
+                    "Check serum digoxin level within 48–72 hours of initiation (2 marks)",
+                    "Monitor for arrhythmias and changes in heart rate on ECG (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Explain three nursing interventions to prevent hypokalemia in a child receiving furosemide (6 Marks)",
+                "prompt": "Kwame’s serum potassium is 3.2 mmol/L. Identify three nursing interventions that can prevent further potassium loss while on furosemide therapy.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "furosemide",
+                        "potassium loss"
+                    ],
+                    [
+                        "dietary potassium",
+                        "supplement"
+                    ],
+                    [
+                        "serum K+",
+                        "electrolyte monitoring"
+                    ]
+                ],
+                "modelPoints": [
+                    "Administer oral potassium supplements as prescribed (2 marks)",
+                    "Provide a diet rich in potassium (e.g., bananas, oranges, leafy greens) (2 marks)",
+                    "Monitor serum potassium levels every 48–72 hours and adjust supplementation accordingly (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-rgn-th-psn-222",
+        "examType": "THEORY",
+        "program": "RGN",
+        "courseTag": "PSN-222 · Psychiatric Nursing",
+        "title": "Management of Acute Psychosis and Medication Side Effects at Korle-Bu",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always distinguish between akathisia (subjective restlessness/motor agitation) and EPS (motor symptoms like rigidity/tremor) as they require different pharmacological and nursing management strategies.",
+        "scenarioText": "Kofi, a 24-year-old male from Ashaiman, is admitted to the Psychiatric Unit of Korle-Bu Teaching Hospital with a first episode of schizophrenia, presenting with auditory hallucinations and disorganized speech. He is started on Risperidone 2 mg twice daily. Two days later, he develops sudden tremors, muscle rigidity, and bradykinesia, while also exhibiting constant pacing and rocking in his bed. The nursing team must assess these new symptoms, differentiate between extrapyramidal side effects and akathisia, and implement appropriate nursing interventions in line with N&MC guidelines.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Assessment and Diagnosis (6 Marks)",
+                "prompt": "Identify the most appropriate nursing diagnosis for Kofi's initial presentation of auditory hallucinations and describe two key assessment findings that support this diagnosis.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "auditory hallucinations",
+                        "disturbed sensory perception"
+                    ],
+                    [
+                        "nursing diagnosis",
+                        "psychosis"
+                    ],
+                    [
+                        "assessment findings",
+                        "internal stimuli"
+                    ]
+                ],
+                "modelPoints": [
+                    "Nursing Diagnosis: Disturbed Sensory Perception (Auditory) or Disturbed Thought Process due to psychosis (2 marks)",
+                    "Assessment Finding 1: Patient turning head, whispering, or staring into space, indicating response to internal stimuli (2 marks)",
+                    "Assessment Finding 2: Verbal reports of hearing voices or displaying fear/agitation without external auditory triggers (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Pharmacological Management and Side Effects (8 Marks)",
+                "prompt": "Differentiate between the two new motor symptoms observed in Kofi (rigidity/tremor vs. pacing/rocking), identify the likely condition for each, and state one specific nursing intervention for each condition.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "extrapyramidal symptoms",
+                        "rigidity tremor"
+                    ],
+                    [
+                        "akathisia",
+                        "pacing rocking"
+                    ],
+                    [
+                        "anticholinergic medication",
+                        "dose reduction"
+                    ],
+                    [
+                        "nursing intervention",
+                        "pharmacological side effects"
+                    ]
+                ],
+                "modelPoints": [
+                    "Condition 1: Extrapyramidal Symptoms (EPS) manifested as tremor, rigidity, and bradykinesia (2 marks)",
+                    "Intervention 1: Administer prescribed anticholinergic medication (e.g., procyclidine) and monitor for improvement (2 marks)",
+                    "Condition 2: Akathisia manifested as constant pacing and rocking (2 marks)",
+                    "Intervention 2: Provide a calm environment, encourage slow breathing exercises, and notify the doctor for possible dose reduction or beta-blocker (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Therapeutic Communication and Safety (6 Marks)",
+                "prompt": "If Kofi expresses feelings of hopelessness ('I have nothing to live for') while on suicide precautions, provide the most appropriate therapeutic response and explain why this response is preferred over a non-therapeutic one.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "therapeutic communication",
+                        "suicide precautions"
+                    ],
+                    [
+                        "hopelessness",
+                        "emotional validation"
+                    ],
+                    [
+                        "non-therapeutic responses",
+                        "risk assessment"
+                    ]
+                ],
+                "modelPoints": [
+                    "Therapeutic Response: Acknowledge the feeling and explore it further, e.g., 'I can see you are feeling very hopeless. Can you tell me more about what you are feeling?' (2 marks)",
+                    "Rationale 1: Validates the patient's emotions and builds trust, encouraging further communication (2 marks)",
+                    "Rationale 2: Avoids false reassurance or judgment, which can increase isolation and risk of self-harm (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-rm-pr-and-311-m",
+        "examType": "PRACTICAL",
+        "program": "RM",
+        "courseTag": "AND-311-M · Advanced Nursing III",
+        "title": "Caesarean Section Wound Dressing Change",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a midwife in the post‑natal ward of Korle Bu Teaching Hospital. A 32‑year‑old woman, 2 days post‑caesarean section, requests a dressing change for her surgical wound. Perform the dressing change using aseptic technique and demonstrate appropriate patient communication, infection control, and documentation.",
+        "examinerPearl": "Always perform hand hygiene and don sterile gloves before touching the wound to prevent nosocomial infection.",
+        "steps": [
+            {
+                "id": "gen-rm-pr-and-311-m-s1",
+                "stage": "Preparation",
+                "text": "Perform hand hygiene with an alcohol‑based hand rub and gather all required sterile supplies (sterile gloves, normal saline, gauze, sterile dressing, adhesive tape, waste bag).",
+                "marks": 3
+            },
+            {
+                "id": "gen-rm-pr-and-311-m-s2",
+                "stage": "Preparation",
+                "text": "Introduce yourself, explain the procedure, obtain verbal consent, and ensure the patient is positioned comfortably with the wound exposed on a clean drape.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rm-pr-and-311-m-s3",
+                "stage": "Preparation",
+                "text": "Skip hand hygiene and proceed directly to the bedside.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Omitting hand hygiene increases the risk of introducing pathogens to the surgical wound."
+            },
+            {
+                "id": "gen-rm-pr-and-311-m-s4",
+                "stage": "Execution",
+                "text": "Don sterile gloves, inspect the wound for signs of infection, and document findings before removing the old dressing using a sterile technique.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rm-pr-and-311-m-s5",
+                "stage": "Execution",
+                "text": "Clean the wound gently with normal saline using sterile gauze, pat dry, and apply a new sterile dressing secured with adhesive tape.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rm-pr-and-311-m-s6",
+                "stage": "Execution",
+                "text": "Apply 10% povidone‑iodine directly onto the wound edges.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Iodine can be cytotoxic to healing tissue; normal saline is the recommended irrigant for a clean CS wound."
+            },
+            {
+                "id": "gen-rm-pr-and-311-m-s7",
+                "stage": "Post-Procedure",
+                "text": "Remove gloves, perform hand hygiene, and dispose of all used materials in the designated biohazard container.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rm-pr-and-311-m-s8",
+                "stage": "Post-Procedure",
+                "text": "Document the dressing change, wound assessment, patient education provided, and schedule the next dressing change; advise the patient to report any increased pain, swelling, or discharge.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-rgn-th-mmn-311",
+        "examType": "THEORY",
+        "program": "RGN",
+        "courseTag": "MMN-311 · Medicine and Medical Nursing III",
+        "title": "Acute Myocardial Infarction in a Ghanaian Medical Ward",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always start with a rapid ABC assessment before any medication or procedure.",
+        "scenarioText": "A 45‑year‑old male presents to Accra Central Hospital’s medical ward with sudden onset chest pain radiating to the left arm, diaphoresis and shortness of breath. His vitals reveal a heart rate of 110 bpm, blood pressure 90/60 mmHg and oxygen saturation 88% on room air. He has a history of hypertension and type 2 diabetes. The nurse must prioritise care and manage a suspected acute myocardial infarction while considering his comorbidities.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Sub-question heading (6 Marks)",
+                "prompt": "Identify and explain the three immediate nursing actions required for a patient suspected of acute myocardial infarction.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "ABC",
+                        "oxygen"
+                    ],
+                    [
+                        "aspirin",
+                        "nitroglycerin"
+                    ],
+                    [
+                        "ECG",
+                        "cardiology"
+                    ]
+                ],
+                "modelPoints": [
+                    "Assess ABCs and provide oxygen therapy (2 marks)",
+                    "Administer aspirin 300 mg chewable and nitroglycerin as per protocol (2 marks)",
+                    "Prepare for ECG and notify cardiology immediately (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Sub-question heading (8 Marks)",
+                "prompt": "List and describe four key laboratory investigations that should be ordered for a patient with suspected acute myocardial infarction and explain why each is important.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "troponin",
+                        "CK‑MB"
+                    ],
+                    [
+                        "CBC",
+                        "anemia"
+                    ],
+                    [
+                        "electrolytes",
+                        "arrhythmia"
+                    ],
+                    [
+                        "fluid",
+                        "management"
+                    ]
+                ],
+                "modelPoints": [
+                    "Troponin I/T – cardiac enzyme indicating myocardial necrosis (2 marks)",
+                    "CK‑MB – confirms myocardial injury and helps differentiate MI from other causes (2 marks)",
+                    "CBC – detects anemia, infection and guides transfusion decisions (2 marks)",
+                    "Electrolytes (Na, K, Mg) – monitors for arrhythmia risk and guides fluid management (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Sub-question heading (6 Marks)",
+                "prompt": "Discuss three potential complications that may arise if the patient’s acute myocardial infarction is not managed promptly.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "heart failure",
+                        "contractility"
+                    ],
+                    [
+                        "arrhythmia",
+                        "ventricular"
+                    ],
+                    [
+                        "shock",
+                        "hypotension"
+                    ]
+                ],
+                "modelPoints": [
+                    "Heart failure – due to loss of viable myocardium and reduced contractility (2 marks)",
+                    "Life‑threatening arrhythmias – ventricular tachycardia or fibrillation (2 marks)",
+                    "Cardiogenic shock – severe hypotension and organ hypoperfusion (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-chn-th-mmn-311-c",
+        "examType": "THEORY",
+        "program": "CHN",
+        "courseTag": "MMN-311-C · Medicine and Medical Nursing III",
+        "title": "Acute Stroke in a Chronic Kidney Disease Patient",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "In acute emergencies, the nurse must first ensure the ABCs and then address the underlying chronic conditions in a structured manner.",
+        "scenarioText": "A 58‑year‑old man is brought to the district hospital emergency unit with sudden right‑sided weakness, facial droop and slurred speech. He has a history of hypertension, type 2 diabetes and stage 3 chronic kidney disease and reports ankle oedema and breathlessness for the last week. The nurse must triage him and manage his acute presentation while considering his chronic conditions.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Sub-question heading (6 Marks)",
+                "prompt": "Identify the three priority actions a nurse should take when a patient presents with acute stroke symptoms in a district hospital setting.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "airway",
+                        "breathing",
+                        "circulation"
+                    ],
+                    [
+                        "stroke protocol",
+                        "emergency call"
+                    ],
+                    [
+                        "aspirin",
+                        "antiplatelet"
+                    ]
+                ],
+                "modelPoints": [
+                    "Check airway, breathing and circulation and ensure a patent airway (2 marks)",
+                    "Call for emergency assistance and activate stroke protocol (2 marks)",
+                    "Administer aspirin 300 mg orally if no contraindication (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Sub-question heading (8 Marks)",
+                "prompt": "Explain four key aspects a nurse should consider when managing a patient with chronic kidney disease who presents with increasing ankle oedema and breathlessness.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "fluid status",
+                        "daily weights"
+                    ],
+                    [
+                        "nephrotoxic drugs",
+                        "diuretics"
+                    ],
+                    [
+                        "low‑salt diet",
+                        "fluid restriction"
+                    ],
+                    [
+                        "nephrology referral"
+                    ]
+                ],
+                "modelPoints": [
+                    "Assess fluid status and monitor daily weights (2 marks)",
+                    "Review medication list for nephrotoxic drugs and adjust diuretics (2 marks)",
+                    "Educate the patient on low‑salt diet and fluid restriction (2 marks)",
+                    "Arrange referral to nephrology for further evaluation (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Sub-question heading (6 Marks)",
+                "prompt": "List three practical measures a nurse should advise a patient with typhoid fever to reduce the risk of transmitting the infection to family members.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "hand hygiene",
+                        "soap and water"
+                    ],
+                    [
+                        "separate utensils",
+                        "no sharing"
+                    ],
+                    [
+                        "mask",
+                        "disposal of waste"
+                    ]
+                ],
+                "modelPoints": [
+                    "Encourage hand hygiene with soap and water after each use of the toilet and before meals (2 marks)",
+                    "Use a separate set of utensils and avoid sharing food (2 marks)",
+                    "Dispose of contaminated waste and wear a mask when coughing or sneezing (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-rpn-th-npn-311-p",
+        "examType": "THEORY",
+        "program": "RPN",
+        "courseTag": "NPN-311-P · Psychiatric Nursing Process & Care Planning",
+        "title": "Psychiatric Nursing Process: Acute Schizophrenia with Paranoid Delusions",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Examiners expect you to explicitly link the nursing diagnosis to the etiology (related factors) and defining characteristics (signs/symptoms) as per NANDA standards, while prioritizing safety interventions in the Ghanaian clinical context.",
+        "scenarioText": "A 28-year-old male patient, Kwame, is admitted to the psychiatric ward of Korle-Bu Teaching Hospital with a diagnosis of acute paranoid schizophrenia. He presents with auditory hallucinations and fixed delusions that his neighbours are monitoring his thoughts and poisoning his food, leading to severe refusal of meals. During the nursing assessment, he is observed to be agitated, suspicious, and non-compliant with oral medication, while his family reports a history of social withdrawal and functional decline over the past six months. The nursing team is required to apply the nursing process to formulate a comprehensive care plan addressing his safety, nutritional status, and therapeutic engagement.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Assessment & Nursing Diagnosis (6 Marks)",
+                "prompt": "Identify three (3) key components of the Mental State Examination (MSE) relevant to this patient, and formulate one (1) prioritized nursing diagnosis using the PES (Problem, Etiology, Signs/Symptoms) format.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Mental State Examination",
+                        "Perception"
+                    ],
+                    [
+                        "Nursing Diagnosis",
+                        "PES Format"
+                    ],
+                    [
+                        "Maslow's Hierarchy",
+                        "Prioritization"
+                    ]
+                ],
+                "modelPoints": [
+                    "Identify 'Perception' (auditory hallucinations) and 'Thought Content' (persecutory delusions) as critical MSE components (2 marks)",
+                    "Formulate nursing diagnosis: 'Risk for Self-Harm' or 'Impaired Nutrition' related to paranoid delusions and hallucinations as evidenced by food refusal and agitation (2 marks)",
+                    "Justify the prioritization of the diagnosis based on Maslow's Hierarchy of Needs (physiological safety/nutrition vs. psychosocial) (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Care Planning & Interventions (8 Marks)",
+                "prompt": "Develop four (4) specific, measurable, achievable, relevant, and time-bound (SMART) nursing interventions to address the patient's food refusal and paranoid delusions, ensuring they are culturally sensitive and therapeutic.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Therapeutic Communication",
+                        "Validation"
+                    ],
+                    [
+                        "Medication Administration",
+                        "IM Protocol"
+                    ],
+                    [
+                        "Cultural Sensitivity",
+                        "Food Safety"
+                    ],
+                    [
+                        "Environmental Management",
+                        "Stimulus Reduction"
+                    ]
+                ],
+                "modelPoints": [
+                    "Implement a 'food safety' protocol: Allow the patient to inspect food or have a trusted family member serve it to reduce poisoning fears (2 marks)",
+                    "Use therapeutic communication: Validate feelings without validating delusions (e.g., 'I hear you are afraid, but I am here to keep you safe') to build trust (2 marks)",
+                    "Administer antipsychotic medication via IM route if oral refusal persists, following institutional protocol, and monitor for side effects like extrapyramidal symptoms (2 marks)",
+                    "Establish a structured routine and limit stimuli in the ward to reduce agitation and provide a predictable environment for the patient (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Evaluation & Documentation (6 Marks)",
+                "prompt": "Describe three (3) criteria to evaluate the effectiveness of the nursing interventions and specify the appropriate documentation method for recording the patient's response to care.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Evaluation Criteria",
+                        "Nutritional Status"
+                    ],
+                    [
+                        "Behavioral Outcome",
+                        "Agitation Reduction"
+                    ],
+                    [
+                        "Documentation",
+                        "SOAP Format"
+                    ]
+                ],
+                "modelPoints": [
+                    "Evaluate physiological status: Patient accepts at least 50% of prescribed meals and maintains stable weight/BMI (2 marks)",
+                    "Evaluate behavioral status: Reduction in agitation levels and decreased frequency of paranoid outbursts or hallucinatory responses (2 marks)",
+                    "Document using SOAP format (Subjective, Objective, Assessment, Plan) to ensure continuity of care and legal accuracy in the patient's chart (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-rm-th-pfc-311-m",
+        "examType": "THEORY",
+        "program": "RM",
+        "courseTag": "PFC-311-M · Patient/Family-Centred Care Study",
+        "title": "Balancing Cultural Norms and Patient Autonomy during Labour",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always centre the woman's informed choices while respectfully navigating cultural expectations and family dynamics.",
+        "scenarioText": "Ama, a 28‑year‑old woman in active labour at the Regional Hospital, requests that her sister, Efua, be allowed to stay for emotional support. She also refuses a vaginal examination after the midwife explains its purpose, citing privacy concerns. Meanwhile, several of Ama’s husband's relatives insist on remaining in the delivery room, and the midwife notes that Ama’s family traditionally discourages open expression of pain. During the antenatal visit, Ama disclosed that her husband’s extended family makes most health‑care decisions for her.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Assessing support and autonomy (6 Marks)",
+                "prompt": "Identify three distinct actions the midwife should take to assess and respect Ama’s support needs and autonomy during labour.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "support assessment",
+                        "birth companion"
+                    ],
+                    [
+                        "informed consent",
+                        "examination refusal"
+                    ],
+                    [
+                        "privacy",
+                        "family negotiation"
+                    ]
+                ],
+                "modelPoints": [
+                    "Conduct a structured support assessment focusing on preferred birth companion and cultural expectations (2 marks)",
+                    "Obtain informed consent for any examination, documenting Ama’s refusal and offering alternative assessment methods (2 marks)",
+                    "Discuss privacy preferences with Ama and negotiate a plan that balances her wishes with family presence (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Managing conflict and empowerment (8 Marks)",
+                "prompt": "Explain four key strategies the midwife can employ to manage the conflict between Ama’s privacy request and her relatives’ insistence, while empowering Ama and her family.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "family meeting",
+                        "patient rights"
+                    ],
+                    [
+                        "cultural communication",
+                        "language"
+                    ],
+                    [
+                        "pain management",
+                        "cultural norms"
+                    ],
+                    [
+                        "documentation",
+                        "empowerment"
+                    ]
+                ],
+                "modelPoints": [
+                    "Facilitate a family meeting to clarify Ama’s rights and the benefits of her chosen support person (2 marks)",
+                    "Use culturally‑sensitive communication techniques, such as speaking in Twi and acknowledging the relatives’ concerns (2 marks)",
+                    "Offer pain‑relief options and encourage appropriate expression of pain, respecting cultural norms but promoting comfort (2 marks)",
+                    "Document the agreed plan and provide written information to both Ama and her relatives to reinforce empowerment (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Post‑natal education and family strengths (6 Marks)",
+                "prompt": "List three essential pieces of information the midwife should provide during the post‑natal home visit to address Ama’s belief about colostrum and to build on family strengths.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "colostrum benefits",
+                        "misconception correction"
+                    ],
+                    [
+                        "family support",
+                        "female relative role"
+                    ],
+                    [
+                        "shared decision‑making",
+                        "cultural dynamics"
+                    ]
+                ],
+                "modelPoints": [
+                    "Explain the nutritional and immunological benefits of colostrum and correct the misconception of it being ‘spoiled milk’ (2 marks)",
+                    "Identify and reinforce the supportive role of Efua and other female relatives in newborn care (2 marks)",
+                    "Encourage shared decision‑making by involving Ama’s husband’s relatives in future health‑care planning while respecting Ama’s preferences (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-rpn-th-pfc-311-p",
+        "examType": "THEORY",
+        "program": "RPN",
+        "courseTag": "PFC-311-P · Psychiatric Patient/Family-Centred Care Study II",
+        "title": "Stigma and Family Dynamics in a Rural Ghanaian Community",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember to link the genogram to cultural beliefs and the role of community education in reducing stigma.",
+        "scenarioText": "A community mental health nurse, Ms. Mensah, visits a 28‑year‑old man, Kofi, living with schizophrenia in a small town in the Ashanti Region. The patient’s mother, Nana, has stopped his medication believing it is witchcraft; the neighbours avoid the house, fearing contagion; Kofi’s sister, Yaa, is reluctant to accompany the nurse due to fear of being identified. During the visit, the nurse observes the family’s strained communication and the community’s misconceptions about mental illness.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Sub-question heading (6 Marks)",
+                "prompt": "Identify three distinct points that illustrate how a genogram can inform psychiatric nursing practice.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "genogram",
+                        "family dynamics"
+                    ],
+                    [
+                        "psychiatric assessment",
+                        "intergenerational patterns"
+                    ],
+                    [
+                        "psycho‑education",
+                        "treatment adherence"
+                    ]
+                ],
+                "modelPoints": [
+                    "Highlights intergenerational patterns of mental illness (2 marks)",
+                    "Reveals family communication styles that affect treatment adherence (2 marks)",
+                    "Identifies key family members for targeted psycho‑education (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Sub-question heading (8 Marks)",
+                "prompt": "List four distinct aspects of the active‑listening technique that encourages family members to express feelings without interruption, and explain how each benefits psychiatric nursing.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "active listening",
+                        "communication"
+                    ],
+                    [
+                        "trust building",
+                        "psychiatric nursing"
+                    ],
+                    [
+                        "family dynamics",
+                        "assessment"
+                    ],
+                    [
+                        "treatment adherence",
+                        "resistance"
+                    ]
+                ],
+                "modelPoints": [
+                    "Encourages open expression of emotions (2 marks)",
+                    "Builds trust between nurse and family (2 marks)",
+                    "Facilitates accurate assessment of family dynamics (2 marks)",
+                    "Reduces resistance to treatment plans (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Sub-question heading (6 Marks)",
+                "prompt": "Provide three distinct strategies that could be implemented in a Ghanaian district to reduce stigma associated with mental illness.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "community intervention",
+                        "stigma reduction"
+                    ],
+                    [
+                        "education",
+                        "faith leaders"
+                    ],
+                    [
+                        "school programs",
+                        "mental health literacy"
+                    ]
+                ],
+                "modelPoints": [
+                    "Community education campaigns involving local leaders and faith groups (2 marks)",
+                    "School‑based mental health literacy programs (2 marks)",
+                    "Peer support groups for families of patients (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-rgn-th-rgn-301",
+        "examType": "THEORY",
+        "program": "RGN",
+        "courseTag": "RGN-301 · Paediatric & Emergency Nursing",
+        "title": "Severe Plasmodium falciparum Malaria with Anemia in a 4-year-old",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember that in severe malaria the priority is to secure the airway first, then treat hypoxia and severe anemia before starting antimalarial therapy.",
+        "scenarioText": "A 4-year-old boy, Kofi, is brought to the emergency unit of a district hospital in the Ashanti region after a fall from a mango tree. He is conscious but displays severe pallor, nasal flaring, subcostal retractions, and a temperature of 39.2°C. His haemoglobin is 3.6 g/dL and he has a history of fever for the past 48 hours. The nurse must rapidly assess and manage his airway, breathing, circulation and initiate malaria treatment while awaiting further investigations.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Identify the three immediate life‑threatening problems in this child and state the priority interventions (6 Marks)",
+                "prompt": "List and explain three critical problems and the first‑line interventions for each.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "airway",
+                        "nasal flaring"
+                    ],
+                    [
+                        "circulation",
+                        "severe anemia"
+                    ],
+                    [
+                        "severe malaria",
+                        "parenteral artesunate"
+                    ]
+                ],
+                "modelPoints": [
+                    "Airway compromise due to nasal flaring and subcostal retractions – secure with a bag‑mask and consider intubation if SpO2 < 90% (2 marks)",
+                    "Severe anemia (Hb 3.6 g/dL) – initiate rapid blood transfusion with packed cells and monitor haemodynamics (2 marks)",
+                    "Severe malaria with high fever – give parenteral artesunate immediately and start supportive care (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Outline the WHO/ETAT protocol steps for a child with severe malaria and anemia, including fluid resuscitation, transfusion, and antimalarial therapy (8 Marks)",
+                "prompt": "Describe the sequence of interventions in four distinct points.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "WHO/ETAT triage",
+                        "initial assessment"
+                    ],
+                    [
+                        "fluid resuscitation",
+                        "isotonic crystalloids"
+                    ],
+                    [
+                        "blood transfusion",
+                        "packed cells"
+                    ],
+                    [
+                        "antimalarial therapy",
+                        "parenteral artesunate"
+                    ]
+                ],
+                "modelPoints": [
+                    "Initial assessment and ABCDE triage, followed by immediate parenteral artesunate (2 marks)",
+                    "Fluid resuscitation with isotonic crystalloids – 20 mL/kg over 30 minutes, reassess for overload (2 marks)",
+                    "Blood transfusion – give 10 mL/kg of packed cells over 2–3 hours, monitor for transfusion reactions (2 marks)",
+                    "Adjunctive care: maintain glucose, give rectal paracetamol, and monitor for cerebral signs (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Discuss the nursing responsibilities in monitoring and preventing complications of severe malaria (6 Marks)",
+                "prompt": "Identify three key monitoring or preventive actions.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "vital signs",
+                        "SpO2"
+                    ],
+                    [
+                        "blood glucose",
+                        "hypoglycaemia"
+                    ],
+                    [
+                        "neurological assessment",
+                        "renal function"
+                    ]
+                ],
+                "modelPoints": [
+                    "Continuous vital signs monitoring, especially SpO2, heart rate, and blood pressure to detect hypoxia or shock (2 marks)",
+                    "Regular blood glucose checks to prevent hypoglycaemia, with dextrose administration as needed (2 marks)",
+                    "Neurological assessment for signs of cerebral malaria and early renal function monitoring via urine output and serum creatinine (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-rpn-th-ctm-322-p",
+        "examType": "THEORY",
+        "program": "RPN",
+        "courseTag": "CTM-322-P · Traditional, Complementary & Faith-Based Mental Health Care",
+        "title": "Management of Schizophrenia with Traditional Herbal Concoctions at Pantang Hospital",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always assess for pharmacokinetic interactions and sedation risks when traditional herbal remedies are used alongside psychotropic medications, prioritizing safety over cultural accommodation.",
+        "scenarioText": "Kwame, a 28-year-old male client with a diagnosis of schizophrenia, is admitted to Pantang Hospital in Accra. His family reports that he has been consuming a traditional herbal concoction prepared by a local herbalist, which contains unidentified sedative plants, alongside his prescribed antipsychotic medication. The family requests that the nurse allow Kwame to continue drinking the herbal tea, believing it complements his medical treatment. During assessment, Kwame appears excessively drowsy and reports that the herbalist told him the spirits are angry because he missed his morning prayers.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Clinical Assessment & Safety (6 Marks)",
+                "prompt": "Identify three critical safety concerns associated with the client's concurrent use of the traditional herbal concoction and antipsychotic medication, and explain the rationale for each.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "pharmacokinetic interaction",
+                        "sedation risk"
+                    ],
+                    [
+                        "drug-herb interaction",
+                        "medication efficacy"
+                    ],
+                    [
+                        "hepatotoxicity",
+                        "renal function"
+                    ]
+                ],
+                "modelPoints": [
+                    "Risk of excessive sedation and respiratory depression due to additive pharmacological effects of the herbal sedatives and antipsychotics (2 marks)",
+                    "Potential for adverse drug-herb interactions that may alter the metabolism or efficacy of the prescribed antipsychotic medication (2 marks)",
+                    "Risk of hepatotoxicity or nephrotoxicity from unregulated herbal compounds, which may be exacerbated by the metabolic load of psychotropic drugs (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Cultural Competence & Collaborative Care (8 Marks)",
+                "prompt": "Describe four strategies the psychiatric nurse should employ to address the family's request to continue the herbal tea while ensuring the client's safety and therapeutic alliance.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "spiritual assessment",
+                        "cultural beliefs"
+                    ],
+                    [
+                        "collaborative care",
+                        "family engagement"
+                    ],
+                    [
+                        "traditional healer referral",
+                        "safe alternatives"
+                    ],
+                    [
+                        "spiritual counseling",
+                        "complementary intervention"
+                    ]
+                ],
+                "modelPoints": [
+                    "Conduct a non-judgmental spiritual and cultural assessment to understand the significance of the herbal remedy and the family's beliefs regarding spiritual healing (2 marks)",
+                    "Engage in collaborative care by involving the family in a dialogue about the risks of the herbal concoction, seeking their consent to discontinue or modify the practice (2 marks)",
+                    "Refer the client to a qualified traditional healer or herbalist who can provide a safe, vetted alternative or explain the composition of the current concoction (2 marks)",
+                    "Integrate the client's spiritual beliefs into the care plan by incorporating prayer or spiritual counseling as a complementary intervention, provided it does not interfere with medical treatment (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Ethical & Legal Principles (6 Marks)",
+                "prompt": "Explain three ethical and legal principles that guide the nurse's decision-making process when managing a client who uses traditional remedies alongside psychiatric treatment.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "beneficence",
+                        "best interest"
+                    ],
+                    [
+                        "non-maleficence",
+                        "harm prevention"
+                    ],
+                    [
+                        "autonomy",
+                        "informed consent"
+                    ]
+                ],
+                "modelPoints": [
+                    "Principle of Beneficence: The nurse must act in the client's best interest by prioritizing interventions that promote healing and prevent harm from unverified herbal substances (2 marks)",
+                    "Principle of Non-maleficence: The nurse must avoid causing harm by ensuring that the combination of herbal remedies and medication does not lead to adverse physiological or psychological effects (2 marks)",
+                    "Principle of Autonomy: The nurse must respect the client's and family's right to make informed decisions about their care, including the use of traditional practices, after providing comprehensive education on risks and benefits (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-rm-th-pad-322-m",
+        "examType": "THEORY",
+        "program": "RM",
+        "courseTag": "PAD-322-M · Paediatric Nursing II",
+        "title": "Newborn with Respiratory Distress and Early Jaundice in a District Hospital",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always reassess the newborn’s heart rate and oxygenation before moving on to secondary interventions.",
+        "scenarioText": "At the Kintampo District Hospital post‑natal ward, a term newborn delivered by a midwife develops grunting, chest indrawing and central cyanosis at 2 hours of life. The infant is also noted to have yellow discoloration of the sclera 6 hours after birth. The mother reports that the baby has been feeding poorly and was born to a diabetic mother. The midwife has initiated basic newborn resuscitation steps and is awaiting the senior nurse’s advice.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Immediate nursing priorities for respiratory distress (6 Marks)",
+                "prompt": "Identify and explain the three immediate nursing priorities for this newborn.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "airway",
+                        "oxygen"
+                    ],
+                    [
+                        "ventilation",
+                        "heart rate"
+                    ],
+                    [
+                        "hypoglycaemia",
+                        "assessment"
+                    ]
+                ],
+                "modelPoints": [
+                    "Ensure airway patency and provide supplemental oxygen (2 marks)",
+                    "Initiate appropriate ventilation (bag‑mask) if heart rate remains <100 bpm (2 marks)",
+                    "Assess and treat risk of hypoglycaemia, especially in infants of diabetic mothers (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Management of early neonatal jaundice (8 Marks)",
+                "prompt": "Outline four nursing actions to manage and prevent worsening of early neonatal jaundice in this case.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "bilirubin",
+                        "testing"
+                    ],
+                    [
+                        "phototherapy",
+                        "indication"
+                    ],
+                    [
+                        "feeding",
+                        "bilirubin excretion"
+                    ],
+                    [
+                        "education",
+                        "parental signs"
+                    ]
+                ],
+                "modelPoints": [
+                    "Obtain serum bilirubin level (or transcutaneous measurement) to determine severity (2 marks)",
+                    "Initiate phototherapy promptly if bilirubin exceeds treatment thresholds (2 marks)",
+                    "Encourage frequent, adequate feeding to enhance bilirubin excretion via stool (2 marks)",
+                    "Educate the mother on signs of worsening jaundice and arrange timely follow‑up (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Components of a 6‑week infant welfare clinic review (6 Marks)",
+                "prompt": "List three essential components of a 6‑week infant welfare clinic review in Ghana.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "growth",
+                        "monitoring"
+                    ],
+                    [
+                        "immunisation",
+                        "schedule"
+                    ],
+                    [
+                        "development",
+                        "screening"
+                    ]
+                ],
+                "modelPoints": [
+                    "Growth monitoring (weight, length, head circumference) (2 marks)",
+                    "Update immunisations according to the national schedule (e.g., Pentavalent, OPV) (2 marks)",
+                    "Developmental screening and health education for mother (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-chn-pr-pad-322-c",
+        "examType": "PRACTICAL",
+        "program": "CHN",
+        "courseTag": "PAD-322-C · Paediatric Nursing II",
+        "title": "Administering Oral Amoxicillin to a 12‑kg Child",
+        "timeMinutes": 10,
+        "totalMarks": 26,
+        "stationPrompt": "You are a junior nurse in the pediatric ward of a district hospital in Ghana. A 12‑kg child has been prescribed oral amoxicillin 45 mg/kg/day divided every 8 hours. You are required to calculate the dose per administration, prepare the medication, administer it, and document the procedure accurately.",
+        "examinerPearl": "Always verify the child’s weight and the prescribed dose before preparing medication to avoid dosing errors.",
+        "steps": [
+            {
+                "id": "gen-chn-pr-pad-322-c-s1",
+                "stage": "Preparation",
+                "text": "Weigh the child using a calibrated pediatric scale and record the weight.",
+                "marks": 3
+            },
+            {
+                "id": "gen-chn-pr-pad-322-c-s2",
+                "stage": "Preparation",
+                "text": "Calculate the total daily dose: 45 mg/kg × 12 kg = 540 mg per day. Divide by 3 administrations to obtain 180 mg per dose.",
+                "marks": 3
+            },
+            {
+                "id": "gen-chn-pr-pad-322-c-s3",
+                "stage": "Preparation",
+                "text": "Check the prescription label and the pharmacy batch for correct concentration and expiry date.",
+                "marks": 3
+            },
+            {
+                "id": "gen-chn-pr-pad-322-c-s4",
+                "stage": "Preparation",
+                "text": "Select the appropriate oral suspension bottle (250 mg/5 mL) and calculate the volume: 180 mg ÷ 50 mg/mL = 3.6 mL.",
+                "marks": 3
+            },
+            {
+                "id": "gen-chn-pr-pad-322-c-s5",
+                "stage": "Preparation",
+                "text": "Prepare the dose using a sterile syringe, ensuring the syringe is calibrated and the dose is measured accurately.",
+                "marks": 3
+            },
+            {
+                "id": "gen-chn-pr-pad-322-c-s6",
+                "stage": "Preparation",
+                "text": "Do NOT use the adult oral suspension or a higher concentration to save time.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Using an incorrect concentration can lead to over‑ or under‑dosing and jeopardise patient safety."
+            },
+            {
+                "id": "gen-chn-pr-pad-322-c-s7",
+                "stage": "Execution",
+                "text": "Administer the 3.6 mL dose orally, ensuring the child swallows and is not vomiting.",
+                "marks": 4
+            },
+            {
+                "id": "gen-chn-pr-pad-322-c-s8",
+                "stage": "Execution",
+                "text": "Observe the child for any immediate adverse reaction for 15 minutes post‑administration.",
+                "marks": 4
+            },
+            {
+                "id": "gen-chn-pr-pad-322-c-s9",
+                "stage": "Execution",
+                "text": "Administer the dose via a nasogastric tube if the child is unable to swallow.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The child is able to swallow; nasogastric tube is unnecessary and may cause discomfort."
+            },
+            {
+                "id": "gen-chn-pr-pad-322-c-s10",
+                "stage": "Post-Procedure",
+                "text": "Document the dose, time, route, and any observations in the child’s medication chart.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-rpn-pr-pad-322-p",
+        "examType": "PRACTICAL",
+        "program": "RPN",
+        "courseTag": "PAD-322-P · Adolescent & Youth Substance Abuse Nursing",
+        "title": "Hazardous Alcohol Use Screening in a 15‑Year‑Old Boy",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a registered psychiatric nurse at a community outreach centre in Takoradi. A 15‑year‑old boy has just finished a peer‑pressure resistance workshop. You are required to screen him for hazardous alcohol use using a culturally appropriate tool, interpret the results, and provide brief advice or referral as indicated. The setting is a quiet corner of the centre with a private table and a chair. You have a paper copy of the AUDIT‑C and a scoring sheet.",
+        "examinerPearl": "Always obtain verbal consent, reassure the adolescent about confidentiality, and use a private setting to encourage honest responses.",
+        "steps": [
+            {
+                "id": "gen-rpn-pr-pad-322-p-s1",
+                "stage": "Preparation",
+                "text": "Introduce yourself, explain the purpose of the screening, and obtain verbal consent.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rpn-pr-pad-322-p-s2",
+                "stage": "Preparation",
+                "text": "Arrange a private, quiet space and ensure the AUDIT‑C questionnaire and scoring sheet are ready.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rpn-pr-pad-322-p-s3",
+                "stage": "Preparation",
+                "text": "Use a non‑validated adult alcohol screening tool such as the full AUDIT instead of the AUDIT‑C.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The full AUDIT is too lengthy and not specifically validated for adolescents."
+            },
+            {
+                "id": "gen-rpn-pr-pad-322-p-s4",
+                "stage": "Execution",
+                "text": "Ask the three AUDIT‑C questions in a neutral tone, record answers accurately, and calculate the total score.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rpn-pr-pad-322-p-s5",
+                "stage": "Execution",
+                "text": "Interpret the score: 0–2 low risk, 3–4 moderate risk, ≥5 high risk; provide brief advice or refer to the adolescent and parents if score ≥3.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rpn-pr-pad-322-p-s6",
+                "stage": "Execution",
+                "text": "Ignore the boy’s responses and proceed to prescribe a medication without assessment.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Screening should not be bypassed; assessment is essential before any intervention."
+            },
+            {
+                "id": "gen-rpn-pr-pad-322-p-s7",
+                "stage": "Post-Procedure",
+                "text": "Document the screening results, interpretation, and any follow‑up plan in the adolescent’s health record.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rpn-pr-pad-322-p-s8",
+                "stage": "Post-Procedure",
+                "text": "Provide the boy with a written summary of the results and a referral slip if needed, and thank him for his participation.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-rpn-pr-rms-322-p",
+        "examType": "PRACTICAL",
+        "program": "RPN",
+        "courseTag": "RMS-322-P · Health Service Management & Entrepreneurship",
+        "title": "Budget Prioritisation & Resource Allocation for Mental Health Facility",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are the Nurse Manager at a District Mental Health Facility in the Ashanti Region. The facility has a limited annual budget of GHS 50,000 and must choose ONE of the following three initiatives to fund first: (A) Purchase of 500 boxes of Haloperidol (essential psychotropic), (B) Renovation of the outpatient waiting area, or (C) Training of 10 community health workers on suicide prevention. Using the provided budget sheet and Ghana Health Service (GHS) priority guidelines, justify your choice, calculate the cost-effectiveness, and outline the immediate operational impact on patient care.",
+        "examinerPearl": "Always prioritize essential medication supply and clinical safety over infrastructure or training when resources are scarce, as per the National Essential Medicines List (NEML).",
+        "steps": [
+            {
+                "id": "gen-rpn-pr-rms-322-p-s1",
+                "stage": "Preparation",
+                "text": "Review the facility's current stock levels of essential psychotropic medicines, specifically noting that Haloperidol stocks are below the 2-week safety threshold.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rpn-pr-rms-322-p-s2",
+                "stage": "Preparation",
+                "text": "Analyze the provided budget sheet to confirm that the GHS 50,000 allocation is sufficient to cover the procurement of 500 boxes of Haloperidol as per the latest GHS procurement prices.",
+                "marks": 3
+            },
+            {
+                "id": "gen-rpn-pr-rms-322-p-s3",
+                "stage": "Preparation",
+                "text": "Decide to allocate the entire budget to the renovation of the outpatient waiting area to improve patient comfort and reduce complaints.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This is incorrect because infrastructure improvements are secondary to clinical safety and medication availability. Failing to secure essential medicines poses a direct risk to patient treatment continuity and safety."
+            },
+            {
+                "id": "gen-rpn-pr-rms-322-p-s4",
+                "stage": "Execution",
+                "text": "Select Initiative A (Purchase of Haloperidol) as the priority, justifying that ensuring the availability of essential psychotropic medicines is critical for managing acute psychiatric symptoms and preventing treatment gaps.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rpn-pr-rms-322-p-s5",
+                "stage": "Execution",
+                "text": "Calculate the cost per patient treated based on the projected 3-month usage of the 500 boxes, demonstrating that this investment directly supports the facility's core clinical mandate under the NHIS essential package.",
+                "marks": 4
+            },
+            {
+                "id": "gen-rpn-pr-rms-322-p-s6",
+                "stage": "Execution",
+                "text": "Choose Initiative C (Training Community Health Workers) as the primary focus, arguing that suicide prevention is a high-priority public health goal in Ghana.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "While suicide prevention is important, it is a long-term public health strategy. In a resource-limited setting with immediate stockouts of essential medicines, addressing the immediate clinical supply chain failure takes precedence over preventive training programs."
+            },
+            {
+                "id": "gen-rpn-pr-rms-322-p-s7",
+                "stage": "Post-Procedure",
+                "text": "Draft a brief memo to the District Director of Health Services (DDHS) explaining the rationale for prioritizing medication procurement over other initiatives, referencing the National Essential Medicines List (NEML).",
+                "marks": 3
+            },
+            {
+                "id": "gen-rpn-pr-rms-322-p-s8",
+                "stage": "Post-Procedure",
+                "text": "Outline a contingency plan for the unfunded initiatives (B and C), proposing that they be deferred to the next fiscal quarter or sought through external donor funding, ensuring transparency in resource allocation.",
+                "marks": 3
+            }
+        ]
     }
 ]
