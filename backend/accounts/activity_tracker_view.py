@@ -112,27 +112,7 @@ def _run_autonomous_supervisor_engine(force: bool = False):
         if _has_field(UserNotification, "action_label"):
             kwargs["action_label"] = action_label[:60]
         UserNotification.objects.create(**kwargs)
-        try:
-            from django.conf import settings as dj_settings
-            from django.core.mail import send_mail as dj_send_mail
-            smtp_user = getattr(dj_settings, "EMAIL_HOST_USER", "") or ""
-            to_email = (getattr(target_user, "email", "") or "").strip()
-            if smtp_user and "@" in to_email and not to_email.endswith(".local"):
-                full_url = f"https://nursifygh.vercel.app{action_url}" if action_url.startswith("/") else action_url
-                email_body = (
-                    f"{message}\n\n"
-                    f"{action_label}: {full_url}\n\n"
-                    f"— NursifyGH Academic & Exam Prep Team"
-                )
-                dj_send_mail(
-                    subject=f"NursifyGH: {title}"[:180],
-                    message=email_body,
-                    from_email=getattr(dj_settings, "DEFAULT_FROM_EMAIL", None) or smtp_user,
-                    recipient_list=[to_email],
-                    fail_silently=True,
-                )
-        except Exception:
-            pass
+        # Auto-email disabled: deliver in-app bell alerts only to prevent Gmail bounce clutter.
         if ActivityLog:
             ActivityLog.objects.create(
                 user=target_user,
@@ -607,7 +587,11 @@ class AdminStudentActivityOverviewView(APIView):
 
         if ActivityLog:
             try:
-                act_qs = ActivityLog.objects.select_related("user").order_by("-created_at")
+                act_qs = (
+                    ActivityLog.objects.select_related("user")
+                    .exclude(action_type__in=["OUTREACH_SENT", "AUTO_SUPERVISOR", "AUTO_SUPERVISOR_RUN"])
+                    .order_by("-created_at")
+                )
                 if program:
                     act_qs = act_qs.filter(Q(program=program) | Q(user__program=program))
                 if search:
@@ -632,10 +616,15 @@ class AdminStudentActivityOverviewView(APIView):
                     })
 
                 if _has_field(ActivityLog, "feature_key"):
-                    visit_qs = ActivityLog.objects.filter(
-                        user__is_staff=False,
-                        user__is_superuser=False,
-                    ).exclude(feature_key="").exclude(feature_key="APP_INSTALL")
+                    visit_qs = (
+                        ActivityLog.objects.filter(
+                            user__is_staff=False,
+                            user__is_superuser=False,
+                        )
+                        .exclude(action_type__in=["OUTREACH_SENT", "AUTO_SUPERVISOR", "AUTO_SUPERVISOR_RUN"])
+                        .exclude(feature_key="")
+                        .exclude(feature_key="APP_INSTALL")
+                    )
                     if program:
                         visit_qs = visit_qs.filter(Q(program=program) | Q(user__program=program))
 
@@ -1118,6 +1107,12 @@ class AdminStudentActivityOverviewView(APIView):
 
         if action == "clear_staff_activity" and ActivityLog:
             deleted, _ = ActivityLog.objects.filter(Q(user__is_staff=True) | Q(user__is_superuser=True)).delete()
+            return Response({"deleted": deleted})
+
+        if action == "clear_system_activity" and ActivityLog:
+            deleted, _ = ActivityLog.objects.filter(
+                action_type__in=["OUTREACH_SENT", "AUTO_SUPERVISOR", "AUTO_SUPERVISOR_RUN"]
+            ).delete()
             return Response({"deleted": deleted})
 
         if action == "clear_all_activity" and ActivityLog:

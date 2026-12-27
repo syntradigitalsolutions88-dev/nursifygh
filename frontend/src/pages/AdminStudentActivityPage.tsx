@@ -2408,6 +2408,14 @@ export default function AdminStudentActivityPage() {
                     <button
                       type="button"
                       disabled={cleaningLog}
+                      onClick={() => handleLogCleanup("clear_system_activity")}
+                      className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-800 hover:bg-slate-100 disabled:opacity-50"
+                    >
+                      Clean System Logs
+                    </button>
+                    <button
+                      type="button"
+                      disabled={cleaningLog}
                       onClick={() => handleLogCleanup("clear_all_activity", undefined, "Clear all user activity logs?")}
                       className="rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-800 hover:bg-rose-100 disabled:opacity-50"
                     >
