@@ -6695,5 +6695,7891 @@ export const GENERATED_THEORY_PRACTICAL_BANK: TheoryPracticalItem[] = [
                 ]
             }
         ]
+    },
+    {
+        "id": "gen-dce-pr-dce-111",
+        "examType": "PRACTICAL",
+        "program": "DCE",
+        "courseTag": "DCE-111 · Intro to Public Health & Disease Control",
+        "title": "Hospital Records Review – Stroke Rehabilitation Planning",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a public health officer attached to the Regional Hospital in Kumasi. A 68‑year‑old patient, Mr. Kofi Mensah, was admitted with an acute ischemic stroke two weeks ago. You have been given his inpatient record, discharge summary, physiotherapy notes and the hospital’s stroke pathway guideline. Using these documents, identify the appropriate level of prevention for his current care, list the key components of a rehabilitation plan, and indicate which Ghana Health Service body would oversee the implementation of this plan at the regional level.",
+        "examinerPearl": "Always verify patient confidentiality by covering identifiers before handling the record.",
+        "steps": [
+            {
+                "id": "gen-dce-pr-dce-111-s1",
+                "stage": "Preparation",
+                "text": "Sanitize your hands and put on disposable gloves before handling the patient file.",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-111-s2",
+                "stage": "Preparation",
+                "text": "Check that the patient consent form is present and that you have permission to access the record for educational purposes.",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-111-s3",
+                "stage": "Preparation",
+                "text": "Open the file and immediately start reading the discharge summary before reviewing any other documents.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The discharge summary alone may miss physiotherapy goals; a systematic review of all documents is required."
+            },
+            {
+                "id": "gen-dce-pr-dce-111-s4",
+                "stage": "Execution",
+                "text": "Identify the level of prevention being applied (tertiary) and note it on the answer sheet.",
+                "marks": 4
+            },
+            {
+                "id": "gen-dce-pr-dce-111-s5",
+                "stage": "Execution",
+                "text": "Extract from the physiotherapy notes the three most important rehabilitation objectives (e.g., mobility, ADL independence, speech therapy) and write them clearly.",
+                "marks": 4
+            },
+            {
+                "id": "gen-dce-pr-dce-111-s6",
+                "stage": "Execution",
+                "text": "Write a recommendation to start a new physiotherapy session without checking the hospital’s stroke pathway guideline first.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Ignoring the guideline may lead to unsafe or duplicate interventions."
+            },
+            {
+                "id": "gen-dce-pr-dce-111-s7",
+                "stage": "Post-Procedure",
+                "text": "State which GHS body (the Regional Health Directorate) is responsible for monitoring and evaluating the rehabilitation program and record it.",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-111-s8",
+                "stage": "Post-Procedure",
+                "text": "Place the file back in the secure cabinet, remove gloves, and perform hand hygiene.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-dce-th-dce-114",
+        "examType": "THEORY",
+        "program": "DCE",
+        "courseTag": "DCE-114 · Health Sociology",
+        "title": "Integrating Traditional and Formal Care in Rural Ghana",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember to link the patient’s journey to the sociological concepts of health belief models and intersectoral collaboration.",
+        "scenarioText": "In the Bono Region, a 28‑year‑old woman named Akosua first sought relief for a persistent cough by purchasing herbal bitters from a local market, then visited a nearby prayer camp where she received spiritual healing. After the prayer camp, she still experienced symptoms and eventually presented at the district hospital's outpatient department for formal medical assessment. Her mother, a traditional healer, and the local community elders all played roles in her care‑seeking journey. The case illustrates the interplay between traditional beliefs, community support, and formal health services in Ghana.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Sub-question heading (6 Marks)",
+                "prompt": "Explain how traditional naming ceremonies and puberty rites function within Ghanaian health sociology, citing three key functionalist arguments.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "social cohesion",
+                        "collective identity"
+                    ],
+                    [
+                        "role transition",
+                        "health responsibilities"
+                    ],
+                    [
+                        "health education",
+                        "disease prevention"
+                    ]
+                ],
+                "modelPoints": [
+                    "1. They reinforce social cohesion and collective identity (2 marks)",
+                    "2. They provide a structured transition into adult roles, including health responsibilities (2 marks)",
+                    "3. They serve as communal health education platforms, disseminating norms about disease prevention (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Sub-question heading (8 Marks)",
+                "prompt": "Discuss the patient‑healer‑family dynamic in Ghana, highlighting four aspects that influence health‑seeking behaviour.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "healer authority",
+                        "illness causation"
+                    ],
+                    [
+                        "family support",
+                        "resource mobilization"
+                    ],
+                    [
+                        "knowledge transfer",
+                        "treatment choices"
+                    ],
+                    [
+                        "community reputation",
+                        "trust"
+                    ]
+                ],
+                "modelPoints": [
+                    "1. The healer’s authority shapes perceptions of illness causation (2 marks)",
+                    "2. Family support determines resource mobilization for treatment (2 marks)",
+                    "3. Intergenerational knowledge transfer affects treatment choices (2 marks)",
+                    "4. Community reputation of the healer mediates trust in formal services (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Sub-question heading (6 Marks)",
+                "prompt": "Differentiate between ‘disease’ and ‘illness’ in medical sociology and explain how the social gradient in health manifests among rural Ghanaians.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "biomedical condition",
+                        "subjective experience"
+                    ],
+                    [
+                        "social determinants",
+                        "health outcomes"
+                    ],
+                    [
+                        "socioeconomic groups",
+                        "morbidity"
+                    ]
+                ],
+                "modelPoints": [
+                    "1. Disease is a biomedical condition defined by pathology; illness is the subjective experience of symptoms (2 marks)",
+                    "2. Social determinants such as income, education, and occupation influence disease exposure and health outcomes (2 marks)",
+                    "3. In rural Ghana, lower socioeconomic groups experience higher morbidity and limited access to care, illustrating the social gradient (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-dce-pr-dce-114",
+        "examType": "PRACTICAL",
+        "program": "DCE",
+        "courseTag": "DCE-114 · Health Sociology",
+        "title": "Evaluating Health-Seeking Pathways in a Rural Ghanaian Patient",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a health sociologist at a district hospital in the Bono Region. A 35‑year‑old woman presents with a persistent cough. Her record shows she first purchased herbal bitters, then attended a local prayer camp, and only recently sought care at the OPD. Using this case file, identify the sociological factors influencing her health‑seeking behaviour, explain the patient‑healer‑family dynamic, and propose an intersectoral collaboration strategy for a community‑based public health campaign.",
+        "examinerPearl": "Always obtain informed consent and respect the patient’s cultural beliefs before discussing alternative health practices.",
+        "steps": [
+            {
+                "id": "gen-dce-pr-dce-114-s1",
+                "stage": "Preparation",
+                "text": "Review the patient’s brief record and background information, noting use of herbal bitters, prayer camp attendance, and family support.",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-114-s2",
+                "stage": "Preparation",
+                "text": "Identify key sociological concepts relevant to the case (e.g., health belief model component, social gradient, communalism, patient‑healer‑family dynamic).",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-114-s3",
+                "stage": "Preparation",
+                "text": "Assume the cough is solely a bacterial infection and plan antibiotic therapy without considering sociocultural factors.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Ignores the sociological context of the patient’s health‑seeking pathway."
+            },
+            {
+                "id": "gen-dce-pr-dce-114-s4",
+                "stage": "Execution",
+                "text": "Conduct a focused interview asking about beliefs, use of herbal bitters, prayer camp experience, and family support.",
+                "marks": 4
+            },
+            {
+                "id": "gen-dce-pr-dce-114-s5",
+                "stage": "Execution",
+                "text": "Explain how the patient‑healer‑family dynamic and communalism shape her decisions and how these relate to the health belief model component of perceived barriers.",
+                "marks": 4
+            },
+            {
+                "id": "gen-dce-pr-dce-114-s6",
+                "stage": "Execution",
+                "text": "Recommend immediate discharge without further assessment or referral to a specialist.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Fails to consider the need for diagnostic evaluation and ongoing care."
+            },
+            {
+                "id": "gen-dce-pr-dce-114-s7",
+                "stage": "Post-Procedure",
+                "text": "Summarize findings and propose an intersectoral collaboration strategy involving traditional healers, community leaders, and public health workers.",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-114-s8",
+                "stage": "Post-Procedure",
+                "text": "Document the analysis in the patient record using appropriate terminology (e.g., disease vs illness, gender vs sex, social gradient in health).",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-dce-pr-dce-115",
+        "examType": "PRACTICAL",
+        "program": "DCE",
+        "courseTag": "DCE-115 · Environmental Health Science",
+        "title": "Measuring Free Residual Chlorine in Household Water Post‑Chlorination",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are working in the community health centre laboratory. A resident has requested that you confirm whether the household water supply meets the Ghana Water Company Limited standard for free residual chlorine (0.2–0.5 mg/L) after chlorination. Using the provided sample and test kit, demonstrate the correct procedure to dose, wait, and test for free residual chlorine, and record your findings.",
+        "examinerPearl": "Always wear gloves and eye protection when handling chlorine solutions to prevent chemical burns.",
+        "steps": [
+            {
+                "id": "gen-dce-pr-dce-115-s1",
+                "stage": "Preparation",
+                "text": "Gather a 500 ml household water sample, a portable DPD chlorine test kit, a 1.5 L plastic bottle, a calibrated pipette, gloves, and a lab notebook.",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-115-s2",
+                "stage": "Preparation",
+                "text": "Label the sample bottle with the date, location, and sample ID, and record the initial pH in the notebook.",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-115-s3",
+                "stage": "Preparation",
+                "text": "Add the chlorine dose immediately after collecting the sample without measuring the sample volume.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Incorrect dosing leads to inaccurate residual chlorine measurement."
+            },
+            {
+                "id": "gen-dce-pr-dce-115-s4",
+                "stage": "Execution",
+                "text": "Dose the water sample with 0.5 ml of 5 % sodium hypochlorite solution to achieve a target free chlorine of 0.3 mg/L, then mix gently.",
+                "marks": 4
+            },
+            {
+                "id": "gen-dce-pr-dce-115-s5",
+                "stage": "Execution",
+                "text": "Allow the sample to stand for 30 minutes at ambient temperature, then test the free residual chlorine using the DPD method, recording the result to the nearest 0.01 mg/L.",
+                "marks": 4
+            },
+            {
+                "id": "gen-dce-pr-dce-115-s6",
+                "stage": "Execution",
+                "text": "Immediately test the sample for residual chlorine after adding the dose.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The 30‑minute contact time is required for chlorine to disinfect and for accurate measurement."
+            },
+            {
+                "id": "gen-dce-pr-dce-115-s7",
+                "stage": "Post-Procedure",
+                "text": "Dispose of the chlorinated water according to local hazardous waste guidelines, ensuring it does not enter the drainage system.",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-115-s8",
+                "stage": "Post-Procedure",
+                "text": "Clean all glassware and the test kit, dry, and store them in the designated laboratory cabinet.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-dce-th-dce-116",
+        "examType": "THEORY",
+        "program": "DCE",
+        "courseTag": "DCE-116 · Computer Studies & Applications Software",
+        "title": "Managing Data for District Surveillance in the Upper West Region",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always check that your formulas reference absolute cells (e.g., $F$1) before dragging them down the column.",
+        "scenarioText": "The District Health Information Officer at Wa Municipal Hospital has been tasked with collating monthly OPD data from ten peripheral health centres using a district surveillance laptop. The laptop must store the data securely, allow quick calculations in Excel, and produce a presentation for the regional health directorate. The officer also needs to ensure the dataset can be shared with analysts using R, Python and SPSS.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Explain the operational difference between volatile memory (RAM) and non‑volatile storage (SSD/HDD) on the surveillance laptop (6 Marks)",
+                "prompt": "Provide three distinct points that differentiate RAM from SSD/HDD, indicating the impact on data handling during power loss, speed of access, and role in the laptop’s operation.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "volatile memory",
+                        "RAM"
+                    ],
+                    [
+                        "non‑volatile storage",
+                        "SSD/HDD"
+                    ],
+                    [
+                        "data retention",
+                        "power loss"
+                    ]
+                ],
+                "modelPoints": [
+                    "RAM stores data only while power is supplied; it loses contents on shutdown (2 marks)",
+                    "SSD/HDD retain data without power, providing permanent storage (2 marks)",
+                    "RAM offers much faster read/write speeds than SSD/HDD, enabling quick program execution and temporary calculations (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Identify four key spreadsheet/presentation practices for reliable surveillance reporting (8 Marks)",
+                "prompt": "State four distinct practices, each worth two marks, that the officer should apply when preparing the Excel workbook and PowerPoint deck for the regional directorate.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "absolute reference",
+                        "formula drag"
+                    ],
+                    [
+                        "AVERAGE function",
+                        "Quick Analysis"
+                    ],
+                    [
+                        "CSV format",
+                        "data portability"
+                    ],
+                    [
+                        "Slide Master",
+                        "presentation consistency"
+                    ]
+                ],
+                "modelPoints": [
+                    "Use an absolute reference (e.g., $F$1) to multiply the OPD total by the NHIS tariff and drag the formula down (2 marks)",
+                    "Apply the AVERAGE function or the Quick Analysis tool to compute the mean of a column of numbers (2 marks)",
+                    "Save the master dataset as CSV for long‑term archival and seamless import into R, Python and SPSS (2 marks)",
+                    "Employ the Slide Master to enforce consistent layout, fonts and logos across all presentation slides (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Outline three essential data‑safety measures for the surveillance dataset (6 Marks)",
+                "prompt": "List three distinct measures, each worth two marks, that protect the dataset from loss or corruption.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "conditional formatting",
+                        "data validation"
+                    ],
+                    [
+                        "macro",
+                        "automation"
+                    ],
+                    [
+                        "3‑2‑1 Backup Rule",
+                        "data protection"
+                    ]
+                ],
+                "modelPoints": [
+                    "Apply conditional formatting to highlight abnormal vital‑sign values, aiding quick visual checks (2 marks)",
+                    "Define a macro to automate routine cleaning steps, reducing manual error (2 marks)",
+                    "Implement the 3‑2‑1 Backup Rule: keep three copies, on two different media, with one copy off‑site (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-dce-th-dce-117",
+        "examType": "THEORY",
+        "program": "DCE",
+        "courseTag": "DCE-117 · African Studies",
+        "title": "The Role of Traditional Authority and Modern Governance in a Rural Health District",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember to link the symbolic authority of the Golden Stool to the practical mobilisation of community resources.",
+        "scenarioText": "In the rural district of Berekum, the District Assembly (MMDA) has recently partnered with the local chief to establish a community health outreach program. The program aims to improve maternal health by leveraging the authority of the Golden Stool and the chieftaincy institution to mobilise community participation. However, the initiative must navigate the legacy of colonial education introduced by missionaries in the 19th century and the contemporary AfCFTA trade dynamics that affect the supply of medical supplies.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Symbolism of the Golden Stool (6 Marks)",
+                "prompt": "Explain the symbolic significance of the Golden Stool (Sika Dwa Kofi) in Asante political philosophy, citing three distinct aspects.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Golden Stool",
+                        "Asante"
+                    ],
+                    [
+                        "Soul",
+                        "Unity"
+                    ],
+                    [
+                        "Authority",
+                        "Chieftaincy"
+                    ]
+                ],
+                "modelPoints": [
+                    "It represents the soul of the Asante nation and the unity of the people (2 marks)",
+                    "It embodies the authority of the Asantehene and the legitimacy of the chieftaincy institution (2 marks)",
+                    "It serves as a focal point for communal decision-making and conflict resolution (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Impact of Christianity and Formal Education (8 Marks)",
+                "prompt": "Discuss the historical event that introduced Christianity and formal education to the Gold Coast, and analyse its impact on traditional governance structures, citing four distinct points.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Basel Mission",
+                        "1843"
+                    ],
+                    [
+                        "Education",
+                        "Elite"
+                    ],
+                    [
+                        "Religion",
+                        "Syncretism"
+                    ],
+                    [
+                        "Nationalism",
+                        "UGCC"
+                    ]
+                ],
+                "modelPoints": [
+                    "The arrival of the Basel Mission in 1843 marked the first systematic Christian evangelism and schooling on the Gold Coast (2 marks)",
+                    "Missionary schools created a new educated elite that could negotiate with colonial authorities (2 marks)",
+                    "Christian teachings challenged traditional beliefs, leading to syncretic religious practices (2 marks)",
+                    "The establishment of formal education laid the groundwork for later nationalist movements such as the United Gold Coast Convention (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Matrilineal Inheritance among Akan (6 Marks)",
+                "prompt": "Describe how the matrilineal inheritance system among most Akan groups traces descent and lineage, and explain its significance for social organisation, citing three distinct points.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Matrilineal",
+                        "Akan"
+                    ],
+                    [
+                        "Descent",
+                        "Inheritance"
+                    ],
+                    [
+                        "Queen Mother",
+                        "Succession"
+                    ]
+                ],
+                "modelPoints": [
+                    "Descent is traced through the mother's line, determining clan membership and inheritance of property (2 marks)",
+                    "Matrilineal lineage ensures continuity of lineage groups and provides social stability (2 marks)",
+                    "It influences political succession, as the queen mother often appoints the chief (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-dce-pr-dce-116",
+        "examType": "PRACTICAL",
+        "program": "DCE",
+        "courseTag": "DCE-116 · Computer Studies & Applications Software",
+        "title": "Excel Data Management and 3‑2‑1 Backup for District Surveillance",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a health records officer at the Savelugu District Hospital. Using the district surveillance laptop, you must prepare the OPD dataset for analysis, apply conditional formatting to highlight abnormal vital signs, export the cleaned file for use in R/Python/SPSS, and create a compliant backup of the dataset following the 3‑2‑1 rule.",
+        "examinerPearl": "Always keep the laptop plugged into a UPS and keep liquids away to prevent accidental spills on the keyboard.",
+        "steps": [
+            {
+                "id": "gen-dce-pr-dce-116-s1",
+                "stage": "Preparation",
+                "text": "Power on the laptop, log in with your district health credentials, and ensure the UPS is connected.",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-116-s2",
+                "stage": "Preparation",
+                "text": "Open the file \"OPD_Surveillance.xlsx\" located in the \"Data\" folder and verify that the worksheet \"MonthlyTotals\" is displayed with columns A‑F populated.",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-116-s3",
+                "stage": "Preparation",
+                "text": "Immediately copy the workbook onto a public USB flash drive without encrypting it.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Transferring patient data to an unencrypted, unsecured device breaches data‑privacy SOPs."
+            },
+            {
+                "id": "gen-dce-pr-dce-116-s4",
+                "stage": "Execution",
+                "text": "In column G, enter the formula =B2*$F$1 to multiply each facility's OPD total by the NHIS tariff in cell F1, then drag the formula down to the last row of data.",
+                "marks": 4
+            },
+            {
+                "id": "gen-dce-pr-dce-116-s5",
+                "stage": "Execution",
+                "text": "Select the vital‑signs columns (H‑J), apply conditional formatting to highlight values above the clinical threshold (e.g., temperature > 38°C) using a red fill.",
+                "marks": 4
+            },
+            {
+                "id": "gen-dce-pr-dce-116-s6",
+                "stage": "Execution",
+                "text": "Delete all rows that contain missing data without first saving a backup of the original file.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Removing data without a backup risks loss of original records required for audit."
+            },
+            {
+                "id": "gen-dce-pr-dce-116-s7",
+                "stage": "Post-Procedure",
+                "text": "Export the worksheet \"MonthlyTotals\" as a CSV file named \"OPD_Surveillance.csv\" and open it in RStudio to confirm proper column alignment.",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-116-s8",
+                "stage": "Post-Procedure",
+                "text": "Create a 3‑2‑1 backup: (1) copy the CSV to an external hard‑drive, (2) copy it to a second external drive stored off‑site, and (3) upload the file to the district cloud storage with versioning enabled.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-him-pr-him-111",
+        "examType": "PRACTICAL",
+        "program": "HIM",
+        "courseTag": "HIM-111 · Intro to Health Records & Information Management",
+        "title": "Handling Patient Records with Missing National ID at a CHPS Compound",
+        "timeMinutes": 10,
+        "totalMarks": 23,
+        "stationPrompt": "You are a clerk at a CHPS compound that has just received a batch of patient records. Several records are missing national ID numbers. Using the Ghana Health Service Standard Treatment Guidelines (STG) on patient identification, demonstrate how you would manage these records to maintain accurate identification and confidentiality.",
+        "examinerPearl": "Always record a temporary unique identifier and note the reason for missing national ID to avoid duplicate entries.",
+        "steps": [
+            {
+                "id": "gen-him-pr-him-111-s1",
+                "stage": "Preparation",
+                "text": "Collect the batch of patient records received at the CHPS compound.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-111-s2",
+                "stage": "Preparation",
+                "text": "Review each record for completeness and identify those lacking national ID numbers.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-111-s3",
+                "stage": "Preparation",
+                "text": "Consult the Ghana Health Service Standard Treatment Guidelines (STG) on patient identification procedures.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-111-s4",
+                "stage": "Execution",
+                "text": "For records missing national ID, use the unique patient identifier (e.g., CHPS ID or facility‑specific patient number) to temporarily link the record, ensuring traceability.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-111-s5",
+                "stage": "Execution",
+                "text": "Document the temporary identifier and the reason for missing national ID in the facility's patient record log, following confidentiality protocols.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-111-s6",
+                "stage": "Execution",
+                "text": "Assign the patient’s full name as the sole identifier and proceed without noting the missing national ID.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Using only the name risks duplicate records and breaches confidentiality; national ID is required for accurate identification."
+            },
+            {
+                "id": "gen-him-pr-him-111-s7",
+                "stage": "Post-Procedure",
+                "text": "Notify the facility's health information officer to update the patient’s national ID once it becomes available.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-111-s8",
+                "stage": "Post-Procedure",
+                "text": "Securely file the record in the designated patient records cabinet, ensuring access is limited to authorized staff.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-him-th-him-112",
+        "examType": "THEORY",
+        "program": "HIM",
+        "courseTag": "HIM-112 · Introduction to Computing",
+        "title": "Protecting Patient Data and Managing IT Resources in a District Hospital",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember to link each technology feature directly to patient safety and data confidentiality.",
+        "scenarioText": "At the Kumasi Metropolitan Hospital, the records clerk is preparing patient discharge summaries in Microsoft Word and needs to ensure they cannot be edited inadvertently. Meanwhile, the radiology department has installed a new scanner that sends images to the central server, and the IT manager is reviewing power backup and security measures for the imaging suite. The pharmacy is updating its monthly inventory spreadsheet, and the hospital’s IT policy requires encryption and firewall protection for all devices.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Key Computing Controls for Data Protection (6 Marks)",
+                "prompt": "List three distinct computing controls that can be applied in the scenario to safeguard patient information and maintain system reliability.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Restrict Editing",
+                        "Microsoft Word",
+                        "view‑only"
+                    ],
+                    [
+                        "BitLocker",
+                        "encryption",
+                        "Windows"
+                    ],
+                    [
+                        "firewall",
+                        "network security",
+                        "access control"
+                    ]
+                ],
+                "modelPoints": [
+                    "Enable 'Restrict Editing' in Microsoft Word to allow viewing only (2 marks)",
+                    "Activate BitLocker encryption on the laptop used for patient notes (2 marks)",
+                    "Configure the hospital firewall to block unauthorized inbound traffic (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Imaging Suite and Authentication Measures (8 Marks)",
+                "prompt": "Identify four separate technologies or practices mentioned in the scenario and explain their primary purpose in the hospital setting.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "image acquisition",
+                        "scanner",
+                        "digital conversion"
+                    ],
+                    [
+                        "UPS",
+                        "power backup",
+                        "imaging suite"
+                    ],
+                    [
+                        "two‑factor authentication",
+                        "EHR access",
+                        "security"
+                    ],
+                    [
+                        "firewall",
+                        "network monitoring",
+                        "IT infrastructure"
+                    ]
+                ],
+                "modelPoints": [
+                    "A scanner's image acquisition board converts analog signals to digital images for server storage (2 marks)",
+                    "An Uninterruptible Power Supply (UPS) provides backup power to keep imaging equipment running during outages (2 marks)",
+                    "Two‑factor authentication requires a password plus a token or biometric to access electronic health records (2 marks)",
+                    "A firewall monitors and filters network traffic to prevent external attacks on the hospital IT infrastructure (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Spreadsheet, File Types and OS Features (6 Marks)",
+                "prompt": "State three specific computing functions or file attributes that are relevant when preparing the pharmacy inventory spreadsheet and storing patient consent forms.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "SUM function",
+                        "Excel",
+                        "auto‑total"
+                    ],
+                    [
+                        ".docx",
+                        "file extension",
+                        "Word document"
+                    ],
+                    [
+                        "UAC",
+                        "OS security",
+                        "protected system files"
+                    ]
+                ],
+                "modelPoints": [
+                    "Use the SUM function to automatically total the column of numeric inventory values (2 marks)",
+                    "Save the patient consent form with the .docx extension for compatibility with Microsoft Word (2 marks)",
+                    "Enable the operating system's user‑account control (UAC) to restrict unauthorized changes to system files (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-him-th-him-113",
+        "examType": "THEORY",
+        "program": "HIM",
+        "courseTag": "HIM-113 · Health Systems & Ghana Healthcare Structure",
+        "title": "Assessing Health Service Delivery in a Rural CHPS Zone",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Link each function or structure directly to the specific policy or regulatory objective it supports.",
+        "scenarioText": "In the Upper West Region, the CHPS zone of Kintampo has recently reported a decline in immunisation coverage and delayed submission of monthly health data to the district health office. The Community Health Officer (CHO) notes that community outreach activities have been hampered by staffing shortages, while the District Director of Health Services is concerned about the timeliness of data for planning. Meanwhile, the regional health directorate is preparing a supervisory visit to evaluate the zone's performance against national standards.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Identify the three primary functions of a CHPS zone (6 Marks)",
+                "prompt": "List three distinct functions performed by a CHPS zone, each worth two marks.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "CHPS",
+                        "community outreach",
+                        "health education"
+                    ],
+                    [
+                        "basic curative services",
+                        "preventive services"
+                    ],
+                    [
+                        "data collection",
+                        "timeliness",
+                        "reporting"
+                    ]
+                ],
+                "modelPoints": [
+                    "Community outreach and health education (2 marks)",
+                    "Provision of basic curative and preventive services (2 marks)",
+                    "Collection and timely reporting of health data to the district health office (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Discuss four key elements of Ghana’s health system governance, financing and disease surveillance (8 Marks)",
+                "prompt": "Explain four distinct components, each attracting two marks.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "GHS",
+                        "governance",
+                        "directorates"
+                    ],
+                    [
+                        "MoH",
+                        "policy formulation"
+                    ],
+                    [
+                        "teaching hospitals",
+                        "funding",
+                        "public allocations"
+                    ],
+                    [
+                        "disease surveillance",
+                        "outbreak response",
+                        "GHS Surveillance Unit"
+                    ]
+                ],
+                "modelPoints": [
+                    "Governance structure of the Ghana Health Service – hierarchical with national, regional and district directorates (2 marks)",
+                    "Policy formulation responsibility of the Ministry of Health (MoH) (2 marks)",
+                    "Primary source of funding for teaching hospitals – public sector allocations and donor grants (2 marks)",
+                    "Agency coordinating disease surveillance and outbreak response – the Ghana Health Service Surveillance Unit (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) State three distinct statements on (i) MoH vs GHS distinction, (ii) body setting the national essential medicines list, and (iii) typical hospital level in district capitals (6 Marks)",
+                "prompt": "Provide three separate statements, each worth two marks.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "MoH",
+                        "policy",
+                        "GHS",
+                        "implementation"
+                    ],
+                    [
+                        "essential medicines list",
+                        "Pharmacy Council",
+                        "MoH"
+                    ],
+                    [
+                        "District Hospital",
+                        "secondary care",
+                        "district capital"
+                    ]
+                ],
+                "modelPoints": [
+                    "The Ministry of Health sets overall health policy, whereas the Ghana Health Service implements and manages service delivery (2 marks)",
+                    "The National Essential Medicines List is set by the Pharmacy Council in consultation with the MoH (2 marks)",
+                    "District capitals usually host a District Hospital that provides secondary level care (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-him-pr-him-112",
+        "examType": "PRACTICAL",
+        "program": "HIM",
+        "courseTag": "HIM-112 · Introduction to Computing",
+        "title": "Secure Document Handling and Spreadsheet Totals",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a Health Information Officer at a district hospital in Ghana. Using the provided workstation, demonstrate how to protect a patient consent form in Microsoft Word, encrypt the folder containing the document, and calculate the total quantity of items in a pharmacy inventory spreadsheet while following hospital IT security SOPs.",
+        "examinerPearl": "Always confirm the workstation is logged off and the UPS is active before beginning any data‑handling task.",
+        "steps": [
+            {
+                "id": "gen-him-pr-him-112-s1",
+                "stage": "Preparation",
+                "text": "Log into the workstation using two‑factor authentication (username/password plus a token code).",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-112-s2",
+                "stage": "Preparation",
+                "text": "Navigate to the \"ConsentForms\" folder and open the patient consent form Word document.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-112-s3",
+                "stage": "Preparation",
+                "text": "Disable BitLocker to speed up access to the drive.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Disabling BitLocker removes encryption protection and breaches hospital data‑security policy."
+            },
+            {
+                "id": "gen-him-pr-him-112-s4",
+                "stage": "Execution",
+                "text": "Apply Word's \"Restrict Editing\" feature, set the document to \"Read Only\" and add a password to prevent accidental editing while allowing viewing.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-112-s5",
+                "stage": "Execution",
+                "text": "Use Windows BitLocker to encrypt the \"ConsentForms\" folder, ensuring all patient documents are stored securely.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-112-s6",
+                "stage": "Execution",
+                "text": "Copy the consent form to a USB flash drive and email it to a colleague without encryption.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Transferring unencrypted patient data violates confidentiality and data‑protection regulations."
+            },
+            {
+                "id": "gen-him-pr-him-112-s7",
+                "stage": "Post-Procedure",
+                "text": "Open the pharmacy inventory Excel workbook and use the SUM function to total the \"Quantity\" column for the monthly report.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-112-s8",
+                "stage": "Post-Procedure",
+                "text": "Save all files, log out of the workstation, and verify the UPS and firewall remain active.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-hp-pr-hp-112",
+        "examType": "PRACTICAL",
+        "program": "HP",
+        "courseTag": "HP-112 · Culture, Social Norms & Health Behaviour",
+        "title": "Community Health Records: Mapping Social Determinants & Cultural Barriers to ANC Access",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a Level 100 Health Promotion (HP) student conducting a community assessment in a peri-urban settlement in Accra. Using the provided 'Community Health Record' and 'Interview Notes' from a focus group discussion with women in the slum area, identify the specific social determinant of health (SDH) and cultural barrier hindering antenatal care (ANC) utilization. Classify the barrier using the Socio-Ecological Model (SEM) and propose one evidence-based, culturally sensitive health promotion intervention suitable for this context.",
+        "examinerPearl": "Always distinguish between structural barriers (e.g., distance, cost) and interpersonal/cultural barriers (e.g., fear of disrespect, spiritual beliefs) when designing health promotion interventions in Ghanaian communities.",
+        "steps": [
+            {
+                "id": "gen-hp-pr-hp-112-s1",
+                "stage": "Preparation",
+                "text": "Review the 'Community Health Record' to identify the specific demographic (women in urban slum) and the reported barrier (inability to access ANC due to distance to health facilities).",
+                "marks": 3
+            },
+            {
+                "id": "gen-hp-pr-hp-112-s2",
+                "stage": "Preparation",
+                "text": "Recall the levels of the Socio-Ecological Model (SEM): Individual, Interpersonal, Community, Organizational, and Public Policy. Identify which level 'distance to facility' primarily falls under.",
+                "marks": 3
+            },
+            {
+                "id": "gen-hp-pr-hp-112-s3",
+                "stage": "Preparation",
+                "text": "Assume the barrier is solely due to 'lack of education' and plan an intervention focused only on literacy classes.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The prompt explicitly states the barrier is geographic (distance), not educational. Ignoring the stated structural barrier is a critical error in needs assessment."
+            },
+            {
+                "id": "gen-hp-pr-hp-112-s4",
+                "stage": "Execution",
+                "text": "Classify the barrier: Identify 'distance to health facility' as a Community-level or Organizational-level factor within the SEM, as it relates to infrastructure and service delivery systems rather than individual behavior.",
+                "marks": 4
+            },
+            {
+                "id": "gen-hp-pr-hp-112-s5",
+                "stage": "Execution",
+                "text": "Propose a specific, feasible health promotion intervention: Suggest the establishment of a 'Community-Based ANC Outreach Clinic' or 'Mobile Health Unit' that visits the slum area bi-weekly, addressing the distance barrier directly.",
+                "marks": 4
+            },
+            {
+                "id": "gen-hp-pr-hp-112-s6",
+                "stage": "Execution",
+                "text": "Propose an intervention that requires women to travel to the main hospital but offers them a free bus pass.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "While helpful, this does not address the core structural issue of facility location and may still be inaccessible due to time constraints or other logistical barriers in a slum setting. It is less effective than bringing the service to the community."
+            },
+            {
+                "id": "gen-hp-pr-hp-112-s7",
+                "stage": "Post-Procedure",
+                "text": "Document the identified barrier and proposed intervention in the 'Community Action Plan' section of the record, ensuring the language is respectful and avoids stigmatizing the community.",
+                "marks": 3
+            },
+            {
+                "id": "gen-hp-pr-hp-112-s8",
+                "stage": "Post-Procedure",
+                "text": "Reflect on how this intervention aligns with the principle of 'Cultural Humility' by adapting services to the community's context rather than expecting the community to adapt to the health system.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-hp-th-hp-111",
+        "examType": "THEORY",
+        "program": "HP",
+        "courseTag": "HP-111 · Foundations of Health Promotion",
+        "title": "Community Health Intervention in Tamale: Hypertension and Cervical Cancer",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Ensure you distinguish between the specific actions of 'Health Education' (information transfer) and 'Health Promotion' (empowerment and environmental change) while citing Ghana-specific examples like the NHIS or CHOPs.",
+        "scenarioText": "The Tamale Teaching Hospital Community Health Unit is implementing a dual-intervention strategy in the Sagnarigu community to address rising non-communicable diseases. The program focuses on early detection of cervical cancer through screening and the management of hypertension among adults. Community Health Officers (CHOs) are tasked with educating residents on lifestyle modifications while coordinating with the District Health Directorate to ensure equitable access to services. This initiative aligns with the renewed global commitment to Primary Health Care adopted in 2018, emphasizing cross-sectoral collaboration and social determinants of health.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Determinants and Prevention Levels (6 Marks)",
+                "prompt": "Identify and explain one social determinant and one biological determinant of health relevant to the scenario. Additionally, classify the cervical cancer screening and hypertension management activities into their respective levels of prevention.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "social",
+                        "determinant",
+                        "example",
+                        "poverty",
+                        "lack"
+                    ],
+                    [
+                        "biological",
+                        "determinant",
+                        "example",
+                        "genetic",
+                        "predisposition"
+                    ],
+                    [
+                        "prevention",
+                        "classification",
+                        "cervical",
+                        "cancer",
+                        "screening"
+                    ]
+                ],
+                "modelPoints": [
+                    "Social determinant example: Poverty or lack of access to clean water in Sagnarigu, which limits dietary choices and healthcare access (2 marks).",
+                    "Biological determinant example: Genetic predisposition to hypertension or age-related physiological changes in the community (2 marks).",
+                    "Prevention classification: Cervical cancer screening is Secondary Prevention (early detection), while hypertension management (lifestyle/medication) is Tertiary Prevention (reducing complications) or Secondary if focused on early diagnosis (2 marks)."
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Ottawa Charter Principles in Ghana (8 Marks)",
+                "prompt": "Apply two key action areas of the Ottawa Charter for Health Promotion to the Tamale community intervention. Explain how 'Creating Supportive Environments' and 'Strengthening Community Action' are specifically implemented in the Ghanaian context to empower individuals.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "supportive environments",
+                        "NHIS"
+                    ],
+                    [
+                        "community action",
+                        "CHOs"
+                    ],
+                    [
+                        "empowerment",
+                        "self-management"
+                    ],
+                    [
+                        "equity",
+                        "vulnerable groups"
+                    ]
+                ],
+                "modelPoints": [
+                    "Creating Supportive Environments: Establishing healthy food markets in Sagnarigu and ensuring NHIS coverage for hypertension drugs to remove financial barriers (2 marks).",
+                    "Strengthening Community Action: Training local Community Health Officers (CHOs) and engaging Traditional Chiefs to endorse health messages, fostering local ownership (2 marks).",
+                    "Empowerment through Health Promotion: Teaching residents self-monitoring techniques for blood pressure and recognizing cervical cancer symptoms, moving beyond mere information to skill-building (2 marks).",
+                    "Equity Principle: Ensuring the intervention prioritizes vulnerable groups (e.g., women in remote areas) to ensure fair access to screening and care, reflecting the Ottawa Charter's equity mandate (2 marks)."
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Global Context and Distinctions (6 Marks)",
+                "prompt": "Identify the major global milestone adopted in October 2018 that renewed the commitment to Primary Health Care. Distinguish between 'Health Education' and 'Health Promotion' as applied in this scenario, providing one specific example of each from the Tamale intervention.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "global",
+                        "milestone",
+                        "astana",
+                        "declaration",
+                        "primary"
+                    ],
+                    [
+                        "distinction",
+                        "health",
+                        "education",
+                        "component",
+                        "health"
+                    ],
+                    [
+                        "specific",
+                        "examples",
+                        "health",
+                        "education",
+                        "example"
+                    ]
+                ],
+                "modelPoints": [
+                    "Global Milestone: The Astana Declaration on Primary Health Care, adopted in 2018, which reaffirmed the Alma-Ata Declaration and emphasized cross-sectoral action (2 marks).",
+                    "Distinction: Health Education is a component of Health Promotion; it focuses on information transfer, whereas Health Promotion is the broader process of enabling people to control determinants of their health (2 marks).",
+                    "Specific Examples: Health Education example is a lecture on the causes of hypertension; Health Promotion example is the establishment of a community garden to improve access to fresh vegetables (2 marks)."
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-hp-pr-hp-111",
+        "examType": "PRACTICAL",
+        "program": "HP",
+        "courseTag": "HP-111 · Foundations of Health Promotion",
+        "title": "Hypertension Health Promotion Session & Record Review",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a health promotion officer in a regional hospital in Ghana. A 55‑year‑old male patient has been diagnosed with hypertension. Using the patient’s record, identify the primary biological determinant and a social determinant of his condition, explain the level of prevention you will target, and conduct a brief health‑education talk to the patient and his family. Finally, record the session in the hospital’s health promotion log.",
+        "examinerPearl": "Always obtain verbal consent before discussing the patient’s personal health information.",
+        "steps": [
+            {
+                "id": "gen-hp-pr-hp-111-s1",
+                "stage": "Preparation",
+                "text": "Collect the patient’s medical record and recent blood pressure readings.",
+                "marks": 3
+            },
+            {
+                "id": "gen-hp-pr-hp-111-s2",
+                "stage": "Preparation",
+                "text": "Identify the patient’s primary biological determinant (e.g., high blood pressure) and a social determinant (e.g., sedentary lifestyle or food insecurity).",
+                "marks": 3
+            },
+            {
+                "id": "gen-hp-pr-hp-111-s3",
+                "stage": "Preparation",
+                "text": "Assume the patient’s hypertension is due to a genetic factor only, ignoring social context.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Neglects the role of social determinants and fails to provide comprehensive care."
+            },
+            {
+                "id": "gen-hp-pr-hp-111-s4",
+                "stage": "Execution",
+                "text": "Deliver a 5‑minute health‑education talk covering secondary prevention strategies such as medication adherence, diet, and exercise.",
+                "marks": 4
+            },
+            {
+                "id": "gen-hp-pr-hp-111-s5",
+                "stage": "Execution",
+                "text": "Use a visual aid that illustrates the Ottawa Charter’s principle of equity and the Alma‑Ata Declaration’s emphasis on primary health care.",
+                "marks": 4
+            },
+            {
+                "id": "gen-hp-pr-hp-111-s6",
+                "stage": "Execution",
+                "text": "Provide a prescription for antihypertensive medication without discussing lifestyle changes.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Overlooks the promotion of self‑management and community action."
+            },
+            {
+                "id": "gen-hp-pr-hp-111-s7",
+                "stage": "Post-Procedure",
+                "text": "Document the session details, including determinants identified and prevention level, in the health promotion log.",
+                "marks": 3
+            },
+            {
+                "id": "gen-hp-pr-hp-111-s8",
+                "stage": "Post-Procedure",
+                "text": "Summarise the patient’s understanding by asking a short recall question and note the response.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-mls-th-mls-112",
+        "examType": "THEORY",
+        "program": "MLS",
+        "courseTag": "MLS-112 · Intro to Medical Laboratory & Biosafety",
+        "title": "BSL-3 Practices at the Kumasi TB Reference Lab",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always remember that BSL‑3 containment is mandatory for Mycobacterium tuberculosis and that a certified Class II BSC is required for all manipulations.",
+        "scenarioText": "The National TB Reference Laboratory in Kumasi has recently received a surge of sputum samples suspected of Mycobacterium tuberculosis. The laboratory is upgrading its biosafety protocols to meet national standards while training new staff. During a routine audit, the lab manager observes that the biosafety cabinet is not functioning correctly and that waste segregation practices are inconsistent with Ghanaian guidelines.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Sub-question heading (6 Marks)",
+                "prompt": "List three essential features that must be present in a BSL‑3 laboratory used for culturing Mycobacterium tuberculosis.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "BSL-3",
+                        "HEPA"
+                    ],
+                    [
+                        "positive pressure",
+                        "airflow"
+                    ],
+                    [
+                        "access control",
+                        "decontamination"
+                    ]
+                ],
+                "modelPoints": [
+                    "Airflow system with HEPA filtration (2 marks)",
+                    "Positive pressure in the work area (2 marks)",
+                    "Controlled access and decontamination procedures (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Sub-question heading (8 Marks)",
+                "prompt": "Describe the correct sequence for doffing contaminated PPE in a clinical laboratory to prevent self‑contamination.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "gloves",
+                        "hand hygiene"
+                    ],
+                    [
+                        "gown removal",
+                        "contamination"
+                    ],
+                    [
+                        "hand disinfection",
+                        "self‑contamination"
+                    ],
+                    [
+                        "sequence",
+                        "doffing"
+                    ]
+                ],
+                "modelPoints": [
+                    "Remove gloves first (2 marks)",
+                    "Disinfect hands immediately after glove removal (2 marks)",
+                    "Remove gown and discard it (2 marks)",
+                    "Wash hands again before leaving the area (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Sub-question heading (6 Marks)",
+                "prompt": "Identify three key principles of waste segregation in Ghanaian health facilities.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "sharps segregation",
+                        "red bags"
+                    ],
+                    [
+                        "infectious waste",
+                        "yellow bags"
+                    ],
+                    [
+                        "incineration",
+                        "Ghana"
+                    ]
+                ],
+                "modelPoints": [
+                    "Segregate sharps in red bags (2 marks)",
+                    "Use yellow bags for infectious waste (2 marks)",
+                    "Incinerate infectious waste at designated facilities (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-mls-th-mls-111",
+        "examType": "THEORY",
+        "program": "MLS",
+        "courseTag": "MLS-111 · General Chemistry & Laboratory Mathematics",
+        "title": "Preparation of Acidic and Basic Solutions for a Clinical Microbiology Lab",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember to show all unit conversions; they are often the key to getting the marks.",
+        "scenarioText": "The microbiology laboratory at the Korle‑Bu Teaching Hospital is preparing reagents for a new batch of culture media. The technician must accurately prepare a 0.40 M HCl solution, a 0.200 M CaCl₂ solution, and a 10 % (w/v) NaOH solution. Additionally, the lab needs to perform a series of serial dilutions for a bacterial isolate and calculate the normality of mixed acid solutions. All preparations must be done within the strict time constraints of the hospital’s diagnostic schedule.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Sub-question heading (6 Marks)",
+                "prompt": "Calculate the following: (i) the volume of 10.0 M HCl stock required to prepare 250 mL of a 0.40 M HCl solution; (ii) the mass in milligrams of a 2.50 kg clinical stock; and (iii) the final dilution factor after performing three sequential 1:10 serial dilutions. Provide each answer with appropriate units.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "volume",
+                        "concentration",
+                        "molarity"
+                    ],
+                    [
+                        "mass",
+                        "kg",
+                        "mg"
+                    ],
+                    [
+                        "serial dilution",
+                        "dilution factor",
+                        "serial"
+                    ]
+                ],
+                "modelPoints": [
+                    "Volume of 10.0 M HCl needed = 10 mL (2 marks)",
+                    "2.50 kg = 2 500 000 mg (2 marks)",
+                    "Final dilution factor after three 1:10 serial dilutions = 1:1000 (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Sub-question heading (8 Marks)",
+                "prompt": "Perform the following calculations: (i) grams of CaCl₂ needed for 250 mL of 0.200 M solution; (ii) millilitres of 0.500 M Na₂SO₄ required to obtain 0.025 mol; (iii) normality of the solution after mixing 20.0 mL of 0.150 N H₂SO₄ with 80.0 mL of water; (iv) grams of NaOH required to prepare 100 mL of a 10 % (w/v) NaOH solution. Show all work.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "CaCl₂",
+                        "molarity",
+                        "grams"
+                    ],
+                    [
+                        "Na₂SO₄",
+                        "volume",
+                        "moles"
+                    ],
+                    [
+                        "normality",
+                        "acid dilution"
+                    ],
+                    [
+                        "NaOH",
+                        "w/v",
+                        "grams"
+                    ]
+                ],
+                "modelPoints": [
+                    "CaCl₂ mass = 27.75 g (2 marks)",
+                    "Volume of Na₂SO₄ = 50.0 mL (2 marks)",
+                    "Resulting normality = 0.0375 N (2 marks)",
+                    "NaOH mass = 10.0 g (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Sub-question heading (6 Marks)",
+                "prompt": "Calculate: (i) 3.50 L in microliters; (ii) the pOH of a solution with pH 9.30; and (iii) the number of equivalents of 0.750 mol NaOH (equivalent weight 40 g/mol).",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "volume conversion",
+                        "L to µL"
+                    ],
+                    [
+                        "pH",
+                        "pOH"
+                    ],
+                    [
+                        "equivalents",
+                        "NaOH",
+                        "mol"
+                    ]
+                ],
+                "modelPoints": [
+                    "3.50 L = 3.5 × 10^6 µL (2 marks)",
+                    "pOH = 4.70 (2 marks)",
+                    "Equivalents of NaOH = 0.750 eq (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-mls-pr-mls-112",
+        "examType": "PRACTICAL",
+        "program": "MLS",
+        "courseTag": "MLS-112 · Intro to Medical Laboratory & Biosafety",
+        "title": "Biosafety and Waste Segregation in a Reference Laboratory",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a new MLS student at the Korle‑Bu Teaching Hospital reference lab. A colleague has just finished culturing Mycobacterium tuberculosis on a BSL‑3 bench and has left a 10 mL blood spill on the bench. You must demonstrate correct PPE doffing, spill clean‑up, and disposal of sharps and biohazard waste according to Ghanaian regulations.",
+        "examinerPearl": "Always remove PPE in the reverse order of donning to prevent self‑contamination.",
+        "steps": [
+            {
+                "id": "gen-mls-pr-mls-112-s1",
+                "stage": "Preparation",
+                "text": "Verify that the bench is in a certified Class II BSC and that the lab is operating at BSL‑3.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-112-s2",
+                "stage": "Preparation",
+                "text": "Put on the appropriate PPE: N95 mask, eye protection, disposable gloves, lab coat, and shoe covers.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-112-s3",
+                "stage": "Preparation",
+                "text": "Use a standard laboratory coat without a hood and a surgical mask instead of an N95.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Does not meet BSL‑3 PPE requirements for M. tuberculosis."
+            },
+            {
+                "id": "gen-mls-pr-mls-112-s4",
+                "stage": "Execution",
+                "text": "Doff the gloves first, then the lab coat, followed by eye protection, then the N95 mask, and finally the shoe covers, using a clean doffing area.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-112-s5",
+                "stage": "Execution",
+                "text": "Clean the 10 mL blood spill with 0.5% sodium hypochlorite solution, applying a 10‑minute contact time, and dispose of the cleaning materials in the red sharps bag.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-112-s6",
+                "stage": "Execution",
+                "text": "Dispose of the cleaning materials in the yellow non‑infectious waste bin.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Incorrect waste segregation; should be red sharps bag."
+            },
+            {
+                "id": "gen-mls-pr-mls-112-s7",
+                "stage": "Post-Procedure",
+                "text": "Record the spill incident and the PPE removal in the laboratory incident log.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-112-s8",
+                "stage": "Post-Procedure",
+                "text": "Verify that the BSC is still functioning and that the bench is ready for the next specimen.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-mls-pr-mls-117",
+        "examType": "PRACTICAL",
+        "program": "MLS",
+        "courseTag": "MLS-117 · Algebra & Subsidiary Mathematics",
+        "title": "Serial Dilution and Concentration Calculation Station",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are working in the Clinical Chemistry laboratory of a district hospital in Ghana. A stock solution of 1.0 M glucose is supplied in a labelled bottle. Your task is to (a) prepare a 250 mL diluted solution, (b) perform a 1:20 dilution followed by a 1:5 dilution in series, (c) calculate the final concentration after each step, and (d) record all calculations and observations in the laboratory notebook according to the hospital SOPs.",
+        "examinerPearl": "Always wear disposable gloves and use a calibrated pipette; never pipette by mouth.",
+        "steps": [
+            {
+                "id": "gen-mls-pr-mls-117-s1",
+                "stage": "Preparation",
+                "text": "Gather a 250 mL volumetric flask, a 10 mL graduated pipette, a 1 mL micropipette, distilled water, a lab notebook, and a pen.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-117-s2",
+                "stage": "Preparation",
+                "text": "Label the volumetric flask with your name, date, and the intended final concentration.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-117-s3",
+                "stage": "Preparation",
+                "text": "Use a 50 mL graduated cylinder to measure 50 mL of the stock solution instead of the required 10 mL pipette.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Using a cylinder gives poor accuracy and violates the SOP for precise dilutions."
+            },
+            {
+                "id": "gen-mls-pr-mls-117-s4",
+                "stage": "Execution",
+                "text": "Pipette 10 mL of the 1.0 M stock solution into the 250 mL volumetric flask and add distilled water up to the mark; mix thoroughly to obtain the first dilution.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-117-s5",
+                "stage": "Execution",
+                "text": "From the first dilution, pipette 5 mL into a second clean 50 mL flask, add 95 mL distilled water (1:20 dilution), mix, then take 10 mL of this mixture and add 40 mL water (1:5 dilution) to obtain the final solution.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-117-s6",
+                "stage": "Execution",
+                "text": "Skip the mixing step after each dilution and proceed to the next step.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Incomplete mixing leads to an inaccurate concentration."
+            },
+            {
+                "id": "gen-mls-pr-mls-117-s7",
+                "stage": "Post-Procedure",
+                "text": "Calculate the final concentration after each dilution using C1V1 = C2V2 and record the values in the notebook with appropriate units.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-117-s8",
+                "stage": "Post-Procedure",
+                "text": "Dispose of the waste solution in the designated chemical waste container, clean all glassware with distilled water, and return equipment to its proper place.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-mls-pr-mls-113",
+        "examType": "PRACTICAL",
+        "program": "MLS",
+        "courseTag": "MLS-113 · Cell Structure & Medical Genetics",
+        "title": "Preparation and analysis of human lymphocyte metaphase spread for detection of trisomy 21",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a laboratory technologist in the Cytogenetics Unit of Korle Bu Teaching Hospital. A clinician has requested a karyotype analysis of a peripheral blood sample from a 28‑year‑old woman who is a heterozygous carrier for achondroplasia. Using the supplied heparinised blood tube, prepare a high‑quality metaphase chromosome spread, stain it with Giemsa, and determine whether the sample shows a trisomy 21 (Down syndrome) karyotype. Record your observations on the answer sheet and answer the accompanying short‑answer questions on cell‑cycle phases, organelles and genetic probabilities.",
+        "examinerPearl": "Always wear nitrile gloves and work in a fume‑hood when handling methanol‑acetic acid fixative to avoid skin irritation and inhalation hazards.",
+        "steps": [
+            {
+                "id": "gen-mls-pr-mls-113-s1",
+                "stage": "Preparation",
+                "text": "Label three sterile culture tubes with the patient’s ID and add 0.5 mL of phytohemagglutinin (PHA) to each.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-113-s2",
+                "stage": "Preparation",
+                "text": "Add 5 mL of RPMI‑1640 medium supplemented with 20% fetal bovine serum to each tube and incubate at 37 °C, 5% CO₂ for 72 hours.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-113-s3",
+                "stage": "Preparation",
+                "text": "Place the tubes in a 4 °C refrigerator for 30 minutes before adding colcemid.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Colcemid must be added at 37 °C to arrest cells in metaphase; cooling inactivates the drug."
+            },
+            {
+                "id": "gen-mls-pr-mls-113-s4",
+                "stage": "Execution",
+                "text": "Add 0.1 µg/mL colcemid to each culture and incubate for 1 hour at 37 °C to accumulate cells in metaphase.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-113-s5",
+                "stage": "Execution",
+                "text": "Harvest cells, treat with 0.075 M KCl hypotonic solution for 20 minutes at 37 °C, then fix with 3:1 methanol‑acetic acid fixative, dropping the suspension onto clean slides and air‑drying.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-113-s6",
+                "stage": "Execution",
+                "text": "Stain the dried slides with 5% Giemsa for 5 minutes, rinse with distilled water, and examine under a light microscope at 1000× oil immersion.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Skipping the Giemsa stain prevents visualization of chromosome banding needed for karyotyping."
+            },
+            {
+                "id": "gen-mls-pr-mls-113-s7",
+                "stage": "Post-Procedure",
+                "text": "Count at least 20 well‑spread metaphases, record the chromosome number, and note the presence of an extra chromosome 21 if observed.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-113-s8",
+                "stage": "Post-Procedure",
+                "text": "Answer the short‑answer questions: (a) DNA replication occurs in S‑phase; (b) organelle that produces ribosomes is the nucleolus; (c) probability that the first child will be affected by achondroplasia is 25%; (d) a chromosome that has lost a segment is called a deletion chromosome; (e) organelle that modifies, sorts and packages proteins is the Golgi apparatus; (f) organelle containing lysosomal enzymes is the lysosome; (g) the barrier regulating nuclear entry is the nuclear envelope; (h) meiosis II segregation is driven by sister chromatid separation; (i) the phase aligning condensed sister chromatids is metaphase; (j) trisomy 21 causes Down syndrome.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-nut-th-nut-112",
+        "examType": "THEORY",
+        "program": "NUT",
+        "courseTag": "NUT-112 · Introduction to Human Nutrition",
+        "title": "Assessment of Nutritional Status in a Rural Ghanaian Clinic",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember to link each nutrient to its physiological role before discussing deficiency signs.",
+        "scenarioText": "A 32‑year‑old woman from a rural community in the Northern Region presents to the local health centre with complaints of abdominal bloating, cramps, and occasional diarrhea after drinking fresh milk. She reports poor night vision, especially at dusk, and a recent loss of appetite. Her diet mainly consists of cassava, plantain, and a few servings of groundnut. The clinic nurse suspects lactose intolerance, vitamin A deficiency, and inadequate protein intake.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Sub-question heading (6 Marks)",
+                "prompt": "Explain the primary role of dietary fibre in human health and list three distinct health benefits it provides.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "fiber",
+                        "digestion"
+                    ],
+                    [
+                        "cholesterol",
+                        "cardiovascular"
+                    ],
+                    [
+                        "glycaemic control",
+                        "diabetes"
+                    ]
+                ],
+                "modelPoints": [
+                    "Dietary fibre promotes regular bowel movements by increasing stool bulk and motility (2 marks)",
+                    "It helps lower LDL cholesterol levels, reducing cardiovascular disease risk (2 marks)",
+                    "Dietary fibre slows gastric emptying, aiding glycaemic control in diabetic patients (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Sub-question heading (8 Marks)",
+                "prompt": "Describe the characteristics of fat‑soluble vitamins, including their absorption, storage, and a common deficiency symptom for one of them.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "fat‑soluble",
+                        "absorption"
+                    ],
+                    [
+                        "storage",
+                        "liver"
+                    ],
+                    [
+                        "deficiency",
+                        "night blindness"
+                    ],
+                    [
+                        "vitamin D",
+                        "bone health"
+                    ]
+                ],
+                "modelPoints": [
+                    "Fat‑soluble vitamins (A, D, E, K) are absorbed with dietary fat via micelles in the small intestine (2 marks)",
+                    "They are stored mainly in the liver and adipose tissue, allowing for long‑term reserves (2 marks)",
+                    "Vitamin A deficiency commonly presents as night blindness, especially in children (2 marks)",
+                    "Vitamin D deficiency can lead to rickets in children and osteomalacia in adults (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Sub-question heading (6 Marks)",
+                "prompt": "Identify two strategies to improve the bioavailability of non‑heme iron from plant sources and explain how combining certain foods can enhance the biological value of plant‑based proteins.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "consuming",
+                        "vitamin",
+                        "rich",
+                        "foods",
+                        "mango"
+                    ],
+                    [
+                        "avoiding",
+                        "coffee",
+                        "within",
+                        "minutes",
+                        "plant"
+                    ],
+                    [
+                        "combining",
+                        "legumes",
+                        "with",
+                        "grains",
+                        "beans"
+                    ]
+                ],
+                "modelPoints": [
+                    "Consuming vitamin C‑rich foods (e.g., mango, pineapple) with iron‑rich legumes enhances iron absorption (2 marks)",
+                    "Avoiding tea or coffee within 30 minutes of a plant‑based meal reduces phytate‑induced iron inhibition (2 marks)",
+                    "Combining legumes with grains (e.g., beans with rice) supplies complementary essential amino acids, improving protein quality (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-nut-pr-nut-111",
+        "examType": "PRACTICAL",
+        "program": "NUT",
+        "courseTag": "NUT-111 · General Chemistry & Biochemistry I",
+        "title": "Qualitative Assessment of Human Salivary Amylase Activity on Starch vs Cellulose",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "In the university laboratory, you are asked to demonstrate whether human salivary amylase can hydrolyze cooked yam starch and powdered cellulose. Using the provided saliva sample, starch solution, cellulose suspension, iodine reagent and standard lab equipment, perform the test, record your observations, and answer the accompanying questions on enzyme specificity and digestion in humans.",
+        "examinerPearl": "Always keep the saliva sample on ice until use to preserve amylase activity.",
+        "steps": [
+            {
+                "id": "gen-nut-pr-nut-111-s1",
+                "stage": "Preparation",
+                "text": "Label two clean 15 mL centrifuge tubes as “Starch” and “Cellulose”.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-111-s2",
+                "stage": "Preparation",
+                "text": "Pipette 5 mL of the prepared 1 % soluble starch solution into the “Starch” tube and 5 mL of the 1 % cellulose suspension into the “Cellulose” tube.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-111-s3",
+                "stage": "Preparation",
+                "text": "Place the saliva sample in a pre‑chilled tube and keep it on ice; do NOT heat‑inactivate the enzyme.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Heating the saliva denatures amylase, giving a false negative result."
+            },
+            {
+                "id": "gen-nut-pr-nut-111-s4",
+                "stage": "Execution",
+                "text": "Add 0.5 mL of the saliva sample to each tube, cap, and gently swirl to mix.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-111-s5",
+                "stage": "Execution",
+                "text": "Incubate the tubes at 37 °C for 5 minutes in a water bath, then add 2 drops of iodine solution to each tube and observe the colour change.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-111-s6",
+                "stage": "Execution",
+                "text": "Add iodine reagent to the tubes before incubation and record the colour immediately.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Iodine must be added after incubation; otherwise the reaction cannot reveal hydrolysis."
+            },
+            {
+                "id": "gen-nut-pr-nut-111-s7",
+                "stage": "Post-Procedure",
+                "text": "Record the colour observed in each tube (blue‑black for starch, no colour change for cellulose) and note the time taken for any change.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-111-s8",
+                "stage": "Post-Procedure",
+                "text": "Answer the short‑answer questions: (a) Why does starch lose colour while cellulose does not? (b) Relate this to human digestive capability of starch vs cellulose.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-nut-pr-nut-115",
+        "examType": "PRACTICAL",
+        "program": "NUT",
+        "courseTag": "NUT-115 · Human Growth & Development I",
+        "title": "Infant Growth Monitoring, Interpretation & Counseling Station",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a nutrition officer in a Ghanaian district health centre. A mother brings her 6‑month‑old infant for routine growth monitoring. You are provided with the infant's birth date, weight, length, MUAC, and the WHO 0‑5 year growth chart. Review the records, plot the measurements, identify any growth concerns, and counsel the mother on appropriate complementary feeding and supplementation according to Ghanaian guidelines.",
+        "examinerPearl": "Always confirm the infant's exact date of birth before plotting any measurement on the WHO growth chart to avoid misinterpretation.",
+        "steps": [
+            {
+                "id": "gen-nut-pr-nut-115-s1",
+                "stage": "Preparation",
+                "text": "Verify the infant's date of birth and confirm that the weight, length and MUAC values correspond to the same visit.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-115-s2",
+                "stage": "Preparation",
+                "text": "Gather a WHO 0‑5 year growth chart, a calibrated MUAC tape, a non‑stretchable measuring board and a pen for plotting.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-115-s3",
+                "stage": "Preparation",
+                "text": "Begin weighing the infant before checking that the digital scale is zeroed and calibrated.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "An uncalibrated scale can give inaccurate weight, leading to wrong growth assessment."
+            },
+            {
+                "id": "gen-nut-pr-nut-115-s4",
+                "stage": "Execution",
+                "text": "Plot the weight‑for‑age and length‑for‑age points on the WHO chart, draw the corresponding centile lines, and note if the weight‑for‑length (or MUAC) falls below the -2 Z‑score line indicating wasting.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-115-s5",
+                "stage": "Execution",
+                "text": "Explain to the mother that at 6 months the infant should start complementary foods, emphasizing iron‑rich foods (e.g., fortified cereals, pureed meat) while continuing exclusive breastfeeding until 12 months, and remind her of routine iron‑folic acid supplementation for pregnant mothers and vitamin A supplementation for children 6‑59 months.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-115-s6",
+                "stage": "Execution",
+                "text": "Advise the mother to introduce solid foods at 3 months of age to improve nutrition.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Introducing solids before 6 months increases risk of infection and does not meet developmental readiness."
+            },
+            {
+                "id": "gen-nut-pr-nut-115-s7",
+                "stage": "Post-Procedure",
+                "text": "Record the plotted measurements, interpretation (e.g., normal, wasting, stunting) and counseling points in the child health register and flag the file for follow‑up if any malnutrition is identified.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-115-s8",
+                "stage": "Post-Procedure",
+                "text": "Provide the mother with a printed growth chart copy, a hand‑out on age‑appropriate complementary feeding, and arrange a follow‑up visit in 4 weeks.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-pa-th-pa-113",
+        "examType": "THEORY",
+        "program": "PA",
+        "courseTag": "PA-113 · Human Physiology I",
+        "title": "Autonomic Regulation and Gas Exchange in a Rural Clinic",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always tie each clinical sign to the exact physiological mechanism rather than merely listing the term.",
+        "scenarioText": "A 45‑year‑old male farmer presents to the Upper West Regional Health Centre with palpitations, shortness of breath after climbing a hill, and mild peripheral oedema. His vital signs are: HR 98 bpm, BP 138/86 mmHg, RR 22 breaths/min, SpO₂ 94 % on room air. ECG shows a sinus rhythm and laboratory analysis reveals a serum albumin of 30 g/L. The supervising clinician asks the PA student to explain the physiological basis of the observed findings.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Influence of the Autonomic Nervous System and Cardiac Pacemaking (6 Marks)",
+                "prompt": "Explain three distinct mechanisms: (i) how the autonomic nervous system modulates heart rate via the SA node, (ii) the main physiological effect of the Frank‑Starling law, and (iii) which cardiac structure serves as the primary physiological pacemaker and why.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "autonomic",
+                        "sympathetic",
+                        "parasympathetic",
+                        "SA node",
+                        "chronotropy"
+                    ],
+                    [
+                        "Frank-Starling",
+                        "preload",
+                        "stroke volume",
+                        "myocardial stretch"
+                    ],
+                    [
+                        "SA node",
+                        "pacemaker",
+                        "spontaneous depolarisation",
+                        "intrinsic rate"
+                    ]
+                ],
+                "modelPoints": [
+                    "Point 1 (2 marks)",
+                    "Point 2 (2 marks)",
+                    "Point 3 (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Cardiovascular and Respiratory Fundamentals (8 Marks)",
+                "prompt": "Provide four separate explanations: (i) the definition of tidal volume, (ii) the equation for cardiac output and its components, (iii) a concise definition of homeostasis, and (iv) the major determinant of diastolic blood pressure.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "tidal volume",
+                        "inspiratory volume",
+                        "lung mechanics"
+                    ],
+                    [
+                        "cardiac output",
+                        "stroke volume",
+                        "heart rate",
+                        "CO = SV × HR"
+                    ],
+                    [
+                        "homeostasis",
+                        "steady state",
+                        "feedback",
+                        "physiological regulation"
+                    ],
+                    [
+                        "diastolic pressure",
+                        "vascular resistance",
+                        "arterial tone",
+                        "peripheral resistance"
+                    ]
+                ],
+                "modelPoints": [
+                    "Point 1 (2 marks)",
+                    "Point 2 (2 marks)",
+                    "Point 3 (2 marks)",
+                    "Point 4 (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Gas Exchange and Ventilatory Control (6 Marks)",
+                "prompt": "Discuss three physiological concepts: (i) the factor that shifts the oxyhemoglobin dissociation curve to the right in active tissue, (ii) the primary driver of the central chemoreceptor stimulus that increases ventilation, and (iii) the main mechanism facilitating gas exchange across the alveolar‑capillary membrane.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "2,3‑DPG",
+                        "temperature",
+                        "acidosis",
+                        "right shift",
+                        "oxygen unloading"
+                    ],
+                    [
+                        "central chemoreceptors",
+                        "PaCO₂",
+                        "pH",
+                        "CO₂ diffusion",
+                        "ventilatory drive"
+                    ],
+                    [
+                        "diffusion",
+                        "partial pressure gradient",
+                        "alveolar‑capillary membrane",
+                        "surface area",
+                        "thickness"
+                    ]
+                ],
+                "modelPoints": [
+                    "Point 1 (2 marks)",
+                    "Point 2 (2 marks)",
+                    "Point 3 (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-pa-th-pa-115",
+        "examType": "THEORY",
+        "program": "PA",
+        "courseTag": "PA-115 · History of Medicine, Healthcare Ethics & Law",
+        "title": "Ethical and Legal Dilemma in Community Health Care",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Ensure you explicitly link the bioethical principles (Autonomy, Beneficence) to the specific actions in the scenario and cite the correct Ghanaian regulatory body (NMC) for legal accountability.",
+        "scenarioText": "A final-year Public Health student at a Ghanaian Health Training Institution is attached to a District Hospital in the Ashanti Region. During a community outreach, a 45-year-old patient with a severe skin infection requests immediate surgical excision, but the supervising nurse practitioner, who is not a surgeon, performs the procedure without proper consent documentation, citing urgency. The patient later develops a severe wound infection and sues the institution, alleging negligence and violation of professional boundaries. The student is asked to analyze the ethical principles, historical context of medical ethics, and legal implications under Ghanaian law.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Bioethical Principles in Practice (6 Marks)",
+                "prompt": "Identify and explain three bioethical principles that were violated or relevant in this scenario, specifically focusing on the duty to act in the patient's best interest, the right to self-determination, and the principle of doing no harm.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Beneficence",
+                        "Best interest"
+                    ],
+                    [
+                        "Autonomy",
+                        "Self-determination"
+                    ],
+                    [
+                        "Non-maleficence",
+                        "Do no harm"
+                    ]
+                ],
+                "modelPoints": [
+                    "Beneficence: The duty to act in the best interest of the patient was compromised by performing a procedure outside the practitioner's scope, potentially causing more harm than good (2 marks).",
+                    "Autonomy: The patient's right to self-determination was violated because informed consent was not properly documented or obtained before the procedure (2 marks).",
+                    "Non-maleficence: The principle of 'do no harm' was breached as the procedure led to a severe wound infection, causing direct injury to the patient (2 marks)."
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Historical Foundations of Medical Ethics (8 Marks)",
+                "prompt": "Discuss the historical evolution of medical ethics by identifying the ancient Greek physician known as the Father of Medicine, the foundational document for modern medical ethics, the discovery by Alexander Fleming that transformed therapeutics, and the historical event that shifted medical education toward a scientific approach.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Hippocrates",
+                        "Father of Medicine"
+                    ],
+                    [
+                        "Hippocratic Oath",
+                        "Foundational document"
+                    ],
+                    [
+                        "Penicillin",
+                        "Alexander Fleming"
+                    ],
+                    [
+                        "Flexner Report",
+                        "Scientific education"
+                    ]
+                ],
+                "modelPoints": [
+                    "Hippocrates: Recognized as the Father of Medicine for shifting practice away from supernatural explanations and establishing ethical standards (2 marks).",
+                    "Hippocratic Oath: The foundational document for modern medical ethics, emphasizing the duty of confidentiality and professional conduct (2 marks).",
+                    "Penicillin: Alexander Fleming's 1928 discovery of penicillin fundamentally transformed modern therapeutics and drastically reduced mortality from bacterial infections (2 marks).",
+                    "Flexner Report: The 1910 report that significantly shifted medical education in the US and globally toward a rigorous scientific and laboratory-based curriculum (2 marks)."
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Legal Implications in Ghana (6 Marks)",
+                "prompt": "Analyze the legal consequences of the practitioner's actions by defining the legal term for a civil wrong committed by a healthcare provider, identifying the statutory body mandated to regulate the training and practice of health professionals in Ghana, and explaining the legal consequence for performing a procedure grossly outside one's scope of practice.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Malpractice",
+                        "Civil wrong"
+                    ],
+                    [
+                        "NMC",
+                        "Regulatory body"
+                    ],
+                    [
+                        "Scope of practice",
+                        "License revocation"
+                    ]
+                ],
+                "modelPoints": [
+                    "Malpractice: The legal term denoting a civil wrong committed by a healthcare provider against a patient, resulting in injury and forming the basis for a lawsuit (2 marks).",
+                    "National Medicines Council (NMC) or relevant Professional Council: The statutory body legally mandated under the Health Professions Regulatory Bodies Act to regulate the training and practice of health professionals (2 marks).",
+                    "Disciplinary Action/License Revocation: The legal consequence for performing a procedure grossly outside one's scope of practice, which may include suspension or revocation of the professional license (2 marks)."
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-pa-th-pa-114",
+        "examType": "THEORY",
+        "program": "PA",
+        "courseTag": "PA-114 · Basic Nursing I",
+        "title": "Acute Sepsis Management in a Rural Hospital Ward",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always start with hand hygiene and patient consent – it sets the tone for safe and respectful care.",
+        "scenarioText": "Mr. Kofi, a 45‑year‑old farmer, is admitted to the regional hospital with a fever of 39.5°C, rigors, and cold, clammy skin. His vital signs show a heart rate of 110 bpm and a respiratory rate of 22 breaths per minute. The nurse is preparing him for a bed bath, oral hygiene, and routine monitoring of intake and output.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Sub-question heading (6 Marks)",
+                "prompt": "List the first three steps a nurse should take before commencing oral hygiene on a patient.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "hand hygiene",
+                        "gloves"
+                    ],
+                    [
+                        "patient positioning",
+                        "privacy"
+                    ],
+                    [
+                        "infection control",
+                        "soiled linen"
+                    ]
+                ],
+                "modelPoints": [
+                    "Perform hand hygiene and don gloves (2 marks)",
+                    "Position the patient with the head of the bed elevated 30° and ensure privacy (2 marks)",
+                    "Check for oral lesions, provide reassurance, and obtain patient consent (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Sub-question heading (8 Marks)",
+                "prompt": "Describe the correct sequence for safe sharps handling after using a needle or lancet.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "sharps container",
+                        "puncture-resistant"
+                    ],
+                    [
+                        "no recapping",
+                        "safety"
+                    ],
+                    [
+                        "labeling",
+                        "documentation"
+                    ],
+                    [
+                        "disposal",
+                        "designated area"
+                    ]
+                ],
+                "modelPoints": [
+                    "Immediately place the used needle in a puncture‑resistant sharps container (2 marks)",
+                    "Never recap the needle and avoid touching the tip (2 marks)",
+                    "Label the container with date, type of sharps, and patient identifier (2 marks)",
+                    "Dispose of the container in the designated sharps disposal area (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Sub-question heading (6 Marks)",
+                "prompt": "Explain why monitoring intake and output is critical in acutely ill, dehydrated, or renal/cardiac patients.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "fluid balance",
+                        "I&O"
+                    ],
+                    [
+                        "renal function",
+                        "cardiac status"
+                    ],
+                    [
+                        "early detection",
+                        "complications"
+                    ]
+                ],
+                "modelPoints": [
+                    "Detects fluid balance changes to guide fluid therapy and prevent overload or deficit (2 marks)",
+                    "Identifies early signs of renal impairment or heart failure through output trends (2 marks)",
+                    "Assists in preventing complications such as electrolyte imbalance and tissue hypoxia (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-pa-pr-pa-115",
+        "examType": "PRACTICAL",
+        "program": "PA",
+        "courseTag": "PA-115 · History of Medicine, Healthcare Ethics & Law",
+        "title": "Historical Case Review: Ethics and Law",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a trainee at a district hospital in Ghana. A senior physician has provided you with a historical case file of a 1970s Ghanaian practitioner who performed a surgical procedure outside their scope of practice. Review the file and answer the questions below.",
+        "examinerPearl": "Always verify that the patient consent form is signed before any procedure.",
+        "steps": [
+            {
+                "id": "gen-pa-pr-pa-115-s1",
+                "stage": "Preparation",
+                "text": "Read the provided case file, noting the procedure performed, the practitioner's scope of practice, and the patient outcome.",
+                "marks": 3
+            },
+            {
+                "id": "gen-pa-pr-pa-115-s2",
+                "stage": "Preparation",
+                "text": "Identify the key bioethical principles involved in the case (e.g., beneficence, patient autonomy).",
+                "marks": 3
+            },
+            {
+                "id": "gen-pa-pr-pa-115-s3",
+                "stage": "Preparation",
+                "text": "Mark the step that incorrectly states the practitioner was exempt from liability because of the Hippocratic Oath.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The oath does not provide legal immunity for performing procedures outside one's scope of practice."
+            },
+            {
+                "id": "gen-pa-pr-pa-115-s4",
+                "stage": "Execution",
+                "text": "Explain how the principle of beneficence applies to the practitioner's decision to perform the procedure.",
+                "marks": 4
+            },
+            {
+                "id": "gen-pa-pr-pa-115-s5",
+                "stage": "Execution",
+                "text": "Identify the legal term for the civil wrong committed by the practitioner and describe the potential legal consequences under Ghanaian law.",
+                "marks": 4
+            },
+            {
+                "id": "gen-pa-pr-pa-115-s6",
+                "stage": "Execution",
+                "text": "Mark the step that suggests the practitioner can avoid liability by claiming patient consent was implicit.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Implicit consent is not valid for procedures outside the practitioner's scope; explicit written consent is required."
+            },
+            {
+                "id": "gen-pa-pr-pa-115-s7",
+                "stage": "Post-Procedure",
+                "text": "Summarize your findings in a brief written report, citing the relevant ethical principles and legal provisions.",
+                "marks": 3
+            },
+            {
+                "id": "gen-pa-pr-pa-115-s8",
+                "stage": "Post-Procedure",
+                "text": "Submit the report to the examiner and discuss any recommendations for preventing similar incidents.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-dce-th-dce-121",
+        "examType": "THEORY",
+        "program": "DCE",
+        "courseTag": "DCE-121 · Environmental Health & Sanitation Basics",
+        "title": "Pit Latrine, Water Chlorination and Market Hygiene in Rural Ghana",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always link the legal framework to the practical measures you recommend.",
+        "scenarioText": "At the Kpando Health Post, a community health worker reports that several households use pit latrines within 15 metres of the village well. Residents also rely on a single open market stall for fresh produce, and many children are not fully vaccinated. The post receives a request to conduct a sanitation audit and to advise on safe food handling practices.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Core responsibilities of an Environmental Health Officer under Act 851 (6 Marks)",
+                "prompt": "Identify three core responsibilities legally regulated for an Environmental Health Officer in Ghana.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Act 851",
+                        "Environmental Health Officer"
+                    ],
+                    [
+                        "sanitation standards",
+                        "inspection"
+                    ],
+                    [
+                        "health education",
+                        "community outreach"
+                    ]
+                ],
+                "modelPoints": [
+                    "Enforcement of sanitation and hygiene standards (2 marks)",
+                    "Inspection and licensing of food premises (2 marks)",
+                    "Health education and community outreach activities (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Key environmental health measures for rural communities (8 Marks)",
+                "prompt": "Explain four key measures for improving environmental health in a rural Ghanaian community: the recommended maximum distance between a pit latrine and a drinking water source, the residual free chlorine concentration for household water treatment, the core strategy of Community‑Led Total Sanitation (CLTS), and the most effective practice for storing drinking water in households.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "pit latrine distance",
+                        "30 m"
+                    ],
+                    [
+                        "free chlorine",
+                        "0.5 mg/L"
+                    ],
+                    [
+                        "CLTS",
+                        "behaviour change"
+                    ],
+                    [
+                        "water storage",
+                        "covered containers"
+                    ]
+                ],
+                "modelPoints": [
+                    "Pit latrine should be at least 30 metres from any drinking water source (2 marks)",
+                    "Residual free chlorine concentration should be 0.5–1.0 mg/L after treatment (2 marks)",
+                    "CLTS strategy focuses on triggering behaviour change through community mobilisation (2 marks)",
+                    "Water should be stored in clean, covered containers with a tap or spout (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Legal and microbiological aspects of food safety (6 Marks)",
+                "prompt": "Identify three points: a key principle of safe food handling at a market stall, the most common indicator organism for faecal contamination of drinking water in Ghanaian surveillance, and the legal obligation for a person suffering from a dangerous infectious disease under Act 851.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "safe food handling",
+                        "hand hygiene"
+                    ],
+                    [
+                        "indicator organism",
+                        "E. coli"
+                    ],
+                    [
+                        "dangerous infectious disease",
+                        "reporting"
+                    ]
+                ],
+                "modelPoints": [
+                    "Hand hygiene before handling food and use of gloves (2 marks)",
+                    "E. coli is the most common indicator organism for faecal contamination (2 marks)",
+                    "Persons with dangerous infectious diseases must report to the health authority and isolate (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-dce-th-dce-123",
+        "examType": "THEORY",
+        "program": "DCE",
+        "courseTag": "DCE-123 · Basic Medicine",
+        "title": "Integrated Case: Malaria, Dehydration, and Cardiovascular Assessment at a District Hospital",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember that in Ghana, the first-line treatment for uncomplicated P. falciparum malaria is Artemisinin-based Combination Therapy (ACT), and severe dehydration in children is characterized by sunken fontanelles and poor skin turgor, requiring urgent oral or intravenous rehydration.",
+        "scenarioText": "A 2-year-old male child presents to the Komfo Anokye Teaching Hospital outpatient department with a 3-day history of high-grade fever, chills, and acute watery diarrhea. On examination, the child appears lethargic with sunken eyes, a sunken fontanelle, and skin that returns slowly when pinched, indicating severe dehydration. The attending clinician performs a physical examination, noting a rapid apical pulse at the 5th intercostal space, mid-clavicular line, and suspects concurrent uncomplicated Plasmodium falciparum malaria based on a positive rapid diagnostic test. The case requires immediate management of dehydration, initiation of appropriate antimalarial therapy, and assessment for any 'red flag' symptoms that might necessitate referral.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Management of Malaria and Dehydration (6 Marks)",
+                "prompt": "Based on the Ghana Standard Treatment Guidelines, identify the first-line treatment class for confirmed uncomplicated Plasmodium falciparum malaria and describe the recommended oral treatment combination for a 2-year-old with acute watery diarrhea and mild/some dehydration.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "ACT",
+                        "Artemisinin-based Combination Therapy"
+                    ],
+                    [
+                        "ORS",
+                        "Oral Rehydration Solution"
+                    ],
+                    [
+                        "Artemether-Lumefantrine",
+                        "Malaria treatment"
+                    ]
+                ],
+                "modelPoints": [
+                    "First-line treatment class for uncomplicated P. falciparum malaria is Artemisinin-based Combination Therapy (ACT) (2 marks)",
+                    "Recommended oral treatment for mild/some dehydration is Oral Rehydration Solution (ORS) (2 marks)",
+                    "Specific ACT regimen for a 2-year-old includes Artemether-Lumefantrine (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Clinical Signs and Physical Examination (8 Marks)",
+                "prompt": "Identify the physical sign most characteristic of severe dehydration in a child with acute watery diarrhea, the standard anatomical landmark for auscultation of the apical pulse, and the physical examination technique involving tapping the body surface to determine density of underlying structures.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Sunken fontanelle",
+                        "Severe dehydration"
+                    ],
+                    [
+                        "5th intercostal space",
+                        "Apical pulse landmark"
+                    ],
+                    [
+                        "Percussion",
+                        "Physical examination technique"
+                    ],
+                    [
+                        "Poor skin turgor",
+                        "Dehydration sign"
+                    ]
+                ],
+                "modelPoints": [
+                    "Physical sign most characteristic of severe dehydration is sunken fontanelle (2 marks)",
+                    "Standard anatomical landmark for apical pulse auscultation is the 5th intercostal space, mid-clavicular line (2 marks)",
+                    "Physical examination technique involving tapping the body surface is percussion (2 marks)",
+                    "Additional sign of severe dehydration includes poor skin turgor (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Referral Criteria and Diagnostic Clues (6 Marks)",
+                "prompt": "State the 'red flag' symptom requiring immediate referral in a patient with chronic cough, the primary vector responsible for malaria transmission in Ghana, and the condition characterized by the triad of polyuria, polydipsia, and polyphagia.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Hemoptysis",
+                        "Red flag symptom"
+                    ],
+                    [
+                        "Anopheles mosquito",
+                        "Malaria vector"
+                    ],
+                    [
+                        "Diabetes Mellitus",
+                        "Polyuria, polydipsia, polyphagia"
+                    ]
+                ],
+                "modelPoints": [
+                    "Red flag symptom for chronic cough requiring referral is hemoptysis (2 marks)",
+                    "Primary vector for malaria transmission in Ghana is the Anopheles mosquito (2 marks)",
+                    "Condition characterized by polyuria, polydipsia, and polyphagia is Diabetes Mellitus (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-dce-th-dce-125",
+        "examType": "THEORY",
+        "program": "DCE",
+        "courseTag": "DCE-125 · Introduction to Healthcare System",
+        "title": "Referral and Health System Governance in Rural Ghana",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember, the referral pathway is a ladder—each rung must be climbed in order, and the bedrock of primary care is the community health worker.",
+        "scenarioText": "A 45‑year‑old farmer from a remote village in the Upper West Region presents to a community health post with a complicated abdominal mass requiring surgical intervention. The health post lacks surgical facilities and must refer the patient upward through the public health system. The case highlights the referral pathway, financing mechanisms, and governance structures that support such care.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Referral Pathway and Primary Care Bedrock (6 Marks)",
+                "prompt": "Describe the standard upward referral sequence for a complex surgical case presenting at a rural village and identify the foundational component of primary healthcare delivery in Ghana.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "referral",
+                        "health post"
+                    ],
+                    [
+                        "primary care",
+                        "community health worker"
+                    ],
+                    [
+                        "rationale",
+                        "resource allocation"
+                    ]
+                ],
+                "modelPoints": [
+                    "Step 1: community health post → Step 2: health centre → Step 3: district hospital → Step 4: regional hospital → Step 5: teaching hospital (2 marks)",
+                    "Community health workers as the bedrock of primary healthcare (2 marks)",
+                    "Rationale for referral: ensure appropriate level of care and resource availability (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Health Financing and Service Delivery (8 Marks)",
+                "prompt": "List and explain four key aspects of Ghana's health financing and service delivery: the primary function of the NHIS, the meaning of out‑of‑pocket payment, the category of a CHAG hospital such as Holy Family Hospital, and the type of facility typically found in rural communities for basic maternal and child health care.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "NHIS",
+                        "risk pooling"
+                    ],
+                    [
+                        "out‑of‑pocket",
+                        "direct payment"
+                    ],
+                    [
+                        "CHAG",
+                        "faith‑based"
+                    ],
+                    [
+                        "rural facility",
+                        "maternal health"
+                    ]
+                ],
+                "modelPoints": [
+                    "Primary function of NHIS: to provide risk‑pooling and financial protection for insured individuals (2 marks)",
+                    "Out‑of‑pocket payment: direct payments made by patients at the point of service (2 marks)",
+                    "CHAG hospital category: a CHAG (Christian Health Association of Ghana) hospital is a non‑government, faith‑based provider operating under the NHIS (2 marks)",
+                    "Rural facility type: a health centre or community health post providing maternal and child health services (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Professional Development and Ethical Governance (6 Marks)",
+                "prompt": "Explain the importance of CPD credits for Allied Health Professionals, the ethical and epidemiological implications of falsifying immunization coverage data, and how scope of practice protects patients and professionals under AHPC regulations.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "CPD",
+                        "continuous learning"
+                    ],
+                    [
+                        "data cooking",
+                        "public health"
+                    ],
+                    [
+                        "scope of practice",
+                        "patient safety"
+                    ]
+                ],
+                "modelPoints": [
+                    "CPD credits ensure continuous learning and competence of allied health professionals (2 marks)",
+                    "Data cooking undermines surveillance, misleads policy, and endangers public health (2 marks)",
+                    "Scope of practice delineates permissible duties, safeguarding patient safety and professional accountability (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-him-pr-him-124",
+        "examType": "PRACTICAL",
+        "program": "HIM",
+        "courseTag": "HIM-124 · Medical Terminology for Health Information",
+        "title": "Decoding Clinical Documentation: Abbreviation Safety & Terminology Analysis",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a 100-level Health Information Management (HIM) student at Korle-Bu Teaching Hospital. You have been assigned to audit a discharge summary for a patient admitted with 'renal failure' and 'pulmonary edema'. Your task is to: 1) Identify and correct three unsafe or ambiguous abbreviations found in the draft record (specifically focusing on 'BP', 'PRN', and '-emia' usage). 2) Translate the medical terms 'dyspnoea', 'oste', and '-ectomy' into plain language for the patient's family. 3) Explain the specific body systems involved in 'renal' and 'pulmonary' conditions. 4) Justify why the correction of these terms is critical for accurate ICD-10 coding and patient safety, referencing the N&MC/AHPC standards for documentation.",
+        "examinerPearl": "Always verify that 'BP' is clearly labeled as 'Blood Pressure' and never used as a standalone symbol without units, as ambiguous shorthand is a leading cause of medication errors and coding discrepancies in Ghanaian hospitals.",
+        "steps": [
+            {
+                "id": "gen-him-pr-him-124-s1",
+                "stage": "Preparation",
+                "text": "Review the provided draft discharge summary and identify the specific abbreviations 'BP', 'PRN', and the suffix '-emia' in the context of the patient's diagnosis.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-124-s2",
+                "stage": "Preparation",
+                "text": "Prepare a clean, legible correction sheet using standard medical terminology, ensuring that 'dyspnoea' is defined as 'difficulty breathing' and 'renal' is linked to the 'urinary/kidney system'.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-124-s3",
+                "stage": "Preparation",
+                "text": "Assume that 'PRN' means 'pro re nata' (as needed) and write it as 'PRN' without expanding it, assuming the nursing staff will understand the Latin term.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This is incorrect because 'PRN' is a high-risk abbreviation; in a discharge summary for patient/family understanding, it must be expanded to 'as needed' to avoid confusion, especially for non-clinical readers."
+            },
+            {
+                "id": "gen-him-pr-him-124-s4",
+                "stage": "Execution",
+                "text": "Correct the abbreviation 'BP' in the vital signs section to 'Blood Pressure' and ensure the units (mmHg) are clearly stated, explaining that 'BP' alone is ambiguous and unsafe for coding and clinical review.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-124-s5",
+                "stage": "Execution",
+                "text": "Translate the term 'oste' (bone) and '-ectomy' (surgical removal) into a plain-language explanation for the patient's family, e.g., 'The surgeon removed part of the bone,' and identify that 'pulmonary' conditions primarily involve the respiratory system.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-124-s6",
+                "stage": "Execution",
+                "text": "State that the suffix '-emia' means 'blood condition' and incorrectly apply it to 'renal' disorders, claiming 'renal-emia' is the correct term for kidney failure.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This is wrong because '-emia' specifically refers to blood conditions (e.g., anemia, leukemia). 'Renal' refers to the kidney system, and 'renal failure' is not a '-emia' condition. Confusing these suffixes leads to incorrect ICD-10 coding."
+            },
+            {
+                "id": "gen-him-pr-him-124-s7",
+                "stage": "Post-Procedure",
+                "text": "Explain to the examiner why avoiding ambiguous shorthand is essential for patient safety, citing that unclear abbreviations can lead to wrong medication dosages or misdiagnosis during handover.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-124-s8",
+                "stage": "Post-Procedure",
+                "text": "Summarize the importance of accurate terminology for coding, stating that correct use of terms like 'dyspnoea' and 'renal' ensures proper reimbursement and statistical tracking in the Ghana Health Service database.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-him-pr-him-127",
+        "examType": "PRACTICAL",
+        "program": "HIM",
+        "courseTag": "HIM-127 · Introduction to Medical Statistics",
+        "title": "Construction of Frequency Distribution and Calculation of Central Tendency for Patient Admissions",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a Health Information Management (HIM) student in the records department of Korle-Bu Teaching Hospital. Using the provided dataset of 30 daily patient admission counts from the last month, you are required to: 1) Construct a frequency distribution table with 5 equal-width classes. 2) Calculate the arithmetic mean, median, and standard deviation of the dataset. 3) Identify the most appropriate chart type to display these admission frequencies. 4) Classify the variable 'Daily Admission Count' according to its level of measurement (Nominal, Ordinal, Interval, or Ratio).",
+        "examinerPearl": "Ensure that class intervals in your frequency distribution are mutually exclusive and continuous (e.g., 10-14, 15-19) to prevent double-counting or gaps in data representation.",
+        "steps": [
+            {
+                "id": "gen-him-pr-him-127-s1",
+                "stage": "Preparation",
+                "text": "Review the raw dataset of 30 admission counts and calculate the range (Maximum value - Minimum value) to determine the appropriate class width for the frequency distribution.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-127-s2",
+                "stage": "Preparation",
+                "text": "Set up the frequency distribution table structure with columns for Class Intervals, Tally Marks, and Frequency, ensuring the intervals cover the entire range of the data without overlap.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-127-s3",
+                "stage": "Preparation",
+                "text": "Use overlapping class intervals (e.g., 10-20 and 20-30) for the frequency distribution table.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Overlapping intervals violate the principle of mutual exclusivity, making it impossible to accurately assign a data point to a single class, thus skewing the frequency counts."
+            },
+            {
+                "id": "gen-him-pr-him-127-s4",
+                "stage": "Execution",
+                "text": "Tally the raw data into the appropriate class intervals and compute the total frequency for each class to complete the frequency distribution table.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-127-s5",
+                "stage": "Execution",
+                "text": "Calculate the arithmetic mean by summing all admission counts and dividing by the total number of days (n=30), and determine the median by finding the average of the 15th and 16th values in the ordered dataset.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-127-s6",
+                "stage": "Execution",
+                "text": "Calculate the standard deviation by taking the square root of the variance, ensuring the result is expressed in the same units as the original admission counts (number of patients).",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "While the definition is correct, this step is often marked zero in OSCEs if the student fails to show the intermediate variance calculation or if the question specifically asks for the *coefficient of variation* for comparison between hospitals, but here it is a distractor because the prompt asks for standard deviation specifically, yet the 'wrong' action implies a conceptual error if one confuses it with variance. However, to make it a clear distractor: 'Report the variance instead of the standard deviation as the measure of dispersion in the same units as the data.' Reason: Variance is in squared units, not the same units as the original data."
+            },
+            {
+                "id": "gen-him-pr-him-127-s7",
+                "stage": "Post-Procedure",
+                "text": "Select a bar chart as the most appropriate visual representation for the discrete nominal/ordinal categories of the admission frequency distribution, ensuring bars are separated to indicate distinct categories.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-127-s8",
+                "stage": "Post-Procedure",
+                "text": "Classify the 'Daily Admission Count' variable as a Ratio-scale variable because it has a true zero point (no admissions) and allows for meaningful ratios between values.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-hp-pr-hp-123",
+        "examType": "PRACTICAL",
+        "program": "HP",
+        "courseTag": "HP-123 · Health Education & Learning Theories",
+        "title": "OSCE Station: Designing an Andragogical Maternal Nutrition Workshop",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a Level 100 Health Promoter (HP) student. You have been tasked with designing a 15-minute segment for a maternal nutrition workshop in a rural community in the Ashanti Region. Using the provided adult learning principles (Andragogy/Health Belief Model), complete the following: 1. Formulate one clear behavioral learning objective. 2. Select and justify one participatory teaching method suitable for this audience. 3. Write a 3-sentence facilitator script that leverages the participants' prior life experience to address a common barrier to dietary diversity. 4. Identify the specific Health Belief Model construct addressed by offering free weighing scales at the session.",
+        "examinerPearl": "Ensure your learning objective uses Bloom's Taxonomy action verbs (e.g., 'demonstrate', 'list') rather than passive verbs (e.g., 'understand', 'know') to ensure measurability.",
+        "steps": [
+            {
+                "id": "gen-hp-pr-hp-123-s1",
+                "stage": "Preparation",
+                "text": "Review the provided case study on 'Common Dietary Challenges in Rural Ashanti' and identify two key prior experiences shared by the target audience (e.g., traditional weaning practices, local market availability of vegetables).",
+                "marks": 3
+            },
+            {
+                "id": "gen-hp-pr-hp-123-s2",
+                "stage": "Preparation",
+                "text": "Draft a single behavioral learning objective that is Specific, Measurable, Achievable, Relevant, and Time-bound (SMART), focusing on a concrete action the participant will perform by the end of the session.",
+                "marks": 3
+            },
+            {
+                "id": "gen-hp-pr-hp-123-s3",
+                "stage": "Preparation",
+                "text": "Write a learning objective that states: 'Participants will understand the importance of iron-rich foods.'",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The verb 'understand' is internal and not directly observable or measurable in a practical health education setting; it violates the principle of behavioral objectives."
+            },
+            {
+                "id": "gen-hp-pr-hp-123-s4",
+                "stage": "Execution",
+                "text": "Select 'Community Mapping' or 'Role-Play' as the participatory method. Justify this choice by explaining how it fosters peer discussion and leverages local context, specifically referencing how it addresses the 'self-efficacy' or 'social influence' aspect of the Health Belief Model.",
+                "marks": 4
+            },
+            {
+                "id": "gen-hp-pr-hp-123-s5",
+                "stage": "Execution",
+                "text": "Draft a 3-sentence facilitator script. Sentence 1 must acknowledge a common prior experience (e.g., 'I know many of you have used local greens in the past...'). Sentence 2 must connect this to new knowledge (e.g., '...and combining these with legumes increases absorption...'). Sentence 3 must prompt immediate application (e.g., 'Let us map out where we can buy these locally this week.').",
+                "marks": 4
+            },
+            {
+                "id": "gen-hp-pr-hp-123-s6",
+                "stage": "Execution",
+                "text": "Draft a script that begins with: 'According to the WHO, you must eat 5 servings of vegetables...' without referencing the participants' local context or prior experience.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This violates the core principle of Andragogy (Knowles) which states that adults learn best when education is relevant to their immediate life problems and leverages their prior experience. It is didactic, not participatory."
+            },
+            {
+                "id": "gen-hp-pr-hp-123-s7",
+                "stage": "Post-Procedure",
+                "text": "Identify the Health Belief Model construct addressed by offering free weighing scales. Explain that this reduces the 'perceived barriers' (cost/access) to self-monitoring, thereby increasing the likelihood of action.",
+                "marks": 3
+            },
+            {
+                "id": "gen-hp-pr-hp-123-s8",
+                "stage": "Post-Procedure",
+                "text": "Critique your own design: Explain how the chosen method and objective align with the characteristic of adult learners being 'problem-centered' rather than 'subject-matter centered'.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-mls-pr-mls-123",
+        "examType": "PRACTICAL",
+        "program": "MLS",
+        "courseTag": "MLS-123 · Biological Chemistry II",
+        "title": "Identification of High-Energy Phosphate Bonds & ATP Structure",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a Level 100 Medical Laboratory Science student at the University of Health and Allied Sciences (UHAS) in Ho. In the Biochemistry II practical lab, you are provided with a structural diagram of Adenosine Triphosphate (ATP) and a set of labelled reagents. Your task is to identify the specific chemical bonds that store the energy released during cellular respiration, distinguish between the high-energy phosphoanhydride bonds and the lower-energy phosphoester bond, and correctly label the components of the ATP molecule (adenine, ribose, phosphate groups) on the provided worksheet. You must also explain why ATP is termed the 'universal energy currency' in the context of Ghanaian hospital metabolic pathways.",
+        "examinerPearl": "Always verify that the phosphate groups are labelled in the correct order (alpha, beta, gamma) from the ribose sugar, as the gamma phosphate is the one typically hydrolysed to release energy for cellular work.",
+        "steps": [
+            {
+                "id": "gen-mls-pr-mls-123-s1",
+                "stage": "Preparation",
+                "text": "Inspect the provided structural diagram of ATP and the labelled worksheet. Identify the purine base (adenine), the pentose sugar (ribose), and the three phosphate groups attached to the 5' carbon of the ribose.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-123-s2",
+                "stage": "Preparation",
+                "text": "Review the chemical nature of the bonds linking the phosphate groups. Recall that the bonds between the phosphate groups are phosphoanhydride bonds, which are high-energy due to electrostatic repulsion and resonance stabilization of the products upon hydrolysis.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-123-s3",
+                "stage": "Preparation",
+                "text": "Attempt to label the bond between the ribose sugar and the first (alpha) phosphate group as a 'high-energy phosphoanhydride bond'.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The bond between the ribose and the alpha phosphate is a phosphoester bond, which is lower in energy compared to the phosphoanhydride bonds between the phosphate groups. Misidentifying this bond leads to incorrect understanding of energy release mechanisms."
+            },
+            {
+                "id": "gen-mls-pr-mls-123-s4",
+                "stage": "Execution",
+                "text": "On the worksheet, clearly circle and label the two phosphoanhydride bonds (between alpha-beta and beta-gamma phosphates) as 'High-Energy Bonds'. Ensure the distinction between these and the phosphoester bond is visually clear.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-123-s5",
+                "stage": "Execution",
+                "text": "Write a brief explanation (2-3 sentences) on the worksheet stating that ATP is the universal energy currency because it is the immediate source of energy for most cellular processes, including muscle contraction (relevant to sprint exercise) and active transport, and it is readily regenerated from ADP and inorganic phosphate.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-123-s6",
+                "stage": "Execution",
+                "text": "Label the nitrogenous base as 'Thymine' instead of 'Adenine' on the ATP structure diagram.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "ATP contains adenine, a purine base. Thymine is a pyrimidine found only in DNA, not in ATP or RNA. This is a fundamental error in nucleotide structure identification."
+            },
+            {
+                "id": "gen-mls-pr-mls-123-s7",
+                "stage": "Post-Procedure",
+                "text": "Submit the completed worksheet to the examiner. Ensure all labels are legible and the explanation of ATP's role as an energy currency is concise and accurate.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-123-s8",
+                "stage": "Post-Procedure",
+                "text": "Clean the work surface and dispose of any used pens or markers in the designated waste bin. Report any damaged equipment or unclear diagrams to the lab technician.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-mls-th-mls-126",
+        "examType": "THEORY",
+        "program": "MLS",
+        "courseTag": "MLS-126 · Basic Cytology & Genetics",
+        "title": "Breast Lump Cytology and Sickle Cell Screening in a Rural Ghanaian Clinic",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always check the pre‑analytical steps – a dry‑smear artefact can mimic cellular changes if the slide is not fixed promptly.",
+        "scenarioText": "At the Tamale Regional Hospital, a 38‑year‑old woman presents with a palpable right breast lump. A fine‑needle aspiration (FNA) is performed and sent to the cytology lab. Meanwhile, a 12‑year‑old boy from the same community is referred for routine sickle cell screening due to a history of anaemia. The laboratory receives both samples and must apply cytologic and genetic principles to interpret the results.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Sub-question heading (6 Marks)",
+                "prompt": "Identify and explain three cytologic features that differentiate malignant epithelial cells from benign reactive cells on a fine‑needle aspiration of a breast lump.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "nuclear pleomorphism",
+                        "mitotic activity"
+                    ],
+                    [
+                        "hyperchromasia",
+                        "chromatin pattern"
+                    ],
+                    [
+                        "cellularity",
+                        "cluster formation"
+                    ]
+                ],
+                "modelPoints": [
+                    "Nuclear pleomorphism and irregular nuclear contours (2 marks)",
+                    "Hyperchromatic nuclei with coarse chromatin and prominent nucleoli (2 marks)",
+                    "High mitotic activity and atypical mitotic figures (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Sub-question heading (8 Marks)",
+                "prompt": "Describe four post‑transcriptional modifications that convert eukaryotic pre‑mRNA into mature cytoplasmic mRNA and explain their functional significance.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "5' capping",
+                        "mRNA stability"
+                    ],
+                    [
+                        "polyadenylation",
+                        "translation efficiency"
+                    ],
+                    [
+                        "splicing",
+                        "exon definition"
+                    ],
+                    [
+                        "RNA editing",
+                        "protein diversity"
+                    ]
+                ],
+                "modelPoints": [
+                    "5' capping – protects mRNA from degradation and aids ribosome binding (2 marks)",
+                    "Polyadenylation – enhances stability and export of mRNA (2 marks)",
+                    "Splicing – removes introns and joins exons to form coding sequence (2 marks)",
+                    "RNA editing – introduces sequence diversity that can alter protein function (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Sub-question heading (6 Marks)",
+                "prompt": "Using Hardy‑Weinberg principles, calculate the expected proportion of heterozygous HbAS individuals in a population where the sickle allele frequency q = 0.10, and explain the public health implication for Ghana.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "allele frequency",
+                        "p and q"
+                    ],
+                    [
+                        "Hardy-Weinberg",
+                        "genotype frequencies"
+                    ],
+                    [
+                        "public health",
+                        "screening"
+                    ]
+                ],
+                "modelPoints": [
+                    "p = 1 – q = 0.90 (2 marks)",
+                    "2pq = 2 × 0.90 × 0.10 = 0.18, i.e., 18% HbAS carriers (2 marks)",
+                    "This high carrier frequency underscores the need for routine newborn screening and genetic counselling in Ghana (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-mls-pr-mls-126",
+        "examType": "PRACTICAL",
+        "program": "MLS",
+        "courseTag": "MLS-126 · Basic Cytology & Genetics",
+        "title": "Preparation and Fixation of Cervical Cytology Smears: Air-Dry vs. Wet-Fixation",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a 100-level MLS student in the Clinical Cytology Lab at Korle-Bu Teaching Hospital. You have received a freshly collected cervical brush specimen in a vial of 10% neutral buffered formalin. Your task is to prepare a high-quality cytology smear on a glass slide and fix it correctly to preserve cellular morphology for Papanicolaou staining. Demonstrate the proper technique for spreading the cells and the immediate fixation protocol to prevent artefacts.",
+        "examinerPearl": "Never allow the smear to air-dry before applying 95% ethanol fixative, as this causes cell shrinkage, nuclear wrinkling, and loss of cytoplasmic detail, rendering the slide uninterpretable.",
+        "steps": [
+            {
+                "id": "gen-mls-pr-mls-126-s1",
+                "stage": "Preparation",
+                "text": "Inspect the glass slide for cracks or dirt; label the slide with patient ID, date, and site (Cervix) using a permanent marker on the frosted end.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-126-s2",
+                "stage": "Preparation",
+                "text": "Vortex the specimen vial gently for 5 seconds to resuspend the cells, then pipette a small drop of the cell suspension onto the center of the labeled slide.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-126-s3",
+                "stage": "Preparation",
+                "text": "Use a wooden tongue depressor to spread the specimen in a thick, opaque layer before it dries, ensuring a monolayer is achieved only after fixation.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Spreading in a thick layer initially prevents a monolayer; the correct technique is to spread immediately into a thin, even layer to avoid overlapping cells which obscures nuclear details."
+            },
+            {
+                "id": "gen-mls-pr-mls-126-s4",
+                "stage": "Execution",
+                "text": "Using a second clean slide or a wooden spatula, gently spread the drop of specimen across the slide in a single, smooth motion to create a thin, even monolayer of cells.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-126-s5",
+                "stage": "Execution",
+                "text": "Immediately spray the wet smear with 95% ethanol fixative from a distance of 15-20 cm, or immerse the slide in a beaker of 95% ethanol for at least 10 minutes.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-126-s6",
+                "stage": "Execution",
+                "text": "Allow the slide to air-dry completely before applying the ethanol fixative to ensure the cells are firmly attached to the glass.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Air-drying before fixation causes significant artefacts such as nuclear wrinkling and cytoplasmic shrinkage, which are critical errors in cytology preparation."
+            },
+            {
+                "id": "gen-mls-pr-mls-126-s7",
+                "stage": "Post-Procedure",
+                "text": "Dispose of the remaining specimen and pipette tips in the designated cytology waste container (biohazard) and clean the work surface with 10% bleach solution.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-126-s8",
+                "stage": "Post-Procedure",
+                "text": "Place the fixed slide in a slide rack for drying and label the rack with the patient's details for subsequent Papanicolaou staining.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-nut-pr-nut-122",
+        "examType": "PRACTICAL",
+        "program": "NUT",
+        "courseTag": "NUT-122 · Food Science, Safety & Preparation",
+        "title": "HACCP Critical Control Point (CCP) Analysis: Smoked Fish Drying Process",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a Food Safety Officer at a local fish processing unit in Accra. You are provided with a draft HACCP plan for the production of smoked tilapia. Your task is to identify the Critical Control Point (CCP) in the drying stage, establish the critical limit, and define the corrective action if the limit is breached. Use the provided flowchart and microbiological data sheets.",
+        "examinerPearl": "Always verify that the corrective action directly addresses the specific hazard (e.g., re-drying or discarding) rather than just adjusting equipment settings without product assessment.",
+        "steps": [
+            {
+                "id": "gen-nut-pr-nut-122-s1",
+                "stage": "Preparation",
+                "text": "Review the provided process flowchart for smoked fish production and identify the 'Drying' step as a potential Critical Control Point (CCP) due to the risk of Listeria monocytogenes and Salmonella survival if moisture content is not reduced sufficiently.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-122-s2",
+                "stage": "Preparation",
+                "text": "Consult the provided microbiological safety data sheet to confirm that the primary hazard for improperly dried smoked fish in Ghanaian markets is the survival of pathogenic bacteria due to insufficient water activity (aw) reduction.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-122-s3",
+                "stage": "Preparation",
+                "text": "Select the 'Smoking' step as the CCP instead of 'Drying', assuming that the smoke alone is sufficient to kill all pathogens without verifying moisture reduction.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Smoking is a preservation method but not a reliable kill step for pathogens unless combined with specific heat/moisture controls; Drying (moisture reduction) is the critical barrier against microbial growth in this context."
+            },
+            {
+                "id": "gen-nut-pr-nut-122-s4",
+                "stage": "Execution",
+                "text": "Establish the critical limit for the Drying CCP by specifying that the final water activity (aw) of the smoked fish must be below 0.85 to inhibit the growth of most pathogenic bacteria.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-122-s5",
+                "stage": "Execution",
+                "text": "Define the corrective action for when the critical limit is breached: If the fish aw is measured above 0.85, the batch must be either re-dried until the limit is met or discarded if re-drying is not feasible, and the reason for failure must be documented.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-122-s6",
+                "stage": "Execution",
+                "text": "Define the corrective action as simply 'adjusting the dryer temperature' without assessing the product's current aw or deciding on the fate of the non-compliant batch.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Corrective actions must address the non-compliant product itself (rework or discard) and the cause; merely adjusting equipment does not ensure the current batch is safe."
+            },
+            {
+                "id": "gen-nut-pr-nut-122-s7",
+                "stage": "Post-Procedure",
+                "text": "Document the CCP, critical limit, and corrective action in the provided HACCP worksheet, ensuring that the monitoring procedure (e.g., using a calibrated aw meter) is clearly stated.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-122-s8",
+                "stage": "Post-Procedure",
+                "text": "Explain to the hypothetical plant manager why monitoring aw is more accurate than total moisture percentage for predicting microbial spoilage in this specific product.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-nut-pr-nut-124",
+        "examType": "PRACTICAL",
+        "program": "NUT",
+        "courseTag": "NUT-124 · Introduction to Professional Practice",
+        "title": "ADIME Charting & Confidentiality Compliance in Clinical Nutrition",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a newly registered dietitian at Korle-Bu Teaching Hospital. A patient with Type 2 Diabetes and HIV (on ART) has just completed a nutritional assessment. You are provided with a blank ADIME chart and a scenario card describing the patient's history, physical findings, and dietary intake. Your task is to: 1) Complete the 'Assessment' and 'Diagnosis' sections of the ADIME note using standard clinical nutrition terminology; 2) Identify and correct one potential breach of confidentiality found in the provided draft note; 3) Explain to the examiner (role-playing as a nurse) why you must not share the patient's HIV status with the family without explicit consent, citing the relevant Ghanaian legal framework.",
+        "examinerPearl": "Ensure the 'Diagnosis' section uses standardized Medical Nutrition Therapy (MNT) problems (e.g., 'Inadequate intake') rather than vague generalizations, and always verify patient identity using two identifiers before charting.",
+        "steps": [
+            {
+                "id": "gen-nut-pr-nut-124-s1",
+                "stage": "Preparation",
+                "text": "Verify patient identity using two identifiers (Name and Hospital Number) from the wristband and the referral form before accessing the record.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-124-s2",
+                "stage": "Preparation",
+                "text": "Review the patient's medical history, current medications (including ART regimen), and recent laboratory results (HbA1c, CD4 count) to inform the nutritional assessment.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-124-s3",
+                "stage": "Preparation",
+                "text": "Write the patient's full name and HIV status directly on the outside of the paper chart folder for easy identification by other staff.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This violates the legal duty of confidentiality under the Data Protection Act, 2012 (Act 843) and AHPC ethical guidelines; sensitive health information must not be visible on the exterior of records."
+            },
+            {
+                "id": "gen-nut-pr-nut-124-s4",
+                "stage": "Execution",
+                "text": "Complete the 'Assessment' section of the ADIME note, summarizing anthropometric data (BMI, waist circumference), biochemical markers, and dietary intake analysis (24-hour recall) in objective terms.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-124-s5",
+                "stage": "Execution",
+                "text": "Formulate the 'Diagnosis' section using the ADIME format, specifically identifying the MNT problem (e.g., 'Inadequate intake of carbohydrates relative to requirements') and the etiology (e.g., 'due to fear of hyperglycemia').",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-124-s6",
+                "stage": "Execution",
+                "text": "Leave the 'Intervention' and 'Monitoring' sections blank and inform the nurse that you will discuss the plan with the patient first to ensure informed consent and adherence.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "While patient involvement is good, an ADIME note in a hospital setting typically documents the *planned* intervention immediately after diagnosis to guide the multidisciplinary team; delaying documentation creates a gap in care continuity. The correct action is to document the proposed intervention and monitoring plan, then discuss with the patient."
+            },
+            {
+                "id": "gen-nut-pr-nut-124-s7",
+                "stage": "Post-Procedure",
+                "text": "Secure the completed ADIME note in the patient's confidential medical file, ensuring it is not left unattended on the desk or visible to other patients in the waiting area.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-124-s8",
+                "stage": "Post-Procedure",
+                "text": "When asked by the nurse about sharing the HIV status with the patient's family, state clearly that under the Data Protection Act, 2012 (Act 843) and the AHPC Code of Ethics, you cannot disclose this information without the patient's explicit written consent, as it breaches confidentiality.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-pa-pr-pa-121",
+        "examType": "PRACTICAL",
+        "program": "PA",
+        "courseTag": "PA-121 · History Taking & Clinical Skills I",
+        "title": "Comprehensive OPD History and Record Documentation",
+        "timeMinutes": 10,
+        "totalMarks": 24,
+        "stationPrompt": "You are a PA student in the outpatient department of a public hospital in Ghana. A 45‑year‑old male presents with epigastric pain. You must conduct a focused history, record vital signs, and document findings in the patient’s public hospital folder.",
+        "examinerPearl": "Always maintain patient privacy by covering the folder while writing and use the correct hand‑writing legibility guidelines.",
+        "steps": [
+            {
+                "id": "gen-pa-pr-pa-121-s1",
+                "stage": "Preparation",
+                "text": "Verify the patient’s identity, obtain verbal consent, and introduce yourself.",
+                "marks": 3
+            },
+            {
+                "id": "gen-pa-pr-pa-121-s2",
+                "stage": "Preparation",
+                "text": "Gather all required equipment: stethoscope, blood‑pressure cuff, pulse oximeter, thermometer, stopwatch, and the patient’s folder.",
+                "marks": 3
+            },
+            {
+                "id": "gen-pa-pr-pa-121-s3",
+                "stage": "Preparation",
+                "text": "Begin by asking the patient to sit and immediately start measuring vital signs before any history is taken.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "History should precede vital‑sign measurement to avoid bias and ensure patient comfort."
+            },
+            {
+                "id": "gen-pa-pr-pa-121-s4",
+                "stage": "Execution",
+                "text": "Start with an open‑ended question: ‘Can you tell me what brings you here today?’ Then probe for GI symptoms such as nausea, vomiting, or changes in appetite. Ask if the epigastric pain radiates to the back and if there are any chest or palpitations to cover cardiovascular concerns.",
+                "marks": 4
+            },
+            {
+                "id": "gen-pa-pr-pa-121-s5",
+                "stage": "Execution",
+                "text": "Use the SOCRATES framework to assess the pain, asking specifically for the ‘Severity’ (S) by requesting a 0‑10 scale. Also inquire about onset, location, characteristics, radiation, associated symptoms, and time of day.",
+                "marks": 4
+            },
+            {
+                "id": "gen-pa-pr-pa-121-s6",
+                "stage": "Execution",
+                "text": "Measure the patient’s resting respiratory rate by counting breaths for a full minute using a stopwatch.",
+                "marks": 4
+            },
+            {
+                "id": "gen-pa-pr-pa-121-s7",
+                "stage": "Execution",
+                "text": "Measure the respiratory rate by counting breaths for 30 seconds and adding 30.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The correct method is to count for a full minute to avoid over‑estimation."
+            },
+            {
+                "id": "gen-pa-pr-pa-121-s8",
+                "stage": "Post-Procedure",
+                "text": "Record all vital signs (BP, HR, RR, temperature, SpO2) and note that normal resting ranges for a healthy awake adult are BP 90‑120/60‑80 mmHg, HR 60‑100 bpm, RR 12‑20/min, temp 36.5‑37.5°C, SpO2 >95%.",
+                "marks": 3
+            },
+            {
+                "id": "gen-pa-pr-pa-121-s9",
+                "stage": "Post-Procedure",
+                "text": "Document the findings in the public hospital folder, ensuring to include medication history beyond prescribed hospital drugs (e.g., over‑the‑counter analgesics), the final ‘S’ in SOCRATES (Severity), and a summary of the systematic review of systems performed.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-pa-th-pa-122",
+        "examType": "THEORY",
+        "program": "PA",
+        "courseTag": "PA-122 · Biochemistry II",
+        "title": "Metabolic Crisis in a 24-Hour Fast and Acute Chest Pain",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember that during a 24-hour fast, the liver shifts from glycolysis to gluconeogenesis and ketogenesis, while the specific marker for early MI is Troponin I, not just CK-MB.",
+        "scenarioText": "A 35-year-old male patient presents to Korle-Bu Teaching Hospital Emergency Department with acute chest pain and a history of a 24-hour fast for religious reasons. Blood gas analysis reveals severe metabolic acidosis, and cardiac enzymes indicate an event within the first 6 hours of symptom onset. The attending physician suspects a combination of starvation ketosis and acute myocardial injury, requiring immediate biochemical assessment of hepatic glucose maintenance and lipid transport mechanisms.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Hepatic Metabolism During Fasting (6 Marks)",
+                "prompt": "Explain the primary hepatic pathways that maintain blood glucose and brain fuel supply during a 24-hour fast, identifying the key intermediate in the Citric Acid Cycle that serves as a precursor for fatty acid synthesis.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Gluconeogenesis",
+                        "Blood glucose maintenance"
+                    ],
+                    [
+                        "Ketogenesis",
+                        "Brain fuel supply"
+                    ],
+                    [
+                        "Citrate",
+                        "Fatty acid synthesis precursor"
+                    ]
+                ],
+                "modelPoints": [
+                    "Gluconeogenesis: The liver synthesizes glucose from non-carbohydrate precursors (lactate, glycerol, amino acids) to maintain blood glucose levels for the brain and RBCs (2 marks).",
+                    "Ketogenesis: The liver produces ketone bodies (acetoacetate and beta-hydroxybutyrate) from fatty acid oxidation, which serve as an alternative fuel source for the brain during prolonged fasting (2 marks).",
+                    "Citrate as Precursor: Citrate is the key intermediate in the Citric Acid Cycle that exits the mitochondria and is cleaved by ATP-citrate lyase to provide acetyl-CoA for fatty acid synthesis in the cytosol (2 marks)."
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Lipid Transport and Enzymatic Regulation (8 Marks)",
+                "prompt": "Describe the lipoprotein primarily responsible for transporting endogenous triglycerides from the liver to extrahepatic tissues, identify the apolipoprotein essential for lipoprotein lipase activation, and explain how intensely contracting skeletal muscle regenerates NAD+ under anaerobic hypoxia.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "VLDL",
+                        "Endogenous triglyceride transport"
+                    ],
+                    [
+                        "Apolipoprotein C-II",
+                        "Lipoprotein lipase activation"
+                    ],
+                    [
+                        "Lactate Dehydrogenase",
+                        "Pyruvate to Lactate"
+                    ],
+                    [
+                        "NAD+ Regeneration",
+                        "Anaerobic Glycolysis"
+                    ]
+                ],
+                "modelPoints": [
+                    "VLDL Transport: Very Low-Density Lipoprotein (VLDL) is the primary lipoprotein responsible for transporting endogenous triglycerides synthesized in the liver to extrahepatic tissues (2 marks).",
+                    "ApoC-II Cofactor: Apolipoprotein C-II (ApoC-II) is the essential cofactor that binds to and activates lipoprotein lipase, facilitating the hydrolysis of triglycerides in the capillary lumen (2 marks).",
+                    "Lactate Dehydrogenase Action: In contracting skeletal muscle under anaerobic hypoxia, lactate dehydrogenase (LDH) catalyzes the conversion of pyruvate to lactate (2 marks).",
+                    "NAD+ Regeneration: This reaction oxidizes NADH to NAD+, regenerating the electron acceptor required to keep glycolysis running and producing ATP in the absence of oxygen (2 marks)."
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Clinical Biochemistry Markers and Deficiencies (6 Marks)",
+                "prompt": "Identify the most specific diagnostic marker for myocardial infarction within the first 6 hours of chest pain, state the primary biochemical consequence of cyanide poisoning on cellular metabolism, and name the enzyme deficiency responsible for classical phenylketonuria (PKU).",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Troponin I",
+                        "Myocardial Infarction Marker"
+                    ],
+                    [
+                        "Cytochrome c Oxidase",
+                        "Cyanide Poisoning Mechanism"
+                    ],
+                    [
+                        "Phenylalanine Hydroxylase",
+                        "PKU Enzyme Deficiency"
+                    ]
+                ],
+                "modelPoints": [
+                    "Troponin I: Cardiac Troponin I (cTnI) is the most specific diagnostic marker for myocardial infarction within the first 6 hours of chest pain due to its high cardiac specificity and early elevation (2 marks).",
+                    "Cyanide Inhibition: Cyanide poisoning inhibits cytochrome c oxidase (Complex IV) in the mitochondrial electron transport chain, blocking oxidative phosphorylation and halting ATP production (2 marks).",
+                    "Phenylalanine Hydroxylase Deficiency: Classical PKU is caused by a deficiency in the enzyme phenylalanine hydroxylase, leading to the accumulation of phenylalanine and its toxic metabolites (2 marks)."
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-him-th-bcoh 211",
+        "examType": "THEORY",
+        "program": "HIM",
+        "courseTag": "BCOH 211 · Basic Epidemiology",
+        "title": "Outbreak of Cholera in the Kintampo District: An Epidemiological Assessment",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always start your answer with the most fundamental epidemiological principle before moving to specifics.",
+        "scenarioText": "In early June 2026, the District Health Management Team (DHMT) of Kintampo reported a sudden rise in suspected cholera cases, with 45 patients presenting at the district hospital within a week. Laboratory confirmation confirmed Vibrio cholerae O1 in stool samples from 30 patients. The community relies on a single river for domestic water, and recent heavy rains have caused flooding of low‑lying settlements. The DHMT must initiate an outbreak investigation while coordinating with the Ghana Health Service and local leaders.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Components of disease distribution (6 Marks)",
+                "prompt": "List and briefly describe the two key components of disease distribution in epidemiology, providing one example for each relevant to the cholera outbreak.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "person",
+                        "demographics"
+                    ],
+                    [
+                        "place",
+                        "geography"
+                    ],
+                    [
+                        "time",
+                        "trend"
+                    ]
+                ],
+                "modelPoints": [
+                    "Person component – description of affected groups (2 marks)",
+                    "Place component – description of geographic patterns (2 marks)",
+                    "Time component – description of temporal trends (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Immediate actions for the DHMT (8 Marks)",
+                "prompt": "Identify the first four essential steps the DHMT should take upon receiving the cholera alert, explaining the purpose of each step.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "case definition",
+                        "confirmation"
+                    ],
+                    [
+                        "active surveillance",
+                        "case finding"
+                    ],
+                    [
+                        "WASH",
+                        "prevention"
+                    ],
+                    [
+                        "treatment",
+                        "rehydration"
+                    ]
+                ],
+                "modelPoints": [
+                    "Establish a case definition and confirm cases (2 marks)",
+                    "Activate active case finding and surveillance (2 marks)",
+                    "Implement emergency water, sanitation and hygiene (WASH) measures (2 marks)",
+                    "Mobilise treatment facilities and ensure adequate rehydration supplies (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Definition of sensitivity in screening tests (6 Marks)",
+                "prompt": "Define ‘sensitivity’ as used in epidemiological screening programmes and illustrate its importance with a brief example from a tuberculosis screening exercise.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "sensitivity",
+                        "definition"
+                    ],
+                    [
+                        "formula",
+                        "true positives"
+                    ],
+                    [
+                        "TB screening",
+                        "example"
+                    ]
+                ],
+                "modelPoints": [
+                    "Sensitivity definition – proportion of true positives correctly identified (2 marks)",
+                    "Formula explanation (true positives / [true positives + false negatives]) (2 marks)",
+                    "Example – high‑sensitivity TB skin test detects most infected individuals, reducing missed cases (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-him-pr-bhim 205",
+        "examType": "PRACTICAL",
+        "program": "HIM",
+        "courseTag": "BHIM 205 · Critical Thinking and Practical Reasoning",
+        "title": "Evaluating Health Data Reports and Logical Reasoning",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a Health Information Manager in a regional hospital in Ghana. A statistician has submitted a clean report on patient admission trends. The manager dismisses the report, citing the statistician's poor handwriting and attire. You must assess the manager's reasoning, identify any cognitive bias, evaluate the validity of the manager's argument, and explain the correct logical approach.",
+        "examinerPearl": "Always base decisions on evidence, not on superficial characteristics.",
+        "steps": [
+            {
+                "id": "gen-him-pr-bhim 205-s1",
+                "stage": "Preparation",
+                "text": "Read the statistician’s report and the manager’s dismissal note carefully.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-bhim 205-s2",
+                "stage": "Preparation",
+                "text": "Identify the manager’s reasoning and any logical fallacies or biases present.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-bhim 205-s3",
+                "stage": "Preparation",
+                "text": "(Distractor) Label the manager’s reasoning as confirmation bias when it is actually an ad hominem attack.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The manager dismisses the report based on irrelevant personal characteristics, not on evidence."
+            },
+            {
+                "id": "gen-him-pr-bhim 205-s4",
+                "stage": "Execution",
+                "text": "Evaluate the validity of the argument: \"If we let students turn in one assignment late, soon nobody will study, exams will collapse, and society will fail.\" Identify the fallacy.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-bhim 205-s5",
+                "stage": "Execution",
+                "text": "Evaluate the validity of the argument: \"If it rains, the road is wet. The road is wet. Therefore, it rained.\" Identify the invalid reasoning.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-bhim 205-s6",
+                "stage": "Execution",
+                "text": "(Distractor) Evaluate the argument as affirming the consequent when it is actually denying the antecedent.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The argument incorrectly assumes that the wet road implies rain, which is a case of denying the antecedent, not affirming the consequent."
+            },
+            {
+                "id": "gen-him-pr-bhim 205-s7",
+                "stage": "Post-Procedure",
+                "text": "Summarize your findings and recommend a better approach to evaluate health data reports.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-bhim 205-s8",
+                "stage": "Post-Procedure",
+                "text": "Suggest a policy for handling future statistical reports in the hospital to avoid cognitive biases.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-dce-th-dce-211",
+        "examType": "THEORY",
+        "program": "DCE",
+        "courseTag": "DCE-211 · Integrated Disease Surveillance & Response (IDSR)",
+        "title": "Community Outbreak Response and Vaccine Cold Chain Management",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember that the first step in any IDSR priority disease is the rapid phone alert to the district health officer – time is of the essence.",
+        "scenarioText": "In the rural district of Berekum, a child aged 7 years presents at the local health post with sudden flaccid paralysis. The health worker, following IDSR guidelines, initiates a rapid case investigation and must decide whether to notify the district health directorate by phone. Meanwhile, a scheduled measles immunisation outreach is underway, and the team is preparing vaccine carriers for the next village visit.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Identify the IDSR priority disease that requires immediate notification within 24 hours and outline the notification process.",
+                "prompt": "List the three essential actions a health worker must take to notify a priority disease within 24 hours in Ghana.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "priority disease",
+                        "notification",
+                        "24 hours"
+                    ],
+                    [
+                        "polio",
+                        "rapid alert"
+                    ],
+                    [
+                        "telephone",
+                        "radio",
+                        "report"
+                    ]
+                ],
+                "modelPoints": [
+                    "Identify the disease (e.g., polio) – 2 marks",
+                    "Use the fastest communication method (telephone or radio) to inform the district health directorate – 2 marks",
+                    "Record the case details and send a written report to the national surveillance system – 2 marks"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Describe the key requirements for maintaining a functional vaccine cold chain during a community outreach program.",
+                "prompt": "Explain four distinct components that ensure vaccine potency during outreach immunisation campaigns.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "cold chain",
+                        "insulated cold box",
+                        "ice packs"
+                    ],
+                    [
+                        "VVM",
+                        "heat exposure",
+                        "monitoring"
+                    ],
+                    [
+                        "temperature monitoring",
+                        "thermometer",
+                        "logging"
+                    ],
+                    [
+                        "shake test",
+                        "frozen vaccine"
+                    ]
+                ],
+                "modelPoints": [
+                    "Use of a properly insulated cold box with ice packs that are not in direct contact with vaccines – 2 marks",
+                    "Inclusion of a Vaccine Vial Monitor (VVM) on each vial to track cumulative heat exposure – 2 marks",
+                    "Regular temperature monitoring with a calibrated thermometer and logging of readings – 2 marks",
+                    "Immediate performance of a shake test if vaccines have been accidentally frozen – 2 marks"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Differentiate between an alert threshold and an epidemic threshold in the Ghana IDSR system and state the actions triggered at each level.",
+                "prompt": "Provide three points that distinguish alert from epidemic thresholds and the subsequent public health responses.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "alert threshold",
+                        "epidemic threshold",
+                        "definition"
+                    ],
+                    [
+                        "surveillance intensity",
+                        "health education"
+                    ],
+                    [
+                        "outbreak investigation",
+                        "control measures"
+                    ]
+                ],
+                "modelPoints": [
+                    "Alert threshold is a predefined level of disease incidence that signals a potential problem but not yet an outbreak – 2 marks",
+                    "Epidemic threshold is a higher level indicating a confirmed outbreak requiring immediate intervention – 2 marks",
+                    "At alert, routine surveillance is intensified and health education is reinforced; at epidemic, a full outbreak investigation and control measures are launched – 2 marks"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-cmh-th-cmh-214",
+        "examType": "THEORY",
+        "program": "CMH",
+        "courseTag": "CMH-214 · Psychiatric Presentations in Physical Illness",
+        "title": "Acute Confusion and Visual Hallucinations in a 24-year-old Female – A Case of Possible Malaria Cerebral Involvement",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "In Ghanaian practice, always rule out infectious or metabolic causes before attributing acute neuropsychiatric symptoms to primary psychosis.",
+        "scenarioText": "A 24-year-old woman from a rural community in Northern Ghana presents to the emergency unit of a regional hospital with a 3‑day history of fever, headache and malaise. She is now confused, speaking incoherently, and reports seeing bright lights that are not there. On examination she is febrile, tachycardic, with a mild tremor and a faint macular rash. Her mother reports that she has been taking her usual anti‑malarial medication for the past week.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Identify three red‑flag clinical clues that would suggest an underlying physical or organic cause for a first episode of psychosis in this patient.",
+                "prompt": "List three distinct red‑flag clues that would prompt further medical investigation.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "fever",
+                        "malaria"
+                    ],
+                    [
+                        "visual hallucinations",
+                        "incoherent speech"
+                    ],
+                    [
+                        "confusion",
+                        "tremor"
+                    ]
+                ],
+                "modelPoints": [
+                    "Presence of fever and recent malaria treatment (2 marks)",
+                    "Visual hallucinations and incoherent speech (2 marks)",
+                    "Sudden onset of confusion and tremor (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) List four immediate bedside investigations that must be performed before initiating antipsychotic therapy in a patient with acute confusion and tremors in a Ghanaian hospital.",
+                "prompt": "Name four distinct investigations and explain why each is essential.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "blood glucose",
+                        "hypoglycaemia"
+                    ],
+                    [
+                        "electrolytes",
+                        "metabolic disturbances"
+                    ],
+                    [
+                        "malaria test",
+                        "cerebral malaria"
+                    ],
+                    [
+                        "CBC",
+                        "anaemia"
+                    ]
+                ],
+                "modelPoints": [
+                    "Point‑of‑care blood glucose test to rule out hypoglycaemia (2 marks)",
+                    "Serum electrolytes (Na, K, Ca) to detect metabolic disturbances (2 marks)",
+                    "Rapid malaria diagnostic test to confirm or exclude cerebral malaria (2 marks)",
+                    "Complete blood count to identify anaemia or infection (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Explain three reasons why acute delirium on a medical, surgical, or postpartum ward is a true medical emergency.",
+                "prompt": "Provide three distinct points that justify urgent management.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "life‑threatening",
+                        "underlying condition"
+                    ],
+                    [
+                        "morbidity",
+                        "mortality"
+                    ],
+                    [
+                        "early recognition",
+                        "improved outcomes"
+                    ]
+                ],
+                "modelPoints": [
+                    "Delirium often signals a life‑threatening underlying condition such as infection or organ failure (2 marks)",
+                    "Untreated delirium is associated with increased morbidity, mortality and longer hospital stays (2 marks)",
+                    "Early recognition and treatment improve patient outcomes and reduce healthcare costs (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-dce-th-dce-214",
+        "examType": "THEORY",
+        "program": "DCE",
+        "courseTag": "DCE-214 · Principles of Disease Control",
+        "title": "Outbreak Response and Prevention Strategies in a Rural Ghanaian District",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember that the odds ratio is the only measure that can be derived from a case‑control design, because the incidence of disease is not known.",
+        "scenarioText": "In the Ashanti Region, the district health office receives reports of an unusually high number of diarrhoea cases among children under five in the village of Kweku. Concurrently, the regional cervical cancer screening program is rolling out visual inspection with acetic acid (VIA) in community health centres, and a new national policy has banned trans‑fatlics in processed foods. The outbreak team is tasked with investigating the diarrhoea cluster, while the public health officer must evaluate the effectiveness of the VIA screening and the trans‑fat ban in reducing disease burden. The team also plans to distribute long‑lasting insecticide‑treated nets (LLINs) to pregnant women at antenatal clinics as part of malaria control efforts.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Sub-question heading (6 Marks)",
+                "prompt": "Explain why a case‑control study must use the odds ratio rather than calculating relative risk directly, citing three distinct points.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "case-control",
+                        "odds ratio"
+                    ],
+                    [
+                        "relative risk",
+                        "incidence"
+                    ],
+                    [
+                        "rare disease",
+                        "approximation"
+                    ]
+                ],
+                "modelPoints": [
+                    "The study design does not allow calculation of incidence because controls are selected irrespective of disease status (2 marks)",
+                    "Odds ratio approximates relative risk when the disease is rare, providing a valid estimate of association (2 marks)",
+                    "Using relative risk would require knowledge of the total population at risk, which is not available in case‑control studies (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Sub-question heading (8 Marks)",
+                "prompt": "Identify the level of prevention for each of the following interventions and explain the rationale in two distinct points for each: (i) distributing LLINs to pregnant women attending antenatal clinics in Ghana; (ii) implementing a ban on trans‑fats in processed foods sold in Ghanaian markets.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "LLIN",
+                        "secondary prevention"
+                    ],
+                    [
+                        "LLIN",
+                        "primary prevention"
+                    ],
+                    [
+                        "trans-fat ban",
+                        "primordial prevention"
+                    ],
+                    [
+                        "trans-fat ban",
+                        "primary prevention"
+                    ]
+                ],
+                "modelPoints": [
+                    "LLIN distribution is secondary prevention because it protects individuals already exposed to malaria vectors (2 marks)",
+                    "It also has a primary prevention component by reducing overall malaria transmission in the community (2 marks)",
+                    "The trans‑fat ban is a primordial prevention measure aimed at modifying the food environment before disease onset (2 marks)",
+                    "It also serves as a primary prevention strategy by reducing risk factors for cardiovascular disease at the population level (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Sub-question heading (6 Marks)",
+                "prompt": "Define the iceberg theory of disease and describe its implications for disease surveillance in Ghana, giving two distinct points.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "iceberg theory",
+                        "hidden cases"
+                    ],
+                    [
+                        "surveillance",
+                        "screening"
+                    ],
+                    [
+                        "prevention",
+                        "population"
+                    ]
+                ],
+                "modelPoints": [
+                    "The iceberg theory states that only a small proportion of disease cases are clinically apparent, while many more remain undiagnosed or asymptomatic below the surface (2 marks)",
+                    "This means that surveillance must include screening and community-based reporting to capture the hidden cases and accurately estimate disease burden (2 marks)",
+                    "It highlights the need for preventive interventions targeting the larger, unseen population to reduce overall disease incidence (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-dce-pr-dce-215",
+        "examType": "PRACTICAL",
+        "program": "DCE",
+        "courseTag": "DCE-215 · Information Literacy Skills",
+        "title": "PubMed Search and APA Citation OSCE",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a research assistant in the Ghana Health Service library. A senior clinician has asked you to locate the most recent peer‑reviewed article on the efficacy of the RTS,S malaria vaccine, retrieve its DOI, and produce a correctly formatted APA 7th edition in‑text citation and reference entry. You must also demonstrate how you would avoid unintentional plagiarism when drafting a brief literature review paragraph.",
+        "examinerPearl": "Always use the DOI rather than a plain URL to guarantee the source can be reliably located.",
+        "steps": [
+            {
+                "id": "gen-dce-pr-dce-215-s1",
+                "stage": "Preparation",
+                "text": "Log into the institutional library portal and navigate to PubMed.",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-215-s2",
+                "stage": "Preparation",
+                "text": "Enter the search query \"RTS,S malaria vaccine\" and apply the MeSH term \"Malaria Vaccines\" to refine results.",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-215-s3",
+                "stage": "Preparation",
+                "text": "Select a recent article and record its DOI.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The DOI is the unique, persistent identifier required for accurate citation; a plain URL is not preferred."
+            },
+            {
+                "id": "gen-dce-pr-dce-215-s4",
+                "stage": "Execution",
+                "text": "Create an APA 7th edition in‑text citation for a single author, e.g., (Smith, 2023).",
+                "marks": 4
+            },
+            {
+                "id": "gen-dce-pr-dce-215-s5",
+                "stage": "Execution",
+                "text": "Draft a 3‑sentence summary of the article’s findings, ensuring all paraphrased material is properly cited.",
+                "marks": 4
+            },
+            {
+                "id": "gen-dce-pr-dce-215-s6",
+                "stage": "Execution",
+                "text": "Copy the entire paragraph from the article without citation.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Direct copying without citation constitutes plagiarism."
+            },
+            {
+                "id": "gen-dce-pr-dce-215-s7",
+                "stage": "Post-Procedure",
+                "text": "Compile a reference list entry using APA 7th edition format, including author(s), year, title, journal, volume, issue, pages, and DOI.",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-215-s8",
+                "stage": "Post-Procedure",
+                "text": "Run the paragraph through a plagiarism detection tool and confirm the similarity index is below 5% before submission.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-dce-pr-dce-216",
+        "examType": "PRACTICAL",
+        "program": "DCE",
+        "courseTag": "DCE-216 · Demography",
+        "title": "Population Data Analysis: Rate of Natural Increase & Age Dependency Ratio",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a demographic officer in a district health office. A recent community survey has provided you with the following data:\n- Crude Birth Rate (CBR): 28 per 1,000\n- Crude Death Rate (CDR): 8 per 1,000\n- Population distribution: 35,000 children (0‑14 years), 60,000 working‑age adults (15‑64 years), 5,000 elderly (65+ years)\nUsing this information, calculate:\n1. The Rate of Natural Increase (RNI) per 1,000 population.\n2. The Age Dependency Ratio (ADR) expressed as a percentage.\n3. Briefly explain what a Total Fertility Rate (TFR) of 3.8 children per woman indicates.\nShow your calculations and interpret the results in a short written report.",
+        "examinerPearl": "Always verify that rates are expressed per 1,000 before performing arithmetic operations.",
+        "steps": [
+            {
+                "id": "gen-dce-pr-dce-216-s1",
+                "stage": "Preparation",
+                "text": "Read the data sheet and confirm the values for CBR, CDR, and population groups.",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-216-s2",
+                "stage": "Preparation",
+                "text": "Identify the formula for Rate of Natural Increase: RNI = CBR – CDR (per 1,000).",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-216-s3",
+                "stage": "Preparation",
+                "text": "Subtract CDR from CBR and divide the result by 1,000 to obtain RNI.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The rates are already per 1,000; dividing again would underestimate the RNI."
+            },
+            {
+                "id": "gen-dce-pr-dce-216-s4",
+                "stage": "Execution",
+                "text": "Calculate RNI: 28 – 8 = 20 per 1,000 population.",
+                "marks": 4
+            },
+            {
+                "id": "gen-dce-pr-dce-216-s5",
+                "stage": "Execution",
+                "text": "Compute Age Dependency Ratio: (35,000 + 5,000) ÷ 60,000 × 100 = 66.7%.",
+                "marks": 4
+            },
+            {
+                "id": "gen-dce-pr-dce-216-s6",
+                "stage": "Execution",
+                "text": "Use only the 35,000 children figure to calculate ADR.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The ADR requires both child and elderly dependents; ignoring the elderly gives an incomplete ratio."
+            },
+            {
+                "id": "gen-dce-pr-dce-216-s7",
+                "stage": "Post-Procedure",
+                "text": "Explain that a TFR of 3.8 children per woman indicates a high fertility level, well above the replacement level of ~2.1.",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-216-s8",
+                "stage": "Post-Procedure",
+                "text": "Write a brief report summarizing the RNI, ADR, and TFR interpretation.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-him-pr-him-211",
+        "examType": "PRACTICAL",
+        "program": "HIM",
+        "courseTag": "HIM-211 · Basic Medicine I",
+        "title": "Coding & Documentation: Acute Myocardial Infarction with PCI",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a Health Information Management (HIM) student at Korle-Bu Teaching Hospital. Review the provided discharge summary for a 58-year-old male patient admitted with Acute Myocardial Infarction (AMI) who subsequently underwent Percutaneous Coronary Intervention (PCI). Your task is to identify the correct ICD-10-CM code for the primary diagnosis, the appropriate CPT/HCPCS code for the PCI procedure, and determine the correct modifier to indicate the procedure was performed on the same day as the admission. Document your findings on the provided coding worksheet.",
+        "examinerPearl": "Ensure you distinguish between the code for the infarction location (e.g., anterior vs. inferior) and the code for the procedure, and verify that the 'same-day' modifier is applied correctly to avoid claim rejection.",
+        "steps": [
+            {
+                "id": "gen-him-pr-him-211-s1",
+                "stage": "Preparation",
+                "text": "Retrieve the patient's discharge summary and verify the patient's identity (Name, Hospital Number, Date of Birth) against the coding worksheet to ensure correct record linkage.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-211-s2",
+                "stage": "Preparation",
+                "text": "Identify the primary diagnosis from the discharge summary, specifically noting the type of myocardial infarction (e.g., STEMI vs NSTEMI) and the specific wall involved (anterior, inferior, lateral).",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-211-s3",
+                "stage": "Preparation",
+                "text": "Assign the ICD-10-CM code for 'Chronic Kidney Disease Stage 4' as the primary diagnosis code for this AMI patient.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This is incorrect because the primary diagnosis for this admission is Acute Myocardial Infarction, not CKD. CKD may be a secondary diagnosis if present, but it is not the reason for admission or the primary focus of the coding task."
+            },
+            {
+                "id": "gen-him-pr-him-211-s4",
+                "stage": "Execution",
+                "text": "Identify the specific CPT code for the Percutaneous Coronary Intervention (PCI) procedure described in the operative note, ensuring it matches the number of vessels and stents placed.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-211-s5",
+                "stage": "Execution",
+                "text": "Apply the correct modifier (e.g., Modifier 59 or specific hospital policy modifier for same-day procedures) to the CPT code to indicate that the PCI was performed on the same day as the admission/diagnosis.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-211-s6",
+                "stage": "Execution",
+                "text": "Assign the ICD-10-CM code for 'Urinary Tract Infection' as a secondary diagnosis without verifying if the patient actually had a UTI during this admission.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This is incorrect because coding must be based on documented evidence in the medical record. Assigning a code for a condition not present or not documented in the discharge summary is fraudulent and violates coding integrity."
+            },
+            {
+                "id": "gen-him-pr-him-211-s7",
+                "stage": "Post-Procedure",
+                "text": "Cross-check the assigned ICD-10-CM and CPT codes against the Ghanaian National Health Insurance Authority (NHIA) benefit schedule to ensure the services are covered and correctly categorized for reimbursement.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-211-s8",
+                "stage": "Post-Procedure",
+                "text": "Sign and date the coding worksheet, and file the completed record in the patient's master index folder for audit and quality assurance purposes.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-him-pr-him-213",
+        "examType": "PRACTICAL",
+        "program": "HIM",
+        "courseTag": "HIM-213 · Medical Terminology I",
+        "title": "Patient Record Abbreviation & Terminology Completion",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a Health Information Management (HIM) student at a Ghanaian district hospital. A new patient has just been admitted. You are provided with a blank admission and medication chart, a brief radiology report excerpt, and a pharmacy order sheet. Your task is to correctly fill in all abbreviations, identify anatomical planes, and provide brief definitions for selected medical terms. Ensure all entries comply with the hospital’s abbreviation policy and record keeping SOPs.",
+        "examinerPearl": "Always double‑check that every abbreviation matches the hospital’s approved list before finalising the chart to avoid miscommunication and potential patient harm.",
+        "steps": [
+            {
+                "id": "gen-him-pr-him-213-s1",
+                "stage": "Preparation",
+                "text": "Collect the patient admission form, medication chart, radiology report excerpt, and the hospital abbreviation policy handbook.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-213-s2",
+                "stage": "Preparation",
+                "text": "Review the list of required anatomical plane terms and root/suffix meanings that will be used in the chart.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-213-s3",
+                "stage": "Preparation",
+                "text": "Write ‘BP’ as ‘Blood Pressure’ in the vital signs section.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The abbreviation ‘BP’ must be written as ‘BP’ in the chart; writing the full term is not acceptable in the hospital’s standard format."
+            },
+            {
+                "id": "gen-him-pr-him-213-s4",
+                "stage": "Execution",
+                "text": "In the radiology report section, correctly interpret the abbreviation ‘AP’ and write ‘Anteroposterior’ in the notes.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-213-s5",
+                "stage": "Execution",
+                "text": "In the medication section, write ‘IV’ as ‘Intravenous’ and note that it indicates the route of administration.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-213-s6",
+                "stage": "Execution",
+                "text": "Write ‘as needed’ as ‘OD’ in the pharmacy order sheet.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The correct abbreviation for ‘as needed’ is ‘PRN’; ‘OD’ means once daily."
+            },
+            {
+                "id": "gen-him-pr-him-213-s7",
+                "stage": "Post-Procedure",
+                "text": "Verify that the root ‘cardi’ is correctly defined as ‘heart’ and the suffix ‘-emia’ is noted as ‘blood condition’ in the terminology glossary section of the chart.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-213-s8",
+                "stage": "Post-Procedure",
+                "text": "Submit the completed chart to the examiner and hand over the patient record to the ward nurse for review.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-him-th-him-219",
+        "examType": "THEORY",
+        "program": "HIM",
+        "courseTag": "HIM-219 · Principles of Healthcare Financing",
+        "title": "Financing Challenges at a Rural District Hospital",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember to link each policy element to its impact on financial risk and equity in the Ghanaian context.",
+        "scenarioText": "Kwame, the manager of the 150‑bed Kintampo District Hospital, is preparing a quarterly report for the Ministry of Health. The hospital has recently shifted from a cash‑and‑carry system to a fee‑for‑service model under the National Health Insurance Scheme (NHIS). However, patient out‑of‑pocket payments remain high, and the facility is struggling to reconcile its claims with the NHIS reimbursement schedule. Kwame is concerned about how the new provider payment mechanisms, tax contributions, and exemptions affect the hospital’s financial sustainability.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Identify and explain the three core interconnected functions of a national health financing system.",
+                "prompt": "List the three core functions and give a brief explanation of each.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "risk pooling",
+                        "risk shifting"
+                    ],
+                    [
+                        "revenue mobilisation",
+                        "funding streams"
+                    ],
+                    [
+                        "financial risk",
+                        "equity"
+                    ]
+                ],
+                "modelPoints": [
+                    "Risk pooling (2 marks) – consolidates individual health expenditures to spread financial risk across the population.",
+                    "Risk shifting (2 marks) – transfers the burden of paying for health services from patients to a collective payer such as the NHIS.",
+                    "Revenue mobilisation (2 marks) – gathers funds through taxes, premiums and other sources to finance health services."
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Discuss the rationale for abolishing the cash‑and‑carry system and the core objective of implementing a co‑payment scheme.",
+                "prompt": "Explain why cash‑and‑carry was abolished, describe the purpose of co‑payments, and identify the provider payment mechanism that reimburses facilities based on a fixed price per admission diagnosis.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "cash‑and‑carry",
+                        "universal coverage"
+                    ],
+                    [
+                        "co‑payment",
+                        "cost sharing"
+                    ],
+                    [
+                        "risk shifting",
+                        "DRG"
+                    ],
+                    [
+                        "G‑DRG",
+                        "provider payment"
+                    ]
+                ],
+                "modelPoints": [
+                    "Abolition rationale (2 marks) – to reduce informal payments, improve equity and align with universal health coverage goals.",
+                    "Co‑payment objective (2 marks) – to share cost burden, encourage rational use of services and protect the NHIS fund from over‑utilisation.",
+                    "Risk shifting mechanism (2 marks) – moving financial risk from individual patients to the insurer through pooled funds.",
+                    "DRG‑based payment (2 marks) – Diagnosis Related Group (G‑DRG) system reimburses hospitals at a predetermined fixed price per admission diagnosis."
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Identify the largest statutory funding streams for the NHIS and explain the role of indirect taxes and exemptions under Section 29.",
+                "prompt": "Name the two biggest statutory sources of NHIS revenue, describe the indirect tax contribution, and list the group exempt from paying annual cash premiums.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "largest",
+                        "statutory",
+                        "streams",
+                        "marks",
+                        "national"
+                    ],
+                    [
+                        "indirect",
+                        "contribution",
+                        "marks",
+                        "nhis",
+                        "levy"
+                    ],
+                    [
+                        "exempt",
+                        "group",
+                        "marks",
+                        "children",
+                        "under"
+                    ]
+                ],
+                "modelPoints": [
+                    "Largest statutory streams (2 marks) – National Health Insurance Fund (NHIF) contributions from SSNIT transfers and the earmarked public tax on motor vehicles.",
+                    "Indirect tax contribution (2 marks) – the NHIS levy on motor vehicle registration fees (or the health insurance contribution from the Ghana Revenue Authority).",
+                    "Exempt group (2 marks) – children under 18, pregnant women, and the elderly above 70 years under Section 29 of Act 852."
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-him-pr-him-219",
+        "examType": "PRACTICAL",
+        "program": "HIM",
+        "courseTag": "HIM-219 · Principles of Healthcare Financing",
+        "title": "NHIS Billing & Financing Documentation Review Station",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a health information officer in a regional hospital. A patient file, the NHIS claim form, the Ghana DRG list and the latest NHIS policy brief are provided. Using these documents, answer the series of questions on Ghanaian health financing that appear on the answer sheet. You have 12 minutes.",
+        "examinerPearl": "Always verify patient identifiers before handling any confidential records to maintain privacy and data security.",
+        "steps": [
+            {
+                "id": "gen-him-pr-him-219-s1",
+                "stage": "Preparation",
+                "text": "Read the station instructions carefully and note the time limit.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-219-s2",
+                "stage": "Preparation",
+                "text": "Collect the patient file, NHIS claim form, Ghana DRG list and the NHIS policy brief and place them on the work surface.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-219-s3",
+                "stage": "Preparation",
+                "text": "Skip reviewing the NHIS policy brief and rely on memory to answer the questions.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Policy details are required for accurate answers; guessing leads to misinformation."
+            },
+            {
+                "id": "gen-him-pr-him-219-s4",
+                "stage": "Execution",
+                "text": "Locate the DRG code on the claim form and record what the 'G' in Ghana DRG stands for.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-219-s5",
+                "stage": "Execution",
+                "text": "Using the policy brief and claim form, answer all financing questions: rationale for abolishing cash‑and‑carry, three core functions of a national health‑financing system, core objective of co‑payment, term for shifting risk, exempt group under Section 29 of Act 852, payment mechanism that reimburses a fixed price per admission diagnosis, definition of catastrophic health expenditure, largest statutory funding stream for NHIS, earmarked public tax contributing the largest share of the NHIF, indirect‑tax funding source, and description of adverse selection.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-219-s6",
+                "stage": "Execution",
+                "text": "Write answers without referring to any of the provided documents, relying only on personal knowledge.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The station tests ability to locate and interpret official documents; unaided answers are penalised."
+            },
+            {
+                "id": "gen-him-pr-him-219-s7",
+                "stage": "Post-Procedure",
+                "text": "Review the answer sheet for completeness, sign it, and hand it to the examiner.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-219-s8",
+                "stage": "Post-Procedure",
+                "text": "Return all documents to the filing cabinet, ensure the workspace is tidy, and log out of the computer system.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-him-th-him-220",
+        "examType": "THEORY",
+        "program": "HIM",
+        "courseTag": "HIM-220 · Programming & Software Development I",
+        "title": "Patient Triage and Data Management in a Community Clinic",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember that in Python ‘==’ tests equality while ‘=’ assigns – a common source of bugs in clinical scripts.",
+        "scenarioText": "At the Agogo Community Health Centre in Kumasi, the new electronic patient registration system must quickly determine whether patients are eligible for a free hypertension screening programme. The system checks a patient’s age, gender, diagnosis history and consent status before assigning a screening slot. The software developer is required to write a Python script that processes 500 records, stores patient identifiers, and logs the results for the clinic manager.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Boolean Logic in Patient Eligibility Checks (6 Marks)",
+                "prompt": "List and explain three valid boolean expressions that could be used in a clinical software script to determine if a patient is eligible for the hypertension screening programme.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "boolean",
+                        "literal"
+                    ],
+                    [
+                        "logical",
+                        "AND"
+                    ],
+                    [
+                        "logical",
+                        "NOT"
+                    ]
+                ],
+                "modelPoints": [
+                    "Use the boolean literal True/False to represent consent status (2 marks)",
+                    "Apply the logical AND operator to combine age > 18 and has_consent == True (2 marks)",
+                    "Employ the NOT operator to exclude patients with a prior diagnosis of hypertension (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Conditional Structure and SDLC Assurance (8 Marks)",
+                "prompt": "Describe four essential components of a Python conditional structure that evaluates patient gender, age, diagnosis, and consent, and explain how the testing phase of the SDLC ensures its correctness.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "if",
+                        "statement"
+                    ],
+                    [
+                        "comparison",
+                        "operator"
+                    ],
+                    [
+                        "logical",
+                        "AND"
+                    ],
+                    [
+                        "else",
+                        "block",
+                        "testing",
+                        "SDLC"
+                    ]
+                ],
+                "modelPoints": [
+                    "Use an if statement to begin the conditional flow (2 marks)",
+                    "Incorporate comparison operators (==, >, <) to evaluate gender, age and diagnosis (2 marks)",
+                    "Combine conditions with the logical AND operator to enforce all criteria (2 marks)",
+                    "Apply an else block to handle ineligible patients and validate with unit tests in the testing phase (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Data Types, Input, and List Structures (6 Marks)",
+                "prompt": "Identify three data types or structures suitable for storing a patient’s unique ID, age, and a list of diagnoses, and describe the role of the input function in collecting this data.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "string",
+                        "ID"
+                    ],
+                    [
+                        "integer",
+                        "age"
+                    ],
+                    [
+                        "list",
+                        "diagnoses"
+                    ]
+                ],
+                "modelPoints": [
+                    "Use a string data type for the unique hospital identification number to accommodate letters and digits (2 marks)",
+                    "Store the patient’s age as an integer to allow arithmetic comparisons (2 marks)",
+                    "Maintain diagnoses in a list (array) to enable iteration over multiple conditions (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-him-th-him-232",
+        "examType": "THEORY",
+        "program": "HIM",
+        "courseTag": "HIM-232 · Principles of Disease Control",
+        "title": "Cholera Outbreak and IPC Challenges in a Rural Ghanaian Hospital",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember that in Ghana, stool culture remains the gold standard for cholera confirmation, and IPC success hinges on adequate training and supplies.",
+        "scenarioText": "A 45‑year‑old farmer from the Kintampo district presents with profuse watery diarrhoea and vomiting. The district hospital reports a sudden spike in cholera cases over the past week. Meanwhile, a patient with sputum‑positive tuberculosis is awaiting isolation, and the infection control team is reviewing IPC protocols amid limited resources.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Confirming a Cholera Case (6 Marks)",
+                "prompt": "Describe the primary laboratory method used to confirm a cholera case during an outbreak and list three reasons why this method is preferred in Ghana.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "cholera",
+                        "stool culture"
+                    ],
+                    [
+                        "confirmation",
+                        "gold standard"
+                    ],
+                    [
+                        "resource",
+                        "availability"
+                    ]
+                ],
+                "modelPoints": [
+                    "Stool culture on selective media (2 marks)",
+                    "Rapid detection of Vibrio cholerae O1/O139 serogroups (2 marks)",
+                    "Provides antibiotic susceptibility profile for treatment (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Isolation Period for Tuberculosis (8 Marks)",
+                "prompt": "Explain the recommended isolation period for a patient with active pulmonary tuberculosis in Ghana and provide four key factors that influence this duration.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "tuberculosis",
+                        "isolation"
+                    ],
+                    [
+                        "duration",
+                        "negative sputum"
+                    ],
+                    [
+                        "public health",
+                        "transmission risk"
+                    ],
+                    [
+                        "treatment",
+                        "DOTS"
+                    ]
+                ],
+                "modelPoints": [
+                    "Minimum 2 weeks of negative sputum before discharge (2 marks)",
+                    "Continued isolation until sputum culture conversion (2 marks)",
+                    "Adherence to DOTS and treatment completion (2 marks)",
+                    "Consideration of drug‑resistant TB and contact risk (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) IPC Implementation Challenges (6 Marks)",
+                "prompt": "Identify one essential component of IPC protocols in Ghanaian hospitals and discuss two major barriers to its effective implementation.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "IPC",
+                        "hand hygiene"
+                    ],
+                    [
+                        "barrier",
+                        "resource constraints"
+                    ],
+                    [
+                        "barrier",
+                        "staff training"
+                    ]
+                ],
+                "modelPoints": [
+                    "Hand hygiene compliance among staff (2 marks)",
+                    "Limited availability of alcohol‑based hand rubs (2 marks)",
+                    "Inadequate IPC training and supervision (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-hp-pr-hp-214",
+        "examType": "PRACTICAL",
+        "program": "HP",
+        "courseTag": "HP-214 · Basic Medicine",
+        "title": "Assessing a Febrile Child and Referral Decision",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a health worker in a primary health centre in Ghana. A 5‑year‑old child is brought in with a temperature of 38.2 °C, a pulse of 115 bpm and a capillary refill time of 4 seconds. Using the Ghanaian referral guide, assess the child, record vital signs, interpret severity and decide whether to refer to a higher‑level facility.",
+        "examinerPearl": "Always wear gloves and wash hands before and after patient contact to prevent cross‑infection.",
+        "steps": [
+            {
+                "id": "gen-hp-pr-hp-214-s1",
+                "stage": "Preparation",
+                "text": "Gather a digital thermometer, stethoscope, stopwatch, and capillary refill timer.",
+                "marks": 3
+            },
+            {
+                "id": "gen-hp-pr-hp-214-s2",
+                "stage": "Preparation",
+                "text": "Verify that all equipment is functioning and calibrated according to manufacturer specifications.",
+                "marks": 3
+            },
+            {
+                "id": "gen-hp-pr-hp-214-s3",
+                "stage": "Preparation",
+                "text": "Use a digital thermometer that has not been calibrated.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Uncalibrated devices give inaccurate temperature readings."
+            },
+            {
+                "id": "gen-hp-pr-hp-214-s4",
+                "stage": "Execution",
+                "text": "Measure the child's rectal temperature with a digital thermometer, recording to the nearest 0.1 °C.",
+                "marks": 4
+            },
+            {
+                "id": "gen-hp-pr-hp-214-s5",
+                "stage": "Execution",
+                "text": "Assess pulse rate and capillary refill time, then compare findings with the Ghanaian referral guide to determine severity and need for referral.",
+                "marks": 4
+            },
+            {
+                "id": "gen-hp-pr-hp-214-s6",
+                "stage": "Execution",
+                "text": "Base the referral decision solely on the temperature, ignoring pulse rate and capillary refill.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Incomplete assessment may miss signs of severe illness."
+            },
+            {
+                "id": "gen-hp-pr-hp-214-s7",
+                "stage": "Post-Procedure",
+                "text": "Record all vital signs and the referral decision in the patient’s clinical record.",
+                "marks": 3
+            },
+            {
+                "id": "gen-hp-pr-hp-214-s8",
+                "stage": "Post-Procedure",
+                "text": "Dispose of used materials appropriately and document waste disposal in the facility log.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-hp-pr-hp-216",
+        "examType": "PRACTICAL",
+        "program": "HP",
+        "courseTag": "HP-216 · Team Building and Communication",
+        "title": "Facilitating Interprofessional Dosage Reconciliation",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a senior nurse in a district hospital in Ghana. A pharmacist and a traditional healer have conflicting dosage recommendations for a patient with hypertension. You must lead a brief multidisciplinary discussion to reach a consensus, ensuring patient safety and respecting cultural practices.",
+        "examinerPearl": "Always verify dosage information against national guidelines before accepting alternative recommendations.",
+        "steps": [
+            {
+                "id": "gen-hp-pr-hp-216-s1",
+                "stage": "Preparation",
+                "text": "Review the patient’s medication chart, current dosage, and national hypertension guidelines.",
+                "marks": 3
+            },
+            {
+                "id": "gen-hp-pr-hp-216-s2",
+                "stage": "Preparation",
+                "text": "Identify the key points of disagreement between the pharmacist and the traditional healer regarding dosage.",
+                "marks": 3
+            },
+            {
+                "id": "gen-hp-pr-hp-216-s3",
+                "stage": "Preparation",
+                "text": "Assume the traditional healer’s dosage is correct without evidence.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Basing decisions on unverified traditional claims can compromise patient safety."
+            },
+            {
+                "id": "gen-hp-pr-hp-216-s4",
+                "stage": "Execution",
+                "text": "Initiate the meeting by setting ground rules for respectful dialogue and clarifying the objective of patient safety.",
+                "marks": 4
+            },
+            {
+                "id": "gen-hp-pr-hp-216-s5",
+                "stage": "Execution",
+                "text": "Use active listening, ask clarifying questions, and summarize each party’s concerns before proposing a reconciled dosage.",
+                "marks": 4
+            },
+            {
+                "id": "gen-hp-pr-hp-216-s6",
+                "stage": "Execution",
+                "text": "Dismiss the pharmacist’s concerns as outdated.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Disrespecting evidence-based practice undermines interprofessional trust and patient safety."
+            },
+            {
+                "id": "gen-hp-pr-hp-216-s7",
+                "stage": "Post-Procedure",
+                "text": "Document the agreed dosage, the rationale for the decision, and the roles of each team member in the patient record.",
+                "marks": 3
+            },
+            {
+                "id": "gen-hp-pr-hp-216-s8",
+                "stage": "Post-Procedure",
+                "text": "Schedule a follow‑up review of the patient’s response to the new dosage within 48 hours.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-mls-pr-mls-212",
+        "examType": "PRACTICAL",
+        "program": "MLS",
+        "courseTag": "MLS-212 · Clinical Chemistry I & Reagent Dilutions",
+        "title": "Dilution and Reanalysis of a Hypercholesterolemic Serum Sample",
+        "timeMinutes": 10,
+        "totalMarks": 23,
+        "stationPrompt": "You are a clinical chemistry technologist at Korle-Bu Teaching Hospital. A patient’s serum total cholesterol has been reported as 350 mg/dL, which is above the analyzer’s upper Analytical Measurement Range (AMR) of 300 mg/dL. Your task is to correctly dilute the sample, re‑run the assay, and record the result. Follow the SOP for sample dilution and spectrophotometric analysis.",
+        "examinerPearl": "Always verify the dilution factor on the sample label before pipetting to avoid cross‑contamination and inaccurate results.",
+        "steps": [
+            {
+                "id": "gen-mls-pr-mls-212-s1",
+                "stage": "Preparation",
+                "text": "Check the patient’s requisition form and confirm the test requested is total cholesterol.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-212-s2",
+                "stage": "Preparation",
+                "text": "Calculate the required dilution factor using C1V1=C2V2 to bring the concentration within the AMR (e.g., prepare a 1:2 dilution to target 175 mg/dL).",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-212-s3",
+                "stage": "Preparation",
+                "text": "Select a fresh 0.1 M phosphate buffer as the diluent to maintain ionic strength.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-212-s4",
+                "stage": "Preparation",
+                "text": "Use a 1 mL aliquot of the patient serum and add 1 mL of buffer to achieve a 1:2 dilution.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Using a 1:1 dilution would still exceed the AMR and produce an inaccurate result."
+            },
+            {
+                "id": "gen-mls-pr-mls-212-s5",
+                "stage": "Execution",
+                "text": "Run the diluted sample on the automated chemistry analyzer and record the absorbance at 540 nm.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-212-s6",
+                "stage": "Execution",
+                "text": "Apply the Beer‑Lambert law to calculate the corrected cholesterol concentration from the measured absorbance and the known molar absorptivity.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-212-s7",
+                "stage": "Execution",
+                "text": "Do not adjust the instrument’s calibration curve during this test.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Calibration changes are not required for a single sample dilution and would affect other tests."
+            },
+            {
+                "id": "gen-mls-pr-mls-212-s8",
+                "stage": "Post-Procedure",
+                "text": "Document the dilution factor, the calculated cholesterol value, and any deviations from SOP in the laboratory information system.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-212-s9",
+                "stage": "Post-Procedure",
+                "text": "Dispose of the used serum aliquot and buffer in a biohazard container and decontaminate the pipette tip rack.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-mls-pr-mls-218",
+        "examType": "PRACTICAL",
+        "program": "MLS",
+        "courseTag": "MLS-218 · Practicum III (Medical Laboratory Attachment)",
+        "title": "Needle‑Stick Injury Management during Clinical Bench Attachment",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are assisting a senior technologist in a Ghanaian district hospital laboratory. While preparing a venous blood specimen, a 23‑gauge needle accidentally sticks you on the forearm. Demonstrate the immediate and subsequent steps you would take to manage the injury, following the laboratory’s safety protocol.",
+        "examinerPearl": "Always treat a needle‑stick as a potential exposure and immediately wash the site with soap and water before seeking medical care.",
+        "steps": [
+            {
+                "id": "gen-mls-pr-mls-218-s1",
+                "stage": "Preparation",
+                "text": "Wear appropriate personal protective equipment (gloves, lab coat, eye protection) before handling any needles.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-218-s2",
+                "stage": "Preparation",
+                "text": "Check that the needle disposal container is full and positioned within arm’s reach.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-218-s3",
+                "stage": "Preparation",
+                "text": "Leave the needle in the patient’s syringe to avoid accidental recapping.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Recapping a used needle is a major risk for accidental injury."
+            },
+            {
+                "id": "gen-mls-pr-mls-218-s4",
+                "stage": "Execution",
+                "text": "Immediately rinse the puncture site with running water and mild soap, then apply a sterile dressing.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-218-s5",
+                "stage": "Execution",
+                "text": "Document the incident in the laboratory incident log, noting time, location, and circumstances of the injury.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-218-s6",
+                "stage": "Execution",
+                "text": "Discard the used needle into a sharps container without checking its contents.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Discarding before inspection may overlook a contaminated or broken needle."
+            },
+            {
+                "id": "gen-mls-pr-mls-218-s7",
+                "stage": "Post-Procedure",
+                "text": "Report the incident to the laboratory supervisor and arrange for post‑exposure prophylaxis according to national guidelines.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-218-s8",
+                "stage": "Post-Procedure",
+                "text": "Complete a formal incident report and submit it to the hospital occupational health department within 24 hours.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-mls-th-mls-220",
+        "examType": "THEORY",
+        "program": "MLS",
+        "courseTag": "MLS-220 · Human Physiology II",
+        "title": "Integrated Endocrine and Renal Pathophysiology Assessment at Korle-Bu Teaching Hospital",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Ensure you distinguish between primary and secondary causes of electrolyte disturbances by explicitly linking the specific islet cell or adrenal gland hormone to its physiological action on the target organ.",
+        "scenarioText": "A 45-year-old male patient presents to the Korle-Bu Teaching Hospital (KATH) Emergency Department with complaints of persistent hypertension, muscle weakness, and polyuria. Initial laboratory investigations reveal hypokalemia, hypernatremia, and metabolic alkalosis, alongside a significantly elevated serum creatinine and reduced estimated glomerular filtration rate (eGFR). The clinical team suspects a primary adrenal disorder complicated by chronic kidney disease and requests a comprehensive physiological analysis of the electrolyte imbalances and renal function markers. You are required to interpret the hormonal and biochemical profiles in the context of Ghanaian clinical laboratory standards.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Adrenal Hormonal Profile and Electrolyte Analysis (6 Marks)",
+                "prompt": "Based on the patient's presentation of hypertension and hypokalemia, identify the specific adrenal hormone responsible for this profile and explain its physiological mechanism of action on the renal tubules. Additionally, state the expected serum cortisol response after a 250 µg ACTH stimulation test in a patient with primary adrenal insufficiency versus this suspected condition.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Aldosterone",
+                        "Mineralocorticoid"
+                    ],
+                    [
+                        "Distal Convoluted Tubule",
+                        "ENaC"
+                    ],
+                    [
+                        "ACTH Stimulation Test",
+                        "Cortisol Response"
+                    ]
+                ],
+                "modelPoints": [
+                    "Identification of Aldosterone as the primary hormone driving hypertension and hypokalemia via mineralocorticoid activity (2 marks)",
+                    "Explanation of Aldosterone's mechanism: upregulation of ENaC channels and Na+/K+ ATPase in the principal cells of the distal convoluted tubule and collecting duct, leading to Na+ reabsorption and K+ secretion (2 marks)",
+                    "Differentiation of ACTH stimulation test results: In primary adrenal insufficiency, cortisol remains low/unresponsive; in this suspected Conn's syndrome (primary hyperaldosteronism), cortisol response is normal, but aldosterone remains elevated (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Renal Function and Glomerular Filtration Assessment (8 Marks)",
+                "prompt": "The patient has a low eGFR. Discuss the physiological basis of using exogenous polysaccharides as a gold-standard for GFR measurement. Explain why serum creatinine is a commonly used surrogate marker in Ghanaian clinical settings despite its limitations. Furthermore, identify the pathognomonic urinalysis finding in nephrotic syndrome and the biochemical parameter that best reflects the severity of glomerular damage in chronic glomerulonephritis.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Inulin",
+                        "Gold Standard GFR"
+                    ],
+                    [
+                        "Serum Creatinine",
+                        "Surrogate Marker"
+                    ],
+                    [
+                        "Nephrotic Syndrome",
+                        "Proteinuria"
+                    ],
+                    [
+                        "Chronic Glomerulonephritis",
+                        "eGFR"
+                    ]
+                ],
+                "modelPoints": [
+                    "Explanation that inulin (exogenous polysaccharide) is freely filtered at the glomerulus without tubular secretion or reabsorption, making it the gold standard for GFR (2 marks)",
+                    "Justification of serum creatinine as a surrogate: it is endogenously produced, freely filtered, and less expensive/accessible in Ghanaian labs, though affected by muscle mass and diet (2 marks)",
+                    "Identification of heavy proteinuria (specifically >3.5g/24h or 3+ dipstick) as the pathognomonic urinalysis finding in nephrotic syndrome (2 marks)",
+                    "Statement that elevated serum creatinine (or reduced eGFR) is the biochemical parameter that best reflects the severity of glomerular filtration damage in chronic glomerulonephritis (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Pancreatic Islet Function and Metabolic Regulation (6 Marks)",
+                "prompt": "In the context of the patient's potential metabolic complications, identify the pancreatic islet cells that synthesize insulin and the hormone that opposes insulin during fasting. Explain the physiological response mediated by the sympathetic nervous system during acute stress that affects blood glucose levels. Finally, state the specific laboratory parameter that confirms the diagnosis of diabetic ketoacidosis (DKA) in a diabetic patient.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "identification",
+                        "beta",
+                        "cells",
+                        "source",
+                        "insulin"
+                    ],
+                    [
+                        "description",
+                        "sympathetic",
+                        "nervous",
+                        "system",
+                        "activation"
+                    ],
+                    [
+                        "identification",
+                        "elevated",
+                        "serum",
+                        "ketone",
+                        "bodies"
+                    ]
+                ],
+                "modelPoints": [
+                    "Identification of Beta (β) cells as the source of insulin and Glucagon (from Alpha cells) as the hormone opposing insulin via hepatic glycogenolysis and gluconeogenesis (2 marks)",
+                    "Description of sympathetic nervous system activation during acute stress: release of catecholamines (epinephrine/norepinephrine) which stimulate glycogenolysis and inhibit insulin secretion, raising blood glucose (2 marks)",
+                    "Identification of elevated serum ketone bodies (beta-hydroxybutyrate) and/or low blood pH (<7.35) as the confirmatory laboratory parameters for DKA (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-mls-pr-mls-220",
+        "examType": "PRACTICAL",
+        "program": "MLS",
+        "courseTag": "MLS-220 · Human Physiology II",
+        "title": "Assessment of Diabetic Ketoacidosis in a Ridge Hospital Patient",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a clinical chemistry technologist at Ridge Hospital. A 35‑year‑old diabetic patient presents with nausea, vomiting and abdominal pain. You are provided with the following laboratory results: Blood glucose 18 mmol/L, serum bicarbonate 12 mmol/L, serum sodium 135 mmol/L, serum potassium 4.8 mmol/L, serum chloride 95 mmol/L, serum ketones positive (beta‑hydroxybutyrate 4.5 mmol/L), venous pH 7.18. Using these results, determine if the patient is in diabetic ketoacidosis and calculate the anion gap. Provide a brief explanation of the findings.",
+        "examinerPearl": "Always verify the accuracy of the pH and electrolyte values before calculating the anion gap to avoid misdiagnosis.",
+        "steps": [
+            {
+                "id": "gen-mls-pr-mls-220-s1",
+                "stage": "Preparation",
+                "text": "Review the patient’s clinical history and laboratory results.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-220-s2",
+                "stage": "Preparation",
+                "text": "Identify the key laboratory parameters required for DKA assessment (glucose, bicarbonate, sodium, potassium, chloride, ketones, pH).",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-220-s3",
+                "stage": "Preparation",
+                "text": "Ignore the serum bicarbonate value and base the calculation on glucose alone.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Bicarbonate is essential for anion gap calculation and DKA assessment."
+            },
+            {
+                "id": "gen-mls-pr-mls-220-s4",
+                "stage": "Execution",
+                "text": "Calculate the anion gap using the formula: AG = (Na + K) – (Cl + HCO3).",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-220-s5",
+                "stage": "Execution",
+                "text": "Interpret the calculated anion gap and venous pH to confirm the presence of diabetic ketoacidosis.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-220-s6",
+                "stage": "Execution",
+                "text": "Assume that a normal anion gap indicates DKA.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "DKA usually presents with a high anion gap."
+            },
+            {
+                "id": "gen-mls-pr-mls-220-s7",
+                "stage": "Post-Procedure",
+                "text": "Draft a concise management recommendation based on the findings (e.g., initiate insulin therapy and fluid resuscitation).",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-220-s8",
+                "stage": "Post-Procedure",
+                "text": "Record the interpretation and recommendations in the patient’s laboratory report.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-nut-th-nut-218",
+        "examType": "THEORY",
+        "program": "NUT",
+        "courseTag": "NUT-218 · Human Growth & Development II",
+        "title": "Nutritional Management of Pregnancy and Aging in the Ghanaian Context",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always anchor your answer to Ghana’s National Nutrition Guidelines and local food availability.",
+        "scenarioText": "Ama, a 28‑year‑old gravida 1 woman, presents at the Accra Regional Hospital antenatal clinic at 24 weeks gestation seeking advice on iron supplementation. In the same clinic, Kwame, a 72‑year‑old retired teacher, reports dry mouth, reduced appetite and occasional constipation during his routine health check. Both patients request dietary guidance that reflects their life‑stage needs. The attending nutritionist must apply Ghana’s national nutrition guidelines to each case.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Recommended iron supplementation for pregnant women (6 Marks)",
+                "prompt": "State the recommended daily iron supplementation strategy for pregnant women attending antenatal care in Ghana, specifying dosage, initiation timing, and monitoring requirements.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "iron",
+                        "supplementation"
+                    ],
+                    [
+                        "ANC",
+                        "timing"
+                    ],
+                    [
+                        "haemoglobin",
+                        "monitoring"
+                    ]
+                ],
+                "modelPoints": [
+                    "60 mg elemental iron daily (2 marks)",
+                    "Commence at the first ANC visit and continue until delivery (2 marks)",
+                    "Monitor haemoglobin at 36 weeks and provide adherence counselling (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Age‑related physiological changes affecting nutrition (8 Marks)",
+                "prompt": "Discuss four key physiological changes in older adults that most significantly impact nutrient intake and propose one nutrition intervention for each.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "xerostomia",
+                        "saliva"
+                    ],
+                    [
+                        "gastric acid",
+                        "motility"
+                    ],
+                    [
+                        "anorexia of aging",
+                        "energy intake"
+                    ],
+                    [
+                        "sarcopenia",
+                        "protein"
+                    ]
+                ],
+                "modelPoints": [
+                    "Reduced salivary flow causing xerostomia – advise frequent sips of water and soft, moist foods (2 marks)",
+                    "Decreased gastric acid secretion and slowed gut motility – recommend high‑fiber diet with adequate fluid to prevent constipation (2 marks)",
+                    "Physiological anorexia of aging leading to lower energy intake – suggest nutrient‑dense meals and small‑frequent eating patterns (2 marks)",
+                    "Loss of skeletal muscle mass (sarcopenia) – prescribe increased high‑quality protein (1.2‑1.5 g/kg) and resistance‑type activity (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Nutritional considerations across life‑stage transitions (6 Marks)",
+                "prompt": "Identify three major nutritional considerations for (i) the adolescent growth spurt, (ii) the first trimester of pregnancy, and (iii) the cardiovascular adaptation of normal pregnancy.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "adolescence",
+                        "growth hormone"
+                    ],
+                    [
+                        "folic acid",
+                        "neural tube"
+                    ],
+                    [
+                        "cardiovascular",
+                        "plasma volume"
+                    ]
+                ],
+                "modelPoints": [
+                    "Adolescent growth spurt driven by GH/IGF‑1 – increased caloric and protein intake to support rapid linear growth (2 marks)",
+                    "Neural‑tube closure in the first trimester – daily folic acid 400 µg (or 0.4 mg) from pre‑conception through week 12 (2 marks)",
+                    "Maternal cardiovascular adaptation (↑ plasma volume, cardiac output) – extra iron and fluid intake to meet expanded blood volume (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-nut-pr-nut-217",
+        "examType": "PRACTICAL",
+        "program": "NUT",
+        "courseTag": "NUT-217 · Quantity Food Purchasing, Production & Service",
+        "title": "Low‑Sodium Hospital Tray Assembly and Delivery",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a dietary supervisor in a Ghanaian tertiary hospital. A patient on a therapeutic low‑sodium diet requires a tray to be prepared and delivered within 30 minutes. Demonstrate the steps you would take to assemble, label, and deliver the tray, ensuring compliance with the Food Procurement Specification and waste‑reduction protocols.",
+        "examinerPearl": "Always verify the sodium content of each ingredient before assembly to ensure therapeutic diets are met.",
+        "steps": [
+            {
+                "id": "gen-nut-pr-nut-217-s1",
+                "stage": "Preparation",
+                "text": "Review the patient’s dietary prescription and the Food Procurement Specification for low‑sodium meals.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-217-s2",
+                "stage": "Preparation",
+                "text": "Gather all required ingredients and check labels for sodium content, ensuring they meet the specification.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-217-s3",
+                "stage": "Preparation",
+                "text": "Use a floor‑level storage area for raw tubers to keep them dry.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Raw tubers should be stored off the floor on pallets to prevent moisture and pest infestation."
+            },
+            {
+                "id": "gen-nut-pr-nut-217-s4",
+                "stage": "Execution",
+                "text": "Assemble the tray line, portioning each food item according to the prescription, and place low‑sodium items in the designated tray sections.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-217-s5",
+                "stage": "Execution",
+                "text": "Label each tray with the patient code, dietary restriction, and sodium limit, and place the tray on an insulated delivery cart.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-217-s6",
+                "stage": "Execution",
+                "text": "Deliver the tray directly from the kitchen to the patient without using an insulated cart.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Insulated carts maintain temperature and prevent contamination during transport."
+            },
+            {
+                "id": "gen-nut-pr-nut-217-s7",
+                "stage": "Post-Procedure",
+                "text": "Record the tray assembly details in the hospital’s food service log, noting any deviations from the specification.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-217-s8",
+                "stage": "Post-Procedure",
+                "text": "Dispose of any excess or expired food according to the hospital’s waste‑reduction protocol.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-him-pr-him-222",
+        "examType": "PRACTICAL",
+        "program": "HIM",
+        "courseTag": "HIM-222 · Health Data Management (DHIMS2 & LHIMS)",
+        "title": "DHIMS2 Data Entry, Validation, and Aggregation Workflow Simulation",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a Health Information Officer at a District Hospital in the Ashanti Region. You have received the completed DHIMS2 OPD Morbidity Form (Form 1) and Inpatient Mortality Form (Form 2) for the month of June. Your task is to simulate the data entry process into the DHIMS2 web portal. You must demonstrate the correct identification of forms, input of aggregate data, application of validation rules, and the final submission process for district-level aggregation. Use the provided mock DHIMS2 interface and paper forms.",
+        "examinerPearl": "Always verify that the 'Reporting Period' matches the month on the paper form before entering any data to prevent temporal data mismatches in the national database.",
+        "steps": [
+            {
+                "id": "gen-him-pr-him-222-s1",
+                "stage": "Preparation",
+                "text": "Identify and separate the DHIMS2 OPD Morbidity Form (Form 1) and the Inpatient Mortality Form (Form 2) from the bundle of documents. Confirm that the facility name, district, and reporting period (June) are clearly visible and match the facility's registration details.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-222-s2",
+                "stage": "Preparation",
+                "text": "Log into the DHIMS2 web portal using the designated facility credentials. Navigate to the 'Data Entry' module and select the correct 'Reporting Period' (June) and 'Dataset' (OPD Morbidity) to ensure you are entering data into the correct monthly container.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-222-s3",
+                "stage": "Preparation",
+                "text": "Begin entering data directly into the 'Inpatient Morbidity' dataset while holding the OPD Morbidity Form, assuming the datasets are interchangeable as they both cover patient visits.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "OPD and Inpatient data are distinct datasets in DHIMS2 with different indicators and validation rules; mixing them corrupts the data integrity and prevents accurate trend analysis."
+            },
+            {
+                "id": "gen-him-pr-him-222-s4",
+                "stage": "Execution",
+                "text": "Transcribe the aggregate counts for specific conditions (e.g., Malaria, Hypertension, Diabetes) from the OPD Morbidity Form into the corresponding fields in the DHIMS2 interface. Ensure that you are entering total counts, not individual patient identifiers, to maintain aggregate data reporting standards.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-222-s5",
+                "stage": "Execution",
+                "text": "After entering all values, click the 'Validate' or 'Check' button to trigger the DHIMS2 validation rules. Review any error messages (e.g., 'Value out of range' or 'Missing mandatory field') and correct the entries on the screen to match the source paper form, ensuring logical consistency (e.g., total visits must be greater than or equal to the sum of specific conditions).",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-222-s6",
+                "stage": "Execution",
+                "text": "Ignore the validation error messages and proceed to click 'Submit' immediately, assuming that the district health officer will manually correct the errors later during the aggregation process.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "DHIMS2 validation rules are designed to prevent erroneous data from entering the national database; bypassing them compromises data quality and delays the district aggregation process."
+            },
+            {
+                "id": "gen-him-pr-him-222-s7",
+                "stage": "Post-Procedure",
+                "text": "Once all validation errors are resolved, click the 'Submit' button to finalize the data entry for the month. Confirm the submission status changes to 'Submitted' or 'Synced' in the interface, indicating the data has been sent to the district aggregation point.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-222-s8",
+                "stage": "Post-Procedure",
+                "text": "Print or save a copy of the submitted data summary for the facility's internal records. File the original paper forms (Form 1 and Form 2) in the facility's monthly health records archive, ensuring they are stored securely for potential audits by the District Health Directorate.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-him-th-him-224",
+        "examType": "THEORY",
+        "program": "HIM",
+        "courseTag": "HIM-224 · Health Law, Ethics & Confidentiality (Act 857)",
+        "title": "Invasive Procedure and Record Disclosure at a District Hospital",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember to link each answer to the specific statutory provisions and the ethical principles they embody.",
+        "scenarioText": "At the Tema District Hospital, a 45‑year‑old patient, Mr. Kwame, has been diagnosed with a liver lesion and is scheduled for a biopsy. Before the procedure, the attending HIM practitioner is asked to provide a copy of Mr. Kwame’s electronic health record to a third‑party insurance company, while a local journalist requests the same records for a story about a prominent assemblyman’s recent admission. Mr. Kwame also exercises his right under the Patient Charter to obtain a full copy of his medical record. The hospital’s Records Unit must navigate Act 857, the Data Protection Act 843, and the Patient Charter to respond appropriately.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Identify the regulatory body empowered by Act 857 to discipline allied health professionals and explain its functions. (6 Marks)",
+                "prompt": "List three distinct points describing the body’s authority, disciplinary powers, and procedural role under Act 857.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "AHPC",
+                        "disciplinary authority"
+                    ],
+                    [
+                        "Act 857",
+                        "professional conduct"
+                    ],
+                    [
+                        "disciplinary procedures",
+                        "sanctions"
+                    ]
+                ],
+                "modelPoints": [
+                    "The Allied Health Professions Council (AHPC) is the statutory body with disciplinary authority over allied health professionals (2 marks).",
+                    "AHPC can investigate complaints, conduct hearings, and impose sanctions such as suspension or revocation of registration (2 marks).",
+                    "The council operates under the procedures set out in Act 857, ensuring due process and the right to appeal for professionals (2 marks)."
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Discuss the requirements for an electronic health record to be deemed admissible as evidence in a Ghanaian court. (8 Marks)",
+                "prompt": "Identify four distinct points that must be satisfied for an EHR to be accepted as admissible evidence.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "electronic health record",
+                        "admissibility"
+                    ],
+                    [
+                        "authentication",
+                        "chain of custody"
+                    ],
+                    [
+                        "legal standards",
+                        "court evidence"
+                    ],
+                    [
+                        "Data Protection Act",
+                        "integrity"
+                    ]
+                ],
+                "modelPoints": [
+                    "The record must be authentic, verified by a qualified witness or a reliable system of audit trails (2 marks).",
+                    "A clear chain of custody must be maintained, documenting all access and modifications (2 marks).",
+                    "The EHR must comply with the integrity provisions of Act 857 and the Data Protection Act 843, ensuring no tampering (2 marks).",
+                    "The court must be satisfied that the record was obtained and stored in accordance with legal and professional standards (2 marks)."
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) List and explain the rights a patient has regarding their medical records under the Ghana Patient Charter. (6 Marks)",
+                "prompt": "Provide three distinct points outlining the patient’s rights to access, copy, and protect their medical records.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "patient rights",
+                        "medical records"
+                    ],
+                    [
+                        "access",
+                        "copy"
+                    ],
+                    [
+                        "confidentiality",
+                        "consent"
+                    ]
+                ],
+                "modelPoints": [
+                    "A patient has the right to request and receive a copy of their medical record within a reasonable time (2 marks).",
+                    "The healthcare provider must ensure confidentiality and obtain consent before disclosing records to third parties (2 marks).",
+                    "Patients can correct inaccuracies in their records and request that erroneous entries be amended or removed (2 marks)."
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-him-th-him-230",
+        "examType": "THEORY",
+        "program": "HIM",
+        "courseTag": "HIM-230 · Introduction to Quality & Patient Safety",
+        "title": "Analyzing a Medication Error at Keta District Hospital",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always link each point to the specific Ghana Health Service policy or tool mentioned in the syllabus.",
+        "scenarioText": "During a busy morning shift at Keta District Hospital, a patient received a double dose of oral amoxicillin due to a transcription error. The incident was reported through the hospital's incident reporting system, and the Quality Assurance Committee convened to investigate. Using a Fishbone diagram, the team identified several contributing factors and prioritized actions using a risk matrix. The hospital aims to implement a Plan‑Do‑Study‑Act cycle to prevent recurrence.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Identify the primary categories in a Fishbone diagram for this incident (6 Marks)",
+                "prompt": "List three main categories typically examined in an Ishikawa (Fishbone) analysis and briefly describe their relevance to the medication error.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "People",
+                        "staff"
+                    ],
+                    [
+                        "Process",
+                        "methods"
+                    ],
+                    [
+                        "Environment",
+                        "workplace"
+                    ]
+                ],
+                "modelPoints": [
+                    "People (2 marks)",
+                    "Process/Methods (2 marks)",
+                    "Environment (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Apply risk prioritization tools to the incident (8 Marks)",
+                "prompt": "Explain four steps the hospital should take using the Ghanaian risk matrix tool to categorize and prioritize the identified risks from the Fishbone analysis.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Likelihood",
+                        "frequency"
+                    ],
+                    [
+                        "Severity",
+                        "impact"
+                    ],
+                    [
+                        "Risk matrix",
+                        "prioritisation"
+                    ],
+                    [
+                        "Action plan",
+                        "mitigation"
+                    ]
+                ],
+                "modelPoints": [
+                    "Identify likelihood of each risk (2 marks)",
+                    "Assess severity of potential impact (2 marks)",
+                    "Plot risks on the risk matrix (2 marks)",
+                    "Develop action plans for high‑risk items (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Explain the role of a ‘just culture’ in encouraging reporting (6 Marks)",
+                "prompt": "State three reasons why a just‑culture approach improves incident reporting and patient safety in Ghanaian hospitals.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Just culture",
+                        "non‑punitive"
+                    ],
+                    [
+                        "System failure",
+                        "root cause"
+                    ],
+                    [
+                        "Learning",
+                        "quality improvement"
+                    ]
+                ],
+                "modelPoints": [
+                    "Reduces fear of punitive action (2 marks)",
+                    "Focuses on system failures rather than individual blame (2 marks)",
+                    "Promotes learning and continuous improvement (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-him-pr-him-230",
+        "examType": "PRACTICAL",
+        "program": "HIM",
+        "courseTag": "HIM-230 · Introduction to Quality & Patient Safety",
+        "title": "Incident Analysis and Root Cause Identification in a Ghanaian Hospital",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a senior health facility manager at a district hospital in Ghana. A patient has experienced an adverse event due to medication error. Using the provided case file, complete the incident report, construct a fishbone diagram, prioritize risks with a risk matrix, and propose an improvement plan using the PDSA cycle. Discuss the role of the Swiss Cheese Model and just culture in this context.",
+        "examinerPearl": "Always complete the incident report before initiating root cause analysis to ensure accountability and data integrity.",
+        "steps": [
+            {
+                "id": "gen-him-pr-him-230-s1",
+                "stage": "Preparation",
+                "text": "Review the incident scenario and identify the key facts and stakeholders involved.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-230-s2",
+                "stage": "Preparation",
+                "text": "Complete the incident reporting form with patient details, event description, and immediate actions taken.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-230-s3",
+                "stage": "Preparation",
+                "text": "Skip the incident reporting form and proceed directly to fishbone diagram.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Skipping mandatory reporting violates policy and results in incomplete documentation."
+            },
+            {
+                "id": "gen-him-pr-him-230-s4",
+                "stage": "Execution",
+                "text": "Draw a fishbone (Ishikawa) diagram categorizing causes into people, process, equipment, environment, and policies.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-230-s5",
+                "stage": "Execution",
+                "text": "Use a risk matrix to prioritize identified risks based on likelihood and severity, marking high-risk items for immediate action.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-230-s6",
+                "stage": "Execution",
+                "text": "Prioritize risks based solely on cost, ignoring likelihood and severity.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Risk matrix should consider likelihood and severity, not just cost."
+            },
+            {
+                "id": "gen-him-pr-him-230-s7",
+                "stage": "Post-Procedure",
+                "text": "Summarize findings and propose one improvement action using the PDSA cycle, detailing Plan, Do, Study, Act steps.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-230-s8",
+                "stage": "Post-Procedure",
+                "text": "Explain how the Swiss Cheese Model illustrates the layers of defense breached and how a just culture encourages reporting rather than blame.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-nut-th-nut-224",
+        "examType": "THEORY",
+        "program": "NUT",
+        "courseTag": "NUT-224 · Food Analysis & Product Development",
+        "title": "Quality Control and Shelf-Life Assessment of Fortified Cassava-Gari Blend",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember that in tropical Ghanaian climates, Water Activity (aw) is the critical predictor of microbial stability, not just total moisture content, and that blinding codes are essential to eliminate bias in sensory panels.",
+        "scenarioText": "The Quality Assurance Laboratory at the Kumasi School of Medical Sciences has received a batch of a newly developed fortified cassava-gari blend intended for distribution in the Ashanti Region. The product contains added retinol (Vitamin A) and is packaged in multi-layered plastic pouches. Preliminary data suggests potential issues with moisture content and sensory acceptance among local consumers. You are tasked with designing a comprehensive analytical and sensory protocol to validate the product's safety, nutritional integrity, and market viability before release.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Proximate Analysis and Nutrient Quantification (6 Marks)",
+                "prompt": "Outline the specific chemical and instrumental methods required to determine the crude protein content of the gari sample and to quantify the added Vitamin A (retinol) in the fortified oil component. Justify the choice of technique for Vitamin A.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Kjeldahl method",
+                        "sulfuric acid digestion"
+                    ],
+                    [
+                        "HPLC",
+                        "retinol quantification"
+                    ],
+                    [
+                        "sodium hydroxide",
+                        "ammonia liberation"
+                    ]
+                ],
+                "modelPoints": [
+                    "Crude protein is determined via the Kjeldahl method, where the sample is digested with concentrated sulfuric acid and a catalyst (e.g., copper sulfate) to convert organic nitrogen to ammonium sulfate (2 marks).",
+                    "Vitamin A (retinol) is best quantified using High-Performance Liquid Chromatography (HPLC) with a UV or fluorescence detector, as it offers high specificity and sensitivity for fat-soluble vitamins in complex matrices like fortified oil (2 marks).",
+                    "The Kjeldahl method requires the addition of excess sodium hydroxide after distillation to liberate ammonia from the ammonium sulfate, which is then trapped in a boric acid solution for titration (2 marks)."
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Sensory Evaluation and Shelf-Life Stability (8 Marks)",
+                "prompt": "Design a sensory evaluation protocol for the baobab-flavored gari drink component of the product and explain the rationale for using Accelerated Shelf-Life Testing (ASLT) on the packaged blend in a tropical context.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "randomized blinding codes",
+                        "sensory bias"
+                    ],
+                    [
+                        "Hedonic Scale",
+                        "overall acceptability"
+                    ],
+                    [
+                        "Accelerated Shelf-Life Testing",
+                        "tropical climate simulation"
+                    ],
+                    [
+                        "water activity",
+                        "microbial stability"
+                    ]
+                ],
+                "modelPoints": [
+                    "Use a randomized, blind sensory panel where samples are labeled with random three-digit codes (e.g., 482, 719) to prevent bias and ensure objective scoring of overall acceptability (2 marks).",
+                    "The most suitable sensory method for overall acceptability is the Hedonic Scale (e.g., 9-point), which measures consumer preference and liking rather than just descriptive attributes (2 marks).",
+                    "Accelerated Shelf-Life Testing (ASLT) is conducted by storing samples at elevated temperatures (e.g., 40°C) and high humidity to simulate long-term tropical storage conditions in a shorter timeframe (2 marks).",
+                    "ASLT estimates the product's stability by monitoring changes in water activity (aw), microbial load, and nutrient degradation over time, predicting how long the product remains safe and palatable in Ghanaian retail environments (2 marks)."
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Physical Analysis and Quality Control (6 Marks)",
+                "prompt": "Explain the purpose of performing a 'blank' determination during the fat extraction of a local groundnut paste sample and identify the most appropriate instrument for measuring the particle size distribution of the cassava flour used in the blend.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "blank determination",
+                        "fat extraction error"
+                    ],
+                    [
+                        "Laser Diffraction",
+                        "particle size distribution"
+                    ],
+                    [
+                        "texture",
+                        "consumer acceptance"
+                    ]
+                ],
+                "modelPoints": [
+                    "A 'blank' determination is performed to account for any fat or solvent residues present in the extraction apparatus or reagents, ensuring that the calculated fat content is solely derived from the sample (2 marks).",
+                    "Laser Diffraction Particle Size Analyzer (or Laser Particle Sizer) is the most appropriate instrument for measuring the particle size distribution of cassava flour, as it provides rapid, accurate, and reproducible data on size ranges (2 marks).",
+                    "Measuring particle size is significant for product development as it affects the texture, solubility, and mouthfeel of the final gari blend, which are critical for consumer acceptance in the Ghanaian market (2 marks)."
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-pa-pr-pa-224",
+        "examType": "PRACTICAL",
+        "program": "PA",
+        "courseTag": "PA-224 · Clinical Microbiology II",
+        "title": "Detection of Wuchereria bancrofti microfilariae in night blood smear",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a clinical microbiology technologist in a district hospital in Ghana. A 28‑year‑old male presents with elephantiasis of the lower limb. Obtain a night blood sample, prepare a thick smear, stain appropriately and report whether microfilariae of Wuchereria bancrofti are present. Ensure patient consent, confidentiality and proper documentation.",
+        "examinerPearl": "Always wear gloves and a lab coat when handling blood; change gloves after each patient.",
+        "steps": [
+            {
+                "id": "gen-pa-pr-pa-224-s1",
+                "stage": "Preparation",
+                "text": "Verify patient identity, obtain written informed consent and explain the procedure, emphasizing confidentiality.",
+                "marks": 3
+            },
+            {
+                "id": "gen-pa-pr-pa-224-s2",
+                "stage": "Preparation",
+                "text": "Collect 2 µL of capillary blood between 10 pm and 2 am using a sterile lancet; immediately transfer to a pre‑labelled glass slide.",
+                "marks": 3
+            },
+            {
+                "id": "gen-pa-pr-pa-224-s3",
+                "stage": "Preparation",
+                "text": "Collect the sample during daylight hours (08:00–12:00) and store at room temperature for 30 minutes before processing.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Microfilariae of W. bancrofti are nocturnally periodic; daytime collection greatly reduces detection sensitivity."
+            },
+            {
+                "id": "gen-pa-pr-pa-224-s4",
+                "stage": "Execution",
+                "text": "Prepare a thick blood smear by spreading the drop over a 1 cm² area without fixing; allow it to air‑dry completely.",
+                "marks": 4
+            },
+            {
+                "id": "gen-pa-pr-pa-224-s5",
+                "stage": "Execution",
+                "text": "Stain the dried smear with 10 % Giemsa for 30 minutes, rinse gently with buffered water, air‑dry and examine under oil immersion (1000×).",
+                "marks": 4
+            },
+            {
+                "id": "gen-pa-pr-pa-224-s6",
+                "stage": "Execution",
+                "text": "Stain the smear with crystal violet for 2 minutes and view under low power (400×).",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Crystal violet is not suitable for visualising microfilariae; Giemsa provides the necessary contrast."
+            },
+            {
+                "id": "gen-pa-pr-pa-224-s7",
+                "stage": "Post-Procedure",
+                "text": "Dispose of the lancet and slide in a puncture‑proof sharps container and biohazard waste bin; decontaminate the work surface with 70 % ethanol.",
+                "marks": 3
+            },
+            {
+                "id": "gen-pa-pr-pa-224-s8",
+                "stage": "Post-Procedure",
+                "text": "Record the result on the laboratory register, enter it into the patient’s electronic file, and verbally inform the clinician while maintaining patient confidentiality.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-pa-th-pa-225",
+        "examType": "THEORY",
+        "program": "PA",
+        "courseTag": "PA-225 · Clinical Methods II",
+        "title": "Case Presentation of a 45‑Year‑Old Male with Acute Abdominal Pain",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember that the ‘Objective’ data in a SOAP note should come after the ‘Subjective’ section and before the ‘Assessment’ – this sequence is crucial for a clear clinical narrative.",
+        "scenarioText": "Mr. Kwame Mensah, a 45‑year‑old farmer from the Ashanti region, presents to the district hospital with a 3‑day history of sudden onset lower abdominal pain, nausea and vomiting. He reports no history of similar episodes, denies fever, but notes a recent change in bowel habits. On examination he appears uncomfortable, with tenderness in the left iliac fossa and a palpable mass. The supervising registrar requires a formal case presentation using the SOAP format and a brief differential diagnosis.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) SOAP Note Sequence (6 Marks)",
+                "prompt": "List the correct sequence of the SOAP note sections in a formal case presentation and explain why the order matters.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "subjective",
+                        "objective"
+                    ],
+                    [
+                        "objective",
+                        "assessment"
+                    ],
+                    [
+                        "assessment",
+                        "plan"
+                    ]
+                ],
+                "modelPoints": [
+                    "Subjective (2 marks)",
+                    "Objective (2 marks)",
+                    "Assessment (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Differential Diagnosis and Must‑Not‑Miss Conditions (8 Marks)",
+                "prompt": "Identify four key factors that should guide the formulation of a differential diagnosis in this case, highlighting the most critical factor for ruling out must‑not‑miss conditions.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "age",
+                        "epidemiology"
+                    ],
+                    [
+                        "symptom pattern",
+                        "severity"
+                    ],
+                    [
+                        "risk factors",
+                        "comorbidities"
+                    ],
+                    [
+                        "clinical urgency",
+                        "morbidity"
+                    ]
+                ],
+                "modelPoints": [
+                    "Patient’s age and epidemiology (2 marks)",
+                    "Presenting symptom pattern and severity (2 marks)",
+                    "Relevant risk factors and comorbidities (2 marks)",
+                    "Clinical urgency and potential morbidity of missed diagnosis (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Communication Technique for Illness Narrative (6 Marks)",
+                "prompt": "Describe three communication techniques that facilitate exploration of the patient’s illness narrative during the history interview.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "open‑ended",
+                        "reflective listening"
+                    ],
+                    [
+                        "reflective listening",
+                        "transitional phrases"
+                    ],
+                    [
+                        "transitional phrases",
+                        "patient narrative"
+                    ]
+                ],
+                "modelPoints": [
+                    "Open‑ended questioning (2 marks)",
+                    "Reflective listening (2 marks)",
+                    "Use of transitional phrases to guide the conversation (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-him-pr-him-311",
+        "examType": "PRACTICAL",
+        "program": "HIM",
+        "courseTag": "HIM-311 · Health Information Systems & EHR Architecture",
+        "title": "OSCE Station: Configuring FHIR Interoperability & Data Dictionary Mapping for a District Hospital EHR",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are the Health Information Officer at a District Hospital in the Ashanti Region. The hospital is transitioning from paper records to a cloud-based EHR (OpenMRS/LHIMS) that must integrate with the national DHIMS2 platform. Using the provided 'Clinical Workflow Diagram' for Outpatient Triage and the 'Data Dictionary' sheet, perform the following: 1. Identify the specific FHIR resource used to represent the patient receiving care. 2. Map the 'Patient ID' and 'Date of Birth' fields from the local EHR to the national standard using the provided Data Dictionary. 3. Explain the primary benefit of this cloud-based architecture for the district hospital in one sentence. 4. Identify the level of interoperability required for the secure exchange of raw byte streams between the local EHR and the national gateway. 5. Describe the purpose of the Data Dictionary in this context. 6. On the provided workflow diagram, circle the decision point that determines if a patient is referred to the Emergency Department.",
+        "examinerPearl": "Ensure you distinguish between syntactic interoperability (raw data exchange) and semantic interoperability (correct interpretation via standards like LOINC/FHIR), as this is critical for DHIMS2 integration.",
+        "steps": [
+            {
+                "id": "gen-him-pr-him-311-s1",
+                "stage": "Preparation",
+                "text": "Review the provided 'Outpatient Triage Workflow Diagram' and 'Data Dictionary' sheet to identify the relevant clinical fields and system nodes.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-311-s2",
+                "stage": "Preparation",
+                "text": "Verify that the 'Patient ID' and 'Date of Birth' fields in the local EHR schema match the format requirements specified in the Data Dictionary for national reporting.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-311-s3",
+                "stage": "Preparation",
+                "text": "Attempt to map the 'Diagnosis Code' field directly to the national DHIMS2 platform without consulting the LOINC or ICD-10 crosswalk provided in the Data Dictionary.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This fails to ensure semantic interoperability; local codes must be mapped to national standards (LOINC/ICD-10) to ensure data is interpreted correctly at the national level."
+            },
+            {
+                "id": "gen-him-pr-him-311-s4",
+                "stage": "Execution",
+                "text": "Identify and write down the specific FHIR resource (e.g., Patient) that is primarily used to represent an individual receiving healthcare services in the Ghanaian hospital context.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-311-s5",
+                "stage": "Execution",
+                "text": "On the Data Dictionary sheet, correctly map the local 'Patient ID' field to the national 'Unique Patient Identifier' field and the 'Date of Birth' to the standard ISO 8601 date format as required by the national gateway.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-311-s6",
+                "stage": "Execution",
+                "text": "State that the primary benefit of the cloud-based EHR architecture is the elimination of on-premise server maintenance costs and the ability to access real-time data from any location with internet connectivity.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "While cost and access are benefits, the primary operational benefit for a district hospital in the context of the Digital Health Blueprint is often cited as scalability and reduced infrastructure burden, but more critically, this answer misses the specific 'secure exchange' or 'interoperability' focus of the station prompt regarding DHIMS2 connection."
+            },
+            {
+                "id": "gen-him-pr-him-311-s7",
+                "stage": "Post-Procedure",
+                "text": "Identify the level of interoperability (Technical/Syntactic) that ensures two health systems can securely exchange raw byte streams without interpreting the meaning, and write it in the answer box.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-311-s8",
+                "stage": "Post-Procedure",
+                "text": "Circle the specific decision point on the 'Outpatient Triage Workflow Diagram' that directs the patient to the Emergency Department based on vital signs criteria.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-him-th-him-312",
+        "examType": "THEORY",
+        "program": "HIM",
+        "courseTag": "HIM-312 · Clinical Coding II (Procedures & Audits)",
+        "title": "Fragmented Operative Documentation and Coding Accuracy in a Teaching Hospital",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always cross‑check the operative note with the anesthesia record and any intra‑operative photographs when documentation is fragmented.",
+        "scenarioText": "At the Korle-Bu Teaching Hospital, a 52‑year‑old woman was admitted for a routine laparoscopic cholecystectomy. The operative note was incomplete: it recorded the procedure name and the surgeon’s signature but omitted the surgical approach, the presence of any complications, and the exact excision details. The billing department had already submitted a claim for a standard cholecystectomy using ICD-10-PCS code 0FTM4ZZ. A clinical coder is now required to audit the record, reconcile the claim with the documentation, and prepare a DRG assignment for the inpatient stay.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Explain the impact of fragmented documentation on clinical coding accuracy (6 Marks)",
+                "prompt": "Identify and explain three distinct consequences that fragmented documentation can have on the accuracy of clinical coding.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "fragmented documentation",
+                        "coding accuracy"
+                    ],
+                    [
+                        "procedure details",
+                        "DRG assignment"
+                    ],
+                    [
+                        "audit findings",
+                        "reimbursement penalties"
+                    ]
+                ],
+                "modelPoints": [
+                    "Incomplete or missing procedure details lead to incorrect or missing ICD‑10‑PCS codes (2 marks)",
+                    "Ambiguity in the operative note can cause misclassification of complications or comorbidities, affecting DRG assignment (2 marks)",
+                    "Fragmentation increases the risk of audit findings and potential reimbursement penalties for the hospital (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Differentiate between excision and resection and discuss coding considerations for a failed endoscopic approach (8 Marks)",
+                "prompt": "Provide four distinct points covering: (i) the definition of excision versus resection in ICD‑10‑PCS, (ii) the impact of an endoscopic approach on coding, (iii) how to code a procedure described as ‘attempted but failed’, and (iv) the recommended audit action when a billed procedure is missing from the operative note.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "excision",
+                        "resection"
+                    ],
+                    [
+                        "endoscopic approach",
+                        "ICD‑10‑PCS"
+                    ],
+                    [
+                        "attempted but failed",
+                        "modifier"
+                    ],
+                    [
+                        "audit flag",
+                        "supplemental report"
+                    ]
+                ],
+                "modelPoints": [
+                    "Excision removes a body part without cutting through it, whereas resection removes a part by cutting through it, requiring different root operation codes (2 marks)",
+                    "An endoscopic approach is indicated by a specific approach code (e.g., 0FTM4ZZ) and must be recorded in the procedure description (2 marks)",
+                    "An ‘attempted but failed’ procedure is coded as a ‘procedure attempted’ with a modifier or a separate code indicating failure, and the principal procedure remains the successful one (2 marks)",
+                    "If a billed procedure is absent from the operative note, the coder should request a supplemental operative report or use a ‘procedure not documented’ audit flag and document the discrepancy (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Explain the role of the principal procedure and CMI in a coding audit (6 Marks)",
+                "prompt": "Identify and explain three distinct points about: (i) what constitutes a principal procedure, (ii) which document is essential for validating it when the operative report is ambiguous, and (iii) what the Case‑Mix Index measures in the context of Ghana’s DRG system.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "principal procedure",
+                        "resource intensity"
+                    ],
+                    [
+                        "operative report",
+                        "anesthesia record",
+                        "validation"
+                    ],
+                    [
+                        "Case‑Mix Index",
+                        "DRG reimbursement"
+                    ]
+                ],
+                "modelPoints": [
+                    "The principal procedure is the most resource‑intensive or clinically significant operation performed during the encounter (2 marks)",
+                    "When the operative note is ambiguous, the surgeon’s signature, anesthesia record, or a detailed operative report must be used to confirm the principal procedure (2 marks)",
+                    "The Case‑Mix Index reflects the relative resource intensity of patient cases and is used to calculate hospital reimbursement under the Ghana DRG system (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-him-th-him-317",
+        "examType": "THEORY",
+        "program": "HIM",
+        "courseTag": "HIM-317 · Special Topics in Health Information",
+        "title": "Implementing a Telemedicine EHR in a Rural District Hospital",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember to link each point back to the specific Ghanaian policy or regulatory requirement.",
+        "scenarioText": "At the Berekum District Hospital, a newly installed telemedicine platform is intended to connect local clinicians with specialists in Accra. However, the hospital struggles with intermittent internet, limited staff training, and concerns over data security. The Ministry of Health has mandated that all patient records be stored in a secure, interoperable system that complies with the Ghana Health Service Digital Health Roadmap. The hospital’s IT team is debating whether to adopt a vendor’s proprietary EHR or a local open‑source solution.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Challenges in Rural Telemedicine Implementation (6 Marks)",
+                "prompt": "Identify three major challenges faced by rural Ghanaian health facilities when implementing telemedicine electronic health records.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "intermittent internet",
+                        "data exchange"
+                    ],
+                    [
+                        "staff training",
+                        "system adoption"
+                    ],
+                    [
+                        "data security",
+                        "confidentiality"
+                    ]
+                ],
+                "modelPoints": [
+                    "Intermittent internet connectivity limits real‑time data exchange (2 marks)",
+                    "Insufficient staff training hampers effective use of the system (2 marks)",
+                    "Data security concerns raise risk of patient confidentiality breaches (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Objectives of a Health Information Exchange Platform (8 Marks)",
+                "prompt": "Explain four key objectives of a Health Information Exchange (HIE) platform in the Ghanaian health system.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "interoperability",
+                        "data sharing"
+                    ],
+                    [
+                        "clinical decision support",
+                        "patient histories"
+                    ],
+                    [
+                        "care coordination",
+                        "duplicate investigations"
+                    ],
+                    [
+                        "policy compliance",
+                        "data protection"
+                    ]
+                ],
+                "modelPoints": [
+                    "Enable secure, interoperable data sharing between facilities (2 marks)",
+                    "Support clinical decision support by providing comprehensive patient histories (2 marks)",
+                    "Improve care coordination and reduce duplicate investigations (2 marks)",
+                    "Ensure compliance with the Ghana Health Service Digital Health Roadmap and data protection policies (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Role of Wearable Health Devices in Chronic Disease Management (6 Marks)",
+                "prompt": "Describe three ways wearable health devices contribute to chronic disease management in Ghana.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "remote monitoring",
+                        "vital signs"
+                    ],
+                    [
+                        "patient engagement",
+                        "self‑management"
+                    ],
+                    [
+                        "clinical decision support",
+                        "treatment plans"
+                    ]
+                ],
+                "modelPoints": [
+                    "Provide continuous remote monitoring of vital signs, enabling early detection of complications (2 marks)",
+                    "Facilitate patient engagement and self‑management through real‑time feedback (2 marks)",
+                    "Feed data into clinical decision support systems to tailor treatment plans (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-him-pr-him-317",
+        "examType": "PRACTICAL",
+        "program": "HIM",
+        "courseTag": "HIM-317 · Special Topics in Health Information",
+        "title": "Telemedicine Record Entry and Integrity Verification in a Rural Health Facility",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a Health Information Officer at a district hospital in the Upper West Region. A community health nurse has just completed a teleconsultation with a diabetic patient via the national telemedicine platform. Using the Telemedicine Electronic Health Record (TEHR) system on the provided workstation, record the consultation details, attach the wearable device summary, and verify the entry's integrity using the blockchain audit feature. Finally, generate a patient portal summary for the patient to review at the next clinic visit.",
+        "examinerPearl": "Always confirm the patient’s full name and Ghana National Health ID before entering any data into the TEHR system.",
+        "steps": [
+            {
+                "id": "gen-him-pr-him-317-s1",
+                "stage": "Preparation",
+                "text": "Log into the TEHR workstation using your unique staff credentials and enable two‑factor authentication.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-317-s2",
+                "stage": "Preparation",
+                "text": "Gather the patient’s consent form, the teleconsultation audio transcript, and the wearable device data export file.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-317-s3",
+                "stage": "Preparation",
+                "text": "Skip the consent verification and proceed directly to data entry.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Recording data without documented consent breaches the Ghana Health Service (GHS) Digital Health Roadmap and patient privacy regulations."
+            },
+            {
+                "id": "gen-him-pr-him-317-s4",
+                "stage": "Execution",
+                "text": "Create a new telemedicine encounter in TEHR, entering the date, time, clinician ID, and selecting the correct patient using the National Health ID.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-317-s5",
+                "stage": "Execution",
+                "text": "Upload the wearable device summary, tag it to the encounter, and add a brief clinical note summarising the consultation outcome.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-317-s6",
+                "stage": "Execution",
+                "text": "Click “Save” without running the blockchain audit tool.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Skipping the audit leaves the record vulnerable to tampering and does not meet the integrity requirement of the national blockchain‑based health data policy."
+            },
+            {
+                "id": "gen-him-pr-him-317-s7",
+                "stage": "Post-Procedure",
+                "text": "Run the blockchain audit feature, confirm the transaction hash appears, and record the hash in the audit log sheet.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-317-s8",
+                "stage": "Post-Procedure",
+                "text": "Generate the patient portal summary, print a hard copy, and place it in the patient’s file for collection at the next visit.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-nut-pr-nut-311",
+        "examType": "PRACTICAL",
+        "program": "NUT",
+        "courseTag": "NUT-311 · Clinical Dietetics & Medical Nutrition Therapy I",
+        "title": "Enteral Feing Safety & Refeeding Syndrome Risk Assessment",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a 300-level Nutrition student on clinical placement at Korle-Bu Teaching Hospital. A 55-year-old male patient with severe malnutrition (BMI 16.5 kg/m²) is being initiated on continuous enteral tube feeding via a nasogastric (NG) tube. The patient has been NPO for 5 days. Your task is to prepare the feeding setup, assess the patient's immediate safety risks, and document the initial management plan to prevent complications.",
+        "examinerPearl": "Always verify NG tube placement via pH test or X-ray before initiating feeds, and strictly adhere to the 30-45 degree head-of-bed elevation to prevent aspiration.",
+        "steps": [
+            {
+                "id": "gen-nut-pr-nut-311-s1",
+                "stage": "Preparation",
+                "text": "Perform hand hygiene and don PPE. Verify patient identity using two identifiers (name and hospital number) against the wristband and the feeding order sheet.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-311-s2",
+                "stage": "Preparation",
+                "text": "Check the integrity of the NG tube, ensure the feeding bag is correctly labeled with the patient's name, diet type, and concentration, and verify the prescribed rate (e.g., 20 ml/hr) against the order.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-311-s3",
+                "stage": "Preparation",
+                "text": "Begin feeding immediately without checking tube placement or patient tolerance, assuming the tube was placed correctly by nursing staff hours ago.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This is unsafe. Tube migration can occur, leading to pulmonary aspiration if feeds are delivered into the lungs. Placement must be verified before every new bag or shift."
+            },
+            {
+                "id": "gen-nut-pr-nut-311-s4",
+                "stage": "Execution",
+                "text": "Assess the patient's risk of Refeeding Syndrome by reviewing recent lab results (phosphate, potassium, magnesium) and clinical history. Document the need for electrolyte monitoring and vitamin supplementation (especially Thiamine) before or during the initial feeding phase.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-311-s5",
+                "stage": "Execution",
+                "text": "Position the patient with the head of the bed elevated to at least 30-45 degrees. Explain to the patient that this position is critical to reduce the risk of aspiration pneumonia during and for 30-60 minutes after feeding.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-311-s6",
+                "stage": "Execution",
+                "text": "Set the infusion pump to the maximum prescribed rate immediately to 'catch up' on missed calories from the 5-day NPO period, ignoring the gradual titration protocol for malnourished patients.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This is dangerous. Aggressive refeeding in a severely malnourished patient can precipitate fatal electrolyte shifts (Refeeding Syndrome). Feeding must start at a low rate (e.g., 10-20 ml/hr) and be advanced slowly."
+            },
+            {
+                "id": "gen-nut-pr-nut-311-s7",
+                "stage": "Post-Procedure",
+                "text": "Document the initial feeding rate, the HOB elevation angle, and the patient's baseline gastric residual volume (if applicable) in the clinical notes. Flag the chart for daily electrolyte monitoring for the first 3-5 days.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-311-s8",
+                "stage": "Post-Procedure",
+                "text": "Educate the patient and family on signs of intolerance (nausea, vomiting, abdominal distension) and instruct them to stop the feed and notify nursing staff if these symptoms occur. Ensure the call bell is within reach.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-nut-pr-nut-317",
+        "examType": "PRACTICAL",
+        "program": "NUT",
+        "courseTag": "NUT-317 · Food Processing, Quality & Preservation",
+        "title": "HACCP CCP Identification & Water Activity Assessment for Fermented Milk (NUT‑317)",
+        "timeMinutes": 10,
+        "totalMarks": 24,
+        "stationPrompt": "You are a food safety officer in a rural Ghanaian dairy processing plant that produces the traditional fermented milk drink 'nono'. The supervisor asks you to (a) identify the Critical Control Point(s) in the fermentation step, (b) explain the purpose of adding a starter culture, (c) measure the water activity (aw) of the finished product and interpret its implication for shelf‑stability, and (d) complete the required HACCP documentation. Perform the tasks using the provided aw‑meter, starter culture vial, sample bottle, PPE and HACCP log sheet.",
+        "examinerPearl": "Always wear disposable gloves and calibrate the aw‑meter with the standard salt solution before measuring any sample.",
+        "steps": [
+            {
+                "id": "gen-nut-pr-nut-317-s1",
+                "stage": "Preparation",
+                "text": "Don clean disposable gloves, lab coat and safety glasses before handling any food sample.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-317-s2",
+                "stage": "Preparation",
+                "text": "Calibrate the water activity meter using the 0.75 aw standard solution and record the calibration value.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-317-s3",
+                "stage": "Preparation",
+                "text": "Skip calibration and proceed directly to measuring the sample.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Uncalibrated equipment gives inaccurate aw values, compromising safety decisions."
+            },
+            {
+                "id": "gen-nut-pr-nut-317-s4",
+                "stage": "Execution",
+                "text": "Review the HACCP flow diagram and identify the fermentation step as a Critical Control Point because temperature and time control microbial growth.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-317-s5",
+                "stage": "Execution",
+                "text": "State that the starter culture provides a defined, beneficial microbial population to ensure consistent acidification and flavor development, outcompeting spoilage organisms.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-317-s6",
+                "stage": "Execution",
+                "text": "Measure the aw of the finished nono sample, record the reading to two decimal places, and compare it with the safe limit (aw ≤ 0.85) for refrigerated fermented dairy.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-317-s7",
+                "stage": "Execution",
+                "text": "Record the aw reading without cleaning the probe between samples.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Cross‑contamination can alter the probe surface and give erroneous aw values."
+            },
+            {
+                "id": "gen-nut-pr-nut-317-s8",
+                "stage": "Post-Procedure",
+                "text": "Complete the HACCP log sheet: note the CCP, critical limit (e.g., 30 °C for 6 h), observed temperature, starter culture batch, and aw result.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-317-s9",
+                "stage": "Post-Procedure",
+                "text": "Dispose of the used sample bottle in the biohazard container, disinfect the aw‑meter probe with 70 % ethanol, and store all documents in the quality department archive.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-dce-th-dce-322",
+        "examType": "THEORY",
+        "program": "DCE",
+        "courseTag": "DCE-322 · Disaster & Emergency Public Health Management",
+        "title": "Kpando District Flood Response: A Multi‑Agency Emergency Scenario",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember that in Ghanaian settings the START triage is often adapted to local resource constraints – always check for breathing and pulse first.",
+        "scenarioText": "In July 2025, a catastrophic flood struck the Kpando district, submerging the district hospital and a nearby 3,000‑person refugee camp. Within 24 hours the hospital received 120 casualties, many with breathing difficulties, lacerations and hypothermia. The emergency team had to implement a rapid triage protocol, establish a WASH and vector‑control strategy, set up a temporary surveillance unit, and coordinate a full‑scale field exercise with local NGOs.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Sub-question heading (6 Marks)",
+                "prompt": "Identify the triage system most suitable for mass casualty incidents in Ghanaian camps and list three key features that make it appropriate.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "START",
+                        "triage"
+                    ],
+                    [
+                        "colour tags",
+                        "prioritisation"
+                    ],
+                    [
+                        "resource constraints",
+                        "camp"
+                    ]
+                ],
+                "modelPoints": [
+                    "Use of the START (Simple Triage and Rapid Treatment) system for rapid assessment (2 marks)",
+                    "Colour‑coded tags (green, yellow, red, black) to prioritise care (2 marks)",
+                    "Adaptability to limited resources and mobile teams in camp settings (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Sub-question heading (8 Marks)",
+                "prompt": "Explain the four continuous, overlapping phases of the Disaster Risk Management Cycle and describe how each phase was enacted during the Kpando flood response.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "prevention",
+                        "early warning"
+                    ],
+                    [
+                        "mitigation",
+                        "dykes"
+                    ],
+                    [
+                        "preparedness",
+                        "tabletop"
+                    ],
+                    [
+                        "response recovery",
+                        "triage WASH surveillance"
+                    ]
+                ],
+                "modelPoints": [
+                    "Pre‑vention: early warning alerts and community education before the flood (2 marks)",
+                    "Mitigation: construction of temporary dykes and drainage during the event (2 marks)",
+                    "Preparedness: stockpiling of supplies and conducting a tabletop exercise prior to the flood (2 marks)",
+                    "Response & Recovery: triage, WASH, surveillance and post‑incident AAR (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Sub-question heading (6 Marks)",
+                "prompt": "Critically assess the primary benefits of conducting a blame‑free After‑Action Review (AAR) within weeks of a flood or epidemic response.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "AAR",
+                        "blame‑free"
+                    ],
+                    [
+                        "learning",
+                        "protocol gaps"
+                    ],
+                    [
+                        "trust collaboration",
+                        "agency"
+                    ]
+                ],
+                "modelPoints": [
+                    "Facilitates honest feedback and learning from all stakeholders (2 marks)",
+                    "Identifies gaps in protocols and resource allocation for future improvement (2 marks)",
+                    "Builds trust and collaboration among agencies by avoiding finger‑pointing (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-dce-pr-dce-322",
+        "examType": "PRACTICAL",
+        "program": "DCE",
+        "courseTag": "DCE-322 · Disaster & Emergency Public Health Management",
+        "title": "START Triage Application in a Mass Casualty Incident (MCI) Simulation",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are the Lead Triage Officer at the Tamale Teaching Hospital emergency entrance following a bus accident involving 50 casualties. Using the provided dummy patients and the START (Simple Triage and Rapid Treatment) protocol, triage the three presented casualties. Assign the correct colour tag (Red, Yellow, Green, or Black) to each patient based on their respiratory rate, capillary refill time, and mental status. Document your decisions on the provided Triage Log Sheet.",
+        "examinerPearl": "Always check breathing first; if a patient is not breathing, open the airway and re-check before assigning a Black tag, as this may convert to a Red tag if breathing resumes.",
+        "steps": [
+            {
+                "id": "gen-dce-pr-dce-322-s1",
+                "stage": "Preparation",
+                "text": "Don appropriate Personal Protective Equipment (PPE) including gloves, mask, and gown, and ensure the triage area is clearly marked with visible signage for Red, Yellow, Green, and Black zones.",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-322-s2",
+                "stage": "Preparation",
+                "text": "Retrieve the START triage tags (Red, Yellow, Green, Black) and the Triage Log Sheet, ensuring all necessary documentation tools are within arm's reach for rapid recording.",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-322-s3",
+                "stage": "Preparation",
+                "text": "Begin triaging the most severely injured patient first without checking the triage tags or protocol guide, assuming prior knowledge is sufficient for speed.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This violates the SOP for standardized triage; relying on memory without referencing the protocol increases the risk of misclassification, especially under stress, and fails to demonstrate adherence to the START algorithm's sequential steps."
+            },
+            {
+                "id": "gen-dce-pr-dce-322-s4",
+                "stage": "Execution",
+                "text": "Assess Patient A (Respiratory Rate: 30/min, Capillary Refill: 4s, Mental Status: Confused). Identify the respiratory rate as >30/min and assign a RED tag immediately, prioritizing this patient for immediate evacuation and treatment.",
+                "marks": 4
+            },
+            {
+                "id": "gen-dce-pr-dce-322-s5",
+                "stage": "Execution",
+                "text": "Assess Patient B (Respiratory Rate: 20/min, Capillary Refill: 2s, Mental Status: Alert). Identify that all parameters are within normal limits (RR <30, CRT <2s, obeys commands) and assign a GREEN tag, directing the patient to the walking wounded area for delayed treatment.",
+                "marks": 4
+            },
+            {
+                "id": "gen-dce-pr-dce-322-s6",
+                "stage": "Execution",
+                "text": "Assess Patient C (No breathing initially). Open the airway and re-check breathing. If breathing resumes, assign a RED tag; if no breathing resumes, assign a BLACK tag. Do not assign a BLACK tag without first attempting to open the airway and re-assessing.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Assigning a BLACK tag (Expectant/Deceased) without first opening the airway and re-checking for respiration is a critical error. Many patients with apparent apnea may have an obstructed airway that, if cleared, will restore breathing, changing their triage category to RED (Immediate)."
+            },
+            {
+                "id": "gen-dce-pr-dce-322-s7",
+                "stage": "Post-Procedure",
+                "text": "Accurately record the assigned triage category, time of assessment, and patient identifier on the Triage Log Sheet for each patient, ensuring the data is legible and complete for handover to the treatment team.",
+                "marks": 3
+            },
+            {
+                "id": "gen-dce-pr-dce-322-s8",
+                "stage": "Post-Procedure",
+                "text": "Brief the incoming medical team on the number of patients in each triage category (Red, Yellow, Green, Black) and highlight any patients with changing conditions, ensuring a smooth transition from triage to active management.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-him-th-him-323",
+        "examType": "THEORY",
+        "program": "HIM",
+        "courseTag": "HIM-323 · Health Planning & Records Department Management",
+        "title": "Water‑Damaged Records Recovery at Korle‑Breman Teaching Hospital",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember that in Ghana, the health records system must comply with the National Health Records Act, so any recovery plan should include legal and ethical considerations.",
+        "scenarioText": "At Korle‑Breman Teaching Hospital, a burst pipe flooded the main filing wing, damaging paper folders that contain critical patient records from the past five years. The records department is under pressure to recover these documents before the annual audit. The records manager must decide on immediate actions, budget implications, and ergonomic adjustments for staff working on the recovery effort.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Ergonomic Adjustments for Transcriptionists (6 Marks)",
+                "prompt": "List and explain three ergonomic adjustments that a transcriptionist should implement to reduce musculoskeletal strain during prolonged computer use.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "ergonomic adjustment",
+                        "transcriptionist",
+                        "computer terminal"
+                    ],
+                    [
+                        "musculoskeletal strain",
+                        "posture",
+                        "repetitive strain injury"
+                    ],
+                    [
+                        "chair height",
+                        "monitor height",
+                        "keyboard placement"
+                    ]
+                ],
+                "modelPoints": [
+                    "Adjust chair height and lumbar support to maintain neutral spine (2 marks)",
+                    "Position monitor at eye level to avoid neck flexion (2 marks)",
+                    "Place keyboard and mouse at elbow height to reduce wrist extension (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Immediate Actions in a Water‑Damaged Records Disaster (8 Marks)",
+                "prompt": "Identify and justify four immediate actions a records manager should take when a water‑damaged disaster occurs in the records department.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "disaster recovery",
+                        "water damage",
+                        "records"
+                    ],
+                    [
+                        "stop water flow",
+                        "isolate area",
+                        "prevent contamination"
+                    ],
+                    [
+                        "drying",
+                        "dehumidification",
+                        "digital backup"
+                    ],
+                    [
+                        "data integrity",
+                        "preservation",
+                        "backup"
+                    ]
+                ],
+                "modelPoints": [
+                    "Stop the water flow and isolate the affected area to prevent further damage (2 marks)",
+                    "Separate paper from plastic and other materials to avoid cross‑contamination (2 marks)",
+                    "Dry and dehumidify the documents using fans and silica gel packs (2 marks)",
+                    "Transfer the recovered documents to a secure digital backup system (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Budgeting Methods for a Records Department (6 Marks)",
+                "prompt": "Describe three budgeting methods applicable to a Ghanaian teaching hospital's records department and explain why zero‑based budgeting is often preferred.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "budgeting method",
+                        "incremental",
+                        "activity‑based"
+                    ],
+                    [
+                        "zero‑based budgeting",
+                        "justification",
+                        "expenditure"
+                    ],
+                    [
+                        "Ghanaian teaching hospital",
+                        "records department",
+                        "budget cycle"
+                    ]
+                ],
+                "modelPoints": [
+                    "Incremental budgeting, which builds on the previous year’s budget with small adjustments (2 marks)",
+                    "Activity‑based budgeting, which allocates funds based on specific departmental activities (2 marks)",
+                    "Zero‑based budgeting, which requires justification of every expense from scratch (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-him-pr-him-324",
+        "examType": "PRACTICAL",
+        "program": "HIM",
+        "courseTag": "HIM-324 · Field Practicum / Health Records Portfolio",
+        "title": "DHIMS2 Monthly Data Validation and Outlier Identification",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a Health Information Management (HIM) officer attached to the records department of a regional hospital in Ghana. The hospital has just completed its monthly data entry into DHIMS2 for the previous month. You are provided with the outpatient morbidity register, inpatient morbidity register, the Maternal Mortality Reporting Form (MMRF), and the paper tally sheet used for daily summary counts. Using the DHIMS2 web portal, perform a validation of the submitted data, focusing on data completeness, identification of outliers, and verification of source documents before the dataset is locked for the month.",
+        "examinerPearl": "Always ensure patient confidentiality by logging out of DHIMS2 and securing paper registers before leaving the workstation.",
+        "steps": [
+            {
+                "id": "gen-him-pr-him-324-s1",
+                "stage": "Preparation",
+                "text": "Retrieve the latest DHIMS2 User Guide and Data Dictionary to confirm definitions of completeness and outlier criteria.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-324-s2",
+                "stage": "Preparation",
+                "text": "Collect the outpatient morbidity register, inpatient morbidity register, Maternal Mortality Reporting Form, and the daily tally sheet for the month under review.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-324-s3",
+                "stage": "Preparation",
+                "text": "Skip reviewing the DHIMS2 Data Dictionary and proceed directly to the portal.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Without consulting the Data Dictionary you may misinterpret indicator definitions, leading to incorrect validation."
+            },
+            {
+                "id": "gen-him-pr-him-324-s4",
+                "stage": "Execution",
+                "text": "Log into DHIMS2, navigate to the 'Monthly Routine Data' module, and locate the facility's report for the target month.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-324-s5",
+                "stage": "Execution",
+                "text": "Check the 'Completeness' indicator for each data element; verify that the numerator matches the totals recorded in the source registers and tally sheet.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-324-s6",
+                "stage": "Execution",
+                "text": "Approve the dataset without reviewing the completeness indicator.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Approving without checking completeness can lock in missing or inaccurate data, compromising reporting quality."
+            },
+            {
+                "id": "gen-him-pr-him-324-s7",
+                "stage": "Post-Procedure",
+                "text": "Use the DHIMS2 Analytical Module to generate a trend chart for the selected indicator and identify any values that fall outside the expected range (outliers). Document the outlier and investigate its source.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-324-s8",
+                "stage": "Post-Procedure",
+                "text": "Complete the Data Validation Checklist, note any discrepancies, recommend corrective actions, and sign off to lock the dataset.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-mls-pr-mls-327",
+        "examType": "PRACTICAL",
+        "program": "MLS",
+        "courseTag": "MLS-327 · Histopathology III (Theory & Practicals)",
+        "title": "Processing and Embedding of a Bone Biopsy for Routine Histopathology",
+        "timeMinutes": 10,
+        "totalMarks": 27,
+        "stationPrompt": "You are a histology technician in a Ghanaian tertiary hospital. A fresh bone biopsy has been received for routine paraffin sectioning. Demonstrate the correct sequence of tissue processing, embedding, and sectioning steps, including decalcification, dehydration, clearing, infiltration, and microtome sectioning. Justify each step and identify any potential hazards.",
+        "examinerPearl": "Always use a fume hood when handling xylene and maintain the paraffin bath at 55 °C – just below the melting point – to avoid tissue distortion.",
+        "steps": [
+            {
+                "id": "gen-mls-pr-mls-327-s1",
+                "stage": "Preparation",
+                "text": "Verify specimen label and immerse the bone biopsy in 10 % neutral buffered formalin for 24 h to fix the tissue.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-327-s2",
+                "stage": "Preparation",
+                "text": "Transfer the fixed bone to a decalcification solution of 10 % EDTA (pH 7.4) and agitate gently for 2 weeks to remove calcium without damaging cellular detail.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-327-s3",
+                "stage": "Preparation",
+                "text": "Use 10 % formic acid for decalcification.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Formic acid is too harsh for routine paraffin processing and can destroy tissue morphology."
+            },
+            {
+                "id": "gen-mls-pr-mls-327-s4",
+                "stage": "Execution",
+                "text": "Dehydrate the specimen through a graded alcohol series: 70 %, 80 %, 95 %, and 100 % (twice), 10 min each.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-327-s5",
+                "stage": "Execution",
+                "text": "Clear the tissue in xylene for 15 min; xylene is a rapid‑acting, but known carcinogenic, clearing agent commonly used in Ghanaian laboratories.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-327-s6",
+                "stage": "Execution",
+                "text": "Clear the tissue using acetone.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Acetone is not an effective clearing agent for paraffin embedding and can cause tissue shrinkage."
+            },
+            {
+                "id": "gen-mls-pr-mls-327-s7",
+                "stage": "Post-Procedure",
+                "text": "Infiltrate with molten paraffin at 58 °C while maintaining a flotation water bath at 55 °C (just below the melting point) to allow uniform infiltration.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-327-s8",
+                "stage": "Post-Procedure",
+                "text": "Use vacuum embedding to remove trapped air and secure the block in a cassette for optimal paraffin penetration.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-327-s9",
+                "stage": "Post-Procedure",
+                "text": "Section the block at 5 µm using a microtome, ensuring the block holder holds the tissue block firmly during cutting.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-327-s10",
+                "stage": "Post-Procedure",
+                "text": "Mount sections, deparaffinize, rehydrate, and perform routine H&E staining; use 1 % hydrochloric acid in 70 % alcohol to differentiate nuclei.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-nut-th-nut-321",
+        "examType": "THEORY",
+        "program": "NUT",
+        "courseTag": "NUT-321 · Therapeutic Dietetics II (DM, Renal, CVD)",
+        "title": "Integrated Management of CKD Stage 5 and Diabetic Nephropathy at Korle-Bu",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember that in CAPD, the dextrose in the dialysate contributes significantly to caloric intake, which must be subtracted from the oral diet to prevent hypertriglyceridemia and weight gain, while protein needs increase to 1.0-1.2 g/kg/day to compensate for dialysis losses.",
+        "scenarioText": "Mr. Ofori, a 58-year-old diabetic patient, is admitted to the Korle-Bu Teaching Hospital Nephrology Unit with End-Stage Renal Disease (ESRD) and is currently on Continuous Ambulatory Peritoneal Dialysis (CAPD). His latest laboratory results show elevated triglycerides, hyperkalemia, and fluid overload, necessitating a strict fluid restriction of 1500 mL/day. The Clinical Dietitian is tasked with designing a therapeutic diet that accounts for the dextrose load from the dialysate, manages his potassium intake, and aligns with KDIGO 2024 guidelines for protein intake during dialysis. The patient is also experiencing difficulty stabilizing post-meal blood glucose levels despite insulin therapy.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Rationale for Fluid Restriction and Beverage Selection (6 Marks)",
+                "prompt": "Explain the clinical rationale for prescribing a fluid restriction for Mr. Ofori between dialysis sessions and identify two specific beverage modifications that would help meet his fluid needs without exceeding the 1500 mL limit.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "fluid restriction",
+                        "renal failure"
+                    ],
+                    [
+                        "ice chips",
+                        "frozen beverages"
+                    ],
+                    [
+                        "herbal teas",
+                        "low sodium"
+                    ]
+                ],
+                "modelPoints": [
+                    "The primary rationale is to prevent fluid overload and subsequent hypertension or pulmonary edema, as the failing kidneys cannot excrete excess water effectively between dialysis sessions (2 marks).",
+                    "Suggest replacing sugary soft drinks and excessive water intake with ice chips or frozen fruit popsicles, which provide hydration with minimal liquid volume and help control thirst (2 marks).",
+                    "Recommend using low-sodium, potassium-free herbal teas or flavored water infusions (e.g., lemon water) to provide variety and satisfaction without adding significant electrolyte load or excessive free water volume (2 marks)."
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Dietary Management of CAPD, Potassium, and Protein (8 Marks)",
+                "prompt": "Discuss the specific dietary adjustments required for Mr. Ofori regarding the dextrose in his peritoneal dialysate, his potassium restriction, and his protein intake according to KDIGO 2024 guidelines for dialysis patients.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "dextrose load",
+                        "CAPD calories"
+                    ],
+                    [
+                        "hyperkalemia",
+                        "potassium restriction"
+                    ],
+                    [
+                        "KDIGO 2024",
+                        "protein 1.0-1.2 g/kg"
+                    ],
+                    [
+                        "high biological value",
+                        "uremic toxins"
+                    ]
+                ],
+                "modelPoints": [
+                    "The dextrose in the CAPD dialysate provides approximately 200-300 kcal per day, so the oral diet must be adjusted to reduce carbohydrate intake to prevent hypertriglyceridemia and excessive weight gain (2 marks).",
+                    "To manage hyperkalemia, the patient must limit high-potassium foods such as bananas, oranges, tomatoes, and potatoes, opting instead for lower-potassium alternatives like apples, berries, and leached vegetables (2 marks).",
+                    "According to KDIGO 2024, the recommended daily dietary protein intake for a patient on maintenance dialysis is 1.0–1.2 g/kg/day to compensate for amino acid losses during dialysis and support muscle mass (2 marks).",
+                    "Protein sources should be high-biological-value (e.g., eggs, lean poultry, fish) to maximize essential amino acid utilization while minimizing uremic toxin production compared to plant-based proteins (2 marks)."
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Carbohydrate Management and Glycemic Control (6 Marks)",
+                "prompt": "Explain how 'carbohydrate counting' combined with portion control and dietary fiber helps stabilize Mr. Ofori's post-meal blood sugars, and specify the typical carbohydrate content of one exchange in the Ghanaian hospital meal exchange system.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "carbohydrate counting",
+                        "insulin matching"
+                    ],
+                    [
+                        "dietary fiber",
+                        "gastric emptying"
+                    ],
+                    [
+                        "meal exchange",
+                        "15g carbohydrate"
+                    ]
+                ],
+                "modelPoints": [
+                    "Carbohydrate counting allows for precise matching of insulin doses to the amount of carbohydrate consumed, preventing post-prandial hyperglycemia and hypoglycemic episodes (2 marks).",
+                    "Incorporating dietary fiber slows gastric emptying and glucose absorption, leading to a more gradual rise in blood glucose levels and improved glycemic stability (2 marks).",
+                    "In the standard Ghanaian hospital meal exchange system, one carbohydrate exchange typically contains approximately 15 grams of carbohydrates, which serves as a consistent unit for meal planning (2 marks)."
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-nut-pr-nut-326",
+        "examType": "PRACTICAL",
+        "program": "NUT",
+        "courseTag": "NUT-326 · Nutritional Pharmacology",
+        "title": "Nasogastric Tube Medication Administration and Flushing",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are on a medical ward at Korle-Bu Teaching Hospital. Demonstrate the correct procedure for administering a liquid metformin suspension via a nasogastric (NG) tube, including the required pre‑ and post‑flush with water. Use the provided simulated NG tube set, medication vial, 30 ml syringe, and water bottle. Verify patient identity and document the procedure on the chart.",
+        "examinerPearl": "Always flush the NG tube with at least 30 ml of water before and after medication to prevent tube occlusion and drug‑tube interaction.",
+        "steps": [
+            {
+                "id": "gen-nut-pr-nut-326-s1",
+                "stage": "Preparation",
+                "text": "Wash hands, don gloves, and gather all required equipment (NG tube, medication vial, syringe, water, alcohol swabs, patient chart).",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-326-s2",
+                "stage": "Preparation",
+                "text": "Confirm patient identity using two identifiers (name and hospital number) and check the medication label against the chart.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-326-s3",
+                "stage": "Preparation",
+                "text": "Select the medication without checking the patient’s renal function or contraindications.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Skipping safety checks can lead to inappropriate drug administration and harm."
+            },
+            {
+                "id": "gen-nut-pr-nut-326-s4",
+                "stage": "Execution",
+                "text": "Attach a 30 ml syringe to the NG tube and flush with 30 ml of water to clear the tube before medication.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-326-s5",
+                "stage": "Execution",
+                "text": "Draw the prescribed dose of metformin suspension into the syringe, administer it slowly through the NG tube, and then flush the tube with another 30 ml of water.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-326-s6",
+                "stage": "Execution",
+                "text": "Administer the medication and finish the procedure without performing the post‑medication flush.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Omitting the post‑flush can cause drug residue buildup and tube blockage."
+            },
+            {
+                "id": "gen-nut-pr-nut-326-s7",
+                "stage": "Post-Procedure",
+                "text": "Detach the syringe, ensure the NG tube remains patent, and document the medication, dose, time, and flush volumes on the patient chart.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-326-s8",
+                "stage": "Post-Procedure",
+                "text": "Dispose of all used equipment in the appropriate sharps and clinical waste containers and perform hand hygiene.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-cmh-pr-cmh-414",
+        "examType": "PRACTICAL",
+        "program": "CMH",
+        "courseTag": "CMH-414 · Research Project I (Proposal Development)",
+        "title": "Data Management & Ethical Approval Plan for a Mental‑Health Study",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a research assistant at a Ghana Health Service (GHS) facility. A senior researcher has asked you to prepare a concise Data Management and Ethical Approval Plan for a proposed study on depression prevalence among adolescents. You have the study protocol draft and the GHS ethics guidelines. Identify how participant identifiers will be handled, draft a brief Data Analysis Plan, and list the two levels of approval required before primary data collection.",
+        "examinerPearl": "Always pseudonymise participant identifiers before any data analysis to safeguard confidentiality.",
+        "steps": [
+            {
+                "id": "gen-cmh-pr-cmh-414-s1",
+                "stage": "Preparation",
+                "text": "Review the study protocol to identify all variables that could directly or indirectly identify participants.",
+                "marks": 3
+            },
+            {
+                "id": "gen-cmh-pr-cmh-414-s2",
+                "stage": "Preparation",
+                "text": "Create a unique study ID for each participant and remove any direct identifiers (e.g., names, phone numbers) from the dataset.",
+                "marks": 3
+            },
+            {
+                "id": "gen-cmh-pr-cmh-414-s3",
+                "stage": "Preparation",
+                "text": "Use participants’ full names as file names for the dataset.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Using names violates confidentiality and is a direct breach of data protection policies."
+            },
+            {
+                "id": "gen-cmh-pr-cmh-414-s4",
+                "stage": "Execution",
+                "text": "Draft a brief Data Analysis Plan outlining prevalence estimation using Cochran’s formula and logistic regression for associated risk factors.",
+                "marks": 4
+            },
+            {
+                "id": "gen-cmh-pr-cmh-414-s5",
+                "stage": "Execution",
+                "text": "Specify that the analysis will be conducted on encrypted, password‑protected files stored on a secure server.",
+                "marks": 4
+            },
+            {
+                "id": "gen-cmh-pr-cmh-414-s6",
+                "stage": "Execution",
+                "text": "Submit the study only to the university Institutional Review Board (IRB) for approval.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Missing the required Ghana Health Service Research Ethics Committee approval; both levels are mandatory."
+            },
+            {
+                "id": "gen-cmh-pr-cmh-414-s7",
+                "stage": "Post-Procedure",
+                "text": "Prepare a written summary of the data management plan for submission to the GHS Research Ethics Committee.",
+                "marks": 3
+            },
+            {
+                "id": "gen-cmh-pr-cmh-414-s8",
+                "stage": "Post-Procedure",
+                "text": "Verify that all data files are stored on an encrypted drive and that access is limited to authorized personnel only.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-cmh-th-cmh-415",
+        "examType": "THEORY",
+        "program": "CMH",
+        "courseTag": "CMH-415 · Clinical Audit & Evidence-Based Psychiatry",
+        "title": "Audit of Antipsychotic Monitoring in Korle-Bu Psychiatric Clinic",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember that in Ghanaian clinical practice, 'closing the loop' via re-audit is as critical as the initial data collection; without it, you have only a one-time survey, not a quality improvement cycle.",
+        "scenarioText": "The Senior Resident at the Korle-Bu Teaching Hospital (KBTH) Outpatient Psychiatric Clinic notices that 40% of patients on long-term second-generation antipsychotics (e.g., olanzapine) have not had a fasting lipid profile or blood glucose check in the past 6 months, despite N&MC guidelines. The clinic manager proposes a 'reminder workflow' to address this gap but is unsure how to formally structure the improvement project or evaluate its long-term success. You are asked to guide the team in applying the Clinical Audit Cycle and Evidence-Based Psychiatry principles to design this quality improvement initiative, ensuring that the intervention is grounded in the best available evidence and that the audit loop is properly closed.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Framing the Clinical Question and Evidence Hierarchy (6 Marks)",
+                "prompt": "To guide the intervention, the team needs to formulate a focused clinical question and identify the best evidence source. (i) Using the PICO framework, construct a focused question regarding the intervention for monitoring metabolic side effects in this population. (ii) Identify the study design that sits at the top of the traditional hierarchy of clinical intervention evidence for this type of intervention. (iii) Explain why 'blinding' is a critical element to check during the critical appraisal of any new trial supporting such a monitoring protocol.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "PICO",
+                        "Clinical Question"
+                    ],
+                    [
+                        "RCT",
+                        "Evidence Hierarchy"
+                    ],
+                    [
+                        "Blinding",
+                        "Bias Reduction"
+                    ]
+                ],
+                "modelPoints": [
+                    "PICO Construction (2 marks): P (Patients on long-term SGAs), I (Structured monitoring/reminder workflow), C (Standard care/no reminder), O (Improved compliance with metabolic screening/lipid/glucose checks).",
+                    "Study Design (2 marks): Randomized Controlled Trial (RCT) or Systematic Review/Meta-analysis of RCTs (lowest risk of bias).",
+                    "Blinding Importance (2 marks): To minimize performance and detection bias, ensuring that patient outcomes are not influenced by knowledge of the intervention status, which is crucial in subjective psychiatric or adherence assessments."
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) The Clinical Audit Cycle and Quality Indicators (8 Marks)",
+                "prompt": "The team is ready to launch the audit. (i) List the correct sequence of the six stages in the classic Clinical Audit Cycle. (ii) Identify one specific 'process' indicator and one 'outcome' indicator that would best evaluate the success of this metabolic monitoring initiative. (iii) Explain why 're-auditing' (closing the audit loop) is essential after implementing the new checklist. (iv) In Donabedian's framework, classify the presence of a private counseling room and the performance of a suicide risk assessment.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Audit Cycle",
+                        "Six Stages"
+                    ],
+                    [
+                        "Process Indicator",
+                        "Outcome Indicator"
+                    ],
+                    [
+                        "Re-audit",
+                        "Closing the Loop"
+                    ],
+                    [
+                        "Donabedian",
+                        "Structure/Process"
+                    ]
+                ],
+                "modelPoints": [
+                    "Audit Cycle Sequence (2 marks): 1. Select topic, 2. Define criteria, 3. Collect data, 4. Analyze data, 5. Implement changes, 6. Re-audit/Re-evaluate.",
+                    "Quality Indicators (2 marks): Process Indicator: % of patients with a documented lipid/glucose check in the last 6 months. Outcome Indicator: % of patients with stable metabolic parameters or reduced incidence of new-onset diabetes.",
+                    "Re-auditing Importance (2 marks): To verify if the implemented changes have actually improved the standard of care and to sustain gains, preventing regression to baseline.",
+                    "Donabedian Classification (2 marks): Private counseling room = Structure; Suicide risk assessment = Process."
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Evidence-Based Practice and Sustainability (6 Marks)",
+                "prompt": "As the project moves toward implementation, the team must ensure it is grounded in true Evidence-Based Practice (EBP). (i) Name the three domains that overlap inside Sackett's triad of true Evidence-Based Practice. (ii) If a pilot study shows that the reminder workflow cuts the rate of missed metabolic checks from 40% to 20%, calculate the Number Needed to Treat (NNT) to prevent one missed check. (iii) Suggest one practice that best sustains audit gains after the initial quality improvement project concludes.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Sackett's Triad",
+                        "EBP Domains"
+                    ],
+                    [
+                        "NNT",
+                        "ARR Calculation"
+                    ],
+                    [
+                        "Sustainability",
+                        "Workflow Integration"
+                    ]
+                ],
+                "modelPoints": [
+                    "Sackett's Triad (2 marks): Best available research evidence, Clinical expertise, Patient values/preferences.",
+                    "NNT Calculation (2 marks): Absolute Risk Reduction (ARR) = 40% - 20% = 20% (0.2). NNT = 1/ARR = 1/0.2 = 5.",
+                    "Sustaining Gains (2 marks): Integration into routine workflow (e.g., electronic health record prompts) or ongoing staff training/feedback mechanisms to ensure the new standard becomes the norm."
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-dce-th-dce-414",
+        "examType": "THEORY",
+        "program": "DCE",
+        "courseTag": "DCE-414 · Research Project I (Proposal Development)",
+        "title": "Ethical and Methodological Considerations in a Maternal Nutrition Study in Accra",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always link each proposal section to the specific ethical or methodological requirement it satisfies.",
+        "scenarioText": "A research team is planning a longitudinal study on maternal nutrition among pregnant women attending the Korle‑Bu Teaching Hospital in Accra. The study will recruit 200 women at their first antenatal visit and follow them through delivery, collecting weight, dietary intake, and hemoglobin data at 4–6 week intervals. The team must obtain ethical clearance, design an appropriate sampling strategy, and develop a robust data collection plan that addresses potential non‑response and ensures informed consent.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Sub-question heading (6 Marks)",
+                "prompt": "Identify the mandatory elements that must be included in the Participant Informed Consent Form for the study.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "consent",
+                        "ethics"
+                    ],
+                    [
+                        "legal",
+                        "mandatory"
+                    ],
+                    [
+                        "participant",
+                        "information"
+                    ]
+                ],
+                "modelPoints": [
+                    "Clear statement of the study purpose (2 marks)",
+                    "Voluntary participation and right to withdraw (2 marks)",
+                    "Explanation of risks, benefits, and confidentiality (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Sub-question heading (8 Marks)",
+                "prompt": "Explain the steps the research team should take to calculate the sample size for the longitudinal study, including adjustments for design effect and non‑response.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "sample size",
+                        "power"
+                    ],
+                    [
+                        "design effect",
+                        "DEFF"
+                    ],
+                    [
+                        "non‑response",
+                        "adjustment"
+                    ],
+                    [
+                        "confidence",
+                        "precision"
+                    ]
+                ],
+                "modelPoints": [
+                    "Determine expected mean weight gain and standard deviation (2 marks)",
+                    "Calculate initial sample size using desired power and significance level (2 marks)",
+                    "Adjust for design effect (DEFF) due to cluster sampling (2 marks)",
+                    "Increase for anticipated non‑response rate (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Sub-question heading (6 Marks)",
+                "prompt": "Discuss the purpose and importance of pre‑testing the questionnaire in a neighboring sub‑district before full deployment.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "pre‑testing",
+                        "pilot"
+                    ],
+                    [
+                        "data quality",
+                        "reliability"
+                    ],
+                    [
+                        "cultural relevance",
+                        "context"
+                    ]
+                ],
+                "modelPoints": [
+                    "Identify and correct ambiguous or culturally inappropriate items (2 marks)",
+                    "Assess the reliability and validity of the instrument (2 marks)",
+                    "Estimate time required for administration and refine logistics (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-him-pr-him-411",
+        "examType": "PRACTICAL",
+        "program": "HIM",
+        "courseTag": "HIM-411 · Advanced Biostatistics & Data Analytics",
+        "title": "Interpretation of Diabetes Screening Test Performance and Data Analysis at Korle Bu Teaching Hospital",
+        "timeMinutes": 10,
+        "totalMarks": 26,
+        "stationPrompt": "You are a health information officer in the Medical Records Department of Korle Bu Teaching Hospital. A dataset of 200 patients screened for diabetes using fasting plasma glucose is provided (variables: PatientID, Age, Sex, FastingGlucose, DiabetesStatus (0=No, 1=Yes), HospitalRegion). The overall disease prevalence in the screened population is low (5%). Your tasks are to (a) clean the data, (b) calculate the Positive Predictive Value (PPV) and Negative Predictive Value (NPV) for the screening test, (c) construct a 95% confidence interval for the PPV, (d) decide the appropriate statistical test to compare monthly out‑of‑pocket spending between diabetic and non‑diabetic patients (skewed distribution), (e) run a logistic regression with DiabetesStatus as the dependent variable, (f) generate a ROC curve and report the Area Under the Curve (AUC), and (g) write a brief interpretation of your findings. Use SPSS (or STATA) on the workstation provided.",
+        "examinerPearl": "Always verify variable coding and handle missing values before any statistical analysis to ensure accurate results.",
+        "steps": [
+            {
+                "id": "gen-him-pr-him-411-s1",
+                "stage": "Preparation",
+                "text": "Read the patient record sheet, confirm you have the correct dataset and note the confidentiality requirements.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-411-s2",
+                "stage": "Preparation",
+                "text": "Open SPSS, import the .sav file, and set appropriate variable types (numeric for Age, FastingGlucose; nominal for Sex and DiabetesStatus).",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-411-s3",
+                "stage": "Preparation",
+                "text": "Skip the data‑cleaning step and proceed directly to analysis.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Unclean data may contain missing or miscoded values, leading to biased PPV/NPV and incorrect model estimates."
+            },
+            {
+                "id": "gen-him-pr-him-411-s4",
+                "stage": "Execution",
+                "text": "Perform data cleaning: identify and address missing values, recode outliers (e.g., fasting glucose > 30 mmol/L), and label all variables clearly.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-411-s5",
+                "stage": "Execution",
+                "text": "Calculate the prevalence (5%), then compute PPV = TP/(TP+FP) and NPV = TN/(TN+FN) using the screening test results; construct a 95% confidence interval for the PPV using the Wilson method.",
+                "marks": 4
+            },
+            {
+                "id": "gen-him-pr-him-411-s6",
+                "stage": "Execution",
+                "text": "Assume a disease prevalence of 50% when calculating PPV and NPV.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "PPV and NPV are prevalence‑dependent; using the wrong prevalence gives misleading values."
+            },
+            {
+                "id": "gen-him-pr-him-411-s7",
+                "stage": "Post-Procedure",
+                "text": "Select the Mann‑Whitney U test (non‑parametric) to compare monthly out‑of‑pocket spending between diabetic and non‑diabetic groups because the variable is skewed.",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-411-s8",
+                "stage": "Post-Procedure",
+                "text": "Run a logistic regression with DiabetesStatus as the dependent variable and Age, Sex, and FastingGlucose as predictors; interpret the odds ratio for FastingGlucose and report the model’s significance (p‑value < 0.05).",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-411-s9",
+                "stage": "Post-Procedure",
+                "text": "Generate a ROC curve for FastingGlucose, obtain the AUC, and state whether the biomarker has acceptable discrimination (AUC ≥ 0.70).",
+                "marks": 3
+            },
+            {
+                "id": "gen-him-pr-him-411-s10",
+                "stage": "Post-Procedure",
+                "text": "Write a concise interpretation summarising PPV/NPV shifts, confidence interval meaning, logistic regression findings, and ROC AUC relevance to clinical decision‑making.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-him-th-him-412",
+        "examType": "THEORY",
+        "program": "HIM",
+        "courseTag": "HIM-412 · Digital Health Governance & Cybersecurity",
+        "title": "Assessing Digital Health Governance Risks at Korle Bu Teaching Hospital",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Always link each control to a specific Ghanaian policy or standard for full credit.",
+        "scenarioText": "Korle Bu Teaching Hospital has recently migrated its patient management system to a cloud‑based platform hosted by a regional provider. During the first month, the IT team discovered that critical software patches were delayed, patient data needed anonymization for a national disease surveillance report, and staff complained about excessive access rights. The hospital’s disaster‑recovery plan is being reviewed after a ransomware scare, and senior management is negotiating the service‑level agreement with the cloud vendor. You are asked to evaluate the governance and security controls required to protect the hospital’s electronic health information.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Identify three core risks or weaknesses highlighted in the scenario (6 Marks)",
+                "prompt": "List three distinct risks or weaknesses and explain why each is critical to digital health governance.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "software patches",
+                        "vulnerability"
+                    ],
+                    [
+                        "data anonymization",
+                        "confidentiality"
+                    ],
+                    [
+                        "least privilege",
+                        "access rights"
+                    ]
+                ],
+                "modelPoints": [
+                    "Delayed software patching creates exploitable vulnerabilities (2 marks)",
+                    "Inadequate data anonymization breaches patient confidentiality in public reporting (2 marks)",
+                    "Over‑privileged user accounts violate the Principle of Least Privilege (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Recommend four governance or technical controls to mitigate the identified risks (8 Marks)",
+                "prompt": "Propose four distinct controls, describing how each addresses a specific risk in the scenario.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "patch management",
+                        "automation"
+                    ],
+                    [
+                        "RBAC",
+                        "least privilege"
+                    ],
+                    [
+                        "anonymization protocol",
+                        "audit log"
+                    ],
+                    [
+                        "SLA",
+                        "data sovereignty",
+                        "RTO"
+                    ]
+                ],
+                "modelPoints": [
+                    "Implement an automated patch‑management schedule aligned with Ghana Health Service IT guidelines (2 marks)",
+                    "Adopt a role‑based access control (RBAC) model that enforces least‑privilege permissions (2 marks)",
+                    "Establish a data‑anonymization protocol and audit log for all public health extracts (2 marks)",
+                    "Negotiate a cloud‑service SLA that includes data sovereignty clauses, backup frequency, and RTO targets (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Outline three essential components of a data‑governance framework for the hospital (6 Marks)",
+                "prompt": "State three key components and briefly describe their purpose in ensuring data quality and compliance.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "data quality",
+                        "accuracy"
+                    ],
+                    [
+                        "clinical terminology",
+                        "standardization"
+                    ],
+                    [
+                        "data stewardship",
+                        "ownership"
+                    ]
+                ],
+                "modelPoints": [
+                    "Data quality assurance to guarantee accuracy, completeness and consistency across systems (2 marks)",
+                    "Clinical terminology standardization (e.g., ICD‑10, SNOMED) to ensure uniform coding (2 marks)",
+                    "Data stewardship with clear ownership and accountability for each data domain (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-mls-th-mls-414",
+        "examType": "THEORY",
+        "program": "MLS",
+        "courseTag": "MLS-414 · Research Project I (Proposal Development)",
+        "title": "Evaluation of a New Rapid Diagnostic Test for Malaria in Rural Ghana",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Remember that in Ghana, ethical approval is a prerequisite for any study involving human subjects; a well‑structured proposal demonstrates your understanding of local regulations and international guidelines.",
+        "scenarioText": "A community health laboratory in the Upper East Region plans to validate a novel rapid diagnostic test (RDT) for malaria parasite antigens. The study will involve 200 febrile patients, including pregnant women and children under five, and will compare the RDT to microscopy as the gold standard. Researchers must develop a comprehensive proposal that addresses ethical considerations, method validation steps, sample size calculation, and data safety monitoring.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Sub-question heading (6 Marks)",
+                "prompt": "Identify and explain the three core ethical principles that must guide biomedical research involving human subjects in Ghana, and illustrate how each principle applies to the proposed malaria RDT study.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Ethics",
+                        "Informed Consent"
+                    ],
+                    [
+                        "Beneficence",
+                        "Risk Minimisation"
+                    ],
+                    [
+                        "Justice",
+                        "Vulnerable Populations"
+                    ]
+                ],
+                "modelPoints": [
+                    "Respect for Persons – ensuring voluntary participation through informed consent (2 marks)",
+                    "Beneficence – minimizing risks and maximizing potential benefits to participants, especially vulnerable groups like pregnant women (2 marks)",
+                    "Justice – equitable selection of subjects and fair distribution of research benefits (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Sub-question heading (8 Marks)",
+                "prompt": "Describe the steps required to validate the linearity and robustness of the malaria RDT, and explain the purpose of a Bland‑Altman plot in comparing this test to microscopy.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "prepare",
+                        "series",
+                        "antigen",
+                        "concentrations",
+                        "covering"
+                    ],
+                    [
+                        "calculate",
+                        "correlation",
+                        "coefficient",
+                        "evaluate",
+                        "slope"
+                    ],
+                    [
+                        "test",
+                        "robustness",
+                        "varying",
+                        "assay",
+                        "conditions"
+                    ],
+                    [
+                        "bland",
+                        "altman",
+                        "plot",
+                        "display",
+                        "mean"
+                    ]
+                ],
+                "modelPoints": [
+                    "Prepare a series of antigen concentrations covering the expected range and plot response versus concentration to assess linearity (2 marks)",
+                    "Calculate the correlation coefficient (R²) and evaluate the slope to confirm proportionality (2 marks)",
+                    "Test robustness by varying assay conditions (e.g., temperature, operator, reagent lot) and noting any effect on results (2 marks)",
+                    "Use a Bland‑Altman plot to display mean difference and limits of agreement, revealing systematic bias between RDT and microscopy (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Sub-question heading (6 Marks)",
+                "prompt": "Outline the key elements that must be included in the ‘Potential Hazards and Discomforts’ section of the ethics application, and state the primary objective of the informed consent form for this study.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "Hazards",
+                        "Discomforts"
+                    ],
+                    [
+                        "Risk Mitigation",
+                        "Training"
+                    ],
+                    [
+                        "Informed Consent",
+                        "Participant Rights"
+                    ]
+                ],
+                "modelPoints": [
+                    "Describe possible physical discomfort from finger‑prick blood collection and potential psychological distress (2 marks)",
+                    "Identify risks of misdiagnosis or delayed treatment if the RDT yields false results (2 marks)",
+                    "Explain measures to mitigate hazards, such as trained phlebotomists and immediate referral pathways (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-mls-pr-mls-414",
+        "examType": "PRACTICAL",
+        "program": "MLS",
+        "courseTag": "MLS-414 · Research Project I (Proposal Development)",
+        "title": "Ethical Compliance & Method Validation Audit: Research Proposal Review",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a 400-level MLS student presenting your Research Project I proposal to the N&MC/AHPC Ethics Review Committee. You have been provided with a draft proposal involving a method validation study of a new HbA1c assay in a vulnerable population (prisoners) at a regional hospital in Kumasi. Your task is to audit the proposal for ethical compliance and analytical validity. Identify and correct one critical ethical violation regarding informed consent and one technical error in the method validation plan (specifically regarding Linearity and Robustness). Present your corrected sections to the panel.",
+        "examinerPearl": "Never recruit vulnerable populations (like prisoners) without an independent third-party advocate and explicit assurance of no coercion, as per Ghana's National Guidelines for Ethical Review of Health Research.",
+        "steps": [
+            {
+                "id": "gen-mls-pr-mls-414-s1",
+                "stage": "Preparation",
+                "text": "Review the 'Informed Consent Form' section of the draft proposal. Identify that it lacks a clear statement on the voluntary nature of participation and the right to withdraw without penalty, which is mandatory for vulnerable populations in Ghana.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-414-s2",
+                "stage": "Preparation",
+                "text": "Examine the 'Method Validation' section. Note that the draft only lists 'Accuracy' and 'Precision' but fails to define or plan for 'Linearity' (demonstrating the proportional relationship between measured and true values) and 'Robustness' (insensitivity to small deliberate variations in method parameters).",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-414-s3",
+                "stage": "Preparation",
+                "text": "Assume that because the prisoners are already in the system, their consent is implied by their presence in the study site, and skip the requirement for an independent advocate.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This is a severe ethical violation. Vulnerable populations require specific protections, including independent advocacy, to ensure consent is truly voluntary and free from coercion."
+            },
+            {
+                "id": "gen-mls-pr-mls-414-s4",
+                "stage": "Execution",
+                "text": "Draft a revised 'Ethical Considerations' section that explicitly cites the Declaration of Helsinki and Ghana's National Guidelines. Include a protocol for obtaining consent from an independent third-party advocate for the prisoner participants, ensuring they are fully informed of risks/benefits.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-414-s5",
+                "stage": "Execution",
+                "text": "Correct the 'Method Validation' plan by adding a specific sub-study for 'Linearity' (using at least 5 concentration levels) and 'Robustness' (testing minor changes in incubation time/temperature). Explain that Linearity ensures the assay is reliable across the clinical reporting range.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-414-s6",
+                "stage": "Execution",
+                "text": "Propose using a Bland-Altman plot to compare the new HbA1c assay against the reference method, arguing that this will detect any systematic bias between the two analyzers.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "While Bland-Altman is useful for method comparison, the prompt specifically asked to correct errors regarding Linearity and Robustness. Focusing solely on Bland-Altman ignores the core validation parameters requested in the syllabus topics."
+            },
+            {
+                "id": "gen-mls-pr-mls-414-s7",
+                "stage": "Post-Procedure",
+                "text": "Prepare a summary slide for the panel highlighting the 'Data Safety Monitoring Board' (DSMB) role. State that the DSMB's primary role is to monitor patient safety and data integrity, not to make final decisions on the scientific validity of the method.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-414-s8",
+                "stage": "Post-Procedure",
+                "text": "Submit the corrected proposal sections and verbally defend the inclusion of the independent advocate for vulnerable populations, citing the specific ethical requirement for prisoners in Ghanaian biomedical research.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-mls-pr-mls-418",
+        "examType": "PRACTICAL",
+        "program": "MLS",
+        "courseTag": "MLS-418 · Medical Microbiology V & VI (Theory & Practicals)",
+        "title": "CSF Gram Stain Interpretation for Suspected Bacterial Meningitis",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a clinical microbiology technologist at Korle‑Bu Teaching Hospital. A 4‑year‑old child presents with fever, neck stiffness, and altered consciousness. The attending clinician has requested a CSF sample for analysis. You must process the CSF sample, perform a Gram stain, and interpret the findings to determine whether bacterial meningitis is present. Provide the interpretation and recommend the next steps.",
+        "examinerPearl": "Always treat CSF as a potential high‑risk specimen; wear gloves, gown, and eye protection before handling.",
+        "steps": [
+            {
+                "id": "gen-mls-pr-mls-418-s1",
+                "stage": "Preparation",
+                "text": "Verify the specimen label and ensure it matches the patient record.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-418-s2",
+                "stage": "Preparation",
+                "text": "Gather all required materials: Gram stain reagents, microscope slides, coverslips, and a fresh 10% buffered formalin solution for fixation.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-418-s3",
+                "stage": "Preparation",
+                "text": "Do not discard the CSF sample before fixation; it may contain viable organisms.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Discarding the sample before fixation would prevent accurate Gram staining and diagnosis."
+            },
+            {
+                "id": "gen-mls-pr-mls-418-s4",
+                "stage": "Execution",
+                "text": "Prepare a thin smear of CSF on a clean slide, air‑dry, and fix with 10% buffered formalin for 1 minute.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-418-s5",
+                "stage": "Execution",
+                "text": "Perform the Gram stain procedure: crystal violet, iodine, decolorization, and counterstain with safranin, following the standard protocol.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-418-s6",
+                "stage": "Execution",
+                "text": "Observe the slide under oil immersion at 1000x magnification and record the presence of Gram‑positive cocci in chains, Gram‑negative diplococci, or Gram‑negative rods.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Failing to observe the slide at oil immersion would compromise the ability to detect bacteria."
+            },
+            {
+                "id": "gen-mls-pr-mls-418-s7",
+                "stage": "Post-Procedure",
+                "text": "Document the Gram stain result in the laboratory information system and notify the clinician of the findings.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-418-s8",
+                "stage": "Post-Procedure",
+                "text": "Dispose of all biohazardous waste in the designated sharps container and decontaminate the work area with 10% bleach.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-418-s9",
+                "stage": "Post-Procedure",
+                "text": "Do not immediately release the CSF sample back to the patient’s care team without confirming the Gram stain result.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Premature release could lead to delayed treatment of a potentially life‑threatening infection."
+            }
+        ]
+    },
+    {
+        "id": "gen-nut-pr-nut-411",
+        "examType": "PRACTICAL",
+        "program": "NUT",
+        "courseTag": "NUT-411 · Advanced Clinical Nutrition & ICU Support",
+        "title": "Initiation of Trophic Enteral Feeding in a Septic Shock ICU Patient",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are the clinical nutritionist on duty in the ICU of Korle Bu Teaching Hospital. A 58‑year‑old male patient with severe septic shock secondary to community‑acquired pneumonia is on mechanical ventilation. The senior physician has requested you to initiate trophic (trickle) enteral feeding. Using the provided patient chart (vitals, labs, recent imaging, and current medication list), determine the appropriateness of starting enteral nutrition, calculate the initial trophic feeding rate, identify any risk of refeeding syndrome, and outline the immediate monitoring and documentation required.",
+        "examinerPearl": "Always verify correct nasogastric tube placement with a chest X‑ray and perform hand hygiene before handling any feeding equipment.",
+        "steps": [
+            {
+                "id": "gen-nut-pr-nut-411-s1",
+                "stage": "Preparation",
+                "text": "Review the patient’s chart for recent arterial blood gases, serum electrolytes, glucose, and albumin levels to assess nutritional status and risk of refeeding syndrome.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-411-s2",
+                "stage": "Preparation",
+                "text": "Confirm nasogastric tube position on the latest chest radiograph and document the tube size and length inserted.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-411-s3",
+                "stage": "Preparation",
+                "text": "Skip checking the tube placement and proceed directly to ordering the feed.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Unverified tube position can lead to pulmonary aspiration and severe complications."
+            },
+            {
+                "id": "gen-nut-pr-nut-411-s4",
+                "stage": "Execution",
+                "text": "Calculate a trophic feeding rate of 10–20 mL hour⁻¹ (≈ 100 kcal day⁻¹) based on the patient’s ideal body weight and the guideline of ≤ 20 % of estimated energy needs for the first 48 h.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-411-s5",
+                "stage": "Execution",
+                "text": "Order prophylactic thiamine 100 mg IV daily and schedule serum phosphate, magnesium and potassium checks every 12 h to detect early refeeding syndrome.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-411-s6",
+                "stage": "Execution",
+                "text": "Prescribe a high‑calorie bolus feed of 1000 kcal in a single infusion to meet full requirements immediately.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Aggressive over‑feeding in the early acute phase increases risk of hyperglycaemia, CO₂ retention and refeeding syndrome."
+            },
+            {
+                "id": "gen-nut-pr-nut-411-s7",
+                "stage": "Post-Procedure",
+                "text": "Document the trophic feeding order, tube verification, electrolyte monitoring plan, and the rationale for permissive under‑feeding in the patient’s ICU chart.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-411-s8",
+                "stage": "Post-Procedure",
+                "text": "Brief the bedside nursing team on aspiration precautions, including head‑of‑bed elevation to 30‑45°, and the schedule for residual volume checks.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-pa-pr-pa-418",
+        "examType": "PRACTICAL",
+        "program": "PA",
+        "courseTag": "PA-418 · Obstetrics & Gynaecology Clerkship",
+        "title": "Acute Post‑partum Uterine Inversion Management",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are in the labour ward of a regional hospital in Ghana. A 28‑year‑old woman has just delivered a live infant. You notice a uterine inversion protruding into the vagina. The patient is hypotensive and tachycardic. You must act immediately while resuscitating the patient. Demonstrate the steps you would take to manage this emergency and document the procedure.",
+        "examinerPearl": "Keep the patient calm, secure the airway, and begin uterine repositioning before administering uterotonics to avoid worsening the inversion.",
+        "steps": [
+            {
+                "id": "gen-pa-pr-pa-418-s1",
+                "stage": "Preparation",
+                "text": "Call for help and activate the obstetric emergency team.",
+                "marks": 3
+            },
+            {
+                "id": "gen-pa-pr-pa-418-s2",
+                "stage": "Preparation",
+                "text": "Prepare resuscitation equipment (IV access, fluids, blood products) and gather uterine repositioning tools (gloves, uterine sound, uterotonics).",
+                "marks": 3
+            },
+            {
+                "id": "gen-pa-pr-pa-418-s3",
+                "stage": "Preparation",
+                "text": "Attempt to manually push the uterus back with bare hands without any guidance or support.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "This is unsafe and can cause further damage or infection."
+            },
+            {
+                "id": "gen-pa-pr-pa-418-s4",
+                "stage": "Execution",
+                "text": "Perform a gentle, controlled uterine massage (McDonald manoeuvre) while maintaining the patient’s airway and breathing.",
+                "marks": 4
+            },
+            {
+                "id": "gen-pa-pr-pa-418-s5",
+                "stage": "Execution",
+                "text": "Administer a uterotonic (e.g., 20 IU oxytocin IV infusion) immediately after repositioning to prevent recurrence.",
+                "marks": 4
+            },
+            {
+                "id": "gen-pa-pr-pa-418-s6",
+                "stage": "Execution",
+                "text": "Apply a sterile uterine sound to confirm the fundus is back in place and check for any retained products.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Using a sound before confirming reposition can cause injury if the uterus is still inverted."
+            },
+            {
+                "id": "gen-pa-pr-pa-418-s7",
+                "stage": "Post-Procedure",
+                "text": "Monitor vital signs and uterine fundal height for 30 minutes to ensure stability and detect any re‑inversion.",
+                "marks": 3
+            },
+            {
+                "id": "gen-pa-pr-pa-418-s8",
+                "stage": "Post-Procedure",
+                "text": "Document the event in the patient’s records, noting time, interventions, and any complications, and arrange for a follow‑up ultrasound.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-pa-pr-pa-419",
+        "examType": "PRACTICAL",
+        "program": "PA",
+        "courseTag": "PA-419 · Psychiatry Clerkship",
+        "title": "Rapid Tranquilisation & Safety Verification in Acute Psychosis",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a 400-level PA student in the Emergency Department of Korle-Bu Teaching Hospital. A 30-year-old male patient is presenting with acute agitation secondary to psychosis. He is shouting, pacing, and threatening staff. The attending psychiatrist has ordered rapid tranquilisation with Haloperidol 2 mg IM. Your task is to perform the pre-procedure safety verification, administer the medication correctly, and document the procedure in the patient's records.",
+        "examinerPearl": "Always verify the '5 Rights' (Right patient, drug, dose, route, time) and ensure the patient is restrained safely or accompanied by two staff members to prevent needle-stick injuries during IM administration.",
+        "steps": [
+            {
+                "id": "gen-pa-pr-pa-419-s1",
+                "stage": "Preparation",
+                "text": "Verify patient identity using two identifiers (name and hospital ID) and confirm the doctor's order for Haloperidol 2 mg IM in the electronic/physical chart.",
+                "marks": 3
+            },
+            {
+                "id": "gen-pa-pr-pa-419-s2",
+                "stage": "Preparation",
+                "text": "Prepare the medication by drawing up 2 mg of Haloperidol into a sterile syringe, checking for particulate matter, and labeling the syringe with the drug name, dose, and time.",
+                "marks": 3
+            },
+            {
+                "id": "gen-pa-pr-pa-419-s3",
+                "stage": "Preparation",
+                "text": "Administer the medication orally instead of intramuscularly because the patient is calm enough to swallow.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "The patient is acutely agitated and threatening; oral administration is unsafe and ineffective for rapid tranquilisation in this context."
+            },
+            {
+                "id": "gen-pa-pr-pa-419-s4",
+                "stage": "Execution",
+                "text": "Select the appropriate injection site (e.g., vastus lateralis or deltoid) and ensure the patient is secured or held by two nurses to maintain stability during the procedure.",
+                "marks": 4
+            },
+            {
+                "id": "gen-pa-pr-pa-419-s5",
+                "stage": "Execution",
+                "text": "Inject the Haloperidol intramuscularly using aseptic technique, ensuring the needle is inserted at the correct angle and the full dose is delivered.",
+                "marks": 4
+            },
+            {
+                "id": "gen-pa-pr-pa-419-s6",
+                "stage": "Execution",
+                "text": "Leave the needle in the patient's muscle for 10 seconds after injection to ensure full drug delivery and reduce backflow.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "While holding the needle is sometimes taught, the primary safety risk here is not backflow but the immediate need to secure the patient and monitor for adverse reactions; this step is less critical than the safety restraint and documentation in an OSCE context and can be seen as delaying the workflow."
+            },
+            {
+                "id": "gen-pa-pr-pa-419-s7",
+                "stage": "Post-Procedure",
+                "text": "Document the time of administration, the drug, dose, route, site, and the name of the administering clinician in the patient's medical records.",
+                "marks": 3
+            },
+            {
+                "id": "gen-pa-pr-pa-419-s8",
+                "stage": "Post-Procedure",
+                "text": "Monitor the patient for 30 minutes for signs of adverse reactions such as extrapyramidal symptoms (EPS), sedation, or respiratory depression, and report any changes to the attending doctor.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-cmh-pr-cmh-424",
+        "examType": "PRACTICAL",
+        "program": "CMH",
+        "courseTag": "CMH-424 · Research Dissertation II & Defence",
+        "title": "Responding to Examiner’s Query on Twi Translation of an Anxiety Scale",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a graduating mental health student presenting your dissertation defense at the Komfo Anokye Teaching Hospital. An examiner asks you how you ensured semantic equivalence when translating an English anxiety scale into Twi. Demonstrate your response and the documentation you would provide.",
+        "examinerPearl": "Always keep a copy of the original and translated versions, the back‑translation, and the pilot‑testing report in a secure, password‑protected folder.",
+        "steps": [
+            {
+                "id": "gen-cmh-pr-cmh-424-s1",
+                "stage": "Preparation",
+                "text": "Review the original English anxiety scale and identify all items requiring translation.",
+                "marks": 3
+            },
+            {
+                "id": "gen-cmh-pr-cmh-424-s2",
+                "stage": "Preparation",
+                "text": "Translate each item into Twi, ensuring cultural relevance and clarity, and document the translation process in a logbook.",
+                "marks": 3
+            },
+            {
+                "id": "gen-cmh-pr-cmh-424-s3",
+                "stage": "Preparation",
+                "text": "Conduct a back‑translation of the Twi items into English by an independent bilingual translator.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Back‑translation is essential to check for semantic equivalence; omitting it weakens validity."
+            },
+            {
+                "id": "gen-cmh-pr-cmh-424-s4",
+                "stage": "Execution",
+                "text": "Present the original, Twi, and back‑translated versions to the examiner, highlighting any discrepancies and how they were resolved.",
+                "marks": 4
+            },
+            {
+                "id": "gen-cmh-pr-cmh-424-s5",
+                "stage": "Execution",
+                "text": "Show the pilot‑testing results, including reliability statistics (Cronbach’s alpha) for the Twi version, and explain how these support semantic equivalence.",
+                "marks": 4
+            },
+            {
+                "id": "gen-cmh-pr-cmh-424-s6",
+                "stage": "Execution",
+                "text": "Assume the examiner accepts your explanation without asking follow‑up questions, and you skip providing the pilot‑testing report.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Providing evidence is required; failing to do so may lead to a lower mark."
+            },
+            {
+                "id": "gen-cmh-pr-cmh-424-s7",
+                "stage": "Post-Procedure",
+                "text": "Update your dissertation appendix with the final Twi version, back‑translation, and pilot‑testing report, ensuring all files are stored in a secure, encrypted location.",
+                "marks": 3
+            },
+            {
+                "id": "gen-cmh-pr-cmh-424-s8",
+                "stage": "Post-Procedure",
+                "text": "Reflect on the translation process in your dissertation discussion, linking it to the study’s validity and potential policy implications.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-dce-th-dce-423",
+        "examType": "THEORY",
+        "program": "DCE",
+        "courseTag": "DCE-423 · AHPC Licensure Prep Mock (DCE)",
+        "title": "Outbreak Reporting and Licensing Compliance in a District Health Facility",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "Pay close attention to the exact wording of statutory requirements; the exam often tests subtle differences between ‘must’ and ‘should’.",
+        "scenarioText": "At the Kintampo District Hospital, a sudden increase in gastroenteritis cases was noted among patrons of the hospital canteen. Investigation revealed that 40 of 200 food handlers who had not attended the recent food safety certification developed illness, while 20 of 400 certified handlers remained well. The hospital’s medical director is preparing the required report for the Ghana STG and simultaneously reviewing the licensing records of the attending clinicians, some of whom are approaching renewal under the AHPC Act.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Identify the non‑requirement for license renewal under the AHPC Act (6 Marks)",
+                "prompt": "List three genuine requirements for a practitioner to obtain a license renewal and clearly state which of the four options given in the syllabus is NOT a requirement.",
+                "marks": 6,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "license renewal",
+                        "CPD certificates"
+                    ],
+                    [
+                        "renewal fee",
+                        "payment deadline"
+                    ],
+                    [
+                        "record retention",
+                        "statutory years"
+                    ],
+                    [
+                        "traditional medicine workshop",
+                        "non‑requirement"
+                    ]
+                ],
+                "modelPoints": [
+                    "Requirement: submission of continuing professional development (CPD) certificates (2 marks)",
+                    "Requirement: payment of the renewal fee within the stipulated period (2 marks)",
+                    "Requirement: maintenance of professional records for the statutory period (2 marks)",
+                    "Non‑requirement: attendance at a mandatory annual workshop on traditional medicine (0 marks for this option, identified as NOT required)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Cohort analysis and public‑health response (8 Marks)",
+                "prompt": "Using the data provided, calculate the relative risk of gastroenteritis for uncertified versus certified food handlers, interpret the result, discuss one possible confounder, and recommend two surveillance actions the hospital should take.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "relative risk",
+                        "incidence calculation"
+                    ],
+                    [
+                        "interpretation",
+                        "risk magnitude"
+                    ],
+                    [
+                        "confounding",
+                        "hand‑washing practices"
+                    ],
+                    [
+                        "outbreak reporting",
+                        "48‑hour notification",
+                        "active surveillance"
+                    ]
+                ],
+                "modelPoints": [
+                    "Relative risk = (40/200) ÷ (20/400) = 4.0 (2 marks)",
+                    "Interpretation: uncertified handlers are four times more likely to develop gastroenteritis (2 marks)",
+                    "Possible confounder: difference in hand‑washing practices between groups (2 marks)",
+                    "Surveillance actions: (i) immediate notification to Ghana STG within 48 hours; (ii) active case‑finding and weekly reporting of new cases (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Ethical principle, STG role and device approval (6 Marks)",
+                "prompt": "Explain the principle of beneficence as applied in the AHPC Act, describe one primary objective of the Ghana STG’s routine vaccine‑preventable disease surveillance, and state the prerequisite that must be fulfilled before a new diagnostic device can be used in patient care.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "beneficence",
+                        "AHPC ethical duty"
+                    ],
+                    [
+                        "vaccine‑preventable disease surveillance",
+                        "early detection"
+                    ],
+                    [
+                        "diagnostic device approval",
+                        "FDA validation",
+                        "STG algorithm"
+                    ]
+                ],
+                "modelPoints": [
+                    "Beneficence: health‑workers must act in the best interest of patients, promoting well‑being and preventing harm (2 marks)",
+                    "STG objective: early detection of vaccine‑preventable disease trends to guide immunisation strategies (2 marks)",
+                    "Prerequisite: the device must receive approval from the Ghana Food and Drugs Authority and be validated against the STG diagnostic algorithm (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-mls-th-mls-423",
+        "examType": "THEORY",
+        "program": "MLS",
+        "courseTag": "MLS-423 · AHPC Licensure Prep Mock (MLS)",
+        "title": "Multi‑Faceted Diagnostic Challenge at Tamale Regional Hospital",
+        "timeMinutes": 25,
+        "totalMarks": 20,
+        "examinerPearl": "In Ghana, the choice of specimen and rapid diagnostics like GeneXpert can significantly influence patient outcomes; always align your answers with local practice guidelines.",
+        "scenarioText": "At Tamale Regional Hospital, a 45‑year‑old man presents with painless jaundice and weight loss; a liver biopsy reveals a mass. A 28‑year‑old pregnant woman at 28 weeks gestation has a fasting plasma glucose of 110 mg/dL. The laboratory is also tasked with diagnosing a 32‑year‑old patient with suspected pulmonary TB and managing a penicillin‑allergic patient who requires a 10‑day course of amoxicillin.",
+        "subQuestions": [
+            {
+                "id": "a",
+                "label": "(a) Specimen selection for plasma glucose measurement in suspected diabetes (6 Marks)",
+                "prompt": "Identify the most appropriate specimen for measuring plasma glucose in a patient suspected of having diabetes mellitus and justify your choice with three distinct points.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "specimen",
+                        "plasma glucose"
+                    ],
+                    [
+                        "diabetes",
+                        "lab methods"
+                    ],
+                    [
+                        "venous blood",
+                        "accuracy"
+                    ]
+                ],
+                "modelPoints": [
+                    "Use venous plasma to avoid capillary variability (2 marks)",
+                    "Minimise haemolysis and ensure accurate enzymatic assay (2 marks)",
+                    "Standardise with laboratory reference ranges for plasma glucose (2 marks)"
+                ]
+            },
+            {
+                "id": "b",
+                "label": "(b) Managing amoxicillin therapy in a penicillin‑allergic patient (8 Marks)",
+                "prompt": "A patient with a history of penicillin allergy requires a 10‑day course of amoxicillin. Explain the best approach to mitigate the risk of allergic reaction, listing four distinct strategies.",
+                "marks": 8,
+                "expectedCount": 4,
+                "placeholder": "Write 4 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "penicillin allergy",
+                        "skin test"
+                    ],
+                    [
+                        "desensitisation",
+                        "amoxicillin"
+                    ],
+                    [
+                        "alternative antibiotics",
+                        "patient safety"
+                    ],
+                    [
+                        "monitoring",
+                        "hypersensitivity"
+                    ]
+                ],
+                "modelPoints": [
+                    "Perform a skin test to confirm allergy status (2 marks)",
+                    "If positive, consider a desensitisation protocol before therapy (2 marks)",
+                    "Use an alternative non‑penicillin antibiotic if desensitisation is not feasible (2 marks)",
+                    "Monitor the patient closely for any signs of hypersensitivity during the course (2 marks)"
+                ]
+            },
+            {
+                "id": "c",
+                "label": "(c) Advantages of GeneXpert MTB/RIF in Ghanaian TB laboratories (6 Marks)",
+                "prompt": "Discuss three key advantages that make GeneXpert MTB/RIF a frontline molecular diagnostic tool in Ghanaian TB laboratories.",
+                "marks": 6,
+                "expectedCount": 3,
+                "placeholder": "Write 3 clear, exam-standard points...",
+                "conceptClusters": [
+                    [
+                        "GeneXpert",
+                        "rapid diagnostics"
+                    ],
+                    [
+                        "TB",
+                        "rifampicin resistance"
+                    ],
+                    [
+                        "resource‑limited labs",
+                        "biosafety"
+                    ]
+                ],
+                "modelPoints": [
+                    "Provides results within 2 hours, enabling rapid clinical decisions (2 marks)",
+                    "Simultaneously detects rifampicin resistance, guiding treatment (2 marks)",
+                    "Requires minimal biosafety infrastructure, suitable for resource‑limited settings (2 marks)"
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gen-mls-pr-mls-423",
+        "examType": "PRACTICAL",
+        "program": "MLS",
+        "courseTag": "MLS-423 · AHPC Licensure Prep Mock (MLS)",
+        "title": "Preparation of 10% Sodium Hypochlorite Disinfectant from 50% Stock",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a Medical Laboratory Scientist in the Quality Assurance Unit of Korle-Bu Teaching Hospital. The Environmental Health Officer requires 100 mL of a 10% sodium hypochlorite solution for surface decontamination in the hematology lab. Using the provided 50% stock solution, distilled water, and standard measuring equipment, prepare the required volume. Show your calculation using C1V1 = C2V2 and perform the dilution accurately.",
+        "examinerPearl": "Always add the concentrated chemical to the diluent (water), never the reverse, to prevent splashing and exothermic reactions.",
+        "steps": [
+            {
+                "id": "gen-mls-pr-mls-423-s1",
+                "stage": "Preparation",
+                "text": "Perform the calculation: C1=50%, V1=?, C2=10%, V2=100mL. Calculate V1 = (C2 * V2) / C1 = (10 * 100) / 50 = 20 mL. Determine diluent volume = 100 - 20 = 80 mL.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-423-s2",
+                "stage": "Preparation",
+                "text": "Select appropriate PPE (gloves, lab coat, safety goggles) and verify the integrity of the 50% stock bottle and the 100 mL graduated cylinder or beaker.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-423-s3",
+                "stage": "Preparation",
+                "text": "Pour the 50% stock solution directly into the empty container before adding water.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Adding water to concentrated bleach can cause violent splashing and heat generation; the correct method is 'acid to water' or 'concentrate to diluent'."
+            },
+            {
+                "id": "gen-mls-pr-mls-423-s4",
+                "stage": "Execution",
+                "text": "Measure 80 mL of distilled water and pour it into the clean 100 mL measuring container.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-423-s5",
+                "stage": "Execution",
+                "text": "Carefully measure 20 mL of the 50% stock sodium hypochlorite and slowly add it to the 80 mL of water while gently swirling to mix.",
+                "marks": 4
+            },
+            {
+                "id": "gen-mls-pr-mls-423-s6",
+                "stage": "Execution",
+                "text": "Use a pipette to add the final 20 mL of stock solution directly into the concentrated stock bottle for measurement instead of using a graduated cylinder.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Pipetting concentrated corrosive chemicals is unsafe and inaccurate for this volume; a graduated cylinder or measuring cup is the appropriate tool for 20 mL in a clinical setting."
+            },
+            {
+                "id": "gen-mls-pr-mls-423-s7",
+                "stage": "Post-Procedure",
+                "text": "Label the prepared solution with '10% NaOCl', date, time, and preparer's initials. Store in a cool, dark place away from acids.",
+                "marks": 3
+            },
+            {
+                "id": "gen-mls-pr-mls-423-s8",
+                "stage": "Post-Procedure",
+                "text": "Dispose of any excess stock or spillage according to hospital hazardous waste protocols and wash hands thoroughly with soap and water.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-nut-pr-nut-422",
+        "examType": "PRACTICAL",
+        "program": "NUT",
+        "courseTag": "NUT-422 · Health Economics in Nutrition",
+        "title": "Cost‑Effectiveness Assessment of a Fortified Wheat Flour Program",
+        "timeMinutes": 10,
+        "totalMarks": 20,
+        "stationPrompt": "You are a health economist in a Ghanaian district health office. A fortified wheat flour program has been implemented for 12 months. You are given a data sheet containing the total program cost (GH₵ 1.2 million), the number of DALYs averted (2 500), and the population covered (200 000 children). Your task is to calculate the ICER (GH₵ per DALY averted) and determine whether the program is cost‑effective according to Ghana’s threshold of GH₵ 500 per DALY averted. Prepare a brief written report of your findings and explain your interpretation.",
+        "examinerPearl": "Always verify the units of cost and health outcomes before performing any calculation – a misplaced decimal can change the ICER dramatically.",
+        "steps": [
+            {
+                "id": "gen-nut-pr-nut-422-s1",
+                "stage": "Preparation",
+                "text": "Receive the data sheet and check that all figures are present and legible.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-422-s2",
+                "stage": "Preparation",
+                "text": "Confirm that the cost is expressed in Ghanaian cedis and the DALYs averted are the incremental figure for the program period.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-422-s3",
+                "stage": "Preparation",
+                "text": "Ignore the discount rate provided in the data sheet and use the raw cost and DALYs as given.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Discounting future costs and benefits is essential for accurate ICER calculation; ignoring it leads to over‑estimation of cost per DALY."
+            },
+            {
+                "id": "gen-nut-pr-nut-422-s4",
+                "stage": "Execution",
+                "text": "Compute the ICER by dividing the total cost (GH₵ 1.2 million) by the DALYs averted (2 500).",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-422-s5",
+                "stage": "Execution",
+                "text": "Compare the calculated ICER to the national threshold (GH₵ 500 per DALY). If the ICER is below the threshold, the program is considered cost‑effective.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-422-s6",
+                "stage": "Execution",
+                "text": "Use the formula ICER = Total Cost ÷ DALYs averted, but substitute the cost with the DALYs and vice versa.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Swapping numerator and denominator gives an incorrect ICER and misclassifies the program’s cost‑effectiveness."
+            },
+            {
+                "id": "gen-nut-pr-nut-422-s7",
+                "stage": "Post-Procedure",
+                "text": "Draft a concise report summarizing the ICER calculation, threshold comparison, and your recommendation.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-422-s8",
+                "stage": "Post-Procedure",
+                "text": "Submit the report to the examiner and be prepared to explain your calculation steps.",
+                "marks": 3
+            }
+        ]
+    },
+    {
+        "id": "gen-nut-pr-nut-424",
+        "examType": "PRACTICAL",
+        "program": "NUT",
+        "courseTag": "NUT-424 · Research Dissertation II & Defence",
+        "title": "Research Defence Records Review & Presentation Station",
+        "timeMinutes": 10,
+        "totalMarks": 24,
+        "stationPrompt": "You are in the Nutrition Research Unit of Korle Bu Teaching Hospital. A mock dissertation file has been placed on the desk. Review the provided excerpts (study background, methods, results, and a draft slide titled 'Implications for Practice'). Prepare a brief oral defence (max 5 minutes) addressing the examiner's likely queries listed below. You may refer to the printed CONSORT flow diagram, statistical output (Mann‑Whitney U test), and the risk‑of‑bias table (Cochrane RoB‑2). Demonstrate how you would respond to each query while ensuring ethical and methodological rigour.",
+        "examinerPearl": "Always verify the participant consent form before discussing any individual data to maintain confidentiality and respect autonomy.",
+        "steps": [
+            {
+                "id": "gen-nut-pr-nut-424-s1",
+                "stage": "Preparation",
+                "text": "Read the study background and identify any evidence of p‑hacking (e.g., multiple unplanned subgroup analyses reported with only p < 0.05).",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-424-s2",
+                "stage": "Preparation",
+                "text": "Examine the statistical output to confirm that the Mann‑Whitney U test was chosen because the normality assumption for the continuous outcome was violated.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-424-s3",
+                "stage": "Preparation",
+                "text": "Skip reviewing the consent forms and proceed directly to preparing the slide.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "Ignoring consent documentation breaches ethical SOPs and may lead to disclosure of non‑consented data."
+            },
+            {
+                "id": "gen-nut-pr-nut-424-s4",
+                "stage": "Execution",
+                "text": "Present the 'Implications for Practice' slide, linking the modest haemoglobin increase (+0.08 g/dL, p = 0.002) to potential public‑health relevance while acknowledging clinical insignificance.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-424-s5",
+                "stage": "Execution",
+                "text": "Answer the examiner’s question on generalisability to rural Ghana by stating that the sample was urban schoolchildren, so external validity to rural settings is limited and further field testing is required.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-424-s6",
+                "stage": "Execution",
+                "text": "Defend the mixed‑methods design by explaining that quantitative data quantified the effect size while qualitative interviews explored contextual barriers to iron‑rich diet adoption.",
+                "marks": 4
+            },
+            {
+                "id": "gen-nut-pr-nut-424-s7",
+                "stage": "Execution",
+                "text": "Claim that the sample size was arbitrarily chosen because “more participants give more power” without citing a power calculation.",
+                "marks": 0,
+                "isDistractor": true,
+                "distractorReason": "A justification without a priori power analysis does not satisfy methodological standards."
+            },
+            {
+                "id": "gen-nut-pr-nut-424-s8",
+                "stage": "Post-Procedure",
+                "text": "Summarise the ethical principle of beneficence demonstrated by recommending a screening protocol that is low‑cost, evidence‑based, and likely to improve child health outcomes.",
+                "marks": 3
+            },
+            {
+                "id": "gen-nut-pr-nut-424-s9",
+                "stage": "Post-Procedure",
+                "text": "Identify the limitation related to external validity (study conducted in a single urban district) and propose a future multicentre rural study to address it.",
+                "marks": 3
+            }
+        ]
     }
 ]
