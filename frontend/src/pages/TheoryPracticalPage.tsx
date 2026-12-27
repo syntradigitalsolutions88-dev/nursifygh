@@ -363,6 +363,8 @@ export default function TheoryPracticalPage() {
 
     const activeProgram = !isAdminUser && userProgramCode ? userProgramCode : programFilter
 
+    const isAlliedTrack = activeProgram !== "ALL" && ["HIM", "HP", "DCE", "NUT", "MLS", "CMH", "PA"].includes(activeProgram)
+
     const programmeBank = useMemo(() => {
         if (activeProgram === "ALL") return THEORY_PRACTICAL_BANK
         return THEORY_PRACTICAL_BANK.filter((i) => i.program === activeProgram)
@@ -392,13 +394,17 @@ export default function TheoryPracticalPage() {
     }, [programmeBank, typeFilter, searchQuery])
 
     const statsSummary = useMemo(() => {
-        const entries = Object.values(progress)
+        const bankIds = new Set(programmeBank.map((item) => item.id))
+        const entries = Object.entries(progress).filter(([id]) => bankIds.has(id))
         const completed = entries.length
-        const passed = entries.filter((e) => e.passed).length
-        return { completed, passed }
-    }, [progress])
+        const passed = entries.filter(([, e]) => e.passed).length
+        return { completed, passed, total: programmeBank.length }
+    }, [progress, programmeBank])
 
     function openScenario(item: TheoryPracticalItem) {
+        if (!isAdminUser && userProgramCode && item.program !== userProgramCode) {
+            return
+        }
         setActiveItem(item)
         setTheoryResult(null)
         setWrittenPracticalResult(null)
@@ -605,7 +611,7 @@ export default function TheoryPracticalPage() {
                         <div className="max-w-2xl">
                             <div className="flex flex-wrap items-center gap-2">
                                 <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-700">
-                                    AI Semantic Examiner + N&amp;MC Rubric
+                                    {isAlliedTrack ? "AI Semantic Examiner + CoHK / AHPC Rubric" : "AI Semantic Examiner + N&MC Rubric"}
                                 </span>
                                 <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-semibold text-slate-700">
                                     Completed: {statsSummary.completed}/{THEORY_PRACTICAL_BANK.length} • Passed:{" "}
@@ -854,8 +860,8 @@ export default function TheoryPracticalPage() {
                                     {(
                                         [
                                             { code: "ALL", label: `All Modes (${programmeBank.length})` },
-                                            { code: "THEORY", label: `Theory & Care Plans (${theoryCount})` },
-                                            { code: "PRACTICAL", label: `Practical / OSCE (${practicalCount})` },
+                                            { code: "THEORY", label: `${isAlliedTrack ? "Theory Essays" : "Theory & Care Plans"} (${theoryCount})` },
+                                            { code: "PRACTICAL", label: `${isAlliedTrack ? "Practical / Lab" : "Practical / OSCE"} (${practicalCount})` },
                                         ] as const
                                     ).map((t) => (
                                         <button
