@@ -1596,7 +1596,7 @@ export default function DashboardPage() {
                                 <div className="flex flex-wrap items-center gap-2">
                                     <a
                                         href={`https://wa.me/?text=${encodeURIComponent(
-                                            `Join me on NursifyGH to revise ${isAlliedHealth ? `${getRegulatoryCouncilCode(user.program)} & course past questions` : "19,700+ N&MC past questions"} and generate formatted assignments! Register with my squad code ${subStatus.squad_referral.code} at ${window.location.origin}/register`
+                                            `Join me on NursifyGH to revise ${isAlliedHealth ? `${getRegulatoryCouncilCode(user.program)} & course past questions` : "123,500+ N&MC past questions"} and generate formatted assignments! Register with my squad code ${subStatus.squad_referral.code} at ${window.location.origin}/register`
                                         )}`}
                                         target="_blank"
                                         rel="noopener noreferrer"

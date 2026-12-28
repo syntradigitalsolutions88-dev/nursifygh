@@ -616,7 +616,7 @@ export default function AdminStudentActivityPage() {
       setMsgType("INFO")
       setMsgTitle(`Unlock Full Semester Access on NursifyGH, ${nameToken}`)
       setMsgBody(
-        `Hi ${nameToken}! Ready to unlock unlimited access to all 19,789+ past questions, full CBT mock exams, AI Tutor, and NANDA care plans? Activate your 120-day Semester Pass (GHS 80, or from GHS 12) on ${appUrl}/subscribe (MoMo line: 0556025785).`
+        `Hi ${nameToken}! Ready to unlock unlimited access to all 123,500+ past questions, full CBT mock exams, AI Tutor, and NANDA care plans? Activate your 120-day Semester Pass (GHS 80, or from GHS 12) on ${appUrl}/subscribe (MoMo line: 0556025785).`
       )
       setMsgActionUrl("/subscribe")
       setMsgActionLabel("View Pass")
@@ -1745,8 +1745,8 @@ export default function AdminStudentActivityPage() {
                           const timingLabel = formatExpiryCountdown(expMs, isExpired)
                           const isDone = followedUpIds.includes(st.id)
                           const waText = isExpired
-                            ? `Hi ${firstName}, your 3-day NursifyGH free trial has ended (${timingLabel.toLowerCase()}). Your progress is saved - whenever you're ready to unlock full access to all 19,789+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 80 for 120 days, or from GHS 12), you can activate anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
-                            : `Hi ${firstName}! Quick heads-up that your NursifyGH access ${timingLabel.toLowerCase()}. To keep uninterrupted access to all 19,789+ N&MC questions, CBT mocks, OSCE checklists & AI Tutor for the semester (GHS 80 for 120 days, or from GHS 12), you can activate your pass anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
+                            ? `Hi ${firstName}, your 3-day NursifyGH free trial has ended (${timingLabel.toLowerCase()}). Your progress is saved - whenever you're ready to unlock full access to all 123,500+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 80 for 120 days, or from GHS 12), you can activate anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
+                            : `Hi ${firstName}! Quick heads-up that your NursifyGH access ${timingLabel.toLowerCase()}. To keep uninterrupted access to all 123,500+ N&MC questions, CBT mocks, OSCE checklists & AI Tutor for the semester (GHS 80 for 120 days, or from GHS 12), you can activate your pass anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
                           const waHref = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}` : ""
                           return (
                             <div
@@ -1828,8 +1828,8 @@ export default function AdminStudentActivityPage() {
                               const timingLabel = formatExpiryCountdown(expMs, isExpired)
                               const isDone = followedUpIds.includes(st.id)
                               const waText = isExpired
-                                ? `Hi ${firstName}, your 3-day NursifyGH free trial has ended (${timingLabel.toLowerCase()}). Your progress is saved - whenever you're ready to unlock full access to all 19,789+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 80 for 120 days, or from GHS 12), you can activate anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
-                                : `Hi ${firstName}! Quick heads-up that your NursifyGH access ${timingLabel.toLowerCase()}. To keep uninterrupted access to all 19,789+ N&MC questions, CBT mocks, OSCE checklists & AI Tutor for the semester (GHS 80 for 120 days, or from GHS 12), you can activate your pass anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
+                                ? `Hi ${firstName}, your 3-day NursifyGH free trial has ended (${timingLabel.toLowerCase()}). Your progress is saved - whenever you're ready to unlock full access to all 123,500+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 80 for 120 days, or from GHS 12), you can activate anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
+                                : `Hi ${firstName}! Quick heads-up that your NursifyGH access ${timingLabel.toLowerCase()}. To keep uninterrupted access to all 123,500+ N&MC questions, CBT mocks, OSCE checklists & AI Tutor for the semester (GHS 80 for 120 days, or from GHS 12), you can activate your pass anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
                               const waHref = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}` : ""
                               return (
                                 <tr
@@ -2327,7 +2327,7 @@ export default function AdminStudentActivityPage() {
                       const isChecked = selectedStudentIds.includes(st.id)
                       const firstName = (st.full_name || "Student").trim().split(/\s+/)[0] || "Student"
                       const waPhone = st.has_active_subscription === false ? normalizeGhPhoneForWa(st.phone_number) : ""
-                      const waText = `Hi ${firstName}, your 3-day NursifyGH free trial has ended. Your progress is saved - whenever you're ready to unlock full access to all 19,789+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 80 for 120 days, or from GHS 12), you can activate anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
+                      const waText = `Hi ${firstName}, your 3-day NursifyGH free trial has ended. Your progress is saved - whenever you're ready to unlock full access to all 123,500+ N&MC questions, CBT mocks, care plans & AI Tutor for the semester (GHS 80 for 120 days, or from GHS 12), you can activate anytime here:\n\nhttps://nursifygh.vercel.app/subscribe`
                       const waHref = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}` : ""
                       return (
                         <tr

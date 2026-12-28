@@ -19,7 +19,7 @@ const ALLIED_PASS_HIGHLIGHTS = [
 ]
 
 const PASS_HIGHLIGHTS = [
-    "19,789+ N&MC Past & Scenario Questions with Clinical Rationales",
+    "123,500+ N&MC Past & Scenario Questions with Clinical Rationales",
     "All 13 Programmes (N&MC · AHPC · MDC) across Levels 100–600",
     "Unlimited 60-Minute Timed CBT Mock Exams & Scenario Rationales",
     "Theory & Practical OSCE Simulator with AI Semantic Examiner Grading",

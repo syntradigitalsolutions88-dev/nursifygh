@@ -11,7 +11,7 @@ const corePillars = [
         badge: "Free Version Active",
         title: "13-Programme Question Bank (N&MC, AHPC & MDC)",
         description:
-            "Practice 19,789+ scenario MCQs across Nursing & Midwifery (N&MC), Allied Health (AHPC), and Physician Assistantship (MDC) from Levels 100–600.",
+            "Practice 123,500+ scenario MCQs across Nursing & Midwifery (N&MC), Allied Health (AHPC), and Physician Assistantship (MDC) from Levels 100–600.",
         icon: (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
@@ -220,7 +220,7 @@ export default function LandingPage() {
                     <p className="mt-6 max-w-2xl mx-auto text-base sm:text-lg text-brand-100/85 leading-relaxed">
                         Built for <strong className="text-white">Nursing &amp; Midwifery</strong> and{" "}
                         <strong className="text-white">Allied Health</strong> students in Ghana—practice{" "}
-                        <strong className="text-white">19,789+ MCQs</strong>, train with{" "}
+                        <strong className="text-white">123,500+ MCQs</strong>, train with{" "}
                         <strong className="text-white">Voice AI Oral Viva</strong>, turn notes &amp; articles into study packs, and vibe in{" "}
                         <strong className="text-white">Vibe Study Hub</strong>.
                     </p>
@@ -486,7 +486,7 @@ export default function LandingPage() {
 
                                 <ul className="mt-6 space-y-3.5">
                                     {[
-                                        "Unlimited access to 19,789+ MCQs across all 13 programmes (Levels 100–600)",
+                                        "Unlimited access to 123,500+ MCQs across all 13 programmes (Levels 100–600)",
                                         "Unlimited 60-minute timed CBT Mock Exams",
                                         "Voice AI Oral Viva Examiner & 24/7 Photo Solver Tutor",
                                         "Ward Language Bridge (Twi, Ga, Ewe & Hausa audio)",

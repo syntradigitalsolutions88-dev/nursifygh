@@ -20,7 +20,7 @@ export default function AboutPage() {
                 <section className="mt-10">
                     <h2 className="text-h2">Why we built this</h2>
                     <p className="mt-3 text-body-sm text-on-surface-muted leading-relaxed">
-                        Students in Ghana&apos;s Nursing and Midwifery Training Colleges (NMTCs) often rely on scattered WhatsApp PDFs, blurry past papers, and unverified answers. NursifyGH brings <strong>19,789+ N&amp;MC-aligned questions with rationales</strong>, timed CBT mock exams, spoken Oral Viva practice, local ward languages, and clinical simulators into one structured workspace.
+                        Students in Ghana&apos;s Nursing and Midwifery Training Colleges (NMTCs) often rely on scattered WhatsApp PDFs, blurry past papers, and unverified answers. NursifyGH brings <strong>123,500+ N&amp;MC-aligned questions with rationales</strong>, timed CBT mock exams, spoken Oral Viva practice, local ward languages, and clinical simulators into one structured workspace.
                     </p>
                 </section>
 

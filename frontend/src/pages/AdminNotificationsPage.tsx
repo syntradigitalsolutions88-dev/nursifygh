@@ -74,8 +74,8 @@ const DEFAULT_BROADCAST_TEMPLATES: BroadcastTemplate[] = [
   },
   {
     id: "milestone_19k",
-    category: "🎉 19,789+ Questions Live",
-    title: "19,789+ MCQs now live across all 13 N&MC, AHPC & MDC programmes",
+    category: "🎉 123,500+ Questions Live",
+    title: "123,500+ MCQs now live across all 13 N&MC, AHPC & MDC programmes",
     message:
       "Full question banks with clinical rationales are live across all 13 N&MC, AHPC & MDC programmes (Levels 100–600). Pick your programme and solve 20 targeted questions today.",
     action_url: "/courses",

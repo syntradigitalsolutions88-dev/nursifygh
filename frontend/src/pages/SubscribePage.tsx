@@ -121,7 +121,7 @@ const ALLIED_INCLUDED_FEATURES = [
 
 const INCLUDED_FEATURES = [
     {
-        title: "19,789+ N&MC, AHPC & MDC Questions",
+        title: "123,500+ N&MC, AHPC & MDC Questions",
         detail: "Full question banks across all 13 N&MC, AHPC & MDC programmes (Levels 100–600) with clinical rationales.",
         icon: (
             <svg className="h-5 w-5 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -500,7 +500,7 @@ export default function SubscribePage() {
                                     RGN · RM · RPN · CHN · NAC · NAP
                                 </p>
                                 <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
-                                    19,789+ MCQs, NANDA-I Care Plans, 10-min OSCE Timer, WHO Partograph &amp; Drug Lab.
+                                    123,500+ MCQs, NANDA-I Care Plans, 10-min OSCE Timer, WHO Partograph &amp; Drug Lab.
                                 </p>
                             </div>
 

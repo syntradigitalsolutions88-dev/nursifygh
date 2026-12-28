@@ -552,7 +552,7 @@ export default function AdminCommissionsPage() {
             setBulkType("INFO")
             setBulkTitle("Unlock Full Semester Access on NursifyGH, {first_name}")
             setBulkBody(
-                `Dear {first_name},\n\nUnlock unlimited access to all 19,789+ past questions, timed CBT mock examinations, AI Tutor, and NANDA care plans with a 120-day Semester Pass (GHS 80, or from GHS 12) at ${appUrl}/subscribe (Mobile Money: 0556025785).`
+                `Dear {first_name},\n\nUnlock unlimited access to all 123,500+ past questions, timed CBT mock examinations, AI Tutor, and NANDA care plans with a 120-day Semester Pass (GHS 80, or from GHS 12) at ${appUrl}/subscribe (Mobile Money: 0556025785).`
             )
             setBulkActionUrl("/subscribe")
             setBulkActionLabel("View Pass")
@@ -679,7 +679,7 @@ export default function AdminCommissionsPage() {
         const appUrl = "https://nursifygh.vercel.app"
         const passLabel = resolvePassLabel(amountGhs)
         const text = hasPass
-            ? `Hello ${firstName}! Your NursifyGH ${passLabel} is now active. Open ${appUrl}/dashboard to access all 19,789+ past questions, timed CBT mock exams, AI Tutor, and NANDA care plans. Best wishes in your revision!`
+            ? `Hello ${firstName}! Your NursifyGH ${passLabel} is now active. Open ${appUrl}/dashboard to access all 123,500+ past questions, timed CBT mock exams, AI Tutor, and NANDA care plans. Best wishes in your revision!`
             : `Hello ${firstName}! Welcome to NursifyGH (${appUrl}). Let us know if you need any help activating your study pass (from GHS 12) or finding your programme courses!`
         return targetPhone
             ? `https://wa.me/${targetPhone}?text=${encodeURIComponent(text)}`
