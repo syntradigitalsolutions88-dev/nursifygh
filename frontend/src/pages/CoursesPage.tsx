@@ -74,6 +74,24 @@ function isCohkCmh200Course(code: string): boolean {
   return COHK_CMH_200_ORDER.has(code.trim().toUpperCase())
 }
 
+const COHK_DCE_100_CODES = [
+  "HAP-111",
+  "CMS-111",
+  "DCE-126",
+  "DCE-113",
+  "DCE-116",
+  "GH-ILT101",
+  "DCE-117",
+  "MIP-111",
+  "DCE-115",
+  "DCE-111",
+]
+const COHK_DCE_100_ORDER = new Map(COHK_DCE_100_CODES.map((code, idx) => [code, idx]))
+
+function isCohkDce100Course(code: string): boolean {
+  return COHK_DCE_100_ORDER.has(code.trim().toUpperCase())
+}
+
 function sortCohkFirst<T extends { code: string }>(
   list: T[],
   orderMap: Map<string, number> = COHK_HIM_200_ORDER
@@ -205,13 +223,16 @@ export default function CoursesPage() {
   const isHim200 = progUpper === "HIM" && levelNum === 200
   const isHp200 = progUpper === "HP" && levelNum === 200
   const isCmh200 = progUpper === "CMH" && levelNum === 200
+  const isDce100 = progUpper === "DCE" && levelNum === 100
   const cohkCourses = isHim200
     ? sortCohkFirst(curriculumCourses.filter((c) => isCohkHim200Course(c.code)), COHK_HIM_200_ORDER)
     : isHp200
       ? sortCohkFirst(curriculumCourses.filter((c) => isCohkHp200Course(c.code)), COHK_HP_200_ORDER)
       : isCmh200
         ? sortCohkFirst(curriculumCourses.filter((c) => isCohkCmh200Course(c.code)), COHK_CMH_200_ORDER)
-        : []
+        : isDce100
+          ? sortCohkFirst(curriculumCourses.filter((c) => isCohkDce100Course(c.code)), COHK_DCE_100_ORDER)
+          : []
 
   const grouped = groupBySemester(curriculumCourses)
   const q = search.trim().toLowerCase()
@@ -685,7 +706,7 @@ export default function CoursesPage() {
                           key={course.id}
                           course={course as CourseWithMeta}
                           isAdmin={Boolean((user as { is_superuser?: boolean }).is_superuser)}
-                          isCohkBadge={(isHim200 && isCohkHim200Course(course.code)) || (isHp200 && isCohkHp200Course(course.code)) || (isCmh200 && isCohkCmh200Course(course.code))}
+                          isCohkBadge={(isHim200 && isCohkHim200Course(course.code)) || (isHp200 && isCohkHp200Course(course.code)) || (isCmh200 && isCohkCmh200Course(course.code)) || (isDce100 && isCohkDce100Course(course.code))}
                           onRemoveOrHide={(cid) => removeOrHideMutation.mutate(cid)}
                           isRemoving={removeOrHideMutation.isPending}
                         />
