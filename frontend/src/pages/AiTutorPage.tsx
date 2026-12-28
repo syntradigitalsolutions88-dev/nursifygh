@@ -1,6 +1,6 @@
 import OralVivaExaminer from "../components/OralVivaExaminer"
 import { useEffect, useRef, useState, useMemo } from "react"
-import { useSearchParams } from "react-router-dom"
+import { Link, useSearchParams } from "react-router-dom"
 import ReactMarkdown from "react-markdown"
 import AppShell from "../components/shell/AppShell"
 import Badge from "../components/ui/Badge"
@@ -42,6 +42,7 @@ interface TutorMessage {
     framework?: string
     deptBadge?: string
     topicHint?: string
+    isLimitReached?: boolean
 }
 
 interface SavedPearl {
@@ -1322,16 +1323,39 @@ export default function AiTutorPage() {
             if (autoSpeak) {
                 speakText(replyId, replyText)
             }
-        } catch {
+        } catch (err: unknown) {
+            const axiosErr = err as {
+                response?: { status?: number; data?: { detail?: string; error?: string } }
+            }
+            const statusCode = axiosErr?.response?.status
+            const serverDetail = (
+                axiosErr?.response?.data?.detail ||
+                axiosErr?.response?.data?.error ||
+                ""
+            ).trim()
+            const isLimitError =
+                statusCode === 403 ||
+                /limit|quota|upgrade|subscribe|free daily|free trial/i.test(serverDetail)
+
             setMessages((prev) => [
                 ...prev,
-                {
-                    id: `t-${Date.now() + 1}`,
-                    role: "tutor",
-                    content:
-                        "Your Free Trial AI limit has been reached — or the server is waking up. If you are on a Free Trial, subscribe to unlock unlimited 24/7 AI Mentor, Oral Viva & Past Questions (/subscription). Otherwise, wait 5 seconds and tap Send again.",
-                    framework: `${activeScopeKey} Offline Notice`,
-                },
+                isLimitError
+                    ? {
+                          id: `t-${Date.now() + 1}`,
+                          role: "tutor",
+                          content:
+                              serverDetail ||
+                              "You have reached your free daily AI Tutor limit (3 free prompts per day). Please subscribe to a NursifyGH Student Pass (from GHS 12) to unlock unlimited 24/7 AI Tutor coaching, Oral Viva, and past questions.",
+                          framework: "Free Limit Reached • Subscribe to Continue",
+                          isLimitReached: true,
+                      }
+                    : {
+                          id: `t-${Date.now() + 1}`,
+                          role: "tutor",
+                          content:
+                              "Could not connect to the AI Tutor server right now. Check your internet connection or wait a few seconds and tap Send again.",
+                          framework: `${activeScopeKey} Connection Notice`,
+                      },
             ])
         } finally {
             setSending(false)
@@ -1985,7 +2009,21 @@ export default function AiTutorPage() {
                                         </div>
                                     )}
 
-                                    {m.role === "tutor" && m.id !== "welcome-1" && (
+                                    {m.role === "tutor" && m.isLimitReached && (
+                                        <div className="mt-3.5 pt-3 border-t border-amber-200 flex flex-wrap items-center justify-between gap-2">
+                                            <span className="text-xs font-semibold text-amber-900">
+                                                Unlimited AI Tutor starts from GHS 12
+                                            </span>
+                                            <Link
+                                                to="/subscribe"
+                                                className="inline-flex items-center justify-center rounded-xl bg-emerald-700 hover:bg-emerald-800 px-4 py-2 text-xs font-extrabold text-white shadow-xs transition-colors"
+                                            >
+                                                Subscribe Now →
+                                            </Link>
+                                        </div>
+                                    )}
+
+                                    {m.role === "tutor" && m.id !== "welcome-1" && !m.isLimitReached && (
                                         <div className="mt-3.5 pt-2.5 border-t border-slate-200 flex flex-wrap items-center gap-2">
                                             {!executiveMode && m.topicHint && (
                                                 <button

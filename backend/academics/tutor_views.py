@@ -837,7 +837,12 @@ class TutorCoachView(APIView):
             else:
                 tutor_quota = DailyUsageQuota.for_today(request.user)
                 if tutor_quota.ai_prompts_used >= DailyUsageQuota.FREE_DAILY_AI_PROMPTS:
-                    return Response({"detail": "You've used all 3 free AI Tutor prompts for today. Upgrade to Pro for unlimited study coaching!"}, status=status.HTTP_403_FORBIDDEN)
+                    return Response(
+                        {
+                            "detail": "You have reached your free daily AI Tutor limit (3 free prompts per day). Please subscribe to unlock unlimited 24/7 AI Tutor coaching, Oral Viva, and past questions."
+                        },
+                        status=status.HTTP_403_FORBIDDEN,
+                    )
         prompt = str(request.data.get("prompt") or "").strip()
         image_data_url = str(request.data.get("image_data_url") or "").strip()
         document_base64 = str(request.data.get("document_base64") or "").strip()
