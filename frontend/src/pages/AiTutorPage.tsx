@@ -863,29 +863,51 @@ export default function AiTutorPage() {
     }, [user])
     const [activeExecToolId, setActiveExecToolId] = useState<string>("exec-all")
 
-    const isAlliedHealth = Boolean(user?.program && isAlliedHealthProgram(user.program)) && !(user?.is_staff || user?.is_superuser)
-    const [activeDeptId, setActiveDeptId] = useState<DepartmentId>("RGN")
-
-    useEffect(() => {
+    const isAlliedHealth = Boolean(user?.program && isAlliedHealthProgram(user.program)) && !isAdminAccount
+    const registeredDeptId: DepartmentId = useMemo(() => {
         const code = getProgramShortCode(user?.program || "").toUpperCase() as DepartmentId
-        const pool = isAlliedHealth ? ALLIED_DEPT_ORDER : NURSING_DEPT_ORDER
-        if (code && pool.includes(code)) {
-            setActiveDeptId(code)
-        } else if (!isAlliedHealth && !pool.includes(activeDeptId)) {
-            setActiveDeptId("RGN")
+        return code && code in DEPARTMENTS ? code : "RGN"
+    }, [user?.program])
+
+    const registeredLevelLabel: string = useMemo(() => {
+        if (user?.level && [100, 200, 300, 400].includes(Number(user.level))) {
+            return `Level ${user.level}`
         }
-    }, [user?.program, isAlliedHealth])
-    const [selectedLevel, setSelectedLevel] = useState<string>("All Levels")
-    const visibleLevels = useMemo(() => {
-        const allowL400 = isAlliedHealth || executiveMode
-        return LEVELS.filter((lvl) => lvl !== "Level 400" || allowL400)
-    }, [isAlliedHealth, executiveMode])
+        if (user?.level_display && LEVELS.includes(user.level_display)) {
+            return user.level_display
+        }
+        return "Level 100"
+    }, [user?.level, user?.level_display])
+
+    const [activeDeptId, setActiveDeptId] = useState<DepartmentId>(registeredDeptId)
 
     useEffect(() => {
-        if (!visibleLevels.includes(selectedLevel)) {
+        if (!isAdminAccount) {
+            setActiveDeptId(registeredDeptId)
+            return
+        }
+        if (registeredDeptId && registeredDeptId in DEPARTMENTS) {
+            setActiveDeptId(registeredDeptId)
+        }
+    }, [isAdminAccount, registeredDeptId])
+
+    const [selectedLevel, setSelectedLevel] = useState<string>(
+        isAdminAccount ? "All Levels" : registeredLevelLabel
+    )
+    const visibleLevels = useMemo(() => {
+        if (!isAdminAccount) {
+            return [registeredLevelLabel]
+        }
+        return LEVELS
+    }, [isAdminAccount, registeredLevelLabel])
+
+    useEffect(() => {
+        if (!isAdminAccount) {
+            setSelectedLevel(registeredLevelLabel)
+        } else if (!visibleLevels.includes(selectedLevel)) {
             setSelectedLevel("All Levels")
         }
-    }, [visibleLevels, selectedLevel])
+    }, [isAdminAccount, registeredLevelLabel, visibleLevels, selectedLevel])
     const [activeToolId, setActiveToolId] = useState<string | null>(null)
     const [workspaceTab, setWorkspaceTab] = useState<"tools" | "questions" | "notes">("tools")
 
@@ -996,8 +1018,16 @@ export default function AiTutorPage() {
         }
     }, [user?.id, user?.is_staff, user?.is_superuser])
 
-    const visibleDeptOrder: DepartmentId[] = isAlliedHealth ? ALLIED_DEPT_ORDER : NURSING_DEPT_ORDER
-    const effectiveDeptId: DepartmentId = visibleDeptOrder.includes(activeDeptId)
+    const visibleDeptOrder: DepartmentId[] = useMemo(() => {
+        if (!isAdminAccount) {
+            return [registeredDeptId]
+        }
+        return [...NURSING_DEPT_ORDER, ...ALLIED_DEPT_ORDER]
+    }, [isAdminAccount, registeredDeptId])
+
+    const effectiveDeptId: DepartmentId = !isAdminAccount
+        ? registeredDeptId
+        : visibleDeptOrder.includes(activeDeptId)
         ? activeDeptId
         : visibleDeptOrder[0] || "RGN"
     const dept = DEPARTMENTS[effectiveDeptId]
@@ -1044,6 +1074,9 @@ export default function AiTutorPage() {
     }
 
     function handleSelectDepartment(newDept: DepartmentId) {
+        if (!isAdminAccount && newDept !== registeredDeptId) {
+            return
+        }
         setExecutiveMode(false)
         setActiveDeptId(newDept)
         setActiveToolId(null)
@@ -1239,6 +1272,9 @@ export default function AiTutorPage() {
         setAttachedImage(null)
         setAttachedImageName("")
         setAttachedDoc(null)
+        if (!executiveMode && activeToolId) {
+            setActiveToolId(null)
+        }
         setSending(true)
 
         try {
@@ -1253,6 +1289,7 @@ export default function AiTutorPage() {
             const res = await api.post("/academics/tutor/", {
                 prompt: apiPrompt,
                 department: executiveMode ? "EXECUTIVE" : dept.shortName,
+                level: executiveMode ? selectedLevel : registeredLevelLabel,
                 mode: executiveMode ? "executive_assistant" : "student_mentor",
                 image_data_url: imgToSend || undefined,
                 document_base64: docToSend?.base64 || undefined,
@@ -1465,54 +1502,71 @@ export default function AiTutorPage() {
                     </div>
                 )}
 
-                {/* Department Switcher */}
-                <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs">
-                    <div className="flex items-center justify-between gap-2 mb-2 px-1">
-                        <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
-                            {executiveMode ? "Or Preview Student Departments" : "Select Your Department"}
+                {/* Registered Programme & Level (Locked for Students; Switchable for Admin Preview) */}
+                {!isAdminAccount ? (
+                    <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-2xs flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2.5">
+                            <span className="rounded-lg bg-emerald-700 px-2.5 py-1 text-xs font-extrabold text-white">
+                                {dept.shortName}
+                            </span>
+                            <div>
+                                <p className="text-sm font-bold text-slate-900 leading-tight">{dept.fullName}</p>
+                                <p className="text-xs text-slate-500">Registered Programme Track</p>
+                            </div>
+                        </div>
+                        <span className="rounded-lg border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-bold text-slate-800">
+                            {registeredLevelLabel}
                         </span>
-                        {!executiveMode && (
-                            <div className="flex items-center gap-1">
-                                {visibleLevels.map((lvl) => (
+                    </div>
+                ) : (
+                    <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs">
+                        <div className="flex items-center justify-between gap-2 mb-2 px-1">
+                            <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                                {executiveMode ? "Or Preview Student Departments" : "Preview Student Department"}
+                            </span>
+                            {!executiveMode && (
+                                <div className="flex items-center gap-1">
+                                    {visibleLevels.map((lvl) => (
+                                        <button
+                                            key={lvl}
+                                            type="button"
+                                            onClick={() => setSelectedLevel(lvl)}
+                                            className={`rounded-md px-2 py-0.5 text-xs font-semibold transition-colors ${
+                                                selectedLevel === lvl
+                                                    ? "bg-slate-900 text-white"
+                                                    : "text-slate-600 hover:bg-slate-100"
+                                            }`}
+                                        >
+                                            {lvl === "All Levels" ? "All" : lvl.replace("Level ", "L")}
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+                            {visibleDeptOrder.map((id) => {
+                                const item = DEPARTMENTS[id]
+                                const isActive = !executiveMode && id === activeDeptId
+                                return (
                                     <button
-                                        key={lvl}
+                                        key={id}
                                         type="button"
-                                        onClick={() => setSelectedLevel(lvl)}
-                                        className={`rounded-md px-2 py-0.5 text-xs font-semibold transition-colors ${
-                                            selectedLevel === lvl
-                                                ? "bg-slate-900 text-white"
-                                                : "text-slate-600 hover:bg-slate-100"
+                                        onClick={() => handleSelectDepartment(id)}
+                                        className={`rounded-xl border px-2.5 py-2 text-center transition-all ${
+                                            isActive
+                                                ? "border-emerald-700 bg-emerald-700 text-white shadow-xs"
+                                                : "border-slate-200 bg-white text-slate-800 hover:border-emerald-300 hover:bg-emerald-50/40"
                                         }`}
                                     >
-                                        {lvl === "All Levels" ? "All" : lvl.replace("Level ", "L")}
+                                        <p className="text-sm font-bold leading-tight">{item.shortName}</p>
+                                        <p className="text-xs opacity-90 truncate mt-0.5">{item.fullName}</p>
                                     </button>
-                                ))}
-                            </div>
-                        )}
+                                )
+                            })}
+                        </div>
                     </div>
-
-                    <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
-                        {visibleDeptOrder.map((id) => {
-                            const item = DEPARTMENTS[id]
-                            const isActive = !executiveMode && id === activeDeptId
-                            return (
-                                <button
-                                    key={id}
-                                    type="button"
-                                    onClick={() => handleSelectDepartment(id)}
-                                    className={`rounded-xl border px-2.5 py-2 text-center transition-all ${
-                                        isActive
-                                            ? "border-emerald-700 bg-emerald-700 text-white shadow-xs"
-                                            : "border-slate-200 bg-white text-slate-800 hover:border-emerald-300 hover:bg-emerald-50/40"
-                                    }`}
-                                >
-                                    <p className="text-sm font-bold leading-tight">{item.shortName}</p>
-                                    <p className="text-xs opacity-90 truncate mt-0.5">{item.fullName}</p>
-                                </button>
-                            )
-                        })}
-                    </div>
-                </div>
+                )}
 
                 {/* Hero Banner */}
                 <div

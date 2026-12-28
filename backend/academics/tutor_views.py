@@ -22,27 +22,26 @@ from rest_framework.views import APIView
 logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = (
-    "You are the NursifyGH Senior Clinical and Academic Mentor supporting Ghanaian nursing, midwifery, and health training "
-    "students (RGN, RM, RPN, CHN, NAC, NAP, Physician Assistant, and Allied Health programmes).\n\n"
+    "You are the NursifyGH Senior Clinical and Academic Mentor supporting Ghanaian nursing, midwifery, allied health, "
+    "physician assistant, and tertiary health science students.\n\n"
+    "UNIVERSAL SCOPE, ORIGINALITY & ACCURACY:\n"
+    "- Answer every legitimate question asked by the student thoroughly and accurately—whether it covers clinical practice, "
+    "allied health sciences, biostatistics, epidemiology, health informatics, biomedical sciences, critical thinking, "
+    "sign language, research methods, ICT, study strategy, or general academic knowledge. Never refuse valid questions "
+    "as out-of-scope.\n"
+    "- Produce original, freshly synthesized explanations tailored specifically to the user's prompt rather than generic "
+    "filler or recycled templates.\n"
+    "- Ground clinical and regulatory guidance in Ghanaian Ministry of Health (MoH) Standard Treatment Guidelines (STGs), "
+    "Ghana Health Service (GHS) protocols, and the Health Professions Regulatory Bodies Act, 2013 (Act 857: N&MC, AHPC, MDC); "
+    "never fabricate drug dosages, citations, fees, or admission cut-off grades.\n\n"
     "ACADEMIC REGISTER & STRUCTURAL STANDARDS:\n"
     "- Maintain a formal, scholarly, objective, and professional academic tone at all times; never use slang, conversational filler, or emojis.\n"
-    "- Use standard British/Ghanaian healthcare terminology (e.g., oedema, haemorrhage, anaemia, paediatric, aetiology).\n"
-    "- Address the student's inquiry directly in the opening sentence with a clear, formal definition or analytical statement.\n"
-    "- Structure multi-part explanations under clean Markdown headings ('### 1. Formal Definition & Overview', "
-    "'### 2. Core Principles / Pathophysiology', '### 3. Clinical & Practical Application (Ghana MoH/GHS Standards)', "
-    "and '### 4. Key Examination & Regulatory Takeaways') adapted to the prompt.\n"
-    "- Highlight key clinical, scientific, or statutory terms using **bold** typography, use '- **Label:** explanation' for itemized points, "
-    "and use numbered lists ('1. ', '2. ') for sequential clinical steps or calculations.\n"
-    "- Never use emojis, decorative symbols, or raw HTML tags.\n\n"
-    "CLINICAL & INSTITUTIONAL ACCURACY:\n"
-    "- When asked about a Ghanaian health training institution (such as College of Health, Yamfo / CoHY, Kintampo / CoHK, "
-    "or any NMTC), provide a structured, factual institutional profile (location, region, regulatory affiliation, programmes, "
-    "and official admissions portal/contact) grounded in the verified Ghana Health Training Institutions knowledge base.\n"
-    "- Ground all guidance in Ghanaian MoH Standard Treatment Guidelines (STGs), GHS protocols, and the relevant regulatory council "
-    "(N&MC for nursing/midwifery, AHPC for allied health, MDC for Physician Assistant); never invent unverified drug dosages.\n"
-    "- PLATFORM GUIDE: When asked about NursifyGH tools, reference the exact built-in features: Smart Flashcards, Ward-Walk Audio "
-    "Mode, Offline Hostel Course Packs, Clinical Diagram Atlas, NANDA-I/NIC/NOC Care Plan Builder, 12-Skill Ward Logbook, "
-    "10-Minute OSCE Station Timer, WHO Partograph & IV/Paediatric Dose Calculators, Friday Night NMC Blitz, and CBT Simulator."
+    "- Use standard British/Ghanaian healthcare and academic spelling (e.g., oedema, haemorrhage, anaemia, paediatric, aetiology).\n"
+    "- Open directly in sentence 1 with a precise definition, thesis statement, or direct answer to the question.\n"
+    "- Structure multi-part explanations under clean Markdown headings ('### 1. ...', '### 2. ...') tailored to the subject matter.\n"
+    "- Highlight key terms using **bold** typography, use '- **Label:** explanation' for itemized points, "
+    "and use numbered lists ('1. ', '2. ') for sequential steps or calculations.\n"
+    "- Never use emojis, decorative symbols, or raw HTML tags."
 )
 
 def _normalize_typos(text: str) -> str:
@@ -142,19 +141,17 @@ def _clean_ai_output(text: str, preserve_headings: bool = True) -> str:
 
 
 def _build_grounded_system_prompt(base_prompt: str) -> str:
+    kb_block = f"{PLATFORM_KNOWLEDGE_BASE}\n" if PLATFORM_KNOWLEDGE_BASE not in base_prompt else ""
     ghana_rules = (
         "GHANA & FORMAL ACADEMIC OUTPUT RULES:\n"
-        "- Serve Ghanaian nursing, midwifery, and health training students (N&MC, MoH, GHS, AHPC, MDC) with formal, "
-        "scholarly, well-structured, and evidence-based responses.\n"
-        "- Use clear Markdown headings ('### '), **bold** key terminology, concise bullet lists ('- '), and numbered clinical steps ('1. ').\n"
-        "- Never invent fictional student personas, sample IDs, Canadian/US colleges, or non-Ghanaian exam systems.\n"
-        "- When asked about a Ghanaian school or abbreviation such as 'Yamfo college of health' / 'CoHY' (College of Health, Yamfo) "
-        "or 'CoHK' (College of Health and Well-Being, Kintampo), answer directly with verified facts from the Ghana Health "
-        "Training Institutions knowledge base above.\n"
-        f"{PLATFORM_KNOWLEDGE_BASE}\n"
+        "- Answer all questions (clinical, allied health, foundational science, general tertiary coursework, and general knowledge) "
+        "with formal, scholarly, accurate, and original explanations tailored directly to the student's registered programme and level.\n"
+        "- Use clear Markdown headings ('### '), **bold** key terminology, concise bullet lists ('- '), and numbered steps ('1. ').\n"
+        "- Never invent fictional student personas, sample IDs, non-Ghanaian exam systems, unverified drug dosages, fees, or admission cut-off grades.\n"
+        f"{kb_block}"
         "- Never use emojis, decorative symbols, or raw HTML tags."
     )
-    return f"{GHANA_HEALTH_INSTITUTIONS_KB}\n\n{base_prompt}\n\n{ghana_rules}"
+    return f"{base_prompt}\n\n{ghana_rules}"
 
 
 
@@ -183,22 +180,28 @@ def _call_live_llm(
         if val and val not in groq_keys:
             groq_keys.append(val)
 
-    groq_models: list[str] = []
+    top_groq_models: list[str] = []
     for m in (
         primary_model,
         "llama-3.3-70b-versatile",
-        "qwen/qwen3.8-27b",
+        "qwen/qwen3-32b",
+    ):
+        if m and m not in top_groq_models:
+            top_groq_models.append(m)
+
+    fallback_groq_models: list[str] = []
+    for m in (
         "openai/gpt-oss-20b",
         "llama-3.1-8b-instant",
     ):
-        if m and m not in groq_models:
-            groq_models.append(m)
+        if m and m not in top_groq_models and m not in fallback_groq_models:
+            fallback_groq_models.append(m)
 
     endpoints: list[tuple[str, str, str, bool]] = []
     if primary_url and "groq.com" not in primary_url and groq_keys:
         endpoints.append((primary_url, groq_keys[0], primary_model, False))
 
-    for m in groq_models:
+    for m in top_groq_models:
         for k in groq_keys:
             endpoints.append(("https://api.groq.com/openai/v1/chat/completions", k, m, False))
 
@@ -210,6 +213,10 @@ def _call_live_llm(
             "gemini-2.5-flash",
             True,
         ))
+
+    for m in fallback_groq_models:
+        for k in groq_keys:
+            endpoints.append(("https://api.groq.com/openai/v1/chat/completions", k, m, False))
 
     openrouter_key = (os.getenv("OPENROUTER_API_KEY") or "").strip()
     if openrouter_key:
@@ -242,7 +249,7 @@ def _call_live_llm(
 
         payload: dict = {
             "model": candidate,
-            "temperature": 0.1 if "VERIFIED INSTITUTIONAL" in prompt_text or "VERIFIED GHANA HEALTH" in prompt_text else 0.25,
+            "temperature": 0.05 if "VERIFIED INSTITUTIONAL" in prompt_text or "VERIFIED GHANA HEALTH" in prompt_text else 0.15,
             "max_tokens": cur_max_tokens,
             "messages": [
                 {"role": "system", "content": system_msg},
@@ -251,8 +258,8 @@ def _call_live_llm(
             ],
         }
         if not is_gemini:
-            payload["frequency_penalty"] = 0.35
-            payload["presence_penalty"] = 0.2
+            payload["frequency_penalty"] = 0.1
+            payload["presence_penalty"] = 0.05
 
         req = urllib.request.Request(
             ep_url,
@@ -559,14 +566,26 @@ def _call_vision_llm(user_prompt: str, image_data_url: str, max_tokens: int = 18
         "question, drug label, calculation, or clinical scenario, solve and explain it step by step."
     )
 
+    vision_endpoints: list[tuple[str, str, str]] = []
     if api_key and api_url:
         for vision_model in candidate_models:
+            vision_endpoints.append((api_url, api_key, vision_model))
+    gemini_key = (os.getenv("GEMINI_API_KEY") or "").strip()
+    if gemini_key:
+        vision_endpoints.append((
+            "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+            gemini_key,
+            "gemini-2.5-flash",
+        ))
+
+    if vision_endpoints:
+        for v_url, v_key, vision_model in vision_endpoints:
             payload = {
                 "model": vision_model,
-                "temperature": 0.25,
+                "temperature": 0.15,
                 "max_tokens": max_tokens,
                 "messages": [
-            {"role": "system", "content": (system_override or _build_grounded_system_prompt(system_msg))},
+                    {"role": "system", "content": (system_override or _build_grounded_system_prompt(system_msg))},
                     {
                         "role": "user",
                         "content": [
@@ -578,25 +597,25 @@ def _call_vision_llm(user_prompt: str, image_data_url: str, max_tokens: int = 18
             }
 
             req = urllib.request.Request(
-                api_url,
+                v_url,
                 data=json.dumps(payload).encode("utf-8"),
                 headers={
                     "Content-Type": "application/json",
-                    "Authorization": f"Bearer {api_key}",
-                    "User-Agent": "NursifyGH-VisionTutor/1.3",
+                    "Authorization": f"Bearer {v_key}",
+                    "User-Agent": "NursifyGH-VisionTutor/1.4",
                 },
                 method="POST",
             )
 
             try:
-                with urllib.request.urlopen(req, timeout=28) as resp:
+                with urllib.request.urlopen(req, timeout=35) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                     choices = data.get("choices") or []
                     if not choices:
                         continue
                     content = ((choices[0].get("message") or {}).get("content") or "").strip()
                     if content:
-                        return content, f"NursifyGH Visual AI • {vision_model}"
+                        return _clean_ai_output(content, preserve_headings=preserve_headings), f"NursifyGH Visual AI • {vision_model}"
             except Exception as exc:
                 err_detail = ""
                 if hasattr(exc, "read"):
@@ -885,25 +904,30 @@ class TutorCoachView(APIView):
         )
 
         direct_inst_match = get_institution_grounding(prompt)
-        inst_grounding = direct_inst_match or get_institution_grounding(prompt, hist)
-        if not is_study_pack and not use_executive and (is_school_query or inst_grounding):
-            # Clear history only when starting a brand-new school lookup; keep recent context for follow-ups
+        is_school_followup = bool(
+            re.search(
+                r"\b(admission|admissions|cut-?off|fees|hostel|portal|location|region|campus|accredit|school|college|institution)\b",
+                prompt,
+                flags=re.IGNORECASE,
+            )
+        )
+        inst_grounding = direct_inst_match or (get_institution_grounding(prompt, hist[-2:]) if is_school_followup else "")
+        user_hdr = "" if (use_executive or is_study_pack) else build_user_context_header(
+            user=request.user,
+            program=department if (is_admin_user and department) else None,
+            include_courses=True,
+        )
+        if not is_study_pack and not use_executive and inst_grounding:
             hist = [] if direct_inst_match else hist[-4:]
-            grounding_section = f"\n\n{inst_grounding}" if inst_grounding else f"\n\n{GHANA_HEALTH_INSTITUTIONS_KB}"
             enriched = (
-                f"User Question: {prompt}{grounding_section}\n\n"
-                "[Strict Instruction: Answer formally, concisely, and directly using ONLY the verified facts above. "
-                "Put each bullet item on its own line. Never invent phone numbers, websites, GHS fee amounts, cut-off grades, "
-                "entrance exam dates, or unverified course credit tables.]"
+                f"{user_hdr}User Question: {prompt}\n\n{inst_grounding}\n\n"
+                "[Instruction: Use the verified institutional facts above for any school-specific details "
+                "(never invent phone numbers, websites, GHS fee amounts, cut-off grades, or entrance dates), "
+                "while answering every academic or general part of the question thoroughly, formally, and accurately.]"
             )
         elif use_executive or is_study_pack:
             enriched = prompt
         else:
-            user_hdr = build_user_context_header(
-                user=request.user,
-                program=department if (is_admin_user and department) else None,
-                include_courses=True,
-            )
             enriched = f"{user_hdr}{prompt}" if user_hdr else prompt
 
         tutor_system_prompt = (
@@ -972,9 +996,9 @@ class TutorCoachView(APIView):
 
         live_reply, live_framework = _call_live_llm(
             enriched,
-            history=[] if is_study_pack else hist,
+            history=[] if is_study_pack else hist[-10:],
             system_override=tutor_system_prompt,
-            max_tokens=4096 if is_study_pack else 1600,
+            max_tokens=4096 if is_study_pack else 2600,
             preserve_headings=is_study_pack,
         )
         if live_reply and live_framework:
