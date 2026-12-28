@@ -59,6 +59,21 @@ function isCohkHp200Course(code: string): boolean {
   return COHK_HP_200_ORDER.has(code.trim().toUpperCase())
 }
 
+const COHK_CMH_200_CODES = [
+  "CMH-215",
+  "CMH-216",
+  "CMH-217",
+  "CMH-218",
+  "CMH-219",
+  "CMH-231",
+  "CMH-232",
+]
+const COHK_CMH_200_ORDER = new Map(COHK_CMH_200_CODES.map((code, idx) => [code, idx]))
+
+function isCohkCmh200Course(code: string): boolean {
+  return COHK_CMH_200_ORDER.has(code.trim().toUpperCase())
+}
+
 function sortCohkFirst<T extends { code: string }>(
   list: T[],
   orderMap: Map<string, number> = COHK_HIM_200_ORDER
@@ -189,11 +204,14 @@ export default function CoursesPage() {
   const levelNum = Number(user.level)
   const isHim200 = progUpper === "HIM" && levelNum === 200
   const isHp200 = progUpper === "HP" && levelNum === 200
+  const isCmh200 = progUpper === "CMH" && levelNum === 200
   const cohkCourses = isHim200
     ? sortCohkFirst(curriculumCourses.filter((c) => isCohkHim200Course(c.code)), COHK_HIM_200_ORDER)
     : isHp200
       ? sortCohkFirst(curriculumCourses.filter((c) => isCohkHp200Course(c.code)), COHK_HP_200_ORDER)
-      : []
+      : isCmh200
+        ? sortCohkFirst(curriculumCourses.filter((c) => isCohkCmh200Course(c.code)), COHK_CMH_200_ORDER)
+        : []
 
   const grouped = groupBySemester(curriculumCourses)
   const q = search.trim().toLowerCase()
@@ -667,7 +685,7 @@ export default function CoursesPage() {
                           key={course.id}
                           course={course as CourseWithMeta}
                           isAdmin={Boolean((user as { is_superuser?: boolean }).is_superuser)}
-                          isCohkBadge={(isHim200 && isCohkHim200Course(course.code)) || (isHp200 && isCohkHp200Course(course.code))}
+                          isCohkBadge={(isHim200 && isCohkHim200Course(course.code)) || (isHp200 && isCohkHp200Course(course.code)) || (isCmh200 && isCohkCmh200Course(course.code))}
                           onRemoveOrHide={(cid) => removeOrHideMutation.mutate(cid)}
                           isRemoving={removeOrHideMutation.isPending}
                         />
