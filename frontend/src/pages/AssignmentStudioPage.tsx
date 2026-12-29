@@ -709,11 +709,21 @@ interface SavedAssignmentRecord {
     content: string
 }
 
-const SAVED_ASSIGNMENTS_KEY = "nursifygh_saved_assignments_v1"
+function getSavedAssignmentsKey(userId?: string | number | null): string {
+    return userId ? `nursifygh_saved_assignments_v2_${userId}` : "nursifygh_saved_assignments_v2_guest"
+}
 
-function loadSavedAssignments(): SavedAssignmentRecord[] {
+function getSchoolTemplateKey(userId?: string | number | null): string {
+    return userId ? `${SAVED_SCHOOL_TEMPLATE_KEY}_${userId}` : `${SAVED_SCHOOL_TEMPLATE_KEY}_guest`
+}
+
+function getSchoolProfilesKey(userId?: string | number | null): string {
+    return userId ? `${SAVED_SCHOOL_PROFILES_KEY}_${userId}` : `${SAVED_SCHOOL_PROFILES_KEY}_guest`
+}
+
+function loadSavedAssignments(userId?: string | number | null): SavedAssignmentRecord[] {
     try {
-        const raw = localStorage.getItem(SAVED_ASSIGNMENTS_KEY)
+        const raw = localStorage.getItem(getSavedAssignmentsKey(userId))
         if (!raw) return []
         const parsed = JSON.parse(raw)
         return Array.isArray(parsed) ? parsed : []
@@ -722,16 +732,17 @@ function loadSavedAssignments(): SavedAssignmentRecord[] {
     }
 }
 
-function persistSavedAssignments(records: SavedAssignmentRecord[]): SavedAssignmentRecord[] {
+function persistSavedAssignments(records: SavedAssignmentRecord[], userId?: string | number | null): SavedAssignmentRecord[] {
+    const storageKey = getSavedAssignmentsKey(userId)
     const trimmed = records.slice(0, 15)
     try {
-        localStorage.setItem(SAVED_ASSIGNMENTS_KEY, JSON.stringify(trimmed))
+        localStorage.setItem(storageKey, JSON.stringify(trimmed))
         return trimmed
     } catch {
         // If storage quota is tight, keep latest 6 without heavy fields
         const compact = trimmed.slice(0, 6)
         try {
-            localStorage.setItem(SAVED_ASSIGNMENTS_KEY, JSON.stringify(compact))
+            localStorage.setItem(storageKey, JSON.stringify(compact))
         } catch {
             // ignore quota errors
         }
@@ -865,14 +876,14 @@ export default function AssignmentStudioPage() {
     )
     useEffect(() => {
         if (!user) return
-        const hasSavedTemplate = Boolean(localStorage.getItem(SAVED_SCHOOL_TEMPLATE_KEY))
+        const hasSavedTemplate = Boolean(localStorage.getItem(getSchoolTemplateKey(user?.id)))
         if (user.institution) {
             setInstitution((prev) =>
                 !prev || prev === "College of Health / Tertiary Health Institution" || prev === "Nursing and Midwifery Training College"
                     ? user.institution
                     : prev
             )
-            if (!localStorage.getItem(SAVED_SCHOOL_TEMPLATE_KEY)) {
+            if (!localStorage.getItem(getSchoolTemplateKey(user?.id))) {
                 const matched = inferSchoolPresetFromProfile(user.institution, isAlliedHealthProgram(user.program))
                 if (matched) {
                     setPresetId(matched.id)
@@ -951,13 +962,16 @@ export default function AssignmentStudioPage() {
     }
 
     useEffect(() => {
+        setSavedAssignments(loadSavedAssignments(user?.id))
+        setSavedRuleProfiles([])
+        setHasSavedSchoolRules(false)
         try {
-            const rawProfiles = localStorage.getItem(SAVED_SCHOOL_PROFILES_KEY)
+            const rawProfiles = localStorage.getItem(getSchoolProfilesKey(user?.id))
             if (rawProfiles) {
                 const parsedProfiles = JSON.parse(rawProfiles)
                 if (Array.isArray(parsedProfiles)) setSavedRuleProfiles(parsedProfiles)
             }
-            const raw = localStorage.getItem(SAVED_SCHOOL_TEMPLATE_KEY)
+            const raw = localStorage.getItem(getSchoolTemplateKey(user?.id))
             if (!raw) return
             const tpl = JSON.parse(raw) as SavedSchoolTemplate
             applySavedSchoolTemplate(tpl, "My Saved School Rules")
@@ -1058,7 +1072,7 @@ export default function AssignmentStudioPage() {
         try {
             const shouldSaveProfile = saveAsProfile === true
             const payload = buildCurrentSchoolRulePayload()
-            localStorage.setItem(SAVED_SCHOOL_TEMPLATE_KEY, JSON.stringify(payload))
+            localStorage.setItem(getSchoolTemplateKey(user?.id), JSON.stringify(payload))
             setHasSavedSchoolRules(true)
             setActiveRuleSourceLabel(shouldSaveProfile ? (payload.profileName || "Named School Profile") : "My Saved School Rules")
             if (shouldSaveProfile) {
@@ -1068,7 +1082,7 @@ export default function AssignmentStudioPage() {
                     ...savedRuleProfiles.filter((p) => (p.profileName || "") !== label),
                 ].slice(0, 8)
                 setSavedRuleProfiles(nextProfiles)
-                localStorage.setItem(SAVED_SCHOOL_PROFILES_KEY, JSON.stringify(nextProfiles))
+                localStorage.setItem(getSchoolProfilesKey(user?.id), JSON.stringify(nextProfiles))
                 setNewRuleProfileName("")
             }
             setSchoolTemplateSaved(true)
@@ -1166,7 +1180,7 @@ export default function AssignmentStudioPage() {
 
     const handleClearSavedSchoolRules = () => {
         try {
-            localStorage.removeItem(SAVED_SCHOOL_TEMPLATE_KEY)
+            localStorage.removeItem(getSchoolTemplateKey(user?.id))
             setHasSavedSchoolRules(false)
         } catch {
             // ignore
@@ -1631,7 +1645,7 @@ ${formattedCitations.trim()}`
         }
     }
     const [savedAssignments, setSavedAssignments] = useState<SavedAssignmentRecord[]>(() =>
-        loadSavedAssignments()
+        loadSavedAssignments(user?.id)
     )
 
     const saveCurrentAssignmentToHistory = (contentText: string, resolvedTitle?: string) => {
@@ -1674,7 +1688,7 @@ ${formattedCitations.trim()}`
             const withoutDup = prev.filter(
                 (item) => item.topic.toLowerCase() !== cleanTopic.toLowerCase() || item.courseCode !== courseCode
             )
-            return persistSavedAssignments([newRecord, ...withoutDup])
+            return persistSavedAssignments([newRecord, ...withoutDup], user?.id)
         })
     }
 
@@ -3101,7 +3115,7 @@ ${formattedCitations.trim()}`
                                                     type="button"
                                                     onClick={() => {
                                                         try {
-                                                            const raw = localStorage.getItem(SAVED_SCHOOL_TEMPLATE_KEY)
+                                                            const raw = localStorage.getItem(getSchoolTemplateKey(user?.id))
                                                             if (raw) {
                                                                 applySavedSchoolTemplate(JSON.parse(raw) as SavedSchoolTemplate, "My Saved School Rules")
                                                                 setSchoolTemplateSaved(true)
