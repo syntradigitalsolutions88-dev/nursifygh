@@ -51,6 +51,29 @@ function loadSavedAssignmentsForUser(userId?: string | number | null): SavedAssi
     }
 }
 
+function saveDeckToLocalHistory(
+    userId: string | number | null | undefined,
+    record: Omit<SavedAssignmentLite, "id" | "savedAt">
+): SavedAssignmentLite[] {
+    const key = userId ? `nursifygh_saved_assignments_v2_${userId}` : "nursifygh_saved_assignments_v2_guest"
+    const existing = loadSavedAssignmentsForUser(userId)
+    const entry: SavedAssignmentLite = {
+        ...record,
+        id: `deck_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        savedAt: new Date().toISOString(),
+    }
+    const deduped = existing.filter(
+        (item) => !(item.topic.trim().toLowerCase() === entry.topic.trim().toLowerCase() && (item.courseCode || "") === (entry.courseCode || ""))
+    )
+    const updated = [entry, ...deduped].slice(0, 15)
+    try {
+        localStorage.setItem(key, JSON.stringify(updated))
+    } catch {
+        // ignore quota errors
+    }
+    return updated
+}
+
 function loadSavedSchoolDefaults(): Partial<AssignmentCoverMeta> {
     try {
         const keys = Object.keys(localStorage).filter((k) => k.startsWith("nursifygh_school_template"))
@@ -359,6 +382,43 @@ export default function PowerPointStudioPage() {
         setStatusBanner(`Converted "${rec.topic}" into ${built.slides.length} presentation slides.`)
     }
 
+    const persistCurrentDeckToHistory = (deckTitle: string, deckMarkdown: string) => {
+        const updatedList = saveDeckToLocalHistory(user?.id, {
+            institution: institution.trim() || "Tertiary Health Institution",
+            department: department.trim() || "Department of Health Sciences",
+            programme: programme.trim() || "Health Sciences",
+            level: level.trim() || "Level 200",
+            courseCode: courseCode.trim(),
+            courseTitle: courseTitle.trim(),
+            lecturerName: lecturerName.trim(),
+            submissionDate: submissionDate.trim(),
+            submissionMode: "INDIVIDUAL",
+            studentName: studentName.trim() || "Student Presenter",
+            indexNumber: indexNumber.trim(),
+            groupName: "",
+            groupMembers: [],
+            citationStyle: "APA 7th Edition",
+            fontFamily: selectedTemplate === "clean_editorial_serif" ? "Georgia" : "Calibri",
+            lineSpacing: "1.15",
+            topic: deckTitle,
+            content: deckMarkdown,
+        })
+        setSavedPapers(updatedList)
+    }
+
+    const handleSaveDeckClick = () => {
+        if (slides.length === 0) return
+        const mdToSave =
+            rawDeckMarkdown.trim() ||
+            slides
+                .filter((s) => !s.isCover)
+                .map((s) => `## ${s.title}\n${s.bullets.map((b) => `- ${b}`).join("\n")}`)
+                .join("\n\n")
+        const deckTitle = (topic || slides[0]?.title || "Seminar Presentation").trim()
+        persistCurrentDeckToHistory(deckTitle, mdToSave)
+        setStatusBanner(`Saved "${deckTitle}" to your Presentation & Assignment History.`)
+    }
+
     const handleGenerateDeck = async () => {
         if (!topic.trim()) {
             setErrorMsg("Enter your presentation or seminar topic first.")
@@ -377,19 +437,36 @@ export default function PowerPointStudioPage() {
                 .filter(Boolean)
                 .join("\n")
 
-            const res = await api.post("/academics/assignment-generate/", {
-                institution,
-                department,
-                programme,
-                level,
-                course_code: courseCode,
-                course_title: courseTitle,
+            const payload = {
+                institution: institution.trim() || "Tertiary Health Institution",
+                department: department.trim() || "Department of Health Sciences",
+                programme: programme.trim() || "Health Sciences",
+                level: level.trim() || "Level 200",
+                course_code: courseCode.trim(),
+                course_title: courseTitle.trim(),
                 assignment_type: "SEMINAR",
+                citation_style: "APA 7th Edition",
                 word_target: "1200-1500 words",
                 deep_research: true,
+                table_mode: "auto",
+                school_rules: `Institution: ${institution}; Programme: ${programme} (${level}); Seminar Slide Deck (${slideCountTarget} slides).`,
                 topic: topic.trim(),
                 extra_instructions: slideGuide,
-            })
+            }
+
+            let res
+            try {
+                res = await api.post("/academics/assignment-generate/", payload, { timeout: 140000 })
+            } catch (firstErr: unknown) {
+                const status = (firstErr as { response?: { status?: number } })?.response?.status
+                // If Render was waking from cold start (no status / 502 / 503 / 504), retry once automatically
+                if (!status || status === 502 || status === 503 || status === 504) {
+                    setStatusBanner("Waking up academic slide server and retrying automatically...")
+                    res = await api.post("/academics/assignment-generate/", payload, { timeout: 140000 })
+                } else {
+                    throw firstErr
+                }
+            }
 
             const content = String(res.data?.content || "").trim()
             const finalTitle = String(res.data?.title || topic).trim()
@@ -404,7 +481,8 @@ export default function PowerPointStudioPage() {
             const built = buildPptxPreviewSlides(baseM, content, selectedTemplate)
             setSlides(built.slides)
             setActiveSlideIndex(0)
-            setStatusBanner(`Generated ${built.slides.length} widescreen slides with speaker notes.`)
+            persistCurrentDeckToHistory(finalTitle, content)
+            setStatusBanner(`Generated ${built.slides.length} widescreen slides & saved to your history.`)
 
             if (includeVisuals) {
                 setFetchingPhotos(true)
@@ -419,10 +497,22 @@ export default function PowerPointStudioPage() {
                 }
             }
         } catch (err: unknown) {
-            const msg =
-                (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail ||
-                "Could not generate presentation right now. Check your connection and retry."
-            setErrorMsg(msg)
+            const axErr = err as {
+                code?: string
+                message?: string
+                response?: { status?: number; data?: { detail?: string; error?: string } }
+            }
+            const status = axErr?.response?.status
+            const detail = axErr?.response?.data?.detail || axErr?.response?.data?.error
+            if (detail) {
+                setErrorMsg(detail)
+            } else if (status === 401) {
+                setErrorMsg("Your login session expired. Please sign in again and retry.")
+            } else if (axErr?.code === "ECONNABORTED") {
+                setErrorMsg("Slide generation took longer than expected while waking the server. Tap Generate again now that the server is warm.")
+            } else {
+                setErrorMsg(`Could not reach the slide generator${status ? ` (HTTP ${status})` : ""}. Check your mobile data/Wi-Fi and tap Generate again.`)
+            }
         } finally {
             setGenerating(false)
         }
@@ -1004,6 +1094,13 @@ export default function PowerPointStudioPage() {
                                                 {fetchingPhotos ? "Fetching Visuals..." : "Refresh Slide Visuals"}
                                             </button>
                                         )}
+                                        <button
+                                            type="button"
+                                            onClick={handleSaveDeckClick}
+                                            className="rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 px-3 py-2 text-xs font-extrabold text-slate-900 transition cursor-pointer"
+                                        >
+                                            Save Deck to History
+                                        </button>
                                         <button
                                             type="button"
                                             onClick={handleDownloadPptx}
