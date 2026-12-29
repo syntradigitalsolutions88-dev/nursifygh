@@ -1113,3 +1113,145 @@ class AssignmentSectionExpandView(APIView):
             status=status.HTTP_200_OK,
         )
 
+
+class AssignmentIntakeCopilotView(APIView):
+    """Live AI Copilot that converts a student's natural description or pasted WhatsApp prompt into structured assignment fields and explains how it should be done."""
+
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        user = request.user
+        data = request.data or {}
+        description = str(data.get("description") or "").strip()[:8000]
+        programme = str(data.get("programme") or getattr(user, "program", "") or "Health Sciences").strip()[:120]
+        level = str(data.get("level") or f"Level {getattr(user, 'level', 200)}").strip()[:40]
+        institution = str(data.get("institution") or getattr(user, "institution", "") or "").strip()[:180]
+        citation_style = str(data.get("citation_style") or "APA 7th Edition").strip()[:60]
+        history = data.get("history") if isinstance(data.get("history"), list) else []
+
+        if not description:
+            return Response(
+                {"detail": "Describe your assignment or paste your lecturer's question/WhatsApp message first."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        track_prof = resolve_program_profile(user=user, program=programme, level=level, institution=institution)
+        council_code = track_prof["council_code"]
+
+        history_lines: list[str] = []
+        for msg in history[-4:]:
+            if isinstance(msg, dict):
+                role = "Student" if msg.get("role") == "user" else "Academic Copilot"
+                txt = str(msg.get("text") or "").strip()[:1200]
+                if txt:
+                    history_lines.append(f"{role}: {txt}")
+
+        prompt_parts = [
+            "You are NursifyGH's Live Assignment Intake & Academic Strategy Copilot for Ghanaian Nursing, Midwifery, and Allied Health students.",
+            f"STUDENT PROFILE: Programme={programme}, Level={level}, Institution={institution or 'Ghanaian Tertiary Health Institution'}, Regulatory Council={council_code}, Default Citation Style={citation_style}.",
+        ]
+        if history_lines:
+            prompt_parts.append("RECENT CONVERSATION CONTEXT:\n" + "\n".join(history_lines))
+
+        prompt_parts.extend([
+            f"STUDENT'S DESCRIPTION / PASTED LECTURER MESSAGE:\n{description}",
+            "YOUR TWO TASKS:",
+            "1. Extract and convert whatever details the student gave (topic/question, course code, course title, lecturer name, individual vs group, word count, best assignment format, rubric/sub-questions, and any patient vitals/case scenario) into clean form values.",
+            "2. Explain clearly, warmly, and practically HOW this assignment should be done to score an A in a Ghanaian health training institution (exact approach, required tables/frameworks like NANDA-I or GHS STGs or Act 857/LHIMS, key points to include, and common mistakes to avoid).",
+            "Return ONLY a valid JSON object (no markdown code fences) with these exact keys:",
+            "{",
+            '  "assistant_guidance": "<3-4 concise, encouraging sentences explaining how the student should approach and execute this exact assignment to score high marks>",',
+            '  "how_to_steps": [',
+            '    "<Step 1: concrete action/section focus>",',
+            '    "<Step 2: concrete clinical/data framework or table to include>",',
+            '    "<Step 3: Ghana MoH/GHS/WHO evidence & citation rule>"',
+            "  ],",
+            '  "detected_fields": {',
+            '    "assignment_type": "<one of: ESSAY, CARE_PLAN, CASE_STUDY, SOP_AUDIT, SEMINAR, PRACTICUM, PROPOSAL, LIT_REVIEW>",',
+            '    "clean_topic": "<clear, formal academic assignment title/question>",',
+            '    "course_code": "<course code if mentioned, else empty string>",',
+            '    "course_title": "<course title if mentioned, else empty string>",',
+            '    "lecturer_name": "<lecturer name with title if mentioned, else empty string>",',
+            '    "submission_mode": "<INDIVIDUAL or GROUP>",',
+            '    "word_target": "<one of: 800-1000 words (Concise), 1200-1500 words, 1800-2500 words (Comprehensive)>",',
+            '    "paper_approach": "<recommended analytical focus in 1 short phrase>",',
+            '    "rubric_instructions": "<extracted lecturer rubric, mark breakdown, or sub-questions if mentioned, else empty string>",',
+            '    "case_scenario": "<extracted patient vitals, lab values, or facility case details if mentioned, else empty string>"',
+            "  },",
+            '  "suggested_followups": [',
+            '    "<short follow-up question 1 the student might ask about how to do this assignment>",',
+            '    "<short follow-up question 2>"',
+            "  ]",
+            "}",
+        ])
+
+        raw_out, _ = _call_deep_research_llm(
+            system_prompt=(
+                "You are an expert Ghanaian health sciences academic mentor and assignment strategist. "
+                "Always respond with strict, valid JSON matching the requested schema."
+            ),
+            user_prompt="\n\n".join(prompt_parts),
+            max_tokens=1800,
+            temperature=0.2,
+        )
+
+        if not raw_out:
+            return Response(
+                {"detail": "Live AI Copilot is temporarily busy. Please retry in a moment."},
+                status=status.HTTP_502_BAD_GATEWAY,
+            )
+
+        cleaned_json = raw_out.strip()
+        if cleaned_json.startswith("```"):
+            cleaned_json = re.sub(r"^```(?:json)?\s*", "", cleaned_json)
+            cleaned_json = re.sub(r"\s*```$", "", cleaned_json)
+
+        try:
+            parsed = json.loads(cleaned_json)
+        except Exception:
+            m = re.search(r"\{.*\}", cleaned_json, flags=re.DOTALL)
+            if not m:
+                return Response(
+                    {"detail": "Could not structure the assignment intake response. Please rephrase slightly and retry."},
+                    status=status.HTTP_502_BAD_GATEWAY,
+                )
+            parsed = json.loads(m.group(0))
+
+        allowed_types = {"ESSAY", "CARE_PLAN", "CASE_STUDY", "SOP_AUDIT", "SEMINAR", "PRACTICUM", "PROPOSAL", "LIT_REVIEW"}
+        allowed_words = {
+            "800-1000 words (Concise)",
+            "1200-1500 words",
+            "1800-2500 words (Comprehensive)",
+        }
+        df = parsed.get("detected_fields") if isinstance(parsed.get("detected_fields"), dict) else {}
+        a_type = str(df.get("assignment_type") or "ESSAY").strip().upper()
+        if a_type not in allowed_types:
+            a_type = "ESSAY"
+        w_target = str(df.get("word_target") or "1200-1500 words").strip()
+        if w_target not in allowed_words:
+            w_target = "1200-1500 words"
+        sub_mode = str(df.get("submission_mode") or "INDIVIDUAL").strip().upper()
+        if sub_mode not in {"INDIVIDUAL", "GROUP"}:
+            sub_mode = "INDIVIDUAL"
+
+        return Response(
+            {
+                "assistant_guidance": str(parsed.get("assistant_guidance") or "").strip(),
+                "how_to_steps": [str(s).strip() for s in (parsed.get("how_to_steps") or []) if str(s).strip()][:5],
+                "detected_fields": {
+                    "assignment_type": a_type,
+                    "clean_topic": str(df.get("clean_topic") or description[:180]).strip(),
+                    "course_code": str(df.get("course_code") or "").strip(),
+                    "course_title": str(df.get("course_title") or "").strip(),
+                    "lecturer_name": str(df.get("lecturer_name") or "").strip(),
+                    "submission_mode": sub_mode,
+                    "word_target": w_target,
+                    "paper_approach": str(df.get("paper_approach") or "").strip(),
+                    "rubric_instructions": str(df.get("rubric_instructions") or "").strip(),
+                    "case_scenario": str(df.get("case_scenario") or "").strip(),
+                },
+                "suggested_followups": [str(q).strip() for q in (parsed.get("suggested_followups") or []) if str(q).strip()][:3],
+            },
+            status=status.HTTP_200_OK,
+        )
+

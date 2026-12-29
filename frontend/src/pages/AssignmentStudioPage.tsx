@@ -823,6 +823,186 @@ export default function AssignmentStudioPage() {
     }
 
     const [caseScenarioNotes, setCaseScenarioNotes] = useState<string>("")
+
+    // Live Assignment Intake & "How It Should Be Done" AI Copilot
+    const [copilotInput, setCopilotInput] = useState<string>("")
+    const [copilotLoading, setCopilotLoading] = useState<boolean>(false)
+    const [copilotError, setCopilotError] = useState<string>("")
+    const [isListeningVoice, setIsListeningVoice] = useState<boolean>(false)
+    const [copilotAutoFilledBadge, setCopilotAutoFilledBadge] = useState<string>("")
+    const [copilotMessages, setCopilotMessages] = useState<
+        Array<{
+            role: "user" | "assistant"
+            text: string
+            howToSteps?: string[]
+            suggestedFollowups?: string[]
+            detectedFields?: {
+                assignment_type: "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SOP_AUDIT" | "SEMINAR" | "PRACTICUM" | "PROPOSAL" | "LIT_REVIEW"
+                clean_topic: string
+                course_code: string
+                course_title: string
+                lecturer_name: string
+                submission_mode: "INDIVIDUAL" | "GROUP"
+                word_target: string
+                paper_approach: string
+                rubric_instructions: string
+                case_scenario: string
+            }
+        }>
+    >([])
+
+    const applyCopilotDetectedFields = (df: {
+        assignment_type: "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SOP_AUDIT" | "SEMINAR" | "PRACTICUM" | "PROPOSAL" | "LIT_REVIEW"
+        clean_topic: string
+        course_code: string
+        course_title: string
+        lecturer_name: string
+        submission_mode: "INDIVIDUAL" | "GROUP"
+        word_target: string
+        paper_approach: string
+        rubric_instructions: string
+        case_scenario: string
+    }) => {
+        const appliedLabels: string[] = []
+        if (df.assignment_type) {
+            const safeType =
+                isAllied && df.assignment_type === "CARE_PLAN"
+                    ? "SOP_AUDIT"
+                    : !isAllied && df.assignment_type === "SOP_AUDIT"
+                      ? "CASE_STUDY"
+                      : df.assignment_type
+            setAssignmentType(safeType)
+            appliedLabels.push("Format")
+        }
+        if (df.clean_topic) {
+            setTopic(df.clean_topic)
+            setFormattedPaperTitle(df.clean_topic)
+            appliedLabels.push("Topic")
+        }
+        if (df.course_code) {
+            setCourseCode(df.course_code)
+            appliedLabels.push("Course Code")
+        }
+        if (df.course_title) {
+            setCourseTitle(df.course_title)
+            appliedLabels.push("Course Title")
+        }
+        if (df.lecturer_name) {
+            setLecturerName(df.lecturer_name)
+            appliedLabels.push("Lecturer")
+        }
+        if (df.submission_mode) {
+            setSubmissionMode(df.submission_mode)
+        }
+        if (df.word_target) {
+            setWordTarget(df.word_target)
+            appliedLabels.push("Word Target")
+        }
+        if (df.paper_approach) {
+            setPaperApproach(df.paper_approach)
+        }
+        if (df.rubric_instructions) {
+            setExtraInstructions(df.rubric_instructions)
+            appliedLabels.push("Rubric")
+        }
+        if (df.case_scenario) {
+            setCaseScenarioNotes(df.case_scenario)
+            appliedLabels.push("Case Data")
+        }
+        if (appliedLabels.length > 0) {
+            setCopilotAutoFilledBadge(`Auto-filled: ${appliedLabels.join(" • ")}`)
+        }
+    }
+
+    const handleVoiceDictateAssignment = () => {
+        const SpeechRecognitionCtor =
+            (window as unknown as { SpeechRecognition?: new () => unknown; webkitSpeechRecognition?: new () => unknown })
+                .SpeechRecognition ||
+            (window as unknown as { webkitSpeechRecognition?: new () => unknown }).webkitSpeechRecognition
+        if (!SpeechRecognitionCtor) {
+            setCopilotError("Voice dictation is not supported in this browser. Type or paste your assignment description above.")
+            return
+        }
+        setCopilotError("")
+        const recognition = new SpeechRecognitionCtor() as {
+            lang: string
+            interimResults: boolean
+            maxAlternatives: number
+            onstart: (() => void) | null
+            onend: (() => void) | null
+            onerror: ((e: { error?: string }) => void) | null
+            onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
+            start: () => void
+        }
+        recognition.lang = "en-GH"
+        recognition.interimResults = false
+        recognition.maxAlternatives = 1
+        recognition.onstart = () => setIsListeningVoice(true)
+        recognition.onend = () => setIsListeningVoice(false)
+        recognition.onerror = () => {
+            setIsListeningVoice(false)
+            setCopilotError("Could not capture microphone audio. Check mic permission or type your description.")
+        }
+        recognition.onresult = (event) => {
+            const transcript = event.results?.[0]?.[0]?.transcript || ""
+            if (transcript.trim()) {
+                setCopilotInput((prev) => (prev.trim() ? `${prev.trim()} ${transcript.trim()}` : transcript.trim()))
+            }
+        }
+        try {
+            recognition.start()
+        } catch {
+            setIsListeningVoice(false)
+        }
+    }
+
+    const handleAskAssignmentCopilot = async (overridePrompt?: string) => {
+        const messageText = (overridePrompt ?? copilotInput).trim()
+        if (!messageText || copilotLoading) return
+        setCopilotError("")
+        setCopilotLoading(true)
+        const nextHistory = [...copilotMessages, { role: "user" as const, text: messageText }]
+        setCopilotMessages(nextHistory)
+        if (!overridePrompt) setCopilotInput("")
+
+        try {
+            const res = await api.post("/academics/assignment-copilot/", {
+                description: messageText,
+                programme,
+                level,
+                institution,
+                citation_style: citationStyle,
+                history: nextHistory.slice(-4).map((m) => ({ role: m.role, text: m.text })),
+            })
+            const guidance = String(res.data?.assistant_guidance || "").trim()
+            const steps = Array.isArray(res.data?.how_to_steps) ? res.data.how_to_steps : []
+            const followups = Array.isArray(res.data?.suggested_followups) ? res.data.suggested_followups : []
+            const detected = res.data?.detected_fields
+
+            setCopilotMessages((prev) => [
+                ...prev,
+                {
+                    role: "assistant",
+                    text: guidance || "I have structured your assignment requirements and populated the studio fields below.",
+                    howToSteps: steps,
+                    suggestedFollowups: followups,
+                    detectedFields: detected,
+                },
+            ])
+            if (detected && typeof detected === "object") {
+                applyCopilotDetectedFields(detected)
+            }
+        } catch (err: unknown) {
+            const axiosErr = err as { response?: { data?: { detail?: string } }; message?: string }
+            setCopilotError(
+                axiosErr?.response?.data?.detail ||
+                axiosErr?.message ||
+                "Live AI Copilot could not respond right now. Please retry."
+            )
+        } finally {
+            setCopilotLoading(false)
+        }
+    }
     const [expandingSection, setExpandingSection] = useState<string>("")
     const [sectionFocusNote, setSectionFocusNote] = useState<string>("")
 
@@ -1311,19 +1491,19 @@ ${formattedCitations.trim()}`
         const displayTitle =
             formattedPaperTitle.trim() ||
             topic.trim() ||
-            (modalSize ? "Assignment Title" : "Your Assignment Question / Title Appears Here")
+            (modalSize ? "ACADEMIC ASSIGNMENT" : "Your Assignment Question / Title Appears Here")
 
         const logosNode =
             crestDataUrl || affiliateCrestDataUrl ? (
-                <div className="flex items-center justify-center gap-3 py-1.5">
+                <div className="flex items-center justify-center gap-4 py-1">
                     {crestDataUrl && (
                         <img
                             src={crestDataUrl}
                             alt="Primary institution crest preview"
                             className={
                                 modalSize
-                                    ? "h-20 w-20 object-contain rounded border border-slate-200 bg-white p-1"
-                                    : "h-16 w-16 object-contain rounded border border-slate-200 bg-white p-1"
+                                    ? "h-24 w-24 object-contain bg-white p-1"
+                                    : "h-16 w-16 object-contain bg-white p-1"
                             }
                         />
                     )}
@@ -1333,8 +1513,8 @@ ${formattedCitations.trim()}`
                             alt="Affiliate institution crest preview"
                             className={
                                 modalSize
-                                    ? "h-20 w-20 object-contain rounded border border-slate-200 bg-white p-1"
-                                    : "h-16 w-16 object-contain rounded border border-slate-200 bg-white p-1"
+                                    ? "h-24 w-24 object-contain bg-white p-1"
+                                    : "h-16 w-16 object-contain bg-white p-1"
                             }
                         />
                     )}
@@ -1345,83 +1525,202 @@ ${formattedCitations.trim()}`
             <div
                 className={
                     modalSize
-                        ? `border-b-2 border-dashed border-slate-300 pb-6 text-center space-y-2.5 ${
-                              useBorder ? "rounded-lg border-2 border-solid border-teal-800 ring-2 ring-teal-700/20 p-5" : ""
-                          }`
-                        : `rounded-xl p-5 text-center space-y-2.5 ${
+                        ? `relative bg-white text-slate-950 flex flex-col justify-between min-h-[820px] p-10 sm:p-14 ${
                               useBorder
-                                  ? "border-2 border-teal-800 ring-2 ring-teal-700/20 bg-white"
-                                  : "border border-slate-300 bg-slate-50/70"
+                                  ? "border-[3px] border-double border-slate-900"
+                                  : "border border-slate-200"
+                          }`
+                        : `relative bg-white text-slate-950 flex flex-col justify-between min-h-[430px] p-6 sm:p-7 shadow-sm ${
+                              useBorder
+                                  ? "border-[3px] border-double border-slate-900"
+                                  : "border border-slate-300"
                           }`
                 }
-                style={
-                    modalSize
-                        ? undefined
-                        : { fontFamily: fontFamily === "Times New Roman" ? "Georgia, serif" : "sans-serif" }
-                }
+                style={{
+                    fontFamily:
+                        fontFamily === "Times New Roman"
+                            ? '"Times New Roman", Times, Georgia, serif'
+                            : 'Arial, "Helvetica Neue", sans-serif',
+                }}
             >
-                {logoPlacement === "top" && logosNode}
-                <p className={`${modalSize ? "text-sm sm:text-base" : "text-xs sm:text-sm"} font-bold tracking-wide text-slate-900 ${headingCaseClass}`}>
-                    {institution || "INSTITUTION NAME"}
-                </p>
-                <p className={`${modalSize ? "text-xs sm:text-sm" : "text-[11px] sm:text-xs"} font-semibold text-slate-700 ${headingCaseClass}`}>
-                    {department || "FACULTY / DEPARTMENT"}
-                </p>
-                {showProgrammeLevel && (programme.trim() || level.trim()) && (
-                    <p className={`${modalSize ? "text-xs" : "text-[11px]"} text-slate-600`}>
-                        {[programme.trim(), level.trim() ? `(${level.trim()})` : ""].filter(Boolean).join(" ")}
+                {/* Top Institutional Header */}
+                <div className="text-center space-y-1.5">
+                    {logoPlacement === "top" && logosNode}
+                    <p
+                        className={`${
+                            modalSize ? "text-base sm:text-lg" : "text-xs sm:text-sm"
+                        } font-bold tracking-wider text-slate-950 ${headingCaseClass}`}
+                    >
+                        {institution || "INSTITUTION NAME"}
                     </p>
-                )}
-                {logoPlacement === "middle" && logosNode}
-                <div className={`${modalSize ? "my-4 py-3 space-y-1" : "my-3 py-3 space-y-1.5"} border-y border-slate-300`}>
-                    <p className={`${modalSize ? "text-xs sm:text-sm" : "text-xs"} font-bold text-slate-900 ${headingCaseClass}`}>
-                        {[courseCode, courseTitle].filter(Boolean).join(": ") || "COURSE CODE & TITLE"}
+                    <p
+                        className={`${
+                            modalSize ? "text-sm sm:text-base" : "text-[11px] sm:text-xs"
+                        } font-semibold tracking-wide text-slate-800 ${headingCaseClass}`}
+                    >
+                        {department || "FACULTY / DEPARTMENT"}
+                    </p>
+                    {showProgrammeLevel && (programme.trim() || level.trim()) && (
+                        <p className={`${modalSize ? "text-xs sm:text-sm" : "text-[11px]"} font-medium text-slate-700`}>
+                            {[programme.trim(), level.trim() ? `— ${level.trim()}` : ""].filter(Boolean).join(" ")}
+                        </p>
+                    )}
+                    {logoPlacement === "middle" && <div className="pt-2">{logosNode}</div>}
+                </div>
+
+                {/* Center Course & Assignment Title Block */}
+                <div
+                    className={`${
+                        modalSize ? "my-8 py-6 px-4 space-y-3" : "my-4 py-4 px-2 space-y-2"
+                    } border-y-2 border-slate-900 text-center`}
+                >
+                    <p
+                        className={`${
+                            modalSize ? "text-xs sm:text-sm" : "text-[11px]"
+                        } font-bold tracking-widest text-slate-800 ${headingCaseClass}`}
+                    >
+                        {[courseCode, courseTitle].filter(Boolean).join(" — ") || "COURSE CODE — COURSE TITLE"}
                     </p>
                     {logoPlacement === "above_title" && logosNode}
-                    <p className={`${modalSize ? "text-sm sm:text-base" : "text-xs sm:text-sm"} font-bold text-slate-800`}>
+                    <p
+                        className={`${
+                            modalSize ? "text-base sm:text-xl leading-snug" : "text-xs sm:text-sm leading-snug"
+                        } font-bold text-slate-950`}
+                    >
                         {displayTitle}
                     </p>
+                    <p className={`${modalSize ? "text-[11px]" : "text-[10px]"} uppercase tracking-widest text-slate-500 font-semibold`}>
+                        {assignmentType === "CARE_PLAN"
+                            ? "Nursing Care Plan & Clinical Paper"
+                            : assignmentType === "SOP_AUDIT"
+                              ? "Standard Operating Procedure & Quality Audit"
+                              : assignmentType === "CASE_STUDY"
+                                ? "Clinical Case Study Analysis"
+                                : assignmentType === "SEMINAR"
+                                  ? "Academic Seminar Presentation Paper"
+                                  : assignmentType === "PRACTICUM"
+                                    ? "Clinical / Facility Practicum Report"
+                                    : assignmentType === "PROPOSAL"
+                                      ? "Academic Research Proposal"
+                                      : assignmentType === "LIT_REVIEW"
+                                        ? "Structured Literature Review"
+                                        : "Academic Term Paper"}
+                    </p>
                 </div>
-                <div className={`${alignClass} ${modalSize ? "text-xs max-w-lg mx-auto" : "text-[11px]"} text-slate-700 space-y-1 pt-1`}>
-                    {submissionMode === "GROUP" ? (
-                        <>
-                            {groupName.trim() && <p><strong>Group:</strong> {groupName.trim()}</p>}
-                            {(groupMembers.some((m) => m.name.trim()) || studentName.trim()) && (
-                                <p>
-                                    <strong>Members:</strong>{" "}
-                                    {groupMembers
-                                        .filter((m) => m.name.trim())
-                                        .map((m) => `${m.name}${showIndexNumber && m.indexNumber ? ` (${m.indexNumber})` : ""}`)
-                                        .join(", ") || studentName.trim()}
+
+                {/* Bottom Formal Student / Group Metadata & Declaration */}
+                <div className="space-y-3">
+                    <div
+                        className={`${alignClass} ${
+                            modalSize ? "text-xs sm:text-sm max-w-md mx-auto space-y-1.5" : "text-[11px] space-y-1"
+                        } text-slate-900`}
+                    >
+                        {submissionMode === "GROUP" ? (
+                            <>
+                                {groupName.trim() && (
+                                    <p>
+                                        <span className="font-bold uppercase tracking-wide text-[10px] text-slate-600 mr-1.5">
+                                            Group:
+                                        </span>
+                                        <span className="font-semibold">{groupName.trim()}</span>
+                                    </p>
+                                )}
+                                {(groupMembers.some((m) => m.name.trim()) || studentName.trim()) && (
+                                    <div>
+                                        <p className="font-bold uppercase tracking-wide text-[10px] text-slate-600 mb-0.5">
+                                            Submitted By:
+                                        </p>
+                                        <ul className={`${metaAlign === "center" ? "list-none" : "list-disc pl-4"} space-y-0.5`}>
+                                            {groupMembers
+                                                .filter((m) => m.name.trim())
+                                                .map((m, i) => (
+                                                    <li key={i} className="font-medium">
+                                                        {m.name}
+                                                        {showIndexNumber && m.indexNumber ? ` (${m.indexNumber})` : ""}
+                                                    </li>
+                                                ))}
+                                        </ul>
+                                    </div>
+                                )}
+                            </>
+                        ) : (
+                            <>
+                                {(studentName.trim() || showBlankLinesWhenEmpty) && (
+                                    <p>
+                                        <span className="font-bold uppercase tracking-wide text-[10px] text-slate-600 mr-1.5">
+                                            Submitted By:
+                                        </span>
+                                        <span className="font-semibold">
+                                            {studentName.trim() || "________________________________"}
+                                        </span>
+                                    </p>
+                                )}
+                                {showIndexNumber && (indexNumber.trim() || showBlankLinesWhenEmpty) && (
+                                    <p>
+                                        <span className="font-bold uppercase tracking-wide text-[10px] text-slate-600 mr-1.5">
+                                            Index Number:
+                                        </span>
+                                        <span className="font-semibold">
+                                            {indexNumber.trim() || "________________________________"}
+                                        </span>
+                                    </p>
+                                )}
+                            </>
+                        )}
+                        {showLecturer && (lecturerName.trim() || showBlankLinesWhenEmpty) && (
+                            <p>
+                                <span className="font-bold uppercase tracking-wide text-[10px] text-slate-600 mr-1.5">
+                                    Submitted To:
+                                </span>
+                                <span className="font-semibold">
+                                    {lecturerName.trim() || "________________________________"}
+                                </span>
+                            </p>
+                        )}
+                        {extraCoverFields.map((ef, idx) => (
+                            <p key={`${ef.label}-${idx}`}>
+                                <span className="font-bold uppercase tracking-wide text-[10px] text-slate-600 mr-1.5">
+                                    {ef.label}:
+                                </span>
+                                <span className="font-semibold">{ef.value}</span>
+                            </p>
+                        ))}
+                        {showCitationStyle && (
+                            <p>
+                                <span className="font-bold uppercase tracking-wide text-[10px] text-slate-600 mr-1.5">
+                                    Style Standard:
+                                </span>
+                                <span>
+                                    {citationStyle} • {lineSpacing} Line Spacing
+                                </span>
+                            </p>
+                        )}
+                        {showSubmissionDate && (submissionDate.trim() || showBlankLinesWhenEmpty) && (
+                            <p>
+                                <span className="font-bold uppercase tracking-wide text-[10px] text-slate-600 mr-1.5">
+                                    Submission Date:
+                                </span>
+                                <span className="font-semibold">
+                                    {submissionDate.trim() || "________________________________"}
+                                </span>
+                            </p>
+                        )}
+                    </div>
+
+                    {includeDeclaration && (
+                        <div className="pt-2.5 border-t border-slate-300 text-left">
+                            <p className="text-[9px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
+                                Student Academic Integrity Declaration
+                            </p>
+                            <p className={`${modalSize ? "text-[11px]" : "text-[10px]"} italic text-slate-700 leading-snug`}>
+                                {declarationText}
+                            </p>
+                            {modalSize && (
+                                <p className="mt-3 text-[11px] text-slate-700">
+                                    Signature: __________________________ &nbsp;&nbsp;&nbsp; Date: __________________
                                 </p>
                             )}
-                        </>
-                    ) : (
-                        <>
-                            {(studentName.trim() || showBlankLinesWhenEmpty) && (
-                                <p><strong>Student:</strong> {studentName.trim() || "________________________"}</p>
-                            )}
-                            {showIndexNumber && (indexNumber.trim() || showBlankLinesWhenEmpty) && (
-                                <p><strong>Index No:</strong> {indexNumber.trim() || "________________________"}</p>
-                            )}
-                        </>
-                    )}
-                    {showLecturer && (lecturerName.trim() || showBlankLinesWhenEmpty) && (
-                        <p><strong>Lecturer:</strong> {lecturerName.trim() || "________________________"}</p>
-                    )}
-                    {extraCoverFields.map((ef, idx) => (
-                        <p key={`${ef.label}-${idx}`}><strong>{ef.label}:</strong> {ef.value}</p>
-                    ))}
-                    {showCitationStyle && (
-                        <p><strong>Format:</strong> {citationStyle} • {lineSpacing} spacing</p>
-                    )}
-                    {showSubmissionDate && (submissionDate.trim() || showBlankLinesWhenEmpty) && (
-                        <p><strong>Date:</strong> {submissionDate.trim() || "________________________"}</p>
-                    )}
-                    {includeDeclaration && (
-                        <p className="pt-1.5 mt-1.5 border-t border-slate-200 text-[10px] italic text-slate-600">
-                            {declarationText}
-                        </p>
+                        </div>
                     )}
                 </div>
             </div>
@@ -2003,6 +2302,149 @@ ${formattedCitations.trim()}`
                                     )}
                                 </div>
                             </div>
+                        </div>
+
+                        {/* Live Assignment Intake & "How It Should Be Done" AI Copilot */}
+                        <div className="rounded-2xl border-2 border-teal-200 bg-gradient-to-br from-teal-50/80 via-white to-emerald-50/60 p-4 sm:p-5 shadow-xs space-y-3.5">
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-teal-100 pb-2.5">
+                                <div>
+                                    <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-teal-800">
+                                        <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                                        Live AI Assignment Copilot
+                                    </span>
+                                    <h2 className="text-base font-bold text-slate-900">
+                                        Describe Your Assignment or Paste Lecturer Message
+                                    </h2>
+                                    <p className="text-xs text-slate-600">
+                                        Type, paste a WhatsApp prompt, or dictate by voice — AI auto-fills your studio settings and explains how the assignment should be done.
+                                    </p>
+                                </div>
+                                {copilotAutoFilledBadge && (
+                                    <span className="rounded-full bg-emerald-700 px-3 py-1 text-[11px] font-extrabold text-white">
+                                        ✓ {copilotAutoFilledBadge}
+                                    </span>
+                                )}
+                            </div>
+
+                            <div className="space-y-2">
+                                <textarea
+                                    rows={2}
+                                    value={copilotInput}
+                                    onChange={(e) => setCopilotInput(e.target.value)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+                                            e.preventDefault()
+                                            handleAskAssignmentCopilot()
+                                        }
+                                    }}
+                                    placeholder={
+                                        isAllied
+                                            ? 'e.g. "Our HIT 204 lecturer Dr. Mensah wants a 1,500-word group audit on LHIMS outpatient data completeness & ICD-10 coding errors at a district hospital, due Friday..."'
+                                            : 'e.g. "Sir Boateng gave us a 1,500-word individual care plan assignment on severe preeclampsia in a 28-year-old primigravida with BP 168/112, include 3 NANDA diagnoses and GHS STG..."'
+                                    }
+                                    className="w-full rounded-xl border border-teal-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-teal-700 focus:outline-none"
+                                />
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={() => handleAskAssignmentCopilot()}
+                                            disabled={copilotLoading || !copilotInput.trim()}
+                                            className="rounded-xl bg-teal-800 hover:bg-teal-900 disabled:opacity-50 px-3.5 py-2 text-xs font-extrabold text-white transition cursor-pointer"
+                                        >
+                                            {copilotLoading ? "Analyzing & Configuring..." : "Convert & Guide Me →"}
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={handleVoiceDictateAssignment}
+                                            className={`rounded-xl border px-3 py-2 text-xs font-bold transition cursor-pointer ${
+                                                isListeningVoice
+                                                    ? "border-rose-600 bg-rose-600 text-white"
+                                                    : "border-slate-300 bg-white hover:bg-slate-100 text-slate-800"
+                                            }`}
+                                        >
+                                            {isListeningVoice ? "● Listening..." : "🎙 Speak Assignment"}
+                                        </button>
+                                    </div>
+                                    {copilotMessages.length > 0 && (
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setCopilotMessages([])
+                                                setCopilotAutoFilledBadge("")
+                                                setCopilotError("")
+                                            }}
+                                            className="text-[11px] font-bold text-slate-500 hover:text-slate-800 cursor-pointer"
+                                        >
+                                            Clear Chat
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
+
+                            {copilotError && (
+                                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800">
+                                    {copilotError}
+                                </div>
+                            )}
+
+                            {copilotMessages.length > 0 && (
+                                <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+                                    {copilotMessages.map((msg, idx) => (
+                                        <div
+                                            key={idx}
+                                            className={
+                                                msg.role === "user"
+                                                    ? "ml-6 rounded-xl bg-slate-900 px-3.5 py-2 text-xs text-white"
+                                                    : "rounded-xl border border-teal-200 bg-white p-3.5 text-xs text-slate-800 space-y-2 shadow-2xs"
+                                            }
+                                        >
+                                            {msg.role === "user" ? (
+                                                <p>{msg.text}</p>
+                                            ) : (
+                                                <>
+                                                    <div className="flex items-center justify-between gap-2">
+                                                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-teal-800">
+                                                            How This Assignment Should Be Done
+                                                        </span>
+                                                        {msg.detectedFields && (
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => applyCopilotDetectedFields(msg.detectedFields!)}
+                                                                className="rounded-md bg-teal-50 border border-teal-300 hover:bg-teal-100 px-2 py-0.5 text-[10px] font-extrabold text-teal-900 cursor-pointer"
+                                                            >
+                                                                Re-Apply Settings
+                                                            </button>
+                                                        )}
+                                                    </div>
+                                                    <p className="leading-relaxed text-slate-800">{msg.text}</p>
+                                                    {msg.howToSteps && msg.howToSteps.length > 0 && (
+                                                        <ol className="list-decimal pl-4 space-y-1 text-slate-700 font-medium">
+                                                            {msg.howToSteps.map((step, sIdx) => (
+                                                                <li key={sIdx}>{step}</li>
+                                                            ))}
+                                                        </ol>
+                                                    )}
+                                                    {msg.suggestedFollowups && msg.suggestedFollowups.length > 0 && (
+                                                        <div className="flex flex-wrap gap-1.5 pt-1">
+                                                            {msg.suggestedFollowups.map((fq, fIdx) => (
+                                                                <button
+                                                                    key={fIdx}
+                                                                    type="button"
+                                                                    onClick={() => handleAskAssignmentCopilot(fq)}
+                                                                    className="rounded-full border border-teal-200 bg-teal-50/70 hover:bg-teal-100 px-2.5 py-1 text-[11px] font-semibold text-teal-900 transition cursor-pointer"
+                                                                >
+                                                                    {fq}
+                                                                </button>
+                                                            ))}
+                                                        </div>
+                                                    )}
+                                                </>
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
                         </div>
 
                         {/* Card 2: Assignment Template & Question */}
@@ -2850,58 +3292,179 @@ ${formattedCitations.trim()}`
                                 </div>
                             </div>
 
-                            {/* Modal Body: Paper Sheet + Submission Checklist */}
-                            <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 sm:p-6 overflow-y-auto">
-                                {/* A4 Sheet Preview */}
-                                <div
-                                    className="lg:col-span-8 rounded-xl border border-slate-300 bg-white p-6 sm:p-8 text-slate-900 shadow-inner space-y-6"
-                                    style={{
-                                        fontFamily: fontFamily === "Times New Roman" ? "Georgia, serif" : "sans-serif",
-                                        lineHeight: lineSpacing === "2.0" ? 2.0 : 1.5,
-                                    }}
-                                >
-                                    {/* Cover Page Block */}
-                                    {renderCoverPagePreview(true)}
+                            {/* Modal Body: Formal A4 Paper Sheets + Submission Checklist */}
+                            <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 p-4 sm:p-6 overflow-y-auto bg-slate-200/80">
+                                {/* Multi-Page A4 Manuscript Stack */}
+                                <div className="lg:col-span-8 space-y-6">
+                                    {/* Sheet 1: Official Institutional Cover Page */}
+                                    <div className="mx-auto max-w-[760px] shadow-lg">
+                                        <div className="mb-1.5 flex items-center justify-between text-[11px] font-bold text-slate-600 px-1">
+                                            <span>PAGE 1 • INSTITUTIONAL COVER SHEET</span>
+                                            <span>A4 (210 × 297 mm) • 1&quot; MARGINS</span>
+                                        </div>
+                                        {renderCoverPagePreview(true)}
+                                    </div>
 
-                                    {/* Formatted Body Preview */}
-                                    <div className="space-y-3 text-xs sm:text-sm text-slate-800">
-                                        {generatedContent.split(/\r?\n/).map((rawLine, idx) => {
-                                            const trimmed = rawLine.trim()
-                                            if (!trimmed) return <div key={idx} className="h-2" />
-                                            if (trimmed.includes("|") && trimmed.split("|").filter((c) => c.trim()).length >= 2) {
-                                                const cells = trimmed
-                                                    .replace(/^\|/, "")
-                                                    .replace(/\|$/, "")
-                                                    .split("|")
-                                                    .map((c) => c.trim())
-                                                if (cells.every((c) => /^[:\-\s]+$/.test(c))) return null
-                                                return (
-                                                    <div
-                                                        key={idx}
-                                                        className="grid gap-1 rounded border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-[11px]"
-                                                        style={{ gridTemplateColumns: `repeat(${cells.length}, minmax(0, 1fr))` }}
-                                                    >
-                                                        {cells.map((cell, cIdx) => (
-                                                            <span key={cIdx} className="break-words">
-                                                                {cell.replace(/\*\*/g, "")}
-                                                            </span>
-                                                        ))}
-                                                    </div>
-                                                )
-                                            }
-                                            if (/^#{1,4}\s+/.test(trimmed)) {
-                                                return (
-                                                    <h4 key={idx} className="pt-2 text-sm sm:text-base font-bold text-slate-900">
-                                                        {trimmed.replace(/^#{1,4}\s+/, "").replace(/\*\*/g, "")}
-                                                    </h4>
-                                                )
-                                            }
-                                            return (
-                                                <p key={idx} className="text-justify">
-                                                    {trimmed.replace(/\*\*/g, "")}
-                                                </p>
-                                            )
-                                        })}
+                                    {/* Sheet 2+: Formal Academic Body & Reference List */}
+                                    <div className="mx-auto max-w-[760px] shadow-lg">
+                                        <div className="mb-1.5 flex items-center justify-between text-[11px] font-bold text-slate-600 px-1">
+                                            <span>PAGE 2+ • FORMAL ACADEMIC MANUSCRIPT</span>
+                                            <span>{fontFamily} • {lineSpacing} SPACING</span>
+                                        </div>
+                                        <div
+                                            className="rounded-sm border border-slate-300 bg-white px-7 py-8 sm:px-12 sm:py-12 text-slate-950 space-y-4"
+                                            style={{
+                                                fontFamily:
+                                                    fontFamily === "Times New Roman"
+                                                        ? '"Times New Roman", Times, Georgia, serif'
+                                                        : 'Arial, "Helvetica Neue", sans-serif',
+                                                lineHeight: lineSpacing === "2.0" ? 2.0 : 1.55,
+                                            }}
+                                        >
+                                            {/* Running Academic Header */}
+                                            <div className="flex items-center justify-between border-b border-slate-300 pb-2 text-[10px] uppercase tracking-wider text-slate-500">
+                                                <span className="truncate max-w-[70%]">
+                                                    {[courseCode, formattedPaperTitle || topic].filter(Boolean).join(" • ")}
+                                                </span>
+                                                <span>Page 2</span>
+                                            </div>
+
+                                            {/* Formal Centered Paper Title Block */}
+                                            <div className="pt-2 pb-3 text-center border-b border-slate-200">
+                                                <h2 className="text-base sm:text-lg font-bold text-slate-950 leading-snug">
+                                                    {formattedPaperTitle.trim() || topic.trim() || "Academic Assignment"}
+                                                </h2>
+                                            </div>
+
+                                            {/* Structured Academic Body, Tables & Hanging-Indent References */}
+                                            {(() => {
+                                                const lines = generatedContent.split(/\r?\n/)
+                                                const blocks: React.ReactNode[] = []
+                                                let tableBuffer: string[][] = []
+                                                let inReferencesSection = false
+
+                                                const flushTable = (keyPrefix: string) => {
+                                                    if (tableBuffer.length === 0) return
+                                                    const headerRow = tableBuffer[0]
+                                                    const bodyRows = tableBuffer.slice(1)
+                                                    blocks.push(
+                                                        <div key={`tbl-${keyPrefix}`} className="my-3 overflow-x-auto">
+                                                            <table className="w-full border-collapse border border-slate-400 text-left text-xs">
+                                                                <thead>
+                                                                    <tr className="bg-slate-100">
+                                                                        {headerRow.map((h, hIdx) => (
+                                                                            <th
+                                                                                key={hIdx}
+                                                                                className="border border-slate-400 px-2.5 py-2 font-bold text-slate-950 align-top"
+                                                                            >
+                                                                                {h.replace(/\*\*/g, "")}
+                                                                            </th>
+                                                                        ))}
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    {bodyRows.map((row, rIdx) => (
+                                                                        <tr key={rIdx} className={rIdx % 2 === 1 ? "bg-slate-50/70" : "bg-white"}>
+                                                                            {row.map((cell, cIdx) => (
+                                                                                <td
+                                                                                    key={cIdx}
+                                                                                    className="border border-slate-400 px-2.5 py-1.5 text-slate-900 align-top"
+                                                                                >
+                                                                                    {cell.replace(/\*\*/g, "")}
+                                                                                </td>
+                                                                            ))}
+                                                                        </tr>
+                                                                    ))}
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    )
+                                                    tableBuffer = []
+                                                }
+
+                                                lines.forEach((rawLine, idx) => {
+                                                    const trimmed = rawLine.trim()
+                                                    const isTableLine =
+                                                        trimmed.includes("|") &&
+                                                        trimmed.split("|").filter((c) => c.trim()).length >= 2
+
+                                                    if (isTableLine) {
+                                                        const cells = trimmed
+                                                            .replace(/^\|/, "")
+                                                            .replace(/\|$/, "")
+                                                            .split("|")
+                                                            .map((c) => c.trim())
+                                                        if (!cells.every((c) => /^[:\-\s]+$/.test(c))) {
+                                                            tableBuffer.push(cells)
+                                                        }
+                                                        return
+                                                    } else if (tableBuffer.length > 0) {
+                                                        flushTable(String(idx))
+                                                    }
+
+                                                    if (!trimmed) {
+                                                        blocks.push(<div key={`sp-${idx}`} className="h-1.5" />)
+                                                        return
+                                                    }
+
+                                                    if (/^##\s+/.test(trimmed) && !/^###\s+/.test(trimmed)) {
+                                                        const headingClean = trimmed.replace(/^##\s+/, "").replace(/\*\*/g, "")
+                                                        inReferencesSection = /\breferences\b/i.test(headingClean)
+                                                        blocks.push(
+                                                            <h3
+                                                                key={`h2-${idx}`}
+                                                                className="pt-3 pb-1 border-b border-slate-300 text-sm sm:text-base font-bold text-slate-950"
+                                                            >
+                                                                {headingClean}
+                                                            </h3>
+                                                        )
+                                                        return
+                                                    }
+
+                                                    if (/^###+\s+/.test(trimmed)) {
+                                                        blocks.push(
+                                                            <h4 key={`h3-${idx}`} className="pt-2 text-xs sm:text-sm font-bold text-slate-900">
+                                                                {trimmed.replace(/^###+\s+/, "").replace(/\*\*/g, "")}
+                                                            </h4>
+                                                        )
+                                                        return
+                                                    }
+
+                                                    if (inReferencesSection) {
+                                                        blocks.push(
+                                                            <p
+                                                                key={`ref-${idx}`}
+                                                                className="pl-7 -indent-7 text-xs sm:text-[13px] text-slate-900 leading-relaxed"
+                                                            >
+                                                                {trimmed.replace(/\*\*/g, "")}
+                                                            </p>
+                                                        )
+                                                        return
+                                                    }
+
+                                                    if (/^[-*•]\s+/.test(trimmed)) {
+                                                        blocks.push(
+                                                            <div key={`li-${idx}`} className="flex items-start gap-2 pl-4 text-xs sm:text-sm text-slate-900">
+                                                                <span className="font-bold">•</span>
+                                                                <span>{trimmed.replace(/^[-*•]\s+/, "").replace(/\*\*/g, "")}</span>
+                                                            </div>
+                                                        )
+                                                        return
+                                                    }
+
+                                                    blocks.push(
+                                                        <p key={`p-${idx}`} className="text-xs sm:text-sm text-slate-900 text-justify">
+                                                            {trimmed.replace(/\*\*/g, "")}
+                                                        </p>
+                                                    )
+                                                })
+
+                                                if (tableBuffer.length > 0) {
+                                                    flushTable("end")
+                                                }
+                                                return <div className="space-y-2.5">{blocks}</div>
+                                            })()}
+                                        </div>
                                     </div>
                                 </div>
 
