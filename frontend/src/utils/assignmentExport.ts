@@ -1174,29 +1174,6 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         bodyPageOps.push(["BT", `/F2 12 Tf 1 0 0 1 ${leftMargin} 750 Tm (${escapePdf(meta.assignmentTitle)}) Tj`, "ET"])
     }
 
-    const docCustomImages = (meta.customPlacedImages || []).filter((im) => im.targetKind === "document")
-    for (const dImg of docCustomImages) {
-        const decodedDocImg = decodeJpegDataUrl(dImg.dataUrl)
-        if (!decodedDocImg) continue
-        const targetIdx = Math.max(0, Math.min(Math.max(0, bodyPageOps.length - 1), (dImg.targetNumber || 1) - 1))
-        if (!bodyPageOps[targetIdx]) bodyPageOps[targetIdx] = []
-        const imgW = dImg.side === "top" || dImg.side === "bottom" ? 260 : 185
-        const imgX =
-            dImg.side === "left"
-                ? leftMargin
-                : dImg.side === "right"
-                  ? 595 - leftMargin - imgW
-                  : (595 - imgW) / 2
-        const imgY = dImg.side === "top" ? 680 : 96
-        if (dImg.caption) {
-            bodyPageOps[targetIdx].push(
-                "BT",
-                `/F3 9 Tf 1 0 0 1 ${imgX.toFixed(1)} ${imgY.toFixed(1)} Tm (${escapePdf(cleanAcademicPunctuation(`Figure (${dImg.side.toUpperCase()}): ${dImg.caption}`))}) Tj`,
-                "ET"
-            )
-        }
-    }
-
     const pgFmt = meta.pageNumberFormat || "arabic"
     const pgPos = meta.pageNumberPosition || "bottom_center"
     const includeCoverNum = Boolean(meta.numberCoverPage)

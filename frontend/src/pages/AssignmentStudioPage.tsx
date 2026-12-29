@@ -3151,10 +3151,10 @@ ${formattedCitations.trim()}`
                                 <div className="pt-2.5 border-t border-slate-200/80 space-y-2 rounded-xl bg-indigo-50/50 border border-indigo-200/80 p-3">
                                     <div className="flex flex-wrap items-center justify-between gap-1">
                                         <span className="text-[11px] font-extrabold uppercase tracking-wider text-indigo-950">
-                                            Insert Pictures &amp; Diagrams (PowerPoint &amp; Document)
+                                            Insert Pictures &amp; Diagrams (PowerPoint Slides)
                                         </span>
                                         <span className="text-[10px] font-semibold text-indigo-800">
-                                            Choose exact Slide/Page &amp; Side
+                                            Choose exact Slide # &amp; Side
                                         </span>
                                     </div>
 
@@ -3165,7 +3165,7 @@ ${formattedCitations.trim()}`
                                             className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800"
                                         >
                                             <option value="pptx">PowerPoint Slide (.pptx)</option>
-                                            <option value="document">Word / PDF Page</option>
+                                            
                                         </select>
 
                                         <div className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1">
