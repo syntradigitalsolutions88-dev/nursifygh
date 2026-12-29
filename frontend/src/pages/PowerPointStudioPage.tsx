@@ -497,10 +497,15 @@ export default function PowerPointStudioPage() {
         setStatusBanner("")
         setGenerating(true)
         try {
+            const contentSlideGoal = Math.max(2, Number(slideCountTarget || 8) - 2)
             const slideGuide = [
-                `Create a structured academic seminar presentation deck of approximately ${slideCountTarget} slides.`,
-                "Format each slide cleanly using '## Slide Title' followed by 3 to 5 concise, high-impact bullet points (max 18 words per bullet) plus clear clinical/academic explanation for speaker notes.",
-                "Write in natural, human academic language with zero AI clichés or robotic transitions.",
+                `Create an executive, lecturer-ready academic seminar presentation of ${contentSlideGoal} content slides (plus cover and outline).`,
+                "STRICT SLIDE FORMAT RULES:",
+                "1. Use clean formal titles in Title Case with '## Slide Title' — DO NOT put section numbers like '1.1', '3.2', or '4.' in slide titles.",
+                "2. Under each slide heading, write exactly 4 or 5 concise, complete academic bullet points ('- Bullet text'), 12 to 18 words each, using formal third-person tertiary health/academic English.",
+                "3. DO NOT include any Markdown tables, pipe characters ('|'), or divider lines ('|---|'). Convert any comparative data into clear, parallel bullet points.",
+                "4. Include evidence-based Ghanaian clinical/institutional context (MOH, GHS, NMC, LHIMS, DHIMS2, or relevant academic frameworks) where appropriate, ending with a '## Key References (APA 7th)' slide.",
+                "5. After the bullets on each slide, add 'Speaker Notes: ' followed by 2-3 natural spoken sentences for oral delivery.",
                 sourceNotes.trim() ? `Incorporate these lecture/case notes:\n${sourceNotes.trim()}` : "",
             ]
                 .filter(Boolean)
@@ -515,10 +520,10 @@ export default function PowerPointStudioPage() {
                 course_title: courseTitle.trim(),
                 assignment_type: "SEMINAR",
                 citation_style: "APA 7th Edition",
-                word_target: "1200-1500 words",
+                word_target: "900-1200 words",
                 deep_research: true,
-                table_mode: "auto",
-                school_rules: `Institution: ${institution}; Programme: ${programme} (${level}); Seminar Slide Deck (${slideCountTarget} slides).`,
+                table_mode: "none",
+                school_rules: `Institution: ${institution}; Programme: ${programme} (${level}); Formal Academic Seminar Slide Deck (${slideCountTarget} total slides, zero Markdown tables).`,
                 topic: topic.trim(),
                 extra_instructions: slideGuide,
             }
@@ -787,7 +792,7 @@ export default function PowerPointStudioPage() {
                         const photoForSlide =
                             photos[((idx - 1) % Math.max(1, photos.length - 1)) + (photos.length > 1 ? 1 : 0)]
                         return photoForSlide
-                            ? { ...sl, visualDataUrl: photoForSlide, visualSide: idx % 2 === 0 ? "left" : "right" }
+                            ? { ...sl, visualDataUrl: photoForSlide, visualSide: "right" }
                             : sl
                     })
                 )
@@ -1431,14 +1436,22 @@ export default function PowerPointStudioPage() {
                                                 <div
                                                     className={`my-auto py-3 grid gap-4 items-center ${
                                                         currentSlide.visualDataUrl && includeVisuals
-                                                            ? "grid-cols-1 sm:grid-cols-12"
+                                                            ? currentSlide.visualSide === "top" || currentSlide.visualSide === "bottom"
+                                                                ? "grid-cols-1"
+                                                                : "grid-cols-1 sm:grid-cols-12"
                                                             : "grid-cols-1"
                                                     }`}
                                                 >
                                                     <div
                                                         className={
                                                             currentSlide.visualDataUrl && includeVisuals
-                                                                ? "sm:col-span-7"
+                                                                ? currentSlide.visualSide === "top"
+                                                                    ? "order-2 col-span-1"
+                                                                    : currentSlide.visualSide === "bottom"
+                                                                      ? "order-1 col-span-1"
+                                                                      : currentSlide.visualSide === "left"
+                                                                        ? "sm:col-span-7 sm:order-2"
+                                                                        : "sm:col-span-7 sm:order-1"
                                                                 : "col-span-1"
                                                         }
                                                     >
@@ -1475,7 +1488,17 @@ export default function PowerPointStudioPage() {
                                                     </div>
 
                                                     {currentSlide.visualDataUrl && includeVisuals && (
-                                                        <div className="sm:col-span-5 flex flex-col items-center justify-center gap-1.5">
+                                                        <div
+                                                            className={`${
+                                                                currentSlide.visualSide === "top"
+                                                                    ? "order-1 col-span-1"
+                                                                    : currentSlide.visualSide === "bottom"
+                                                                      ? "order-2 col-span-1"
+                                                                      : currentSlide.visualSide === "left"
+                                                                        ? "sm:col-span-5 sm:order-1"
+                                                                        : "sm:col-span-5 sm:order-2"
+                                                            } flex flex-col items-center justify-center gap-1.5`}
+                                                        >
                                                             <img
                                                                 src={currentSlide.visualDataUrl}
                                                                 alt={currentSlide.title}

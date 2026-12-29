@@ -175,15 +175,6 @@ function stripMd(line: string): string {
         .trim()
 }
 
-function isSeparatorRow(cells: string[]): boolean {
-    return cells.every((c) => /^[:\-\s]+$/.test(c.trim()) && c.trim().length > 0)
-}
-
-function splitPipeRow(line: string): string[] {
-    const raw = line.trim().replace(/^\||/, "").replace(/\||$/, "")
-    return raw.split("||").map((c) => stripMd(c))
-}
-
 export interface AcademicFormalismAuditResult {
     score: number
     atSymbolCount: number
@@ -369,13 +360,20 @@ function parseMarkdownBlocks(markdown: string): DocBlock[] {
             continue
         }
 
-        if (trimmed.includes("||") && splitPipeRow(trimmed).length >= 2) {
+        const parseAnyPipeCells = (rowStr: string): string[] => {
+            const clean = rowStr.replace(/\|\|/g, "|").replace(/^\||\|$/g, "")
+            return clean.split("|").map((c) => c.trim())
+        }
+        const isAnySeparatorRow = (cells: string[]): boolean =>
+            cells.length > 0 && cells.every((c) => /^[:\-\s]+$/.test(c))
+
+        if (trimmed.includes("|") && parseAnyPipeCells(trimmed).filter(Boolean).length >= 2) {
             const tableRows: string[][] = []
             while (i < lines.length) {
                 const cur = lines[i].trim()
-                if (!cur.includes("||")) break
-                const cells = splitPipeRow(cur)
-                if (cells.length >= 2 && !isSeparatorRow(cells)) {
+                if (!cur.includes("|")) break
+                const cells = parseAnyPipeCells(cur)
+                if (cells.length >= 2 && !isAnySeparatorRow(cells)) {
                     tableRows.push(cells)
                 }
                 i++
@@ -2331,7 +2329,7 @@ export async function searchSingleRealSlidePhoto(queryText: string): Promise<str
         }>
         const valid = pages.filter((p) => {
             const t = (p.title || "").toLowerCase()
-            return !/logo||icon||flag||coat_of_arms||map_of||symbol||signature/.test(t)
+            return !/logo|icon|flag|coat_of_arms|map_of|symbol|signature|engine|motor|gear|machine|circuit|diagram|chart|graph|matrix|screenshot|blank/.test(t)
         })
         // Pick a randomized match among top 4 so clicking "Swap Photo" gives a fresh real photo
         const ordered = valid.slice(0, 4).sort(() => Math.random() - 0.5).concat(valid.slice(4))
@@ -2353,13 +2351,43 @@ export async function enrichMetaWithRealSlideImages(
 ): Promise<AssignmentCoverMeta> {
     if (typeof window === "undefined" || typeof document === "undefined") return meta
     const blocks = applyTableModeToBlocks(parseMarkdownBlocks(bodyMarkdown), meta.tableMode)
+    const topicAnchor = (meta.assignmentTitle || meta.courseTitle || "")
+        .replace(/[^a-zA-Z0-9\s-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .split(" ")
+        .slice(0, 4)
+        .join(" ")
+
     const headings = blocks
         .filter((b): b is { kind: "heading"; text: string } => b.kind === "heading")
-        .map((h) => h.text.replace(/^\d+(?:\.\d+)*\.?\s*/, "").trim())
-        .filter((h) => h && !isReferencesHeading(h))
-        .slice(0, 5)
+        .map((h) => formatFormalSlideHeading(h.text))
+        .filter(
+            (h) =>
+                h &&
+                !isReferencesHeading(h) &&
+                !/^(?:overview|outline|presentation outline|comparative summary|summary matrix|conclusion|recommendations|introduction)$/i.test(
+                    h
+                )
+        )
+        .slice(0, 4)
 
-    const queries = [meta.assignmentTitle, ...headings].filter(Boolean).slice(0, 5)
+    const rawQueries = [
+        topicAnchor,
+        ...headings.map((h) => {
+            const subWords = h
+                .replace(/[^a-zA-Z0-9\s-]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim()
+                .split(" ")
+                .slice(0, 3)
+                .join(" ")
+            return topicAnchor && !subWords.toLowerCase().includes(topicAnchor.toLowerCase())
+                ? `${topicAnchor} ${subWords}`
+                : subWords || topicAnchor
+        }),
+    ].filter(Boolean)
+    const queries = Array.from(new Set(rawQueries)).slice(0, 4)
     if (queries.length === 0) return meta
 
     const toJpegDataUrl = (imgUrl: string): Promise<string | null> =>
@@ -2418,7 +2446,7 @@ export async function enrichMetaWithRealSlideImages(
                 }>
                 for (const p of pages) {
                     const titleLower = (p.title || "").toLowerCase()
-                    if (/logo||icon||flag||coat_of_arms||map_of||symbol||signature/.test(titleLower)) continue
+                    if (/logo|icon|flag|coat_of_arms|map_of|symbol|signature|engine|motor|gear|machine|circuit|diagram|chart|graph|matrix|screenshot|blank/.test(titleLower)) continue
                     const candidate = p.imageinfo?.[0]?.thumburl || p.imageinfo?.[0]?.url || ""
                     if (!candidate || usedUrls.has(candidate)) continue
                     usedUrls.add(candidate)
@@ -2445,6 +2473,62 @@ export interface PptxPreviewSlide {
     visualDataUrl?: string
     visualCaption?: string
     visualSide?: "right" | "left" | "top" | "bottom"
+}
+
+function formatFormalSlideHeading(rawHeading: string): string {
+    let h = stripInlineMarkers(rawHeading || "").trim()
+    // Remove essay numbering prefixes like "1.", "3.1", "4.2.1"
+    h = h.replace(/^\d+(?:\.\d+)*[.):\-]?\s+/, "").trim()
+    // Remove redundant "Slide N:" prefix
+    h = h.replace(/^Slide\s+\d+\s*[:\-]\s*/i, "").trim()
+    return h || "Key Clinical & Academic Concepts"
+}
+
+function condenseFormalSlideBullet(rawText: string, maxChars = 128): string {
+    let s = stripInlineMarkers(rawText || "").trim()
+    // Strip stray markdown pipes or separator lines
+    if (/^[|\-:\s]+$/.test(s)) return ""
+    s = s.replace(/^\|+\s*|\s*\|+$/g, "").replace(/\s*\|\s*/g, " — ").trim()
+    // Strip conversational or essay-style lead-ins
+    s = s
+        .replace(/^(?:in summary|to summarize|furthermore|moreover|additionally|consequently|it is worth noting that|notably|in conclusion),?\s+/i, "")
+        .replace(/^[-*•\d.)]+\s+/, "")
+        .trim()
+    if (!s || s.length < 4) return ""
+    // Capitalize first letter cleanly
+    s = s[0].toUpperCase() + s.slice(1)
+    if (s.length <= maxChars) return s
+
+    // Trim cleanly at punctuation or whole-word boundary (never mid-word)
+    const slice = s.slice(0, maxChars)
+    const punctIdx = Math.max(slice.lastIndexOf("; "), slice.lastIndexOf(", "), slice.lastIndexOf(" — "))
+    if (punctIdx >= Math.floor(maxChars * 0.58)) {
+        return slice.slice(0, punctIdx).replace(/[,;:\-—\s]+$/, "") + "."
+    }
+    const lastSpace = slice.lastIndexOf(" ")
+    const cleanCut = (lastSpace > 40 ? slice.slice(0, lastSpace) : slice).replace(/[,;:\-—\s]+$/, "")
+    return cleanCut.endsWith(".") ? cleanCut : `${cleanCut}.`
+}
+
+function formatTableAsFormalSlideBullets(headers: string[], rows: string[][]): string[] {
+    const out: string[] = []
+    for (const row of rows.slice(0, 5)) {
+        const cleanCells = row.map((c) => stripInlineMarkers(c || "").trim())
+        if (cleanCells.every((c) => !c || /^[:\-]+$/.test(c))) continue
+        const lead = cleanCells[0]
+        const details = cleanCells
+            .slice(1)
+            .map((val, idx) => {
+                if (!val || /^[:\-]+$/.test(val)) return ""
+                const hdr = stripInlineMarkers(headers[idx + 1] || "").trim()
+                return hdr ? `${hdr}: ${val}` : val
+            })
+            .filter(Boolean)
+        const combined = lead && details.length > 0 ? `${lead} — ${details.join("; ")}` : cleanCells.filter(Boolean).join(" — ")
+        const formatted = condenseFormalSlideBullet(combined, 132)
+        if (formatted) out.push(formatted)
+    }
+    return out
 }
 
 export function fitSlidesToTargetCount<
@@ -2570,8 +2654,9 @@ export function buildPptxPreviewSlides(
 
     const outlineHeadings = blocks
         .filter((b): b is { kind: "heading"; text: string } => b.kind === "heading")
-        .map((h) => h.text)
-        .slice(0, 7)
+        .map((h) => formatFormalSlideHeading(h.text))
+        .filter((h) => h && !/^overview$/i.test(h))
+        .slice(0, 6)
 
     if (outlineHeadings.length >= 2) {
         slides.push({
@@ -2581,15 +2666,16 @@ export function buildPptxPreviewSlides(
         })
     }
 
-    let curTitle = "Overview"
+    let curTitle = "Background & Clinical Context"
     let curBullets: string[] = []
     let curNotes: string[] = []
 
     const flushSlide = () => {
-        if (curBullets.length > 0) {
+        const cleanBullets = curBullets.filter(Boolean).slice(0, 5)
+        if (cleanBullets.length > 0) {
             slides.push({
                 title: curTitle,
-                bullets: curBullets.slice(0, 6),
+                bullets: cleanBullets,
                 notes: stripInlineMarkers(curNotes.join(" ")).slice(0, 1600) || curTitle,
             })
         }
@@ -2600,29 +2686,37 @@ export function buildPptxPreviewSlides(
     for (const blk of blocks) {
         if (blk.kind === "heading") {
             flushSlide()
-            curTitle = stripInlineMarkers(blk.text)
+            curTitle = formatFormalSlideHeading(blk.text)
         } else if (blk.kind === "table") {
             flushSlide()
-            const tableBullets = blk.rows.slice(0, 5).map((r) => r.filter(Boolean).join(" — "))
-            slides.push({
-                title: curTitle,
-                bullets: tableBullets.length > 0 ? tableBullets : [blk.headers.join(" || ")],
-                notes: blk.rows.map((r) => r.join(": ")).join(". "),
-            })
+            const tableBullets = formatTableAsFormalSlideBullets(blk.headers, blk.rows)
+            if (tableBullets.length > 0) {
+                slides.push({
+                    title: curTitle,
+                    bullets: tableBullets,
+                    notes: blk.rows.map((r) => r.filter(Boolean).join(": ")).join(". "),
+                })
+            }
         } else {
+            // Skip speaker-note label lines if present in markdown
+            if (/^speaker\s*notes?\s*:/i.test(blk.text)) {
+                curNotes.push(blk.text.replace(/^speaker\s*notes?\s*:/i, "").trim())
+                continue
+            }
             curNotes.push(blk.text)
             const sentences = blk.text
                 .split(/(?<=[.!?])\s+/)
                 .map((s) => s.trim())
-                .filter((s) => s.length > 18)
+                .filter((s) => s.length > 16)
             if (sentences.length >= 2 && blk.kind === "paragraph") {
                 for (const s of sentences.slice(0, 3)) {
-                    const cleanS = stripInlineMarkers(s); curBullets.push(cleanS.length > 145 ? `${cleanS.slice(0, 142)}...` : cleanS)
+                    const bText = condenseFormalSlideBullet(s, 126)
+                    if (bText) curBullets.push(bText)
                     if (curBullets.length >= 5) flushSlide()
                 }
             } else {
-                const shortPoint = blk.text.length > 145 ? `${blk.text.slice(0, 142)}...` : blk.text
-                curBullets.push(stripInlineMarkers(shortPoint))
+                const bText = condenseFormalSlideBullet(blk.text, 128)
+                if (bText) curBullets.push(bText)
                 if (curBullets.length >= 5) flushSlide()
             }
         }
@@ -2697,11 +2791,11 @@ export function exportAssignmentPptx(
         notes: `Good day. Today we present on ${meta.assignmentTitle} for ${meta.courseCode || meta.programme}.`,
     })
 
-    // Build an Agenda / Outline Slide from top-level headings
     const outlineHeadings = blocks
         .filter((b): b is { kind: "heading"; text: string } => b.kind === "heading")
-        .map((h) => h.text)
-        .slice(0, 7)
+        .map((h) => formatFormalSlideHeading(h.text))
+        .filter((h) => h && !/^overview$/i.test(h))
+        .slice(0, 6)
 
     if (outlineHeadings.length >= 2) {
         slides.push({
@@ -2711,15 +2805,16 @@ export function exportAssignmentPptx(
         })
     }
 
-    let curTitle = "Overview"
+    let curTitle = "Background & Clinical Context"
     let curBullets: string[] = []
     let curNotes: string[] = []
 
     const flushSlide = () => {
-        if (curBullets.length > 0) {
+        const cleanBullets = curBullets.filter(Boolean).slice(0, 5)
+        if (cleanBullets.length > 0) {
             slides.push({
                 title: curTitle,
-                bullets: curBullets.slice(0, 6),
+                bullets: cleanBullets,
                 notes: stripInlineMarkers(curNotes.join(" ")).slice(0, 1600) || curTitle,
             })
         }
@@ -2730,32 +2825,38 @@ export function exportAssignmentPptx(
     for (const blk of blocks) {
         if (blk.kind === "heading") {
             flushSlide()
-            curTitle = stripInlineMarkers(blk.text)
+            curTitle = formatFormalSlideHeading(blk.text)
         } else if (blk.kind === "table") {
             flushSlide()
-            const tableBullets = blk.rows.slice(0, 5).map((r) => r.filter(Boolean).join(" — "))
-            slides.push({
-                title: curTitle,
-                bullets: tableBullets.length > 0 ? tableBullets : [blk.headers.join(" || ")],
-                notes: blk.rows.map((r) => r.join(": ")).join(". "),
-            })
+            const tableBullets = formatTableAsFormalSlideBullets(blk.headers, blk.rows)
+            if (tableBullets.length > 0) {
+                slides.push({
+                    title: curTitle,
+                    bullets: tableBullets,
+                    notes: blk.rows.map((r) => r.filter(Boolean).join(": ")).join(". "),
+                })
+            }
         } else {
+            // Skip speaker-note label lines if present in markdown
+            if (/^speaker\s*notes?\s*:/i.test(blk.text)) {
+                curNotes.push(blk.text.replace(/^speaker\s*notes?\s*:/i, "").trim())
+                continue
+            }
             curNotes.push(blk.text)
             const sentences = blk.text
                 .split(/(?<=[.!?])\s+/)
                 .map((s) => s.trim())
-                .filter((s) => s.length > 18)
+                .filter((s) => s.length > 16)
             if (sentences.length >= 2 && blk.kind === "paragraph") {
                 for (const s of sentences.slice(0, 3)) {
-                    const cleanS = stripInlineMarkers(s); curBullets.push(cleanS.length > 145 ? `${cleanS.slice(0, 142)}...` : cleanS)
+                    const bText = condenseFormalSlideBullet(s, 126)
+                    if (bText) curBullets.push(bText)
                     if (curBullets.length >= 5) flushSlide()
                 }
             } else {
-                const shortPoint = blk.text.length > 145 ? `${blk.text.slice(0, 142)}...` : blk.text
-                curBullets.push(stripInlineMarkers(shortPoint))
-                if (curBullets.length >= 5) {
-                    flushSlide()
-                }
+                const bText = condenseFormalSlideBullet(blk.text, 128)
+                if (bText) curBullets.push(bText)
+                if (curBullets.length >= 5) flushSlide()
             }
         }
     }
@@ -2928,11 +3029,12 @@ export function exportAssignmentPptx(
             )
         }
 
-        const buildBulletXml = (items: string[], sz = 1850) =>
+        const buildBulletXml = (items: string[], sz = 1750) =>
             items
+                .filter((b) => Boolean(b && b.trim() && !/^[|\-:\s]+$/.test(b)))
                 .map(
                     (b) =>
-                        `<a:p><a:pPr marL="260000" indent="-260000"><a:spcBef><a:spcPts val="900"/></a:spcBef><a:buChar char="•"/></a:pPr>` +
+                        `<a:p><a:pPr algn="l" marL="280000" indent="-280000"><a:lnSpc><a:spcPct val="118000"/></a:lnSpc><a:spcBef><a:spcPts val="1000"/></a:spcBef><a:buChar char="•"/></a:pPr>` +
                         `<a:r><a:rPr lang="en-GB" sz="${sz}"><a:solidFill><a:srgbClr val="1E293B"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(b)}</a:t></a:r></a:p>`
                 )
                 .join("")
@@ -2967,8 +3069,8 @@ export function exportAssignmentPptx(
             const coverMetaParas = sl.bullets
                 .map(
                     (b) =>
-                        `<a:p><a:pPr><a:spcBef><a:spcPts val="600"/></a:spcBef></a:pPr>` +
-                        `<a:r><a:rPr lang="en-GB" sz="1700"><a:solidFill><a:srgbClr val="${metaColor}"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(b)}</a:t></a:r></a:p>`
+                        `<a:p><a:pPr algn="l"><a:lnSpc><a:spcPct val="120000"/></a:lnSpc><a:spcBef><a:spcPts val="700"/></a:spcBef></a:pPr>` +
+                        `<a:r><a:rPr lang="en-GB" sz="1650"><a:solidFill><a:srgbClr val="${metaColor}"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(b)}</a:t></a:r></a:p>`
                 )
                 .join("")
 
@@ -2984,12 +3086,12 @@ export function exportAssignmentPptx(
               <p:sp>
                 <p:nvSpPr><p:cNvPr id="6" name="CourseKicker"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
                 <p:spPr><a:xfrm><a:off x="760000" y="760000"/><a:ext cx="8800000" cy="480000"/></a:xfrm></p:spPr>
-                <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1600" b="1"><a:solidFill><a:srgbClr val="${isIllustrated ? "99F6E4" : tpl.accentHex}"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(badgeText.toUpperCase())}</a:t></a:r></a:p></p:txBody>
+                <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:pPr algn="l"/><a:r><a:rPr lang="en-GB" sz="1550" b="1"><a:solidFill><a:srgbClr val="${isIllustrated ? "99F6E4" : tpl.accentHex}"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(badgeText.toUpperCase())}</a:t></a:r></a:p></p:txBody>
               </p:sp>
               <p:sp>
                 <p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr>
                 <p:spPr><a:xfrm><a:off x="760000" y="1350000"/><a:ext cx="8800000" cy="2100000"/></a:xfrm></p:spPr>
-                <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="3200" b="1"><a:solidFill><a:srgbClr val="${titleColor}"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(sl.title)}</a:t></a:r></a:p></p:txBody>
+                <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:pPr algn="l"><a:lnSpc><a:spcPct val="112000"/></a:lnSpc></a:pPr><a:r><a:rPr lang="en-GB" sz="3000" b="1"><a:solidFill><a:srgbClr val="${titleColor}"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(sl.title)}</a:t></a:r></a:p></p:txBody>
               </p:sp>
               <p:sp>
                 <p:nvSpPr><p:cNvPr id="3" name="CoverMeta"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr>
@@ -3038,25 +3140,41 @@ export function exportAssignmentPptx(
 
             if (hasSlideImg && slideImgMeta) {
                 const imgSide = slideImgMeta.side || "right"
-                let boxX = 7660000
+                let boxX = 7680000
                 let boxY = 1680000
-                let boxW = 3840000
-                let boxH = 4350000
+                let boxW = 3826200
+                let boxH = 4320000
+                let txtX = 685800
+                let txtY = 1680000
+                let txtW = 6700000
+                let txtH = 4320000
                 if (imgSide === "left") {
                     boxX = 685800
                     boxY = 1680000
-                    boxW = 3840000
-                    boxH = 4350000
+                    boxW = 3826200
+                    boxH = 4320000
+                    txtX = 4806200
+                    txtY = 1680000
+                    txtW = 6700000
+                    txtH = 4320000
                 } else if (imgSide === "top") {
                     boxX = 2596000
                     boxY = 1580000
                     boxW = 7000000
-                    boxH = 2250000
+                    boxH = 2120000
+                    txtX = 685800
+                    txtY = 3840000
+                    txtW = 10820400
+                    txtH = 2240000
                 } else if (imgSide === "bottom") {
+                    txtX = 685800
+                    txtY = 1620000
+                    txtW = 10820400
+                    txtH = 2240000
                     boxX = 2596000
                     boxY = 3980000
                     boxW = 7000000
-                    boxH = 2250000
+                    boxH = 2100000
                 }
                 const aspect = Math.max(0.4, Math.min(2.4, (slideImgMeta.width || 640) / (slideImgMeta.height || 760)))
                 let picW = boxW
@@ -3073,12 +3191,12 @@ export function exportAssignmentPptx(
                   <p:sp>
                     <p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr>
                     <p:spPr><a:xfrm><a:off x="685800" y="380000"/><a:ext cx="10820400" cy="980000"/></a:xfrm></p:spPr>
-                    <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="2600" b="1"><a:solidFill><a:srgbClr val="${tpl.primaryHex}"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(sl.title)}</a:t></a:r></a:p></p:txBody>
+                    <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:pPr algn="l"/><a:r><a:rPr lang="en-GB" sz="2450" b="1"><a:solidFill><a:srgbClr val="${tpl.primaryHex}"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(sl.title)}</a:t></a:r></a:p></p:txBody>
                   </p:sp>
                   <p:sp>
-                    <p:nvSpPr><p:cNvPr id="3" name="ContentLeft"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr>
-                    <p:spPr><a:xfrm><a:off x="685800" y="1680000"/><a:ext cx="6720000" cy="4350000"/></a:xfrm></p:spPr>
-                    <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/>${buildBulletXml(sl.bullets, 1800)}</p:txBody>
+                    <p:nvSpPr><p:cNvPr id="3" name="ContentBody"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr>
+                    <p:spPr><a:xfrm><a:off x="${txtX}" y="${txtY}"/><a:ext cx="${txtW}" cy="${txtH}"/></a:xfrm></p:spPr>
+                    <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/>${buildBulletXml(sl.bullets, 1650)}</p:txBody>
                   </p:sp>
                   <p:pic>
                     <p:nvPicPr><p:cNvPr id="11" name="SlideVisual"/><p:cNvPicPr/><p:nvPr/></p:nvPicPr>
@@ -3094,7 +3212,7 @@ export function exportAssignmentPptx(
                   <p:sp>
                     <p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr>
                     <p:spPr><a:xfrm><a:off x="685800" y="380000"/><a:ext cx="10820400" cy="980000"/></a:xfrm></p:spPr>
-                    <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="2600" b="1"><a:solidFill><a:srgbClr val="${tpl.primaryHex}"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(sl.title)}</a:t></a:r></a:p></p:txBody>
+                    <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:pPr algn="l"/><a:r><a:rPr lang="en-GB" sz="2450" b="1"><a:solidFill><a:srgbClr val="${tpl.primaryHex}"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(sl.title)}</a:t></a:r></a:p></p:txBody>
                   </p:sp>
                   <p:sp>
                     <p:nvSpPr><p:cNvPr id="3" name="LeftCol"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr>
@@ -3112,7 +3230,7 @@ export function exportAssignmentPptx(
                   <p:sp>
                     <p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr>
                     <p:spPr><a:xfrm><a:off x="685800" y="420000"/><a:ext cx="10820400" cy="1020000"/></a:xfrm></p:spPr>
-                    <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="2700" b="1"><a:solidFill><a:srgbClr val="${tpl.primaryHex}"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(sl.title)}</a:t></a:r></a:p></p:txBody>
+                    <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:pPr algn="l"/><a:r><a:rPr lang="en-GB" sz="2500" b="1"><a:solidFill><a:srgbClr val="${tpl.primaryHex}"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(sl.title)}</a:t></a:r></a:p></p:txBody>
                   </p:sp>
                   <p:sp>
                     <p:nvSpPr><p:cNvPr id="3" name="Content"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr>
