@@ -60,6 +60,7 @@ const sidebarGroups: Array<{ title: string; items: NavItem[] }> = [
             { label: "Theory & Practical", to: "/theory-practical", icon: <TheoryOsceIcon /> },
             { label: "AI Tutor", to: "/ai-tutor", icon: <TutorIcon /> },
             { label: "Assignment Studio", to: "/assignments", icon: <CarePlansIcon /> },
+            { label: "PowerPoint Studio", to: "/powerpoint", icon: <CarePlansIcon /> },
             { label: "Smart Revision", to: "/revision", icon: <RevisionIcon /> },
         ],
     },

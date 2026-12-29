@@ -808,7 +808,7 @@ function getQuickSourcePresets(council: "N&MC" | "AHPC" | "MDC"): Array<{ label:
     ]
 }
 
-export default function AssignmentStudioPage() {
+export default function AssignmentStudioPage({ defaultFormatMode = "all" }: { defaultFormatMode?: "all" | "document" | "slides" }) {
     const { user } = useAuth()
     const isPro = true // Open access unlocked for all tiers (Expired, Free, Trial, Paid) for student testing
 
@@ -1663,7 +1663,7 @@ ${formattedCitations.trim()}`
         loadSavedAssignments(user?.id)
     )
     const [confirmClearDrafts, setConfirmClearDrafts] = useState<boolean>(false)
-    const [studioFormatMode, setStudioFormatMode] = useState<"all" | "document" | "slides">("all")
+    const [studioFormatMode, setStudioFormatMode] = useState<"all" | "document" | "slides">(defaultFormatMode)
 
     const saveCurrentAssignmentToHistory = (contentText: string, resolvedTitle?: string) => {
         const cleanTopic = topic.trim()

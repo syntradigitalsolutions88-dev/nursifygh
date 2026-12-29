@@ -18,6 +18,7 @@ import AiTutorPage from "./pages/AiTutorPage"
 import VibeHubPage from "./pages/VibeHubPage"
 import StudyPackPage from "./pages/StudyPackPage"
 import AssignmentStudioPage from "./pages/AssignmentStudioPage"
+import PowerPointStudioPage from "./pages/PowerPointStudioPage"
 import AppContactPage from "./pages/AppContactPage"
 import AppHelpPage from "./pages/AppHelpPage"
 import CarePlanDetailPage from "./pages/CarePlanDetailPage"
@@ -188,6 +189,12 @@ export default function App() {
         <Route path="/assignments" element={
           <ProtectedRoute>
             <AssignmentStudioPage />
+          </ProtectedRoute>
+        } />
+
+        <Route path="/powerpoint" element={
+          <ProtectedRoute>
+            <PowerPointStudioPage />
           </ProtectedRoute>
         } />
 
