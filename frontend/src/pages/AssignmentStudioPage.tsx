@@ -1163,22 +1163,47 @@ export default function AssignmentStudioPage({ defaultFormatMode = "document" }:
         setOnlineImgLoading(true)
         setOnlineImgError("")
         try {
-            const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(
-                q
+            const wikiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(
+                q + " filetype:bitmap"
             )}&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=640&format=json&origin=*`
-            const resp = await fetch(url)
-            const json = await resp.json()
-            const pages = Object.values(json?.query?.pages || {}) as Array<{
-                title?: string
-                imageinfo?: Array<{ thumburl?: string; url?: string }>
-            }>
-            const items = pages
-                .map((p) => ({
-                    title: String(p.title || "").replace(/^File:/i, "").replace(/\.[^.]+$/, ""),
-                    thumbUrl: p.imageinfo?.[0]?.thumburl || p.imageinfo?.[0]?.url || "",
-                }))
-                .filter((x) => x.thumbUrl && !x.thumbUrl.toLowerCase().endsWith(".svg") && !x.thumbUrl.toLowerCase().endsWith(".pdf"))
-                .slice(0, 6)
+            const ovUrl = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&page_size=8`
+            const [wikiRes, ovRes] = await Promise.allSettled([fetch(wikiUrl), fetch(ovUrl)])
+            const wikiItems: Array<{ title: string; thumbUrl: string }> = []
+            if (wikiRes.status === "fulfilled" && wikiRes.value.ok) {
+                const json = await wikiRes.value.json()
+                const pages = Object.values(json?.query?.pages || {}) as Array<{
+                    title?: string
+                    imageinfo?: Array<{ thumburl?: string; url?: string }>
+                }>
+                for (const p of pages) {
+                    const thumbUrl = p.imageinfo?.[0]?.thumburl || p.imageinfo?.[0]?.url || ""
+                    if (thumbUrl && !thumbUrl.toLowerCase().endsWith(".svg") && !thumbUrl.toLowerCase().endsWith(".pdf")) {
+                        wikiItems.push({
+                            title: String(p.title || "").replace(/^File:/i, "").replace(/\.[^.]+$/, ""),
+                            thumbUrl,
+                        })
+                    }
+                }
+            }
+            const ovItems: Array<{ title: string; thumbUrl: string }> = []
+            if (ovRes.status === "fulfilled" && ovRes.value.ok) {
+                const ovJson = await ovRes.value.json()
+                for (const r of ovJson?.results || []) {
+                    const thumbUrl = String(r.thumbnail || r.url || "")
+                    if (thumbUrl) {
+                        ovItems.push({
+                            title: String(r.title || "Educational Photo").slice(0, 48),
+                            thumbUrl,
+                        })
+                    }
+                }
+            }
+            const merged: Array<{ title: string; thumbUrl: string }> = []
+            for (let i = 0; i < Math.max(wikiItems.length, ovItems.length); i++) {
+                if (wikiItems[i]) merged.push(wikiItems[i])
+                if (ovItems[i]) merged.push(ovItems[i])
+            }
+            const items = merged.slice(0, 8)
             setOnlineImgResults(items)
             if (items.length === 0) {
                 setOnlineImgError("No matching educational photos found. Try a broader medical or scientific keyword.")

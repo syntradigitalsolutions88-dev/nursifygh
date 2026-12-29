@@ -57,6 +57,7 @@ export interface AssignmentCoverMeta {
     showCoverRuleLines?: boolean
     underlineCoverValues?: boolean
     pptxIncludeVisuals?: boolean
+    pptxTargetSlideCount?: number
     pptxSlideImages?: Record<number, string>
     crestSize?: "compact" | "standard" | "large"
     tableMode?: "auto" | "none" | "include"
@@ -2138,17 +2139,17 @@ export const MS_PHOTO_TEMPLATE_QUERIES: Record<string, string[]> = {
 
 export async function searchRealSlidePhotoChoices(
     queryText: string,
-    limit = 6
+    limit = 8
 ): Promise<Array<{ title: string; thumbUrl: string; dataUrl: string }>> {
     if (typeof window === "undefined" || typeof document === "undefined") return []
-    const cleanQ = queryText.replace(/[^a-zA-Z0-9\s-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 64)
+    const cleanQ = queryText.replace(/[^a-zA-Z0-9\s-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 72)
     if (!cleanQ) return []
 
-    const toJpeg = (imgUrl: string): Promise<string | null> =>
+    const drawToJpeg = (srcUrl: string): Promise<string | null> =>
         new Promise((resolve) => {
             const img = new Image()
             img.crossOrigin = "anonymous"
-            const timer = window.setTimeout(() => resolve(null), 4500)
+            const timer = window.setTimeout(() => resolve(null), 5000)
             img.onload = () => {
                 window.clearTimeout(timer)
                 try {
@@ -2173,43 +2174,99 @@ export async function searchRealSlidePhotoChoices(
                 window.clearTimeout(timer)
                 resolve(null)
             }
-            img.src = imgUrl
+            img.src = srcUrl
         })
 
-    try {
-        const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(
-            cleanQ + " filetype:bitmap"
-        )}&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url&iiurlwidth=720&format=json&origin=*`
-        const res = await fetch(apiUrl)
-        if (!res.ok) return []
-        const data = await res.json()
-        const pages = Object.values(data?.query?.pages || {}) as Array<{
-            title?: string
-            imageinfo?: Array<{ thumburl?: string; url?: string }>
-        }>
-        const valid = pages.filter((p) => {
-            const t = (p.title || "").toLowerCase()
-            return !/logo||icon||flag||coat_of_arms||map_of||symbol||signature||blank/.test(t)
-        })
-        const results: Array<{ title: string; thumbUrl: string; dataUrl: string }> = []
-        for (const p of valid) {
-            if (results.length >= limit) break
-            const thumb = p.imageinfo?.[0]?.thumburl || p.imageinfo?.[0]?.url || ""
-            if (!thumb) continue
-            const jpeg = await toJpeg(thumb)
-            if (jpeg) {
-                const label = (p.title || "Educational Photo")
-                    .replace(/^File:/i, "")
-                    .replace(/\.[a-z0-9]+$/i, "")
-                    .replace(/[_-]+/g, " ")
-                    .slice(0, 48)
-                results.push({ title: label, thumbUrl: thumb, dataUrl: jpeg })
-            }
+    const toJpeg = async (imgUrl: string): Promise<string | null> => {
+        if (!imgUrl) return null
+        const direct = await drawToJpeg(imgUrl)
+        if (direct) return direct
+        if (/^https?:\/\//i.test(imgUrl) && !imgUrl.includes("proxy.cors.dev")) {
+            return drawToJpeg(`https://proxy.cors.dev/${imgUrl}`)
         }
-        return results
-    } catch {
-        return []
+        return null
     }
+
+    type RawHit = { title: string; thumb: string; fallbackUrl?: string }
+    const candidates: RawHit[] = []
+
+    const fetchWikimedia = async (): Promise<RawHit[]> => {
+        try {
+            const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(
+                cleanQ + " filetype:bitmap"
+            )}&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url&iiurlwidth=720&format=json&origin=*`
+            const res = await fetch(apiUrl)
+            if (!res.ok) return []
+            const data = await res.json()
+            const pages = Object.values(data?.query?.pages || {}) as Array<{
+                title?: string
+                imageinfo?: Array<{ thumburl?: string; url?: string }>
+            }>
+            return pages
+                .filter((p) => {
+                    const t = (p.title || "").toLowerCase()
+                    return !/logo|icon|flag|coat_of_arms|map_of|symbol|signature|blank/.test(t)
+                })
+                .map((p) => ({
+                    title: (p.title || "Educational Photo")
+                        .replace(/^File:/i, "")
+                        .replace(/\.[a-z0-9]+$/i, "")
+                        .replace(/[_-]+/g, " ")
+                        .slice(0, 52),
+                    thumb: p.imageinfo?.[0]?.thumburl || p.imageinfo?.[0]?.url || "",
+                    fallbackUrl: p.imageinfo?.[0]?.url || "",
+                }))
+                .filter((x) => Boolean(x.thumb))
+        } catch {
+            return []
+        }
+    }
+
+    const fetchOpenverse = async (): Promise<RawHit[]> => {
+        try {
+            const ovUrl = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(cleanQ)}&page_size=12`
+            const res = await fetch(ovUrl)
+            if (!res.ok) return []
+            const data = await res.json()
+            const items = Array.isArray(data?.results) ? data.results : []
+            return items
+                .map((item: { title?: string; thumbnail?: string; url?: string }) => ({
+                    title: String(item.title || "Educational Photo")
+                        .replace(/[_-]+/g, " ")
+                        .trim()
+                        .slice(0, 52),
+                    thumb: String(item.thumbnail || item.url || ""),
+                    fallbackUrl: String(item.url || ""),
+                }))
+                .filter((x: RawHit) => Boolean(x.thumb))
+        } catch {
+            return []
+        }
+    }
+
+    const [wikiHits, ovHits] = await Promise.all([fetchWikimedia(), fetchOpenverse()])
+    const maxLen = Math.max(wikiHits.length, ovHits.length)
+    for (let i = 0; i < maxLen; i++) {
+        if (wikiHits[i]) candidates.push(wikiHits[i])
+        if (ovHits[i]) candidates.push(ovHits[i])
+    }
+
+    const seen = new Set<string>()
+    const results: Array<{ title: string; thumbUrl: string; dataUrl: string }> = []
+    for (const c of candidates) {
+        if (results.length >= limit) break
+        if (seen.has(c.thumb)) continue
+        seen.add(c.thumb)
+        const jpeg = (await toJpeg(c.thumb)) || (c.fallbackUrl && c.fallbackUrl !== c.thumb ? await toJpeg(c.fallbackUrl) : null)
+        if (jpeg) {
+            results.push({
+                title: c.title || "Educational Photo",
+                thumbUrl: c.thumb,
+                dataUrl: jpeg,
+            })
+        }
+    }
+    return results
 }
 
 export async function loadPresetMsTemplatePhotos(templateId: string): Promise<string[]> {
@@ -2390,6 +2447,74 @@ export interface PptxPreviewSlide {
     visualSide?: "right" | "left" | "top" | "bottom"
 }
 
+export function fitSlidesToTargetCount<
+    T extends {
+        title: string
+        bullets: string[]
+        notes: string
+        isCover?: boolean
+        visualDataUrl?: string
+        visualCaption?: string
+        visualSide?: "right" | "left" | "top" | "bottom"
+    }
+>(slides: T[], targetCount?: number): T[] {
+    if (!targetCount || !Number.isFinite(targetCount)) return slides
+    const desired = Math.max(3, Math.min(25, Math.round(targetCount)))
+    if (slides.length <= desired) return slides
+
+    const cover = slides[0]
+    const hasOutline =
+        slides.length > 2 &&
+        !slides[1].isCover &&
+        /outline|learning objectives|agenda/i.test(slides[1].title)
+
+    const prefix: T[] = hasOutline ? [cover, slides[1]] : [cover]
+    const body = slides.slice(prefix.length)
+    const remainingSlots = desired - prefix.length
+    if (remainingSlots <= 0 || body.length <= remainingSlots) {
+        return [...prefix, ...body].slice(0, desired)
+    }
+
+    // Preserve final summary/conclusion slide when we have >= 2 body slots
+    const keepClosing = remainingSlots >= 2 && body.length >= 2
+    const closingSlide = keepClosing ? body[body.length - 1] : null
+    const pool = keepClosing ? body.slice(0, -1) : body
+    const poolSlots = keepClosing ? remainingSlots - 1 : remainingSlots
+
+    const mergedPool: T[] = []
+    for (let slot = 0; slot < poolSlots; slot++) {
+        const startIdx = Math.floor((slot * pool.length) / poolSlots)
+        const endIdx = Math.max(startIdx + 1, Math.floor(((slot + 1) * pool.length) / poolSlots))
+        const chunk = pool.slice(startIdx, endIdx)
+        if (chunk.length === 0) continue
+        const primary = chunk[0]
+        if (chunk.length === 1) {
+            mergedPool.push({ ...primary })
+        } else {
+            const combinedBullets: string[] = []
+            for (const item of chunk) {
+                for (const b of item.bullets) {
+                    if (combinedBullets.length < 6 && !combinedBullets.includes(b)) {
+                        combinedBullets.push(b)
+                    }
+                }
+            }
+            const withVisual = chunk.find((c) => Boolean(c.visualDataUrl)) || primary
+            mergedPool.push({
+                ...primary,
+                bullets: combinedBullets.length > 0 ? combinedBullets : primary.bullets,
+                notes: chunk.map((c) => c.notes).filter(Boolean).join(" ").slice(0, 1600),
+                visualDataUrl: withVisual.visualDataUrl,
+                visualCaption: withVisual.visualCaption,
+                visualSide: withVisual.visualSide,
+            })
+        }
+    }
+
+    const finalSlides = closingSlide ? [...prefix, ...mergedPool, closingSlide] : [...prefix, ...mergedPool]
+    return finalSlides.slice(0, desired)
+}
+
 export function buildPptxPreviewSlides(
     meta: AssignmentCoverMeta,
     bodyMarkdown: string,
@@ -2504,9 +2629,11 @@ export function buildPptxPreviewSlides(
     }
     flushSlide()
 
+    const fittedSlides = fitSlidesToTargetCount(slides, meta.pptxTargetSlideCount)
+
     const enableVisuals = meta.pptxIncludeVisuals !== false
     if (enableVisuals) {
-        slides.forEach((sl, idx) => {
+        fittedSlides.forEach((sl, idx) => {
             if (sl.isCover) return
             const realUrl = meta.pptxSlideImages?.[idx]
             if (realUrl) {
@@ -2515,8 +2642,8 @@ export function buildPptxPreviewSlides(
         })
     }
 
-    if (meta.pptxIncludeSpeakerNotes === false) { slides.forEach((s) => { s.notes = "" }) }
-    return { template: tpl, slides }
+    if (meta.pptxIncludeSpeakerNotes === false) { fittedSlides.forEach((s) => { s.notes = "" }) }
+    return { template: tpl, slides: fittedSlides }
 }
 
 export function exportAssignmentPptx(
@@ -2633,6 +2760,11 @@ export function exportAssignmentPptx(
         }
     }
     flushSlide()
+
+    if ((!overrideSlides || overrideSlides.length === 0) && meta.pptxTargetSlideCount) {
+        const fittedExport = fitSlidesToTargetCount(slides, meta.pptxTargetSlideCount)
+        slides.splice(0, slides.length, ...fittedExport)
+    }
 
     let coverOverrideUrl = ""
     const overrideSideMap = new Map<number, { side?: "right" | "left" | "top" | "bottom"; caption?: string }>()
@@ -2757,7 +2889,6 @@ export function exportAssignmentPptx(
   ${mediaOverrides.join("\n  ")}
   <Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
   ${slides.map((_, idx) => `<Override PartName="/ppt/slides/slide${idx + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`).join("\n  ")}
-  ${slides.map((_, idx) => `<Override PartName="/ppt/notesSlides/notesSlide${idx + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml"/>`).join("\n  ")}
 </Types>`
 
     const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -2780,9 +2911,7 @@ export function exportAssignmentPptx(
         const hasAffCoverImg = Boolean(sl.isCover && affCrestMediaName)
         const hasTplCoverBg = Boolean(sl.isCover && tplCoverBgMediaName)
 
-        const relsList = [
-            `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesSlide" Target="../notesSlides/notesSlide${sNum}.xml"/>`,
-        ]
+        const relsList: string[] = []
         if (hasSlideImg) {
             relsList.push(
                 `<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/${slideImg}"/>`
@@ -3003,7 +3132,7 @@ export function exportAssignmentPptx(
       <p:sp>
         <p:nvSpPr><p:cNvPr id="4" name="Footer"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
         <p:spPr><a:xfrm><a:off x="685800" y="6248400"/><a:ext cx="10820400" cy="365760"/></a:xfrm></p:spPr>
-        <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1150"><a:solidFill><a:srgbClr val="64748B"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(`${meta.institution}  •  ${tpl.name}  ||  Slide ${sNum} of ${slides.length}`)}</a:t></a:r></a:p></p:txBody>
+        <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1150"><a:solidFill><a:srgbClr val="64748B"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(`${meta.institution}  •  ${tpl.name}  |  Slide ${sNum} of ${slides.length}`)}</a:t></a:r></a:p></p:txBody>
       </p:sp>
     </p:spTree>
   </p:cSld>
@@ -3016,25 +3145,7 @@ export function exportAssignmentPptx(
   ${relsList.join("\n  ")}
 </Relationships>`
 
-        const notesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<p:notes xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
-  <p:cSld>
-    <p:spTree>
-      <p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
-      <p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>
-      <p:sp>
-        <p:nvSpPr><p:cNvPr id="2" name="Notes"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" idx="1"/></p:nvPr></p:nvSpPr>
-        <p:spPr><a:xfrm><a:off x="685800" y="685800"/><a:ext cx="5486400" cy="7500000"/></a:xfrm></p:spPr>
-        <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1400"/><a:t>${escapeXml(sl.notes)}</a:t></a:r></a:p></p:txBody>
-      </p:sp>
-    </p:spTree>
-  </p:cSld>
-</p:notes>`
-
-        entries.push(
-            { path: `ppt/slides/_rels/slide${sNum}.xml.rels`, content: slideRelsXml },
-            { path: `ppt/notesSlides/notesSlide${sNum}.xml`, content: notesXml }
-        )
+        entries.push({ path: `ppt/slides/_rels/slide${sNum}.xml.rels`, content: slideRelsXml })
     })
 
     const blob = buildZip(

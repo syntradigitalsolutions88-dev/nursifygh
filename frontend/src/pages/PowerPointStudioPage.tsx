@@ -184,6 +184,7 @@ export default function PowerPointStudioPage() {
         fontFamily: selectedTemplate === "clean_editorial_serif" ? "Georgia" : "Calibri",
         lineSpacing: "1.15",
         pptxIncludeVisuals: includeVisuals,
+        pptxTargetSlideCount: Math.max(3, Math.min(25, Number(slideCountTarget) || 8)),
         pptxIncludeSpeakerNotes: includeSpeakerNotes,
         crestDataUrl: crestDataUrl || undefined,
     })
@@ -325,13 +326,21 @@ export default function PowerPointStudioPage() {
     }
 
     const handleSwitchTemplate = (tplId: PptxTemplateId) => {
-        void applyPresetMsPhotosIfNeeded(tplId)
+        if (tplId !== "custom_uploaded_pptx") {
+            setCustomUploadedTemplate(null)
+        }
         setSelectedTemplate(tplId)
         setCustomPrimaryHex("")
         setCustomAccentHex("")
+        const targetTotal = Math.max(3, Math.min(25, Number(slideCountTarget) || 8))
         if (rawDeckMarkdown.trim()) {
             const rebuilt = buildPptxPreviewSlides(
-                { ...buildMeta(), pptxIncludeVisuals: includeVisuals, pptxIncludeSpeakerNotes: includeSpeakerNotes },
+                {
+                    ...buildMeta(),
+                    pptxIncludeVisuals: includeVisuals,
+                    pptxIncludeSpeakerNotes: includeSpeakerNotes,
+                    pptxTargetSlideCount: targetTotal,
+                },
                 rawDeckMarkdown,
                 tplId
             )
@@ -342,11 +351,40 @@ export default function PowerPointStudioPage() {
                     bullets: prev[idx]?.bullets ?? sl.bullets,
                     notes: prev[idx]?.notes ?? sl.notes,
                     visualDataUrl:
-                        prev[idx]?.visualDataUrl && prev[idx].visualDataUrl?.startsWith("data:image/jpeg") && !sl.visualDataUrl
+                        prev[idx]?.visualDataUrl && prev[idx].visualDataUrl?.startsWith("data:image/") && !sl.visualDataUrl
                             ? prev[idx].visualDataUrl
                             : sl.visualDataUrl,
+                    visualSide: prev[idx]?.visualSide ?? sl.visualSide,
+                    visualCaption: prev[idx]?.visualCaption ?? sl.visualCaption,
                 }))
             )
+        }
+        void applyPresetMsPhotosIfNeeded(tplId)
+    }
+
+    const handleChangeSlideCount = (rawCount: number) => {
+        const clamped = Number.isNaN(rawCount) ? 8 : Math.max(3, Math.min(25, rawCount))
+        setSlideCountTarget(clamped)
+        if (rawDeckMarkdown.trim()) {
+            const rebuilt = buildPptxPreviewSlides(
+                {
+                    ...buildMeta(),
+                    pptxIncludeVisuals: includeVisuals,
+                    pptxIncludeSpeakerNotes: includeSpeakerNotes,
+                    pptxTargetSlideCount: clamped,
+                },
+                rawDeckMarkdown,
+                selectedTemplate
+            )
+            setSlides((prev) =>
+                rebuilt.slides.map((sl, idx) => ({
+                    ...sl,
+                    visualDataUrl: prev[idx]?.visualDataUrl || sl.visualDataUrl,
+                    visualSide: prev[idx]?.visualSide || sl.visualSide,
+                    visualCaption: prev[idx]?.visualCaption || sl.visualCaption,
+                }))
+            )
+            setActiveSlideIndex((idx) => Math.min(idx, Math.max(0, rebuilt.slides.length - 1)))
         }
     }
 
@@ -518,10 +556,17 @@ export default function PowerPointStudioPage() {
             setStatusBanner(`Generated ${trimmedSlides.length} widescreen slides & saved to your history.`)
 
             if (includeVisuals) {
-                    try {
-                    const enrichedM = await enrichMetaWithRealSlideImages(baseM, content)
-                    const enrichedBuilt = buildPptxPreviewSlides(enrichedM, content, selectedTemplate)
-                    setSlides(enrichedBuilt.slides)
+                try {
+                    const enrichedM = await enrichMetaWithRealSlideImages(
+                        { ...baseM, pptxTargetSlideCount: targetTotal },
+                        content
+                    )
+                    const enrichedBuilt = buildPptxPreviewSlides(
+                        { ...enrichedM, pptxTargetSlideCount: targetTotal },
+                        content,
+                        selectedTemplate
+                    )
+                    setSlides(enrichedBuilt.slides.slice(0, targetTotal))
                 } catch {
                     // keep built-in vector/canvas illustrations if network photo lookup fails
                 } finally {
@@ -921,10 +966,7 @@ export default function PowerPointStudioPage() {
                                         min={3}
                                         max={25}
                                         value={slideCountTarget}
-                                        onChange={(e) => {
-                                            const val = parseInt(e.target.value, 10)
-                                            setSlideCountTarget(Number.isNaN(val) ? 8 : Math.max(3, Math.min(25, val)))
-                                        }}
+                                        onChange={(e) => handleChangeSlideCount(parseInt(e.target.value, 10))}
                                         className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-black text-slate-900"
                                     />
                                 </div>
@@ -936,7 +978,7 @@ export default function PowerPointStudioPage() {
                                     <button
                                         key={cnt}
                                         type="button"
-                                        onClick={() => setSlideCountTarget(cnt)}
+                                        onClick={() => handleChangeSlideCount(cnt)}
                                         className={`rounded-lg px-2 py-0.5 text-[11px] font-extrabold transition cursor-pointer ${
                                             slideCountTarget === cnt
                                                 ? "bg-amber-600 text-white"
