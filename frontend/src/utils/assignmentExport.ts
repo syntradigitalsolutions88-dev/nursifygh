@@ -2323,7 +2323,8 @@ export function buildPptxPreviewSlides(
 export function exportAssignmentPptx(
     meta: AssignmentCoverMeta,
     bodyMarkdown: string,
-    templateId: PptxTemplateId = "clean_classic_white"
+    templateId: PptxTemplateId = "clean_classic_white",
+    overrideSlides?: PptxPreviewSlide[]
 ) {
     const tpl = PPTX_TEMPLATES.find((t) => t.id === templateId) || PPTX_TEMPLATES[4]
     const isIllustrated = tpl.category === "ILLUSTRATED"
@@ -2431,6 +2432,23 @@ export function exportAssignmentPptx(
         }
     }
     flushSlide()
+
+    if (overrideSlides && overrideSlides.length > 0) {
+        slides.length = 0
+        const customImgs: Record<number, string> = { ...(meta.pptxSlideImages || {}) }
+        overrideSlides.forEach((os, oIdx) => {
+            slides.push({
+                title: os.title,
+                bullets: [...os.bullets],
+                notes: os.notes,
+                isCover: os.isCover,
+            })
+            if (os.visualDataUrl && os.visualDataUrl.startsWith("data:image/jpeg")) {
+                customImgs[oIdx] = os.visualDataUrl
+            }
+        })
+        meta = { ...meta, pptxSlideImages: customImgs }
+    }
 
     const entries: ZipEntry[] = []
     const mediaOverrides: string[] = []

@@ -267,6 +267,33 @@ AI_CLICHE_REPLACEMENTS: list[tuple[str, str]] = [
     (r"\baims to provide a comprehensive overview of\b", "examines"),
     (r"\bthis essay will delve into\b", "this paper examines"),
     (r"\bthis paper will explore\b", "this paper examines"),
+    (r"\bthis essay aims to\b", "this paper examines"),
+    (r"\bplays a vital role in\b", "directly supports"),
+    (r"\bplays a key role in\b", "shapes"),
+    (r"\bplays a significant role in\b", "contributes to"),
+    (r"\bserves as a\b", "acts as a"),
+    (r"\bserve as a\b", "act as a"),
+    (r"\bmultifaceted\b", "complex"),
+    (r"\bnuanced\b", "detailed"),
+    (r"\bbolster(?:ing|s)?\b", "strengthen"),
+    (r"\bspearhead(?:ing|s)?\b", "lead"),
+    (r"\bstreamlin(?:e|ing|es)\b", "simplify"),
+    (r"\bfoster(?:ing|s)?\b", "encourage"),
+    (r"\bin order to\b", "to"),
+    (r"\ba wide range of\b", "several"),
+    (r"\ba plethora of\b", "many"),
+    (r"\bwith regard to\b", "regarding"),
+    (r"\bwith respect to\b", "regarding"),
+    (r"\bin the event that\b", "if"),
+    (r"\bhas the potential to\b", "can"),
+    (r"\bis able to\b", "can"),
+    (r"\bare able to\b", "can"),
+    (r",\s*thereby ensuring\b", ", which ensures"),
+    (r",\s*thereby reducing\b", ", which reduces"),
+    (r",\s*thereby improving\b", ", which improves"),
+    (r",\s*thereby preventing\b", ", which prevents"),
+    (r",\s*thus allowing\b", ", which allows"),
+    (r",\s*thus ensuring\b", ", which ensures"),
 ]
 
 
@@ -396,6 +423,19 @@ def _humanize_academic_prose(text: str) -> str:
             s = m.group(0)
             return repl[:1].upper() + repl[1:] if s[:1].isupper() else repl
         cleaned = re.sub(pattern, _preserve_case, cleaned, flags=re.IGNORECASE)
+
+    # Strip robotic AI sentence-starting crutches that make paragraphs read like templates
+    cleaned = re.sub(
+        r"(?:(?<=^)|(?<=[.!?]\s)|(?<=\n))(?:It is important to note that|It is worth noting that|It is worth mentioning that|In conclusion,|To conclude,|To sum up,|To summarize,|Ultimately,|Fundamentally,|Essentially,)\s+",
+        "",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(
+        r"(?:(?<=^)|(?<=[.!?]\s))Additionally,\s+",
+        "Also, ",
+        cleaned,
+    )
 
     # Replace stiff AI stock phrases
     for pattern, replacement in AI_CLICHE_REPLACEMENTS:
@@ -806,7 +846,7 @@ class AssignmentGenerateView(APIView):
             system_prompt=track_system_prompt,
             user_prompt=combined_prompt,
             max_tokens=8192,
-            temperature=0.28,
+            temperature=0.58,
         )
 
         if not raw_content:
@@ -835,7 +875,7 @@ class AssignmentGenerateView(APIView):
                 system_prompt=track_system_prompt,
                 user_prompt=expansion_prompt,
                 max_tokens=8192,
-                temperature=0.25,
+                temperature=0.52,
             )
             if expanded_raw and len(expanded_raw.split()) > word_count:
                 content = _humanize_academic_prose(expanded_raw)
