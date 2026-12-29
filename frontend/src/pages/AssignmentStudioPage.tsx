@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom"
 import { useEffect, useState } from "react"
 import AppShell from "../components/shell/AppShell"
 import { useAuth } from "../contexts/AuthContext"
@@ -808,7 +809,8 @@ function getQuickSourcePresets(council: "N&MC" | "AHPC" | "MDC"): Array<{ label:
     ]
 }
 
-export default function AssignmentStudioPage({ defaultFormatMode = "all" }: { defaultFormatMode?: "all" | "document" | "slides" }) {
+export default function AssignmentStudioPage({ defaultFormatMode = "document" }: { defaultFormatMode?: "all" | "document" | "slides" }) {
+    const navigate = useNavigate()
     const { user } = useAuth()
     const isPro = true // Open access unlocked for all tiers (Expired, Free, Trial, Paid) for student testing
 
@@ -1178,6 +1180,36 @@ export default function AssignmentStudioPage({ defaultFormatMode = "all" }: { de
             setOnlineImgLoading(false)
         }
     }
+
+    useEffect(() => {
+        if (defaultFormatMode !== "slides") return
+        try {
+            const raw = sessionStorage.getItem("nursifygh_pptx_handoff_v1")
+            if (!raw) return
+            sessionStorage.removeItem("nursifygh_pptx_handoff_v1")
+            const data = JSON.parse(raw)
+            if (data.topic) setTopic(data.topic)
+            if (data.courseCode) setCourseCode(data.courseCode)
+            if (data.courseTitle) setCourseTitle(data.courseTitle)
+            if (data.assignmentType) setAssignmentType(data.assignmentType)
+            if (data.institution) setInstitution(data.institution)
+            if (data.department) setDepartment(data.department)
+            if (data.programme) setProgramme(data.programme)
+            if (data.level) setLevel(data.level)
+            if (data.studentName) setStudentName(data.studentName)
+            if (data.indexNumber) setIndexNumber(data.indexNumber)
+            if (data.lecturerName) setLecturerName(data.lecturerName)
+            if (data.submissionDate) setSubmissionDate(data.submissionDate)
+            if (data.crestDataUrl) setCrestDataUrl(data.crestDataUrl)
+            if (data.crestName) setCrestName(data.crestName)
+            if (data.affiliateCrestDataUrl) setAffiliateCrestDataUrl(data.affiliateCrestDataUrl)
+            if (data.affiliateCrestName) setAffiliateCrestName(data.affiliateCrestName)
+            if (data.customSchoolRules) setCustomSchoolRules(data.customSchoolRules)
+            if (data.generatedContent) setGeneratedContent(data.generatedContent)
+        } catch {
+            // ignore malformed handoff payload
+        }
+    }, [defaultFormatMode])
 
     const handleClearSavedDrafts = () => {
         if (!confirmClearDrafts) {
@@ -1663,7 +1695,7 @@ ${formattedCitations.trim()}`
         loadSavedAssignments(user?.id)
     )
     const [confirmClearDrafts, setConfirmClearDrafts] = useState<boolean>(false)
-    const [studioFormatMode, setStudioFormatMode] = useState<"all" | "document" | "slides">(defaultFormatMode)
+    const studioFormatMode = defaultFormatMode
 
     const saveCurrentAssignmentToHistory = (contentText: string, resolvedTitle?: string) => {
         const cleanTopic = topic.trim()
@@ -3020,18 +3052,24 @@ ${formattedCitations.trim()}`
                                         <input type="checkbox" checked={underlineCoverValues} onChange={(e) => setUnderlineCoverValues(e.target.checked)} className="rounded border-slate-300" />
                                         <span>Underline cover fields</span>
                                     </label>
-                                    <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                                        <input type="checkbox" checked={includeTableOfContents} onChange={(e) => setIncludeTableOfContents(e.target.checked)} className="rounded border-slate-300" />
-                                        <span>Include Table of Contents (PDF/Word)</span>
-                                    </label>
-                                    <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                                        <input type="checkbox" checked={pptxIncludeVisuals} onChange={(e) => setPptxIncludeVisuals(e.target.checked)} className="rounded border-slate-300" />
-                                        <span>PPTX visuals &amp; diagrams</span>
-                                    </label>
-                                    <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                                        <input type="checkbox" checked={pptxIncludeSpeakerNotes} onChange={(e) => setPptxIncludeSpeakerNotes(e.target.checked)} className="rounded border-slate-300" />
-                                        <span>PPTX presenter speaker notes</span>
-                                    </label>
+                                    {studioFormatMode !== "slides" && (
+                                        <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                                            <input type="checkbox" checked={includeTableOfContents} onChange={(e) => setIncludeTableOfContents(e.target.checked)} className="rounded border-slate-300" />
+                                            <span>Include Table of Contents (PDF/Word)</span>
+                                        </label>
+                                    )}
+                                    {studioFormatMode !== "document" && (
+                                        <>
+                                            <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                                                <input type="checkbox" checked={pptxIncludeVisuals} onChange={(e) => setPptxIncludeVisuals(e.target.checked)} className="rounded border-slate-300" />
+                                                <span>PPTX visuals &amp; diagrams</span>
+                                            </label>
+                                            <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                                                <input type="checkbox" checked={pptxIncludeSpeakerNotes} onChange={(e) => setPptxIncludeSpeakerNotes(e.target.checked)} className="rounded border-slate-300" />
+                                                <span>PPTX presenter speaker notes</span>
+                                            </label>
+                                        </>
+                                    )}
                                 </div>
 
                                 {/* Standing School & Departmental Rules (Always Enforced on Generation, Audit & Export) */}
@@ -3178,7 +3216,8 @@ ${formattedCitations.trim()}`
                                 </div>
 
                                 {/* Slide & Document Image Studio (Device Upload + Online Picture Search + Page/Slide & Side Placement) */}
-                                <div className="pt-2.5 border-t border-slate-200/80 space-y-2 rounded-xl bg-indigo-50/50 border border-indigo-200/80 p-3">
+                                {studioFormatMode !== "document" && (
+<div className="pt-2.5 border-t border-slate-200/80 space-y-2 rounded-xl bg-indigo-50/50 border border-indigo-200/80 p-3">
                                     <div className="flex flex-wrap items-center justify-between gap-1">
                                         <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-950">
                                             Insert Pictures &amp; Diagrams (PowerPoint Slides)
@@ -3317,6 +3356,7 @@ ${formattedCitations.trim()}`
                                         </div>
                                     )}
                                 </div>
+)}
 
                                 <div className="space-y-1.5">
                                     <span className="block text-xs font-bold text-slate-700">
@@ -4195,25 +4235,71 @@ ${formattedCitations.trim()}`
                                     </div>
                                 </div>
 
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                    <button
-                                        type="button"
-                                        onClick={() => { if (requireProForExport("Print PDF downloads")) exportAssignmentPdf(buildCoverMeta(), generatedContent) }}
-                                        className="rounded-xl bg-rose-600 hover:bg-rose-700 px-3 py-2.5 text-xs font-extrabold text-white shadow-2xs cursor-pointer"
-                                    >
-                                        Download Print PDF
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => { if (requireProForExport("Word (.docx) downloads")) exportAssignmentDocx(buildCoverMeta(), generatedContent) }}
-                                        className="rounded-xl bg-blue-700 hover:bg-blue-800 px-3 py-2.5 text-xs font-extrabold text-white shadow-2xs cursor-pointer"
-                                    >
-                                        Download Word (.docx)
-                                    </button>
-                                </div>
+                                {studioFormatMode !== "slides" && (
+                                    <div className="space-y-2">
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                            <button
+                                                type="button"
+                                                onClick={() => { if (requireProForExport("Print PDF downloads")) exportAssignmentPdf(buildCoverMeta(), generatedContent) }}
+                                                className="rounded-xl bg-rose-600 hover:bg-rose-700 px-3 py-2.5 text-xs font-extrabold text-white shadow-2xs cursor-pointer"
+                                            >
+                                                Download Print PDF
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => { if (requireProForExport("Word (.docx) downloads")) exportAssignmentDocx(buildCoverMeta(), generatedContent) }}
+                                                className="rounded-xl bg-blue-700 hover:bg-blue-800 px-3 py-2.5 text-xs font-extrabold text-white shadow-2xs cursor-pointer"
+                                            >
+                                                Download Word (.docx)
+                                            </button>
+                                        </div>
+                                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-2.5">
+                                            <span className="text-xs font-semibold text-amber-950">
+                                                Need seminar slides from this assignment?
+                                            </span>
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    try {
+                                                        sessionStorage.setItem(
+                                                            "nursifygh_pptx_handoff_v1",
+                                                            JSON.stringify({
+                                                                topic,
+                                                                courseCode,
+                                                                courseTitle,
+                                                                assignmentType,
+                                                                generatedContent,
+                                                                institution,
+                                                                department,
+                                                                programme,
+                                                                level,
+                                                                studentName,
+                                                                indexNumber,
+                                                                lecturerName,
+                                                                submissionDate,
+                                                                crestDataUrl,
+                                                                crestName,
+                                                                affiliateCrestDataUrl,
+                                                                affiliateCrestName,
+                                                                customSchoolRules,
+                                                            })
+                                                        )
+                                                    } catch {
+                                                        // ignore storage quota errors
+                                                    }
+                                                    navigate("/powerpoint")
+                                                }}
+                                                className="rounded-lg bg-amber-600 hover:bg-amber-700 px-3 py-1.5 text-xs font-extrabold text-white transition cursor-pointer"
+                                            >
+                                                Turn Assignment into PowerPoint Slides →
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
 
                                 {/* 8-Template PowerPoint Presentation Studio */}
-                                <div className="rounded-xl border border-amber-200/90 bg-amber-50/50 p-3 space-y-2.5">
+                                {studioFormatMode !== "document" && (
+<div className="rounded-xl border border-amber-200/90 bg-amber-50/50 p-3 space-y-2.5">
                                     <div className="flex flex-wrap items-center justify-between gap-1.5">
                                         <div>
                                             <span className="text-xs font-extrabold uppercase tracking-wider text-amber-800">
@@ -4239,33 +4325,7 @@ ${formattedCitations.trim()}`
                                                             : "border-slate-200 bg-white/80 hover:bg-white"
                                                     }`}
                                                 >
-                                                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2">
-    <span className="text-xs font-extrabold text-slate-700 px-1">Workspace Focus:</span>
-    <div className="flex flex-wrap items-center gap-1.5">
-        <button
-            type="button"
-            onClick={() => setStudioFormatMode("all")}
-            className={`rounded-lg px-2.5 py-1 text-xs font-extrabold cursor-pointer ${studioFormatMode === "all" ? "bg-slate-900 text-white" : "bg-white text-slate-700 border border-slate-200"}`}
-        >
-            All Formats
-        </button>
-        <button
-            type="button"
-            onClick={() => setStudioFormatMode("document")}
-            className={`rounded-lg px-2.5 py-1 text-xs font-extrabold cursor-pointer ${studioFormatMode === "document" ? "bg-teal-700 text-white" : "bg-white text-slate-700 border border-slate-200"}`}
-        >
-            Documents (PDF &amp; Word)
-        </button>
-        <button
-            type="button"
-            onClick={() => setStudioFormatMode("slides")}
-            className={`rounded-lg px-2.5 py-1 text-xs font-extrabold cursor-pointer ${studioFormatMode === "slides" ? "bg-amber-600 text-white" : "bg-white text-slate-700 border border-slate-200"}`}
-        >
-            PowerPoint Studio (.pptx)
-        </button>
-    </div>
-</div>
-<div className="flex items-center justify-between gap-1">
+                                                    <div className="flex items-center justify-between gap-1">
                                                         <span className="text-xs font-extrabold text-slate-900 truncate">
                                                             {tpl.name}
                                                         </span>
@@ -4320,6 +4380,7 @@ ${formattedCitations.trim()}`
                                         Download PowerPoint (.pptx) — {PPTX_TEMPLATES.find((t) => t.id === selectedPptxTemplate)?.name}
                                     </button>
                                 </div>
+)}
 
                                 {!isPro && (
                                     <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 flex flex-wrap items-center justify-between gap-2">
