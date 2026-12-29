@@ -22,6 +22,15 @@ export interface CoverFieldVisibility {
     showBlankLinesWhenEmpty?: boolean
 }
 
+export interface CustomPlacedImage {
+    id: string
+    dataUrl: string
+    caption?: string
+    targetKind: "pptx" | "document"
+    targetNumber: number
+    side: "right" | "left" | "top" | "bottom"
+}
+
 export interface AssignmentCoverMeta {
     institution: string
     department: string
@@ -53,6 +62,7 @@ export interface AssignmentCoverMeta {
     tableMode?: "auto" | "none" | "include"
     includeTableOfContents?: boolean
     pptxIncludeSpeakerNotes?: boolean
+    customPlacedImages?: CustomPlacedImage[]
     headingAlign?: "left" | "center" | "right"
     includeDeclaration?: boolean
     declarationText?: string
@@ -865,58 +875,70 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
 
     const leftMeta: string[] = buildCoverMetaLines(meta)
     const shouldUnderline = Boolean(meta.underlineCoverValues)
-    for (const rawRow of leftMeta) {
+
+    // Pre-parse rows so every label column and every value column align to crisp vertical axes
+    const parsedMetaRows = leftMeta.map((rawRow) => {
         const cleanRow = cleanAcademicPunctuation(rawRow.replace(/_{4,}/g, ""))
         const colonIdx = cleanRow.indexOf(":")
         if (colonIdx > 0 && colonIdx < 34) {
-            const lblPart = cleanRow.slice(0, colonIdx + 1)
-            const valPart = cleanRow.slice(colonIdx + 1).trim()
-            const lblW = measurePdfTextWidth(lblPart, 10.5, true) + 14
-            const minFillW = meta.showCoverRuleLines && !valPart ? 185 : 0
-            const rawValW = valPart ? measurePdfTextWidth(valPart, 10.5, false) : minFillW
+            return {
+                hasColon: true,
+                label: cleanRow.slice(0, colonIdx + 1),
+                value: cleanRow.slice(colonIdx + 1).trim(),
+                raw: cleanRow,
+            }
+        }
+        return { hasColon: false, label: "", value: "", raw: cleanRow }
+    })
 
-            if (lblW + rawValW <= 445) {
-                const totalW = lblW + rawValW
-                const startX = metaAlign === "center" ? Math.max(72, (595 - totalW) / 2) : 72
-                coverOps.push(`/F2 10.5 Tf 1 0 0 1 ${startX.toFixed(1)} ${cy.toFixed(1)} Tm (${escapePdf(lblPart)}) Tj`)
-                if (valPart) {
-                    coverOps.push(`/F1 10.5 Tf 1 0 0 1 ${(startX + lblW).toFixed(1)} ${cy.toFixed(1)} Tm (${escapePdf(valPart)}) Tj`)
-                }
-                if ((shouldUnderline && valPart) || (meta.showCoverRuleLines && !valPart)) {
-                    drawPdfRule(cy - 3, startX + lblW, Math.min(523, startX + lblW + Math.max(rawValW, 130)), 0.65)
+    const maxLabelColW = parsedMetaRows.reduce((acc, r) => {
+        if (!r.hasColon) return acc
+        return Math.max(acc, measurePdfTextWidth(r.label, 10.5, true) + 18)
+    }, 135)
+
+    const maxRowTotalW = parsedMetaRows.reduce((acc, r) => {
+        if (!r.hasColon) return Math.max(acc, measurePdfTextWidth(r.raw, 10.5, true))
+        const vW = r.value
+            ? Math.min(285, measurePdfTextWidth(r.value, 10.5, false))
+            : meta.showCoverRuleLines
+              ? 185
+              : 0
+        return Math.max(acc, maxLabelColW + vW)
+    }, 260)
+
+    const blockStartX =
+        metaAlign === "center"
+            ? Math.max(72, Math.min(185, (595 - Math.min(451, maxRowTotalW)) / 2))
+            : 72
+    const valColX = blockStartX + maxLabelColW
+    const valColMaxW = Math.max(150, 523 - valColX)
+
+    for (const row of parsedMetaRows) {
+        if (row.hasColon) {
+            coverOps.push(`/F2 10.5 Tf 1 0 0 1 ${blockStartX.toFixed(1)} ${cy.toFixed(1)} Tm (${escapePdf(row.label)}) Tj`)
+            if (row.value) {
+                const valLines = wrapLinesByPdfWidth(row.value, valColMaxW, 10.5, false)
+                valLines.forEach((vLine, vIdx) => {
+                    const lineY = cy - vIdx * 17
+                    coverOps.push(`/F1 10.5 Tf 1 0 0 1 ${valColX.toFixed(1)} ${lineY.toFixed(1)} Tm (${escapePdf(vLine)}) Tj`)
+                    if (shouldUnderline) {
+                        const lineW = measurePdfTextWidth(vLine, 10.5, false)
+                        drawPdfRule(lineY - 3, valColX, Math.min(523, valColX + lineW), 0.65)
+                    }
+                })
+                cy -= Math.max(1, valLines.length) * 18 + 3
+            } else {
+                if (meta.showCoverRuleLines) {
+                    drawPdfRule(cy - 3, valColX, Math.min(523, valColX + 185), 0.65)
                 }
                 cy -= 21
-            } else {
-                const firstLineCap = Math.max(140, 445 - lblW)
-                const valLines = wrapLinesByPdfWidth(valPart, firstLineCap, 10.5, false)
-                const firstVal = valLines[0] || ""
-                const totalW = lblW + measurePdfTextWidth(firstVal, 10.5, false)
-                const startX = metaAlign === "center" ? Math.max(72, (595 - totalW) / 2) : 72
-                coverOps.push(`/F2 10.5 Tf 1 0 0 1 ${startX.toFixed(1)} ${cy.toFixed(1)} Tm (${escapePdf(lblPart)}) Tj`)
-                if (firstVal) {
-                    coverOps.push(`/F1 10.5 Tf 1 0 0 1 ${(startX + lblW).toFixed(1)} ${cy.toFixed(1)} Tm (${escapePdf(firstVal)}) Tj`)
-                    if (shouldUnderline) {
-                        drawPdfRule(cy - 3, startX + lblW, startX + lblW + measurePdfTextWidth(firstVal, 10.5, false), 0.65)
-                    }
-                }
-                cy -= 18
-                for (const extraLine of valLines.slice(1)) {
-                    const exW = measurePdfTextWidth(extraLine, 10.5, false)
-                    const exX = metaAlign === "center" ? Math.max(72, (595 - exW) / 2) : 72 + lblW
-                    coverOps.push(`/F1 10.5 Tf 1 0 0 1 ${exX.toFixed(1)} ${cy.toFixed(1)} Tm (${escapePdf(extraLine)}) Tj`)
-                    if (shouldUnderline) {
-                        drawPdfRule(cy - 3, exX, exX + exW, 0.65)
-                    }
-                    cy -= 18
-                }
-                cy -= 3
             }
         } else {
-            for (const wrapped of wrapLinesByPdfWidth(cleanRow, 445, 10.5, true)) {
+            for (const wrapped of wrapLinesByPdfWidth(row.raw, 445, 10.5, true)) {
                 if (metaAlign === "center") {
                     centerLine(wrapped, cy, true, 10.5)
                 } else {
-                    coverOps.push(`/F2 10.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${escapePdf(wrapped)}) Tj`)
+                    coverOps.push(`/F2 10.5 Tf 1 0 0 1 ${blockStartX.toFixed(1)} ${cy.toFixed(1)} Tm (${escapePdf(wrapped)}) Tj`)
                 }
                 cy -= 18
             }
@@ -1152,6 +1174,29 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         bodyPageOps.push(["BT", `/F2 12 Tf 1 0 0 1 ${leftMargin} 750 Tm (${escapePdf(meta.assignmentTitle)}) Tj`, "ET"])
     }
 
+    const docCustomImages = (meta.customPlacedImages || []).filter((im) => im.targetKind === "document")
+    for (const dImg of docCustomImages) {
+        const decodedDocImg = decodeJpegDataUrl(dImg.dataUrl)
+        if (!decodedDocImg) continue
+        const targetIdx = Math.max(0, Math.min(Math.max(0, bodyPageOps.length - 1), (dImg.targetNumber || 1) - 1))
+        if (!bodyPageOps[targetIdx]) bodyPageOps[targetIdx] = []
+        const imgW = dImg.side === "top" || dImg.side === "bottom" ? 260 : 185
+        const imgX =
+            dImg.side === "left"
+                ? leftMargin
+                : dImg.side === "right"
+                  ? 595 - leftMargin - imgW
+                  : (595 - imgW) / 2
+        const imgY = dImg.side === "top" ? 680 : 96
+        if (dImg.caption) {
+            bodyPageOps[targetIdx].push(
+                "BT",
+                `/F3 9 Tf 1 0 0 1 ${imgX.toFixed(1)} ${imgY.toFixed(1)} Tm (${escapePdf(cleanAcademicPunctuation(`Figure (${dImg.side.toUpperCase()}): ${dImg.caption}`))}) Tj`,
+                "ET"
+            )
+        }
+    }
+
     const pgFmt = meta.pageNumberFormat || "arabic"
     const pgPos = meta.pageNumberPosition || "bottom_center"
     const includeCoverNum = Boolean(meta.numberCoverPage)
@@ -1202,16 +1247,9 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     }
 
     bodyPageOps.forEach((bOps, pIdx) => {
-        const runningText = cleanAcademicPunctuation([meta.courseCode, meta.assignmentTitle].filter(Boolean).join(" - ") || meta.institution)
-        const safeRunning = pgPos === "top_right" ? runningText.slice(0, 56) : runningText
-        const headerOp = [
-            "BT",
-            `/F1 8.5 Tf 1 0 0 1 ${leftMargin} 798 Tm (${escapePdf(safeRunning)}) Tj`,
-            "ET",
-        ]
         const logicalPageNum = pIdx + 1 + (includeCoverNum ? 1 : 0)
         const pageNumOp = buildPdfPageNumOp(logicalPageNum)
-        pageStreams.push([...headerOp, ...bOps, ...pageNumOp].join("\n"))
+        pageStreams.push([...bOps, ...pageNumOp].join("\n"))
     })
 
     const objects: Array<string | Uint8Array> = []
@@ -2437,12 +2475,31 @@ export function exportAssignmentPptx(
         entries.push({ path: `ppt/media/${affCrestMediaName}`, content: affCrestDecoded.bytes })
     }
 
-    const slideImageMap = new Map<number, { name: string; width: number; height: number }>()
+    const slideImageMap = new Map<number, { name: string; width: number; height: number; side?: "right" | "left" | "top" | "bottom"; caption?: string }>()
+    const customPptxList = (meta.customPlacedImages || []).filter((im) => im.targetKind === "pptx")
     const enableVisuals = meta.pptxIncludeVisuals !== false
-    if (enableVisuals || isIllustrated) {
+    if (enableVisuals || isIllustrated || customPptxList.length > 0) {
         let visualCount = 0
         slides.forEach((sl, idx) => {
             if (sl.isCover) return
+            const customSlideImg = customPptxList.find((im) => im.targetNumber === idx + 1)
+            if (customSlideImg) {
+                const decodedCustom = decodeJpegDataUrl(customSlideImg.dataUrl)
+                if (decodedCustom) {
+                    mediaCounter += 1
+                    const mName = `image${mediaCounter}.jpg`
+                    entries.push({ path: `ppt/media/${mName}`, content: decodedCustom.bytes })
+                    slideImageMap.set(idx, {
+                        name: mName,
+                        width: decodedCustom.width,
+                        height: decodedCustom.height,
+                        side: customSlideImg.side,
+                        caption: customSlideImg.caption,
+                    })
+                    visualCount += 1
+                    return
+                }
+            }
             const realDataUrl = meta.pptxSlideImages?.[idx]
             const realDecoded = realDataUrl ? decodeJpegDataUrl(realDataUrl) : null
             if (realDecoded) {
@@ -2623,10 +2680,27 @@ export function exportAssignmentPptx(
                     : ""
 
             if (hasSlideImg && slideImgMeta) {
-                const boxX = 7660000
-                const boxY = 1680000
-                const boxW = 3840000
-                const boxH = 4350000
+                const imgSide = slideImgMeta.side || "right"
+                let boxX = 7660000
+                let boxY = 1680000
+                let boxW = 3840000
+                let boxH = 4350000
+                if (imgSide === "left") {
+                    boxX = 685800
+                    boxY = 1680000
+                    boxW = 3840000
+                    boxH = 4350000
+                } else if (imgSide === "top") {
+                    boxX = 2596000
+                    boxY = 1580000
+                    boxW = 7000000
+                    boxH = 2250000
+                } else if (imgSide === "bottom") {
+                    boxX = 2596000
+                    boxY = 3980000
+                    boxW = 7000000
+                    boxH = 2250000
+                }
                 const aspect = Math.max(0.4, Math.min(2.4, (slideImgMeta.width || 640) / (slideImgMeta.height || 760)))
                 let picW = boxW
                 let picH = Math.round(boxW / aspect)

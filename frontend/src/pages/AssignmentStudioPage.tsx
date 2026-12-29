@@ -9,6 +9,7 @@ import {
     exportAssignmentPptx, enrichMetaWithRealSlideImages, buildPptxPreviewSlides,
     PPTX_TEMPLATES,
     type AssignmentCoverMeta,
+    type CustomPlacedImage,
     type ExtraCoverField,
     type GroupMember,
     type PptxTemplateId,
@@ -1078,6 +1079,92 @@ export default function AssignmentStudioPage() {
         }
     }
 
+    const handleUploadCustomPlacedImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0]
+        if (!file) return
+        try {
+            const jpegUrl = await normalizeCrestFileToJpegDataUrl(file, 960)
+            const newItem: CustomPlacedImage = {
+                id: `img_${Date.now()}`,
+                dataUrl: jpegUrl,
+                caption: imgCaption.trim() || file.name.replace(/\.[^.]+$/, ""),
+                targetKind: imgTargetKind,
+                targetNumber: Math.max(1, Number(imgTargetNumber) || 1),
+                side: imgSide,
+            }
+            setCustomPlacedImages((prev) => [
+                ...prev.filter((x) => !(x.targetKind === newItem.targetKind && x.targetNumber === newItem.targetNumber)),
+                newItem,
+            ])
+            setImgCaption("")
+        } catch {
+            setOnlineImgError("Could not process that image file. Please select a valid JPG, PNG, or WEBP.")
+        } finally {
+            e.target.value = ""
+        }
+    }
+
+    const handleSearchOnlineImages = async () => {
+        const q = (onlineImgQuery.trim() || topic.trim() || courseTitle.trim()).trim()
+        if (!q) return
+        setOnlineImgLoading(true)
+        setOnlineImgError("")
+        try {
+            const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(
+                q
+            )}&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=640&format=json&origin=*`
+            const resp = await fetch(url)
+            const json = await resp.json()
+            const pages = Object.values(json?.query?.pages || {}) as Array<{
+                title?: string
+                imageinfo?: Array<{ thumburl?: string; url?: string }>
+            }>
+            const items = pages
+                .map((p) => ({
+                    title: String(p.title || "").replace(/^File:/i, "").replace(/\.[^.]+$/, ""),
+                    thumbUrl: p.imageinfo?.[0]?.thumburl || p.imageinfo?.[0]?.url || "",
+                }))
+                .filter((x) => x.thumbUrl && !x.thumbUrl.toLowerCase().endsWith(".svg") && !x.thumbUrl.toLowerCase().endsWith(".pdf"))
+                .slice(0, 6)
+            setOnlineImgResults(items)
+            if (items.length === 0) {
+                setOnlineImgError("No matching educational photos found. Try a broader medical or scientific keyword.")
+            }
+        } catch {
+            setOnlineImgError("Online image search is unavailable offline. You can upload an image directly from your device.")
+        } finally {
+            setOnlineImgLoading(false)
+        }
+    }
+
+    const handleSelectOnlineImage = async (item: { title: string; thumbUrl: string }) => {
+        setOnlineImgLoading(true)
+        setOnlineImgError("")
+        try {
+            const imgResp = await fetch(item.thumbUrl)
+            const blob = await imgResp.blob()
+            const file = new File([blob], `${item.title.slice(0, 32)}.jpg`, { type: blob.type || "image/jpeg" })
+            const jpegUrl = await normalizeCrestFileToJpegDataUrl(file, 960)
+            const newItem: CustomPlacedImage = {
+                id: `img_${Date.now()}`,
+                dataUrl: jpegUrl,
+                caption: imgCaption.trim() || item.title,
+                targetKind: imgTargetKind,
+                targetNumber: Math.max(1, Number(imgTargetNumber) || 1),
+                side: imgSide,
+            }
+            setCustomPlacedImages((prev) => [
+                ...prev.filter((x) => !(x.targetKind === newItem.targetKind && x.targetNumber === newItem.targetNumber)),
+                newItem,
+            ])
+            setImgCaption("")
+        } catch {
+            setOnlineImgError("Could not import that online picture due to browser security restrictions. Try another picture or upload from your device.")
+        } finally {
+            setOnlineImgLoading(false)
+        }
+    }
+
     const handleClearSavedSchoolRules = () => {
         try {
             localStorage.removeItem(SAVED_SCHOOL_TEMPLATE_KEY)
@@ -1369,6 +1456,15 @@ export default function AssignmentStudioPage() {
     const [activeRuleSourceLabel, setActiveRuleSourceLabel] = useState<string>("Institutional Preset")
     const [savedRuleProfiles, setSavedRuleProfiles] = useState<SavedSchoolTemplate[]>([])
     const [newRuleProfileName, setNewRuleProfileName] = useState<string>("")
+    const [customPlacedImages, setCustomPlacedImages] = useState<CustomPlacedImage[]>([])
+    const [imgTargetKind, setImgTargetKind] = useState<"pptx" | "document">("pptx")
+    const [imgTargetNumber, setImgTargetNumber] = useState<number>(2)
+    const [imgSide, setImgSide] = useState<"right" | "left" | "top" | "bottom">("right")
+    const [imgCaption, setImgCaption] = useState<string>("")
+    const [onlineImgQuery, setOnlineImgQuery] = useState<string>("")
+    const [onlineImgResults, setOnlineImgResults] = useState<Array<{ title: string; thumbUrl: string }>>([])
+    const [onlineImgLoading, setOnlineImgLoading] = useState<boolean>(false)
+    const [onlineImgError, setOnlineImgError] = useState<string>("")
     const [showPptxPreviewModal, setShowPptxPreviewModal] = useState<boolean>(false)
     const [pptxPreviewIndex, setPptxPreviewIndex] = useState<number>(0)
     const [pptxPreviewLoading, setPptxPreviewLoading] = useState<boolean>(false)
@@ -3047,6 +3143,147 @@ ${formattedCitations.trim()}`
                                                     </button>
                                                 )
                                             })}
+                                        </div>
+                                    )}
+                                </div>
+
+                                {/* Slide & Document Image Studio (Device Upload + Online Picture Search + Page/Slide & Side Placement) */}
+                                <div className="pt-2.5 border-t border-slate-200/80 space-y-2 rounded-xl bg-indigo-50/50 border border-indigo-200/80 p-3">
+                                    <div className="flex flex-wrap items-center justify-between gap-1">
+                                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-indigo-950">
+                                            Insert Pictures &amp; Diagrams (PowerPoint &amp; Document)
+                                        </span>
+                                        <span className="text-[10px] font-semibold text-indigo-800">
+                                            Choose exact Slide/Page &amp; Side
+                                        </span>
+                                    </div>
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+                                        <select
+                                            value={imgTargetKind}
+                                            onChange={(e) => setImgTargetKind(e.target.value as "pptx" | "document")}
+                                            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800"
+                                        >
+                                            <option value="pptx">PowerPoint Slide (.pptx)</option>
+                                            <option value="document">Word / PDF Page</option>
+                                        </select>
+
+                                        <div className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1">
+                                            <span className="text-[11px] font-bold text-slate-600">
+                                                {imgTargetKind === "pptx" ? "Slide #:" : "Page #:"}
+                                            </span>
+                                            <input
+                                                type="number"
+                                                min={1}
+                                                max={30}
+                                                value={imgTargetNumber}
+                                                onChange={(e) => setImgTargetNumber(Math.max(1, Number(e.target.value) || 1))}
+                                                className="w-14 text-xs font-bold text-slate-900 focus:outline-none"
+                                            />
+                                        </div>
+
+                                        <select
+                                            value={imgSide}
+                                            onChange={(e) => setImgSide(e.target.value as "right" | "left" | "top" | "bottom")}
+                                            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800"
+                                        >
+                                            <option value="right">Right Side</option>
+                                            <option value="left">Left Side</option>
+                                            <option value="top">Top (Full Width)</option>
+                                            <option value="bottom">Bottom Center</option>
+                                        </select>
+                                    </div>
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                        <input
+                                            type="text"
+                                            value={imgCaption}
+                                            onChange={(e) => setImgCaption(e.target.value)}
+                                            placeholder="Optional caption (e.g. Malaria Vector Life Cycle)"
+                                            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800"
+                                        />
+                                        <label className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 px-3 py-1.5 text-xs font-extrabold text-white cursor-pointer transition">
+                                            <span>+ Upload Picture from Device</span>
+                                            <input
+                                                type="file"
+                                                accept="image/png,image/jpeg,image/webp"
+                                                onChange={handleUploadCustomPlacedImage}
+                                                className="hidden"
+                                            />
+                                        </label>
+                                    </div>
+
+                                    <div className="flex flex-col sm:flex-row gap-1.5">
+                                        <input
+                                            type="text"
+                                            value={onlineImgQuery}
+                                            onChange={(e) => setOnlineImgQuery(e.target.value)}
+                                            placeholder={`Search online educational images (e.g. ${topic || "Aedes mosquito, ECG, hospital"})`}
+                                            className="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800"
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={handleSearchOnlineImages}
+                                            disabled={onlineImgLoading}
+                                            className="rounded-lg border border-indigo-300 bg-white hover:bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-900 transition cursor-pointer disabled:opacity-60"
+                                        >
+                                            {onlineImgLoading ? "Searching..." : "Search Online Images"}
+                                        </button>
+                                    </div>
+
+                                    {onlineImgError && (
+                                        <p className="text-[11px] font-medium text-rose-700">{onlineImgError}</p>
+                                    )}
+
+                                    {onlineImgResults.length > 0 && (
+                                        <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 pt-1">
+                                            {onlineImgResults.map((item, idx) => (
+                                                <button
+                                                    key={`${item.title}-${idx}`}
+                                                    type="button"
+                                                    onClick={() => handleSelectOnlineImage(item)}
+                                                    title={`Insert "${item.title}" on ${imgTargetKind === "pptx" ? `Slide ${imgTargetNumber}` : `Page ${imgTargetNumber}`} (${imgSide})`}
+                                                    className="group relative rounded-lg border border-indigo-200 bg-white p-1 hover:border-indigo-600 transition text-left cursor-pointer"
+                                                >
+                                                    <img
+                                                        src={item.thumbUrl}
+                                                        alt={item.title}
+                                                        className="h-14 w-full object-cover rounded"
+                                                    />
+                                                    <span className="mt-0.5 block truncate text-[9px] font-semibold text-slate-700 group-hover:text-indigo-900">
+                                                        + {item.title}
+                                                    </span>
+                                                </button>
+                                            ))}
+                                        </div>
+                                    )}
+
+                                    {customPlacedImages.length > 0 && (
+                                        <div className="space-y-1 pt-1 border-t border-indigo-200/70">
+                                            <span className="block text-[10px] font-extrabold text-indigo-950">
+                                                Inserted Pictures ({customPlacedImages.length}):
+                                            </span>
+                                            <div className="flex flex-wrap gap-1.5">
+                                                {customPlacedImages.map((im) => (
+                                                    <span
+                                                        key={im.id}
+                                                        className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-white px-2 py-1 text-[10px] font-bold text-slate-800"
+                                                    >
+                                                        <img src={im.dataUrl} alt={im.caption || "Slide visual"} className="h-5 w-5 rounded object-cover" />
+                                                        <span>
+                                                            {im.targetKind === "pptx" ? `Slide ${im.targetNumber}` : `Page ${im.targetNumber}`} • {im.side.toUpperCase()}
+                                                        </span>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setCustomPlacedImages((prev) => prev.filter((x) => x.id !== im.id))}
+                                                            className="text-rose-600 hover:text-rose-800 font-extrabold cursor-pointer"
+                                                            title="Remove image"
+                                                        >
+                                                            ×
+                                                        </button>
+                                                    </span>
+                                                ))}
+                                            </div>
                                         </div>
                                     )}
                                 </div>
