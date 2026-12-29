@@ -1704,6 +1704,7 @@ ${formattedCitations.trim()}`
     const studioFormatMode = defaultFormatMode
     const [schoolSetupExpanded, setSchoolSetupExpanded] = useState<boolean>(false)
     const [showCoverAndRefsDrawer, setShowCoverAndRefsDrawer] = useState<boolean>(false)
+    const [copilotExpanded, setCopilotExpanded] = useState<boolean>(false)
 
     const saveCurrentAssignmentToHistory = (contentText: string, resolvedTitle?: string) => {
         const cleanTopic = topic.trim()
@@ -3494,159 +3495,67 @@ ${formattedCitations.trim()}`
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                     {/* Left Column: Prompt & Topic Builder */}
                     <div className="lg:col-span-5 space-y-4">
-                        {/* Live Assignment Intake & "How It Should Be Done" AI Copilot */}
-                        <div className="rounded-2xl border-2 border-teal-200 bg-gradient-to-br from-teal-50/80 via-white to-emerald-50/60 p-4 sm:p-5 shadow-xs space-y-3.5">
-                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-teal-100 pb-2.5">
-                                <div>
-                                    <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-teal-800">
-                                        <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                                        Live AI Assignment Copilot
-                                    </span>
-                                    <h2 className="text-base font-bold text-slate-900">
-                                        Describe Your Assignment or Paste Lecturer Message
-                                    </h2>
-                                    <p className="text-xs text-slate-600">
-                                        Type, paste a WhatsApp prompt, or dictate by voice — AI auto-fills your studio settings and explains how the assignment should be done.
-                                    </p>
-                                </div>
-                                {copilotAutoFilledBadge && (
-                                    <span className="rounded-full bg-emerald-700 px-3 py-1 text-xs font-extrabold text-white">
-                                        ✓ {copilotAutoFilledBadge}
-                                    </span>
-                                )}
-                            </div>
-
-                            <div className="space-y-2">
-                                <textarea
-                                    rows={2}
-                                    value={copilotInput}
-                                    onChange={(e) => setCopilotInput(e.target.value)}
-                                    onKeyDown={(e) => {
-                                        if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
-                                            e.preventDefault()
-                                            handleAskAssignmentCopilot()
-                                        }
-                                    }}
-                                    placeholder={
-                                        isAllied
-                                            ? 'e.g. "Our HIT 204 lecturer Dr. Mensah wants a 1,500-word group audit on LHIMS outpatient data completeness & ICD-10 coding errors at a district hospital, due Friday..."'
-                                            : 'e.g. "Sir Boateng gave us a 1,500-word individual care plan assignment on severe preeclampsia in a 28-year-old primigravida with BP 168/112, include 3 NANDA diagnoses and GHS STG..."'
-                                    }
-                                    className="w-full rounded-xl border border-teal-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-teal-700 focus:outline-none"
-                                />
-                                <div className="flex flex-wrap items-center justify-between gap-2">
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        <button
-                                            type="button"
-                                            onClick={() => handleAskAssignmentCopilot()}
-                                            disabled={copilotLoading || !copilotInput.trim()}
-                                            className="rounded-xl bg-teal-800 hover:bg-teal-900 disabled:opacity-50 px-3.5 py-2 text-xs font-extrabold text-white transition cursor-pointer"
-                                        >
-                                            {copilotLoading ? "Analyzing & Configuring..." : "Convert & Guide Me →"}
-                                        </button>
-                                        <button
-                                            type="button"
-                                            onClick={handleVoiceDictateAssignment}
-                                            className={`rounded-xl border px-3 py-2 text-xs font-bold transition cursor-pointer ${
-                                                isListeningVoice
-                                                    ? "border-rose-600 bg-rose-600 text-white"
-                                                    : "border-slate-300 bg-white hover:bg-slate-100 text-slate-800"
-                                            }`}
-                                        >
-                                            {isListeningVoice ? "● Listening..." : "🎙 Speak Assignment"}
-                                        </button>
-                                    </div>
-                                    {copilotMessages.length > 0 && (
-                                        <button
-                                            type="button"
-                                            onClick={() => {
-                                                setCopilotMessages([])
-                                                setCopilotAutoFilledBadge("")
-                                                setCopilotError("")
-                                            }}
-                                            className="text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer"
-                                        >
-                                            Clear Chat
-                                        </button>
-                                    )}
-                                </div>
-                            </div>
-
-                            {copilotError && (
-                                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800">
-                                    {copilotError}
-                                </div>
-                            )}
-
-                            {copilotMessages.length > 0 && (
-                                <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
-                                    {copilotMessages.map((msg, idx) => (
-                                        <div
-                                            key={idx}
-                                            className={
-                                                msg.role === "user"
-                                                    ? "ml-6 rounded-xl bg-slate-900 px-3.5 py-2 text-xs text-white"
-                                                    : "rounded-xl border border-teal-200 bg-white p-3.5 text-xs text-slate-800 space-y-2 shadow-2xs"
-                                            }
-                                        >
-                                            {msg.role === "user" ? (
-                                                <p>{msg.text}</p>
-                                            ) : (
-                                                <>
-                                                    <div className="flex items-center justify-between gap-2">
-                                                        <span className="text-xs font-extrabold uppercase tracking-wider text-teal-800">
-                                                            How This Assignment Should Be Done
-                                                        </span>
-                                                        {msg.detectedFields && (
-                                                            <button
-                                                                type="button"
-                                                                onClick={() => applyCopilotDetectedFields(msg.detectedFields!)}
-                                                                className="rounded-md bg-teal-50 border border-teal-300 hover:bg-teal-100 px-2 py-0.5 text-xs font-extrabold text-teal-900 cursor-pointer"
-                                                            >
-                                                                Re-Apply Settings
-                                                            </button>
-                                                        )}
-                                                    </div>
-                                                    <p className="leading-relaxed text-slate-800">{msg.text}</p>
-                                                    {msg.howToSteps && msg.howToSteps.length > 0 && (
-                                                        <ol className="list-decimal pl-4 space-y-1 text-slate-700 font-medium">
-                                                            {msg.howToSteps.map((step, sIdx) => (
-                                                                <li key={sIdx}>{step}</li>
-                                                            ))}
-                                                        </ol>
-                                                    )}
-                                                    {msg.suggestedFollowups && msg.suggestedFollowups.length > 0 && (
-                                                        <div className="flex flex-wrap gap-1.5 pt-1">
-                                                            {msg.suggestedFollowups.map((fq, fIdx) => (
-                                                                <button
-                                                                    key={fIdx}
-                                                                    type="button"
-                                                                    onClick={() => handleAskAssignmentCopilot(fq)}
-                                                                    className="rounded-full border border-teal-200 bg-teal-50/70 hover:bg-teal-100 px-2.5 py-1 text-xs font-semibold text-teal-900 transition cursor-pointer"
-                                                                >
-                                                                    {fq}
-                                                                </button>
-                                                            ))}
-                                                        </div>
-                                                    )}
-                                                </>
-                                            )}
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
-
-                        {/* Card 2: Assignment Template & Question */}
+                        {/* Card 2: Assignment Topic, Course & Format (Top of Left Panel) */}
                         <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-4">
                             <div className="border-b border-slate-100 pb-3">
                                 <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
-                                    Step 2 • Template &amp; Assignment Prompt
+                                    Step 2 • Topic, Course &amp; Format
                                 </span>
                                 <h2 className="text-base font-bold text-slate-900">
-                                    Select Format &amp; Enter Question
+                                    Enter Assignment Question &amp; Course Details
                                 </h2>
                             </div>
+
+                            <div className="space-y-3">
+                                <div>
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                                        Assignment Question / Topic *
+                                    </label>
+                                    <textarea
+                                        rows={3}
+                                        value={topic}
+                                        onChange={(e) => setTopic(e.target.value)}
+                                        placeholder={
+                                            isAllied
+                                                ? "Enter your assignment question, audit topic, or seminar theme..."
+                                                : "Enter your assignment question, clinical condition, or seminar topic..."
+                                        }
+                                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                    />
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                                            Course Code
+                                        </label>
+                                        <input
+                                            type="text"
+                                            value={courseCode}
+                                            onChange={(e) => setCourseCode(e.target.value)}
+                                            placeholder={isAllied ? "e.g. HIT 204 / MLS 302" : "e.g. RGN 204 / MID 206"}
+                                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                                            Course Title
+                                        </label>
+                                        <input
+                                            type="text"
+                                            value={courseTitle}
+                                            onChange={(e) => setCourseTitle(e.target.value)}
+                                            placeholder={isAllied ? "e.g. Health Information Technology" : "e.g. Medical-Surgical Nursing II"}
+                                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span className="block text-xs font-bold text-slate-700 mb-1.5">
+                                    Document / Presentation Format
+                                </span>
 
                             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                                 {[
@@ -3677,18 +3586,8 @@ ${formattedCitations.trim()}`
                                 ))}
                             </div>
 
-                            <div>
-                                <label className="block text-xs font-bold text-slate-700 mb-1">
-                                    Assignment Question / Topic *
-                                </label>
-                                <textarea
-                                    rows={3}
-                                    value={topic}
-                                    onChange={(e) => setTopic(e.target.value)}
-                                    placeholder="Paste the exact assignment question or topic given by your lecturer..."
-                                    className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
-                                />
                             </div>
+
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
@@ -3848,6 +3747,161 @@ ${formattedCitations.trim()}`
                                     : "Generate Print-Ready Assignment →"}
                             </button>
                         </div>
+
+                        {/* Compact Collapsible AI Assignment Copilot */}
+                        <div className="rounded-2xl border border-teal-200 bg-gradient-to-r from-teal-50/80 via-white to-emerald-50/60 shadow-2xs overflow-hidden">
+                            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                                <div className="min-w-0">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-teal-800">
+                                            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                                            AI Assignment Copilot
+                                        </span>
+                                        {copilotAutoFilledBadge && (
+                                            <span className="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-extrabold text-white">
+                                                ✓ {copilotAutoFilledBadge}
+                                            </span>
+                                        )}
+                                    </div>
+                                    <p className="text-xs text-slate-600 truncate mt-0.5">
+                                        Have a WhatsApp lecturer prompt or voice note? Expand to auto-fill all fields.
+                                    </p>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => setCopilotExpanded((prev) => !prev)}
+                                    className="shrink-0 rounded-xl border border-teal-300 bg-white hover:bg-teal-50 px-3 py-1.5 text-xs font-extrabold text-teal-900 transition cursor-pointer"
+                                >
+                                    {copilotExpanded || copilotMessages.length > 0 || copilotLoading ? "Hide Copilot ▲" : "Paste Prompt / Voice ▾"}
+                                </button>
+                            </div>
+
+                            {(copilotExpanded || copilotMessages.length > 0 || copilotLoading) && (
+                            <div className="border-t border-teal-100 p-4 space-y-3">
+
+                            <div className="space-y-2">
+                                <textarea
+                                    rows={2}
+                                    value={copilotInput}
+                                    onChange={(e) => setCopilotInput(e.target.value)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+                                            e.preventDefault()
+                                            handleAskAssignmentCopilot()
+                                        }
+                                    }}
+                                    placeholder={
+                                        isAllied
+                                            ? 'e.g. "Our HIT 204 lecturer Dr. Mensah wants a 1,500-word group audit on LHIMS outpatient data completeness & ICD-10 coding errors at a district hospital, due Friday..."'
+                                            : 'e.g. "Sir Boateng gave us a 1,500-word individual care plan assignment on severe preeclampsia in a 28-year-old primigravida with BP 168/112, include 3 NANDA diagnoses and GHS STG..."'
+                                    }
+                                    className="w-full rounded-xl border border-teal-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-teal-700 focus:outline-none"
+                                />
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={() => handleAskAssignmentCopilot()}
+                                            disabled={copilotLoading || !copilotInput.trim()}
+                                            className="rounded-xl bg-teal-800 hover:bg-teal-900 disabled:opacity-50 px-3.5 py-2 text-xs font-extrabold text-white transition cursor-pointer"
+                                        >
+                                            {copilotLoading ? "Analyzing & Configuring..." : "Convert & Guide Me →"}
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={handleVoiceDictateAssignment}
+                                            className={`rounded-xl border px-3 py-2 text-xs font-bold transition cursor-pointer ${
+                                                isListeningVoice
+                                                    ? "border-rose-600 bg-rose-600 text-white"
+                                                    : "border-slate-300 bg-white hover:bg-slate-100 text-slate-800"
+                                            }`}
+                                        >
+                                            {isListeningVoice ? "● Listening..." : "🎙 Speak Assignment"}
+                                        </button>
+                                    </div>
+                                    {copilotMessages.length > 0 && (
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setCopilotMessages([])
+                                                setCopilotAutoFilledBadge("")
+                                                setCopilotError("")
+                                            }}
+                                            className="text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer"
+                                        >
+                                            Clear Chat
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
+
+                            {copilotError && (
+                                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800">
+                                    {copilotError}
+                                </div>
+                            )}
+
+                            {copilotMessages.length > 0 && (
+                                <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+                                    {copilotMessages.map((msg, idx) => (
+                                        <div
+                                            key={idx}
+                                            className={
+                                                msg.role === "user"
+                                                    ? "ml-6 rounded-xl bg-slate-900 px-3.5 py-2 text-xs text-white"
+                                                    : "rounded-xl border border-teal-200 bg-white p-3.5 text-xs text-slate-800 space-y-2 shadow-2xs"
+                                            }
+                                        >
+                                            {msg.role === "user" ? (
+                                                <p>{msg.text}</p>
+                                            ) : (
+                                                <>
+                                                    <div className="flex items-center justify-between gap-2">
+                                                        <span className="text-xs font-extrabold uppercase tracking-wider text-teal-800">
+                                                            How This Assignment Should Be Done
+                                                        </span>
+                                                        {msg.detectedFields && (
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => applyCopilotDetectedFields(msg.detectedFields!)}
+                                                                className="rounded-md bg-teal-50 border border-teal-300 hover:bg-teal-100 px-2 py-0.5 text-xs font-extrabold text-teal-900 cursor-pointer"
+                                                            >
+                                                                Re-Apply Settings
+                                                            </button>
+                                                        )}
+                                                    </div>
+                                                    <p className="leading-relaxed text-slate-800">{msg.text}</p>
+                                                    {msg.howToSteps && msg.howToSteps.length > 0 && (
+                                                        <ol className="list-decimal pl-4 space-y-1 text-slate-700 font-medium">
+                                                            {msg.howToSteps.map((step, sIdx) => (
+                                                                <li key={sIdx}>{step}</li>
+                                                            ))}
+                                                        </ol>
+                                                    )}
+                                                    {msg.suggestedFollowups && msg.suggestedFollowups.length > 0 && (
+                                                        <div className="flex flex-wrap gap-1.5 pt-1">
+                                                            {msg.suggestedFollowups.map((fq, fIdx) => (
+                                                                <button
+                                                                    key={fIdx}
+                                                                    type="button"
+                                                                    onClick={() => handleAskAssignmentCopilot(fq)}
+                                                                    className="rounded-full border border-teal-200 bg-teal-50/70 hover:bg-teal-100 px-2.5 py-1 text-xs font-semibold text-teal-900 transition cursor-pointer"
+                                                                >
+                                                                    {fq}
+                                                                </button>
+                                                            ))}
+                                                        </div>
+                                                    )}
+                                                </>
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+                            </div>
+                            )}
+                        </div>
+
                     </div>
 
                     {/* Right Column: Output, Exports & Collapsible Utilities */}
