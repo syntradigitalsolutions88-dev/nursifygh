@@ -754,7 +754,7 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     const boldFont = isSerif ? "Times-Bold" : "Helvetica-Bold"
     const basePt = Number.parseInt(String(meta.fontSize || "12pt").replace(/[^0-9]/g, ""), 10) || 12
     const headingPt = Math.min(16, basePt + 1)
-    const tablePt = Math.max(8.5, basePt - 2)
+    const tablePt = Math.max(10.5, basePt - 1)
     const spacingMult =
         meta.lineSpacing === "2.0" ? 1.85 : meta.lineSpacing === "1.5" ? 1.48 : meta.lineSpacing === "1.15" ? 1.25 : 1.15
     const lineStep = Math.round(basePt * spacingMult * 10) / 10
@@ -915,14 +915,14 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
 
     for (const row of parsedMetaRows) {
         if (row.hasColon) {
-            coverOps.push(`/F2 10.5 Tf 1 0 0 1 ${blockStartX.toFixed(1)} ${cy.toFixed(1)} Tm (${escapePdf(row.label)}) Tj`)
+            coverOps.push(`/F2 11.5 Tf 1 0 0 1 ${blockStartX.toFixed(1)} ${cy.toFixed(1)} Tm (${escapePdf(row.label)}) Tj`)
             if (row.value) {
-                const valLines = wrapLinesByPdfWidth(row.value, valColMaxW, 10.5, false)
+                const valLines = wrapLinesByPdfWidth(row.value, valColMaxW, 11.5, false)
                 valLines.forEach((vLine, vIdx) => {
                     const lineY = cy - vIdx * 17
-                    coverOps.push(`/F1 10.5 Tf 1 0 0 1 ${valColX.toFixed(1)} ${lineY.toFixed(1)} Tm (${escapePdf(vLine)}) Tj`)
+                    coverOps.push(`/F1 11.5 Tf 1 0 0 1 ${valColX.toFixed(1)} ${lineY.toFixed(1)} Tm (${escapePdf(vLine)}) Tj`)
                     if (shouldUnderline) {
-                        const lineW = measurePdfTextWidth(vLine, 10.5, false)
+                        const lineW = measurePdfTextWidth(vLine, 11.5, false)
                         drawPdfRule(lineY - 3, valColX, Math.min(523, valColX + lineW), 0.65)
                     }
                 })
@@ -934,11 +934,11 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
                 cy -= 21
             }
         } else {
-            for (const wrapped of wrapLinesByPdfWidth(row.raw, 445, 10.5, true)) {
+            for (const wrapped of wrapLinesByPdfWidth(row.raw, 445, 11.5, true)) {
                 if (metaAlign === "center") {
-                    centerLine(wrapped, cy, true, 10.5)
+                    centerLine(wrapped, cy, true, 11.5)
                 } else {
-                    coverOps.push(`/F2 10.5 Tf 1 0 0 1 ${blockStartX.toFixed(1)} ${cy.toFixed(1)} Tm (${escapePdf(wrapped)}) Tj`)
+                    coverOps.push(`/F2 11.5 Tf 1 0 0 1 ${blockStartX.toFixed(1)} ${cy.toFixed(1)} Tm (${escapePdf(wrapped)}) Tj`)
                 }
                 cy -= 18
             }
@@ -949,9 +949,9 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         cy -= 12
         const declTitle = "DECLARATION OF ORIGINALITY"
         if (metaAlign === "center") {
-            centerLine(declTitle, cy, true, 9.5)
+            centerLine(declTitle, cy, true, 11)
         } else {
-            coverOps.push(`/F2 9.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${declTitle}) Tj`)
+            coverOps.push(`/F2 11 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${declTitle}) Tj`)
         }
         cy -= 14
         const declText =
@@ -959,17 +959,17 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
             "I/We declare that this assignment is my/our original academic work and that all academic guidelines, textbooks, and literature sources used have been properly cited."
         for (const dLine of wrapLines(declText, 74)) {
             if (metaAlign === "center") {
-                centerLine(dLine, cy, false, 9.5)
+                centerLine(dLine, cy, false, 11)
             } else {
-                coverOps.push(`/F1 9.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${escapePdf(dLine)}) Tj`)
+                coverOps.push(`/F1 11 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${escapePdf(dLine)}) Tj`)
             }
             cy -= 14
         }
         cy -= 10
         const sigStartX = metaAlign === "center" ? 132 : 72
-        coverOps.push(`/F2 9.5 Tf 1 0 0 1 ${sigStartX.toFixed(1)} ${cy.toFixed(1)} Tm (Signature:) Tj`)
+        coverOps.push(`/F2 11 Tf 1 0 0 1 ${sigStartX.toFixed(1)} ${cy.toFixed(1)} Tm (Signature:) Tj`)
         drawPdfRule(cy - 2.5, sigStartX + 54, sigStartX + 188, 0.65)
-        coverOps.push(`/F2 9.5 Tf 1 0 0 1 ${(sigStartX + 206).toFixed(1)} ${cy.toFixed(1)} Tm (Date:) Tj`)
+        coverOps.push(`/F2 11 Tf 1 0 0 1 ${(sigStartX + 206).toFixed(1)} ${cy.toFixed(1)} Tm (Date:) Tj`)
         drawPdfRule(cy - 2.5, sigStartX + 236, sigStartX + 332, 0.65)
     }
     coverOps.push("ET")
@@ -1183,7 +1183,7 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     const buildPdfPageNumOp = (pageNum: number): string[] => {
         const label = formatPageNumberLabel(pageNum, totalLogicalPages, pgFmt)
         if (!label) return []
-        const approxW = label.length * 9.5 * 0.48
+        const approxW = label.length * 10.5 * 0.48
         let px = (595 - approxW) / 2
         let py = 42
         if (pgPos === "bottom_right") {
@@ -1193,7 +1193,7 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
             px = Math.max(leftMargin, 595 - leftMargin - approxW)
             py = 798
         }
-        return ["BT", `/F1 9.5 Tf 1 0 0 1 ${px.toFixed(1)} ${py.toFixed(1)} Tm (${escapePdf(label)}) Tj`, "ET"]
+        return ["BT", `/F1 10.5 Tf 1 0 0 1 ${px.toFixed(1)} ${py.toFixed(1)} Tm (${escapePdf(label)}) Tj`, "ET"]
     }
 
     const coverStreamParts = [coverOps.join("\n")]
@@ -1216,7 +1216,7 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
             const pgStr = String(item.page)
             const dots = ".".repeat(Math.max(4, 68 - cleanT.length - pgStr.length))
             const lineStr = `${cleanT} ${dots} ${pgStr}`
-            tOps.push(`/F1 10.5 Tf 1 0 0 1 ${leftMargin} ${ty.toFixed(1)} Tm (${escapePdf(lineStr)}) Tj`)
+            tOps.push(`/F1 11.5 Tf 1 0 0 1 ${leftMargin} ${ty.toFixed(1)} Tm (${escapePdf(lineStr)}) Tj`)
             ty -= 20
         }
         tOps.push("ET")
@@ -1341,7 +1341,7 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
     const basePt = Number.parseInt(String(meta.fontSize || "12pt").replace(/[^0-9]/g, ""), 10) || 12
     const bodyHalfPts = basePt * 2
     const headingHalfPts = Math.min(32, (basePt + 1) * 2)
-    const tableHalfPts = Math.max(18, (basePt - 2) * 2)
+    const tableHalfPts = Math.max(22, (basePt - 1) * 2)
     const lineTwips =
         meta.lineSpacing === "2.0"
             ? "480"
@@ -1534,8 +1534,8 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
             "I/We declare that this assignment is my/our original academic work and that all academic guidelines, textbooks, and literature sources used have been properly cited."
         coverBlocks.push(
             `<w:p><w:pPr><w:jc w:val="${metaAlign}"/><w:spacing w:before="200" w:after="60"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="22"/></w:rPr><w:t>DECLARATION OF ORIGINALITY</w:t></w:r></w:p>`,
-            `<w:p><w:pPr><w:jc w:val="${metaAlign === "left" ? "both" : "center"}"/><w:spacing w:after="160" w:line="300" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">${escapeXml(dText)}</w:t></w:r></w:p>`,
-            `<w:p><w:pPr><w:jc w:val="${metaAlign}"/><w:spacing w:after="120"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">Signature: </w:t></w:r><w:r><w:rPr>${rFonts}<w:u w:val="single"/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">                              </w:t></w:r><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">      Date: </w:t></w:r><w:r><w:rPr>${rFonts}<w:u w:val="single"/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">                    </w:t></w:r></w:p>`
+            `<w:p><w:pPr><w:jc w:val="${metaAlign === "left" ? "both" : "center"}"/><w:spacing w:after="160" w:line="300" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">${escapeXml(dText)}</w:t></w:r></w:p>`,
+            `<w:p><w:pPr><w:jc w:val="${metaAlign}"/><w:spacing w:after="120"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">Signature: </w:t></w:r><w:r><w:rPr>${rFonts}<w:u w:val="single"/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">                              </w:t></w:r><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">      Date: </w:t></w:r><w:r><w:rPr>${rFonts}<w:u w:val="single"/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">                    </w:t></w:r></w:p>`
         )
     }
 
@@ -1642,17 +1642,17 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
     }
 
     const fieldRun = (instr: string) =>
-        `<w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r>` +
-        `<w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:instrText xml:space="preserve"> ${instr} </w:instrText></w:r>` +
-        `<w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r>` +
-        `<w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:t>1</w:t></w:r>` +
-        `<w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>`
+        `<w:r><w:rPr>${rFonts}<w:sz w:val="22"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r>` +
+        `<w:r><w:rPr>${rFonts}<w:sz w:val="22"/></w:rPr><w:instrText xml:space="preserve"> ${instr} </w:instrText></w:r>` +
+        `<w:r><w:rPr>${rFonts}<w:sz w:val="22"/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r>` +
+        `<w:r><w:rPr>${rFonts}<w:sz w:val="22"/></w:rPr><w:t>1</w:t></w:r>` +
+        `<w:r><w:rPr>${rFonts}<w:sz w:val="22"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>`
 
     const pageFieldRuns =
         pgFmt === "page_x_of_y"
-            ? `<w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">Page </w:t></w:r>` +
+            ? `<w:r><w:rPr>${rFonts}<w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">Page </w:t></w:r>` +
               fieldRun("PAGE") +
-              `<w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:t xml:space="preserve"> of </w:t></w:r>` +
+              `<w:r><w:rPr>${rFonts}<w:sz w:val="22"/></w:rPr><w:t xml:space="preserve"> of </w:t></w:r>` +
               fieldRun("NUMPAGES")
             : fieldRun("PAGE")
 

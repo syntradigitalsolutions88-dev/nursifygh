@@ -2059,13 +2059,13 @@ ${formattedCitations.trim()}`
                     </p>
                     <p
                         className={`${
-                            modalSize ? "text-sm sm:text-base" : "text-[11px] sm:text-xs"
+                            modalSize ? "text-sm sm:text-base" : "text-xs sm:text-xs"
                         } font-semibold tracking-wide text-slate-800 ${headingCaseClass}`}
                     >
                         {department || "FACULTY / DEPARTMENT"}
                     </p>
                     {showProgrammeLevel && (programme.trim() || level.trim()) && (
-                        <p className={`${modalSize ? "text-xs sm:text-sm" : "text-[11px]"} font-medium text-slate-700`}>
+                        <p className={`${modalSize ? "text-xs sm:text-sm" : "text-xs"} font-medium text-slate-700`}>
                             {[programme.trim(), level.trim() ? `— ${level.trim()}` : ""].filter(Boolean).join(" ")}
                         </p>
                     )}
@@ -2080,7 +2080,7 @@ ${formattedCitations.trim()}`
                 >
                     <p
                         className={`${
-                            modalSize ? "text-xs sm:text-sm" : "text-[11px]"
+                            modalSize ? "text-xs sm:text-sm" : "text-xs"
                         } font-bold tracking-widest text-slate-800 ${headingCaseClass}`}
                     >
                         {[courseCode, courseTitle].filter(Boolean).join(" — ") || "COURSE CODE — COURSE TITLE"}
@@ -2093,7 +2093,7 @@ ${formattedCitations.trim()}`
                     >
                         {displayTitle}
                     </p>
-                    <p className={`${modalSize ? "text-[11px]" : "text-[10px]"} uppercase tracking-widest text-slate-500 font-semibold`}>
+                    <p className={`${modalSize ? "text-xs" : "text-xs"} uppercase tracking-widest text-slate-500 font-semibold`}>
                         {assignmentType === "CARE_PLAN"
                             ? "Nursing Care Plan & Clinical Paper"
                             : assignmentType === "SOP_AUDIT"
@@ -2116,14 +2116,14 @@ ${formattedCitations.trim()}`
                 <div className="space-y-3">
                     <div
                         className={`${alignClass} ${
-                            modalSize ? "text-xs sm:text-sm max-w-md mx-auto space-y-1.5" : "text-[11px] space-y-1"
+                            modalSize ? "text-xs sm:text-sm max-w-md mx-auto space-y-1.5" : "text-xs space-y-1"
                         } text-slate-900`}
                     >
                         {submissionMode === "GROUP" ? (
                             <>
                                 {groupName.trim() && (
                                     <p>
-                                        <span className="font-bold uppercase tracking-wide text-[10px] text-slate-600 mr-1.5">
+                                        <span className="font-bold uppercase tracking-wide text-xs text-slate-600 mr-1.5">
                                             Group:
                                         </span>
                                         <span className="font-semibold">{groupName.trim()}</span>
@@ -2131,7 +2131,7 @@ ${formattedCitations.trim()}`
                                 )}
                                 {(groupMembers.some((m) => m.name.trim()) || studentName.trim()) && (
                                     <div>
-                                        <p className="font-bold uppercase tracking-wide text-[10px] text-slate-600 mb-0.5">
+                                        <p className="font-bold uppercase tracking-wide text-xs text-slate-600 mb-0.5">
                                             Submitted By:
                                         </p>
                                         <ul className={`${metaAlign === "center" ? "list-none" : "list-disc pl-4"} space-y-0.5`}>
@@ -2151,7 +2151,7 @@ ${formattedCitations.trim()}`
                             <>
                                 {(studentName.trim() || showBlankLinesWhenEmpty) && (
                                     <p>
-                                        <span className="font-bold uppercase tracking-wide text-[10px] text-slate-600 mr-1.5">
+                                        <span className="font-bold uppercase tracking-wide text-xs text-slate-600 mr-1.5">
                                             Submitted By:
                                         </span>
                                         <span className="font-semibold">
@@ -2161,7 +2161,7 @@ ${formattedCitations.trim()}`
                                 )}
                                 {showIndexNumber && (indexNumber.trim() || showBlankLinesWhenEmpty) && (
                                     <p>
-                                        <span className="font-bold uppercase tracking-wide text-[10px] text-slate-600 mr-1.5">
+                                        <span className="font-bold uppercase tracking-wide text-xs text-slate-600 mr-1.5">
                                             Index Number:
                                         </span>
                                         <span className="font-semibold">
@@ -2173,7 +2173,7 @@ ${formattedCitations.trim()}`
                         )}
                         {showLecturer && (lecturerName.trim() || showBlankLinesWhenEmpty) && (
                             <p>
-                                <span className="font-bold uppercase tracking-wide text-[10px] text-slate-600 mr-1.5">
+                                <span className="font-bold uppercase tracking-wide text-xs text-slate-600 mr-1.5">
                                     Submitted To:
                                 </span>
                                 <span className="font-semibold">
@@ -2183,7 +2183,7 @@ ${formattedCitations.trim()}`
                         )}
                         {extraCoverFields.map((ef, idx) => (
                             <p key={`${ef.label}-${idx}`}>
-                                <span className="font-bold uppercase tracking-wide text-[10px] text-slate-600 mr-1.5">
+                                <span className="font-bold uppercase tracking-wide text-xs text-slate-600 mr-1.5">
                                     {ef.label}:
                                 </span>
                                 <span className="font-semibold">{ef.value}</span>
@@ -2191,7 +2191,7 @@ ${formattedCitations.trim()}`
                         ))}
                         {showCitationStyle && (
                             <p>
-                                <span className="font-bold uppercase tracking-wide text-[10px] text-slate-600 mr-1.5">
+                                <span className="font-bold uppercase tracking-wide text-xs text-slate-600 mr-1.5">
                                     Style Standard:
                                 </span>
                                 <span>
@@ -2201,7 +2201,7 @@ ${formattedCitations.trim()}`
                         )}
                         {showSubmissionDate && (submissionDate.trim() || showBlankLinesWhenEmpty) && (
                             <p>
-                                <span className="font-bold uppercase tracking-wide text-[10px] text-slate-600 mr-1.5">
+                                <span className="font-bold uppercase tracking-wide text-xs text-slate-600 mr-1.5">
                                     Submission Date:
                                 </span>
                                 <span className="font-semibold">
@@ -2216,11 +2216,11 @@ ${formattedCitations.trim()}`
                             <p className="text-[9px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">
                                 Student Academic Integrity Declaration
                             </p>
-                            <p className={`${modalSize ? "text-[11px]" : "text-[10px]"} italic text-slate-700 leading-snug`}>
+                            <p className={`${modalSize ? "text-xs" : "text-xs"} italic text-slate-700 leading-snug`}>
                                 {declarationText}
                             </p>
                             {modalSize && (
-                                <p className="mt-3 text-[11px] text-slate-700">
+                                <p className="mt-3 text-xs text-slate-700">
                                     Signature: __________________________ &nbsp;&nbsp;&nbsp; Date: __________________
                                 </p>
                             )}
@@ -2279,7 +2279,7 @@ ${formattedCitations.trim()}`
                         <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-4">
                             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                                 <div>
-                                    <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                                    <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
                                         Step 1 • Cover Page &amp; School Standard
                                     </span>
                                     <h2 className="text-base font-bold text-slate-900">
@@ -2315,10 +2315,10 @@ ${formattedCitations.trim()}`
 
                                 <div className="sm:col-span-2 space-y-1.5">
                                     <div className="flex items-center justify-between">
-                                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                                        <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
                                             Quick School Rule Presets (1-Click Auto-Format)
                                         </span>
-                                        <span className="text-[10px] text-slate-500">
+                                        <span className="text-xs text-slate-500">
                                             Sets font, size, lecturer rule &amp; page numbers
                                         </span>
                                     </div>
@@ -2328,7 +2328,7 @@ ${formattedCitations.trim()}`
                                                 key={p.id}
                                                 type="button"
                                                 onClick={() => handlePresetChange(p.id)}
-                                                className={`rounded-full px-2.5 py-1 text-[11px] font-bold border transition cursor-pointer ${
+                                                className={`rounded-full px-2.5 py-1 text-xs font-bold border transition cursor-pointer ${
                                                     presetId === p.id
                                                         ? "border-teal-700 bg-teal-800 text-white"
                                                         : "border-slate-300 bg-white text-slate-700 hover:border-teal-600 hover:text-teal-800"
@@ -2372,7 +2372,7 @@ ${formattedCitations.trim()}`
                                             <label className="block text-xs font-bold text-slate-700">
                                                 School Crest / Logo (Optional — Printed on Cover Page)
                                             </label>
-                                            <p className="text-[11px] text-slate-500">
+                                            <p className="text-xs text-slate-500">
                                                 Upload PNG, JPG, or WEBP. Embedded directly in both Print PDF and Word (.docx).
                                             </p>
                                         </div>
@@ -2411,15 +2411,15 @@ ${formattedCitations.trim()}`
                                     )}
                                     <div className="mt-3 pt-3 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
                                         <div>
-                                            <span className="block text-[11px] font-bold text-slate-700">
+                                            <span className="block text-xs font-bold text-slate-700">
                                                 Affiliate / MoH Second Crest (Optional)
                                             </span>
-                                            <span className="text-[10px] text-slate-500">
+                                            <span className="text-xs text-slate-500">
                                                 {affiliateCrestName || "For UCC/KNUST-affiliated colleges or MoH dual-logo covers"}
                                             </span>
                                         </div>
                                         <div className="flex items-center gap-1.5">
-                                            <label className="cursor-pointer rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-800 hover:bg-slate-100">
+                                            <label className="cursor-pointer rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-800 hover:bg-slate-100">
                                                 {affiliateCrestDataUrl ? "Change 2nd Logo" : "+ 2nd Logo"}
                                                 <input type="file" accept="image/*" onChange={handleAffiliateCrestUpload} className="hidden" />
                                             </label>
@@ -2427,7 +2427,7 @@ ${formattedCitations.trim()}`
                                                 <button
                                                     type="button"
                                                     onClick={() => { setAffiliateCrestDataUrl(""); setAffiliateCrestName("") }}
-                                                    className="rounded-lg border border-rose-200 bg-rose-50 px-2 py-1 text-[11px] font-bold text-rose-700"
+                                                    className="rounded-lg border border-rose-200 bg-rose-50 px-2 py-1 text-xs font-bold text-rose-700"
                                                 >
                                                     Clear
                                                 </button>
@@ -2437,12 +2437,12 @@ ${formattedCitations.trim()}`
                                 </div>
 
                                 <div className="sm:col-span-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2.5">
-                                    <span className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                                    <span className="block text-xs font-extrabold uppercase tracking-wider text-slate-700">
                                         Cover Page Layout &amp; Alignment (Synced to PDF, DOCX &amp; Preview)
                                     </span>
                                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                         <div>
-                                            <label className="block text-[10px] font-bold text-slate-600 mb-1">Layout Style</label>
+                                            <label className="block text-xs font-bold text-slate-600 mb-1">Layout Style</label>
                                             <select
                                                 value={coverLayout}
                                                 onChange={(e) => {
@@ -2462,7 +2462,7 @@ ${formattedCitations.trim()}`
                                             </select>
                                         </div>
                                         <div>
-                                            <label className="block text-[10px] font-bold text-slate-600 mb-1">Logo Position</label>
+                                            <label className="block text-xs font-bold text-slate-600 mb-1">Logo Position</label>
                                             <select
                                                 value={logoPlacement}
                                                 onChange={(e) => setLogoPlacement(e.target.value as "top" | "middle" | "above_title")}
@@ -2474,7 +2474,7 @@ ${formattedCitations.trim()}`
                                             </select>
                                         </div>
                                         <div>
-                                            <label className="block text-[10px] font-bold text-slate-600 mb-1">Details Alignment</label>
+                                            <label className="block text-xs font-bold text-slate-600 mb-1">Details Alignment</label>
                                             <select
                                                 value={metaAlign}
                                                 onChange={(e) => setMetaAlign(e.target.value as "center" | "left")}
@@ -2554,7 +2554,7 @@ ${formattedCitations.trim()}`
                                         <label className="block text-xs font-bold text-slate-700">
                                             Lecturer / Preceptor <span className="font-normal text-slate-500">(Optional)</span>
                                         </label>
-                                        <label className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-800 cursor-pointer">
+                                        <label className="inline-flex items-center gap-1 text-xs font-semibold text-teal-800 cursor-pointer">
                                             <input
                                                 type="checkbox"
                                                 checked={showLecturer}
@@ -2694,7 +2694,7 @@ ${formattedCitations.trim()}`
                             {/* Typography & Citation Rules */}
                             <div className="pt-2 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                                 <div>
-                                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
                                         Citation Style
                                     </label>
                                     <select
@@ -2710,7 +2710,7 @@ ${formattedCitations.trim()}`
                                     </select>
                                 </div>
                                 <div>
-                                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
                                         Font Family
                                     </label>
                                     <select
@@ -2726,7 +2726,7 @@ ${formattedCitations.trim()}`
                                     </select>
                                 </div>
                                 <div>
-                                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
                                         Font Size
                                     </label>
                                     <select
@@ -2742,7 +2742,7 @@ ${formattedCitations.trim()}`
                                     </select>
                                 </div>
                                 <div>
-                                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
                                         Line Spacing
                                     </label>
                                     <select
@@ -2760,10 +2760,10 @@ ${formattedCitations.trim()}`
 
                             <div className="pt-2 border-t border-slate-100 space-y-2.5">
                                 <div className="flex flex-wrap items-center justify-between gap-2">
-                                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                                    <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
                                         Cover Page Fields &amp; School Rules
                                     </span>
-                                    <label className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 cursor-pointer">
+                                    <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
                                         <input
                                             type="checkbox"
                                             checked={showBlankLinesWhenEmpty}
@@ -2803,7 +2803,7 @@ ${formattedCitations.trim()}`
 
                                 {includeDeclaration && (
                                     <div>
-                                        <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                                        <label className="block text-xs font-semibold text-slate-600 mb-1">
                                             Declaration Statement
                                         </label>
                                         <input
@@ -2818,10 +2818,10 @@ ${formattedCitations.trim()}`
                                 {/* Page Numbering Rules */}
                                 <div className="pt-2 border-t border-slate-200/80 space-y-2">
                                     <div className="flex flex-wrap items-center justify-between gap-2">
-                                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                                        <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
                                             Page Numbering Rules
                                         </span>
-                                        <label className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 cursor-pointer">
+                                        <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
                                             <input
                                                 type="checkbox"
                                                 checked={numberCoverPage}
@@ -2833,7 +2833,7 @@ ${formattedCitations.trim()}`
                                     </div>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                         <div>
-                                            <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                                            <label className="block text-xs font-semibold text-slate-600 mb-1">
                                                 Number Format
                                             </label>
                                             <select
@@ -2852,7 +2852,7 @@ ${formattedCitations.trim()}`
                                             </select>
                                         </div>
                                         <div>
-                                            <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                                            <label className="block text-xs font-semibold text-slate-600 mb-1">
                                                 Number Position
                                             </label>
                                             <select
@@ -2876,10 +2876,10 @@ ${formattedCitations.trim()}`
                                 {/* Table Formatting Mode (Some schools forbid tables in essays) */}
                                 <div className="pt-2 border-t border-slate-200/80 space-y-1.5">
                                     <div className="flex flex-wrap items-center justify-between gap-1">
-                                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                                        <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
                                             Tables &amp; Structure Mode
                                         </span>
-                                        <span className="text-[10px] text-slate-500">
+                                        <span className="text-xs text-slate-500">
                                             Choose Prose Only if your lecturer forbids tables
                                         </span>
                                     </div>
@@ -2895,7 +2895,7 @@ ${formattedCitations.trim()}`
                                                 key={opt.id}
                                                 type="button"
                                                 onClick={() => setTableMode(opt.id)}
-                                                className={`rounded-md py-1.5 px-2 text-[11px] font-bold transition cursor-pointer ${
+                                                className={`rounded-md py-1.5 px-2 text-xs font-bold transition cursor-pointer ${
                                                     tableMode === opt.id
                                                         ? "bg-teal-800 text-white"
                                                         : "text-slate-700 hover:bg-slate-100"
@@ -2910,10 +2910,10 @@ ${formattedCitations.trim()}`
                                 {/* School Crest / Logo Scale (Defaults to Standard) */}
                                 <div className="pt-2 border-t border-slate-200/80 space-y-1.5">
                                     <div className="flex flex-wrap items-center justify-between gap-1">
-                                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                                        <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
                                             Cover Crest / Logo Size
                                         </span>
-                                        <span className="text-[10px] text-slate-500">
+                                        <span className="text-xs text-slate-500">
                                             Standard is recommended for university covers
                                         </span>
                                     </div>
@@ -2929,7 +2929,7 @@ ${formattedCitations.trim()}`
                                                 key={opt.id}
                                                 type="button"
                                                 onClick={() => setCrestSize(opt.id)}
-                                                className={`rounded-md py-1.5 px-2 text-[11px] font-bold transition cursor-pointer ${
+                                                className={`rounded-md py-1.5 px-2 text-xs font-bold transition cursor-pointer ${
                                                     crestSize === opt.id
                                                         ? "bg-teal-800 text-white"
                                                         : "text-slate-700 hover:bg-slate-100"
@@ -2944,16 +2944,16 @@ ${formattedCitations.trim()}`
                                 {/* Paragraph & Heading Text Alignment */}
                                 <div className="pt-2 border-t border-slate-200/80 space-y-2">
                                     <div className="flex flex-wrap items-center justify-between gap-1">
-                                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                                        <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
                                             Body &amp; Heading Alignment
                                         </span>
-                                        <span className="text-[10px] text-slate-500">
+                                        <span className="text-xs text-slate-500">
                                             Applies to Preview, Word (.docx) &amp; Print PDF
                                         </span>
                                     </div>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                         <div>
-                                            <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                                            <label className="block text-xs font-semibold text-slate-600 mb-1">
                                                 Body Paragraph Alignment
                                             </label>
                                             <div className="grid grid-cols-4 gap-1 rounded-lg border border-slate-300 bg-white p-1">
@@ -2969,7 +2969,7 @@ ${formattedCitations.trim()}`
                                                         key={opt.id}
                                                         type="button"
                                                         onClick={() => setBodyAlign(opt.id)}
-                                                        className={`rounded-md py-1 text-[11px] font-bold transition cursor-pointer ${
+                                                        className={`rounded-md py-1 text-xs font-bold transition cursor-pointer ${
                                                             bodyAlign === opt.id
                                                                 ? "bg-teal-800 text-white"
                                                                 : "text-slate-700 hover:bg-slate-100"
@@ -2981,7 +2981,7 @@ ${formattedCitations.trim()}`
                                             </div>
                                         </div>
                                         <div>
-                                            <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                                            <label className="block text-xs font-semibold text-slate-600 mb-1">
                                                 Section Heading Alignment
                                             </label>
                                             <div className="grid grid-cols-3 gap-1 rounded-lg border border-slate-300 bg-white p-1">
@@ -2996,7 +2996,7 @@ ${formattedCitations.trim()}`
                                                         key={opt.id}
                                                         type="button"
                                                         onClick={() => setHeadingAlign(opt.id)}
-                                                        className={`rounded-md py-1 text-[11px] font-bold transition cursor-pointer ${
+                                                        className={`rounded-md py-1 text-xs font-bold transition cursor-pointer ${
                                                             headingAlign === opt.id
                                                                 ? "bg-teal-800 text-white"
                                                                 : "text-slate-700 hover:bg-slate-100"
@@ -3037,15 +3037,15 @@ ${formattedCitations.trim()}`
                                 {/* Standing School & Departmental Rules (Always Enforced on Generation, Audit & Export) */}
                                 <div className="pt-2.5 border-t border-slate-200/80 space-y-2 rounded-xl bg-teal-50/60 border border-teal-200/80 p-3">
                                     <div className="flex flex-wrap items-center justify-between gap-1.5">
-                                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-950">
+                                        <span className="text-xs font-extrabold uppercase tracking-wider text-teal-950">
                                             Standing School &amp; Lecturer Rules (System-Enforced)
                                         </span>
                                         {hasSavedSchoolRules ? (
-                                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 border border-emerald-300 px-2 py-0.5 text-[10px] font-extrabold text-emerald-900">
+                                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 border border-emerald-300 px-2 py-0.5 text-xs font-extrabold text-emerald-900">
                                                 ✓ Saved Rules Active &amp; Abided By
                                             </span>
                                         ) : (
-                                            <span className="text-[10px] font-semibold text-slate-500">
+                                            <span className="text-xs font-semibold text-slate-500">
                                                 Not locked in yet — click Save below
                                             </span>
                                         )}
@@ -3073,7 +3073,7 @@ ${formattedCitations.trim()}`
                                                     }
                                                     if (chip.includes("Do not use tables")) setTableMode("none")
                                                 }}
-                                                className="rounded-md border border-teal-200 bg-white hover:bg-teal-100 px-2 py-0.5 text-[10px] font-semibold text-teal-900 transition cursor-pointer"
+                                                className="rounded-md border border-teal-200 bg-white hover:bg-teal-100 px-2 py-0.5 text-xs font-semibold text-teal-900 transition cursor-pointer"
                                             >
                                                 + {chip}
                                             </button>
@@ -3081,7 +3081,7 @@ ${formattedCitations.trim()}`
                                     </div>
 
                                     <div className="pt-1.5 flex flex-wrap items-center justify-between gap-2">
-                                        <span className="text-[11px] text-slate-700">
+                                        <span className="text-xs text-slate-700">
                                             Saves crest, font, alignment, table mode, TOC, depth &amp; rules above so every future assignment obeys them:
                                         </span>
                                         <div className="flex flex-wrap items-center gap-1.5">
@@ -3089,7 +3089,7 @@ ${formattedCitations.trim()}`
                                                 <button
                                                     type="button"
                                                     onClick={handleClearSavedSchoolRules}
-                                                    className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2.5 py-1.5 text-[11px] font-bold text-slate-700 transition cursor-pointer"
+                                                    className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2.5 py-1.5 text-xs font-bold text-slate-700 transition cursor-pointer"
                                                 >
                                                     Reset Rules
                                                 </button>
@@ -3111,12 +3111,12 @@ ${formattedCitations.trim()}`
                                             value={newRuleProfileName}
                                             onChange={(e) => setNewRuleProfileName(e.target.value)}
                                             placeholder="Optional profile name (e.g. Holy Family NMTC, KNUST, Dr. Mensah)"
-                                            className="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] text-slate-800"
+                                            className="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-800"
                                         />
                                         <button
                                             type="button"
                                             onClick={() => handleSaveSchoolTemplate(true)}
-                                            className="rounded-lg border border-teal-700 bg-white hover:bg-teal-50 px-2.5 py-1 text-[11px] font-bold text-teal-900 transition cursor-pointer"
+                                            className="rounded-lg border border-teal-700 bg-white hover:bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-900 transition cursor-pointer"
                                         >
                                             + Save Named Profile
                                         </button>
@@ -3124,7 +3124,7 @@ ${formattedCitations.trim()}`
 
                                     {(hasSavedSchoolRules || savedRuleProfiles.length > 0) && (
                                         <div className="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-teal-200/60">
-                                            <span className="text-[10px] font-extrabold text-teal-950">
+                                            <span className="text-xs font-extrabold text-teal-950">
                                                 Quick Switch ({activeRuleSourceLabel}):
                                             </span>
                                             {hasSavedSchoolRules && (
@@ -3142,7 +3142,7 @@ ${formattedCitations.trim()}`
                                                             // ignore
                                                         }
                                                     }}
-                                                    className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold transition cursor-pointer ${
+                                                    className={`rounded-full border px-2.5 py-0.5 text-xs font-bold transition cursor-pointer ${
                                                         activeRuleSourceLabel === "My Saved School Rules"
                                                             ? "border-teal-800 bg-teal-800 text-white"
                                                             : "border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900"
@@ -3163,7 +3163,7 @@ ${formattedCitations.trim()}`
                                                             setSchoolTemplateSaved(true)
                                                             setTimeout(() => setSchoolTemplateSaved(false), 1800)
                                                         }}
-                                                        className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold transition cursor-pointer ${
+                                                        className={`rounded-full border px-2.5 py-0.5 text-xs font-bold transition cursor-pointer ${
                                                             isCurrent
                                                                 ? "border-teal-800 bg-teal-800 text-white"
                                                                 : "border-teal-300 bg-white hover:bg-teal-100 text-teal-900"
@@ -3180,10 +3180,10 @@ ${formattedCitations.trim()}`
                                 {/* Slide & Document Image Studio (Device Upload + Online Picture Search + Page/Slide & Side Placement) */}
                                 <div className="pt-2.5 border-t border-slate-200/80 space-y-2 rounded-xl bg-indigo-50/50 border border-indigo-200/80 p-3">
                                     <div className="flex flex-wrap items-center justify-between gap-1">
-                                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-indigo-950">
+                                        <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-950">
                                             Insert Pictures &amp; Diagrams (PowerPoint Slides)
                                         </span>
-                                        <span className="text-[10px] font-semibold text-indigo-800">
+                                        <span className="text-xs font-semibold text-indigo-800">
                                             Choose exact Slide # &amp; Side
                                         </span>
                                     </div>
@@ -3199,7 +3199,7 @@ ${formattedCitations.trim()}`
                                         </select>
 
                                         <div className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1">
-                                            <span className="text-[11px] font-bold text-slate-600">
+                                            <span className="text-xs font-bold text-slate-600">
                                                 {imgTargetKind === "pptx" ? "Slide #:" : "Page #:"}
                                             </span>
                                             <input
@@ -3262,7 +3262,7 @@ ${formattedCitations.trim()}`
                                     </div>
 
                                     {onlineImgError && (
-                                        <p className="text-[11px] font-medium text-rose-700">{onlineImgError}</p>
+                                        <p className="text-xs font-medium text-rose-700">{onlineImgError}</p>
                                     )}
 
                                     {onlineImgResults.length > 0 && (
@@ -3290,14 +3290,14 @@ ${formattedCitations.trim()}`
 
                                     {customPlacedImages.length > 0 && (
                                         <div className="space-y-1 pt-1 border-t border-indigo-200/70">
-                                            <span className="block text-[10px] font-extrabold text-indigo-950">
+                                            <span className="block text-xs font-extrabold text-indigo-950">
                                                 Inserted Pictures ({customPlacedImages.length}):
                                             </span>
                                             <div className="flex flex-wrap gap-1.5">
                                                 {customPlacedImages.map((im) => (
                                                     <span
                                                         key={im.id}
-                                                        className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-white px-2 py-1 text-[10px] font-bold text-slate-800"
+                                                        className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-white px-2 py-1 text-xs font-bold text-slate-800"
                                                     >
                                                         <img src={im.dataUrl} alt={im.caption || "Slide visual"} className="h-5 w-5 rounded object-cover" />
                                                         <span>
@@ -3319,7 +3319,7 @@ ${formattedCitations.trim()}`
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <span className="block text-[11px] font-bold text-slate-700">
+                                    <span className="block text-xs font-bold text-slate-700">
                                         Add Custom Cover Field (e.g. Hall, Academic Year, Semester, Ward)
                                     </span>
                                     <div className="grid grid-cols-1 sm:grid-cols-5 gap-1.5">
@@ -3355,7 +3355,7 @@ ${formattedCitations.trim()}`
                                             {extraCoverFields.map((f, idx) => (
                                                 <span
                                                     key={`${f.label}-${idx}`}
-                                                    className="inline-flex items-center gap-1 rounded-md bg-slate-100 border border-slate-200 px-2 py-0.5 text-[11px] text-slate-800"
+                                                    className="inline-flex items-center gap-1 rounded-md bg-slate-100 border border-slate-200 px-2 py-0.5 text-xs text-slate-800"
                                                 >
                                                     <strong>{f.label}:</strong> {f.value}
                                                     <button
@@ -3377,7 +3377,7 @@ ${formattedCitations.trim()}`
                         <div className="rounded-2xl border-2 border-teal-200 bg-gradient-to-br from-teal-50/80 via-white to-emerald-50/60 p-4 sm:p-5 shadow-xs space-y-3.5">
                             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-teal-100 pb-2.5">
                                 <div>
-                                    <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-teal-800">
+                                    <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-teal-800">
                                         <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                                         Live AI Assignment Copilot
                                     </span>
@@ -3389,7 +3389,7 @@ ${formattedCitations.trim()}`
                                     </p>
                                 </div>
                                 {copilotAutoFilledBadge && (
-                                    <span className="rounded-full bg-emerald-700 px-3 py-1 text-[11px] font-extrabold text-white">
+                                    <span className="rounded-full bg-emerald-700 px-3 py-1 text-xs font-extrabold text-white">
                                         ✓ {copilotAutoFilledBadge}
                                     </span>
                                 )}
@@ -3443,7 +3443,7 @@ ${formattedCitations.trim()}`
                                                 setCopilotAutoFilledBadge("")
                                                 setCopilotError("")
                                             }}
-                                            className="text-[11px] font-bold text-slate-500 hover:text-slate-800 cursor-pointer"
+                                            className="text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer"
                                         >
                                             Clear Chat
                                         </button>
@@ -3473,14 +3473,14 @@ ${formattedCitations.trim()}`
                                             ) : (
                                                 <>
                                                     <div className="flex items-center justify-between gap-2">
-                                                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-teal-800">
+                                                        <span className="text-xs font-extrabold uppercase tracking-wider text-teal-800">
                                                             How This Assignment Should Be Done
                                                         </span>
                                                         {msg.detectedFields && (
                                                             <button
                                                                 type="button"
                                                                 onClick={() => applyCopilotDetectedFields(msg.detectedFields!)}
-                                                                className="rounded-md bg-teal-50 border border-teal-300 hover:bg-teal-100 px-2 py-0.5 text-[10px] font-extrabold text-teal-900 cursor-pointer"
+                                                                className="rounded-md bg-teal-50 border border-teal-300 hover:bg-teal-100 px-2 py-0.5 text-xs font-extrabold text-teal-900 cursor-pointer"
                                                             >
                                                                 Re-Apply Settings
                                                             </button>
@@ -3501,7 +3501,7 @@ ${formattedCitations.trim()}`
                                                                     key={fIdx}
                                                                     type="button"
                                                                     onClick={() => handleAskAssignmentCopilot(fq)}
-                                                                    className="rounded-full border border-teal-200 bg-teal-50/70 hover:bg-teal-100 px-2.5 py-1 text-[11px] font-semibold text-teal-900 transition cursor-pointer"
+                                                                    className="rounded-full border border-teal-200 bg-teal-50/70 hover:bg-teal-100 px-2.5 py-1 text-xs font-semibold text-teal-900 transition cursor-pointer"
                                                                 >
                                                                     {fq}
                                                                 </button>
@@ -3519,7 +3519,7 @@ ${formattedCitations.trim()}`
                         {/* Card 2: Assignment Template & Question */}
                         <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-4">
                             <div className="border-b border-slate-100 pb-3">
-                                <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                                <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
                                     Step 2 • Template &amp; Assignment Prompt
                                 </span>
                                 <h2 className="text-base font-bold text-slate-900">
@@ -3619,7 +3619,7 @@ ${formattedCitations.trim()}`
                                         <label className="block text-xs font-bold text-slate-700">
                                             Academic Depth &amp; Scholarly Register
                                         </label>
-                                        <span className="text-[10px] text-slate-500">
+                                        <span className="text-xs text-slate-500">
                                             Zero AI clichés • Formal university prose
                                         </span>
                                     </div>
@@ -3654,7 +3654,7 @@ ${formattedCitations.trim()}`
                                                 }`}
                                             >
                                                 <div className="text-xs font-extrabold text-slate-900">{tier.title}</div>
-                                                <div className="text-[10px] text-slate-600">{tier.sub}</div>
+                                                <div className="text-xs text-slate-600">{tier.sub}</div>
                                             </button>
                                         ))}
                                     </div>
@@ -3734,10 +3734,10 @@ ${formattedCitations.trim()}`
                         {/* Live Cover Page Mockup */}
                         <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
                             <div className="flex items-center justify-between">
-                                <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                                <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
                                     Live Cover Page Preview
                                 </span>
-                                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
+                                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">
                                     A4 • 1&quot; Margins
                                 </span>
                             </div>
@@ -3749,7 +3749,7 @@ ${formattedCitations.trim()}`
                         <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
                             <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
                                 <div>
-                                    <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                                    <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
                                         Citation &amp; Reference Helper
                                     </span>
                                     <h3 className="text-sm font-bold text-slate-900">
@@ -3771,13 +3771,13 @@ ${formattedCitations.trim()}`
                             </div>
 
                             <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="text-[11px] font-bold text-slate-500">Quick Insert:</span>
+                                <span className="text-xs font-bold text-slate-500">Quick Insert:</span>
                                 {quickSourcePresets.map((preset) => (
                                     <button
                                         key={preset.label}
                                         type="button"
                                         onClick={() => handleInsertSourcePreset(preset.snippet)}
-                                        className="rounded-lg border border-teal-200 bg-teal-50/80 hover:bg-teal-100 px-2.5 py-1 text-[11px] font-bold text-teal-900 transition cursor-pointer"
+                                        className="rounded-lg border border-teal-200 bg-teal-50/80 hover:bg-teal-100 px-2.5 py-1 text-xs font-bold text-teal-900 transition cursor-pointer"
                                     >
                                         {preset.label}
                                     </button>
@@ -3867,7 +3867,7 @@ ${formattedCitations.trim()}`
                             <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
                                 <div className="flex items-center justify-between">
                                     <div>
-                                        <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                                        <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
                                             Device History (Offline Safe)
                                         </span>
                                         <h3 className="text-sm font-bold text-slate-900">
@@ -3877,14 +3877,14 @@ ${formattedCitations.trim()}`
                                 </div>
                                 <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
                                 <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-200/80">
-                                    <span className="text-[11px] font-bold text-slate-600">
+                                    <span className="text-xs font-bold text-slate-600">
                                         {savedAssignments.length} saved {savedAssignments.length === 1 ? "draft" : "drafts"} on this account
                                     </span>
                                     {!confirmClearDrafts ? (
                                         <button
                                             type="button"
                                             onClick={handleClearSavedDrafts}
-                                            className="rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 text-[11px] font-extrabold text-rose-800 transition cursor-pointer"
+                                            className="rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 text-xs font-extrabold text-rose-800 transition cursor-pointer"
                                         >
                                             Clear Saved Drafts
                                         </button>
@@ -3893,14 +3893,14 @@ ${formattedCitations.trim()}`
                                             <button
                                                 type="button"
                                                 onClick={handleClearSavedDrafts}
-                                                className="rounded-lg bg-rose-700 hover:bg-rose-800 px-2.5 py-1 text-[11px] font-extrabold text-white transition cursor-pointer"
+                                                className="rounded-lg bg-rose-700 hover:bg-rose-800 px-2.5 py-1 text-xs font-extrabold text-white transition cursor-pointer"
                                             >
                                                 Confirm Wipe
                                             </button>
                                             <button
                                                 type="button"
                                                 onClick={() => setConfirmClearDrafts(false)}
-                                                className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-700 transition cursor-pointer"
+                                                className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2 py-1 text-xs font-bold text-slate-700 transition cursor-pointer"
                                             >
                                                 Cancel
                                             </button>
@@ -3917,14 +3917,14 @@ ${formattedCitations.trim()}`
                                                     <p className="text-xs font-bold text-slate-900 line-clamp-2">
                                                         {rec.topic}
                                                     </p>
-                                                    <p className="text-[11px] text-slate-600 mt-0.5 truncate">
+                                                    <p className="text-xs text-slate-600 mt-0.5 truncate">
                                                         {[rec.courseCode, rec.institution].filter(Boolean).join(" • ")} • {rec.savedAt}
                                                     </p>
                                                 </div>
                                                 <button
                                                     type="button"
                                                     onClick={() => handleDeleteSaved(rec.id)}
-                                                    className="shrink-0 rounded-md px-2 py-0.5 text-[11px] font-bold text-rose-700 hover:bg-rose-100 cursor-pointer"
+                                                    className="shrink-0 rounded-md px-2 py-0.5 text-xs font-bold text-rose-700 hover:bg-rose-100 cursor-pointer"
                                                 >
                                                     Delete
                                                 </button>
@@ -3933,7 +3933,7 @@ ${formattedCitations.trim()}`
                                                 <button
                                                     type="button"
                                                     onClick={() => handleReopenSaved(rec)}
-                                                    className="rounded-lg border border-teal-700 bg-white hover:bg-teal-50 px-2.5 py-1 text-[11px] font-bold text-teal-900 cursor-pointer"
+                                                    className="rounded-lg border border-teal-700 bg-white hover:bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-900 cursor-pointer"
                                                 >
                                                     Reopen
                                                 </button>
@@ -3964,7 +3964,7 @@ ${formattedCitations.trim()}`
                                                             rec.content
                                                         )
                                                     }
-                                                    className="rounded-lg bg-rose-600 hover:bg-rose-700 px-2.5 py-1 text-[11px] font-bold text-white cursor-pointer"
+                                                    className="rounded-lg bg-rose-600 hover:bg-rose-700 px-2.5 py-1 text-xs font-bold text-white cursor-pointer"
                                                 >
                                                     PDF
                                                 </button>
@@ -3995,7 +3995,7 @@ ${formattedCitations.trim()}`
                                                             rec.content
                                                         )
                                                     }
-                                                    className="rounded-lg bg-blue-700 hover:bg-blue-800 px-2.5 py-1 text-[11px] font-bold text-white cursor-pointer"
+                                                    className="rounded-lg bg-blue-700 hover:bg-blue-800 px-2.5 py-1 text-xs font-bold text-white cursor-pointer"
                                                 >
                                                     DOCX
                                                 </button>
@@ -4027,7 +4027,7 @@ ${formattedCitations.trim()}`
                                 <div className="rounded-xl border border-teal-200 bg-gradient-to-r from-teal-50/90 via-emerald-50/70 to-white p-3.5 space-y-2.5">
                                     <div className="flex flex-wrap items-center justify-between gap-2">
                                         <div>
-                                            <span className="text-[10px] font-extrabold uppercase tracking-wider text-teal-800">
+                                            <span className="text-xs font-extrabold uppercase tracking-wider text-teal-800">
                                                 Live Requirement Proof Scorecard
                                             </span>
                                             <h4 className="text-xs sm:text-sm font-black text-slate-900">
@@ -4038,7 +4038,7 @@ ${formattedCitations.trim()}`
                                             Compliance Proof: {proof.overallScore}%
                                         </span>
                                     </div>
-                                    <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+                                    <div className="grid grid-cols-2 gap-1.5 text-xs">
                                         <div className="rounded-lg border border-slate-200/80 bg-white px-2.5 py-1.5">
                                             <span className="font-bold text-slate-800">
                                                 {proof.wordTargetMet ? "✓" : "•"} Length:{" "}
@@ -4075,12 +4075,12 @@ ${formattedCitations.trim()}`
                                         </div>
                                     </div>
                                     {proof.rubricKeywordsTotal > 0 && (
-                                        <p className="text-[11px] font-semibold text-teal-900">
+                                        <p className="text-xs font-semibold text-teal-900">
                                             ✓ Lecturer Rubric Alignment: {proof.rubricKeywordsCovered}/{proof.rubricKeywordsTotal} rubric key terms verified in body text.
                                         </p>
                                     )}
                                     {proof.unmatchedCitations.length > 0 && (
-                                        <p className="text-[11px] font-semibold text-amber-800">
+                                        <p className="text-xs font-semibold text-amber-800">
                                             Note: Verify reference entries for {proof.unmatchedCitations.slice(0, 3).join(", ")} using the Integrity Coach below.
                                         </p>
                                     )}
@@ -4100,7 +4100,7 @@ ${formattedCitations.trim()}`
                                         >
                                             <div className="flex flex-wrap items-center justify-between gap-2">
                                                 <div>
-                                                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-700">
+                                                    <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
                                                         Academic Register &amp; Anti-AI Hygiene Audit
                                                     </span>
                                                     <h4 className="text-xs sm:text-sm font-black text-slate-900">
@@ -4111,7 +4111,7 @@ ${formattedCitations.trim()}`
                                                 </div>
                                                 <div className="flex items-center gap-2">
                                                     <span
-                                                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-black text-white ${
+                                                        className={`rounded-full px-2.5 py-0.5 text-xs font-black text-white ${
                                                             fAudit.score >= 95
                                                                 ? "bg-emerald-700"
                                                                 : fAudit.score >= 80
@@ -4128,7 +4128,7 @@ ${formattedCitations.trim()}`
                                                             setFormalismCleanedNotice(true)
                                                             setTimeout(() => setFormalismCleanedNotice(false), 3000)
                                                         }}
-                                                        className="rounded-lg bg-slate-900 hover:bg-slate-800 px-2.5 py-1 text-[11px] font-extrabold text-white transition cursor-pointer"
+                                                        className="rounded-lg bg-slate-900 hover:bg-slate-800 px-2.5 py-1 text-xs font-extrabold text-white transition cursor-pointer"
                                                     >
                                                         {formalismCleanedNotice
                                                             ? "✓ Formalized!"
@@ -4139,7 +4139,7 @@ ${formattedCitations.trim()}`
                                                 </div>
                                             </div>
 
-                                            <div className="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                                            <div className="flex flex-wrap gap-1.5 text-xs font-bold">
                                                 <span className="rounded bg-white border border-slate-200 px-2 py-0.5 text-slate-700">
                                                     {fAudit.atSymbolCount === 0 ? "✓" : "⚠"} @ Symbols: {fAudit.atSymbolCount}
                                                 </span>
@@ -4159,7 +4159,7 @@ ${formattedCitations.trim()}`
                                             </div>
 
                                             {hasFlags && (
-                                                <ul className="list-disc pl-4 space-y-0.5 text-[11px] font-semibold text-amber-950">
+                                                <ul className="list-disc pl-4 space-y-0.5 text-xs font-semibold text-amber-950">
                                                     {fAudit.flaggedItems.map((item, fIdx) => (
                                                         <li key={fIdx}>{item}</li>
                                                     ))}
@@ -4170,7 +4170,7 @@ ${formattedCitations.trim()}`
                                 })()}
                                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                                     <div>
-                                        <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+                                        <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
                                             Ready to Print &amp; Submit
                                         </span>
                                         <h3 className="text-sm font-bold text-slate-900">
@@ -4216,10 +4216,10 @@ ${formattedCitations.trim()}`
                                 <div className="rounded-xl border border-amber-200/90 bg-amber-50/50 p-3 space-y-2.5">
                                     <div className="flex flex-wrap items-center justify-between gap-1.5">
                                         <div>
-                                            <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">
+                                            <span className="text-xs font-extrabold uppercase tracking-wider text-amber-800">
                                                 PowerPoint Presentation Studio (8 Templates)
                                             </span>
-                                            <p className="text-[11px] text-slate-600">
+                                            <p className="text-xs text-slate-600">
                                                 Choose <strong>Illustrated</strong> (with visual panels) or <strong>No Images</strong> (clean minimalist) + Speaker Notes:
                                             </p>
                                         </div>
@@ -4240,33 +4240,33 @@ ${formattedCitations.trim()}`
                                                     }`}
                                                 >
                                                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2">
-    <span className="text-[11px] font-extrabold text-slate-700 px-1">Workspace Focus:</span>
+    <span className="text-xs font-extrabold text-slate-700 px-1">Workspace Focus:</span>
     <div className="flex flex-wrap items-center gap-1.5">
         <button
             type="button"
             onClick={() => setStudioFormatMode("all")}
-            className={`rounded-lg px-2.5 py-1 text-[11px] font-extrabold cursor-pointer ${studioFormatMode === "all" ? "bg-slate-900 text-white" : "bg-white text-slate-700 border border-slate-200"}`}
+            className={`rounded-lg px-2.5 py-1 text-xs font-extrabold cursor-pointer ${studioFormatMode === "all" ? "bg-slate-900 text-white" : "bg-white text-slate-700 border border-slate-200"}`}
         >
             All Formats
         </button>
         <button
             type="button"
             onClick={() => setStudioFormatMode("document")}
-            className={`rounded-lg px-2.5 py-1 text-[11px] font-extrabold cursor-pointer ${studioFormatMode === "document" ? "bg-teal-700 text-white" : "bg-white text-slate-700 border border-slate-200"}`}
+            className={`rounded-lg px-2.5 py-1 text-xs font-extrabold cursor-pointer ${studioFormatMode === "document" ? "bg-teal-700 text-white" : "bg-white text-slate-700 border border-slate-200"}`}
         >
             Documents (PDF &amp; Word)
         </button>
         <button
             type="button"
             onClick={() => setStudioFormatMode("slides")}
-            className={`rounded-lg px-2.5 py-1 text-[11px] font-extrabold cursor-pointer ${studioFormatMode === "slides" ? "bg-amber-600 text-white" : "bg-white text-slate-700 border border-slate-200"}`}
+            className={`rounded-lg px-2.5 py-1 text-xs font-extrabold cursor-pointer ${studioFormatMode === "slides" ? "bg-amber-600 text-white" : "bg-white text-slate-700 border border-slate-200"}`}
         >
             PowerPoint Studio (.pptx)
         </button>
     </div>
 </div>
 <div className="flex items-center justify-between gap-1">
-                                                        <span className="text-[11px] font-extrabold text-slate-900 truncate">
+                                                        <span className="text-xs font-extrabold text-slate-900 truncate">
                                                             {tpl.name}
                                                         </span>
                                                         <span
@@ -4279,7 +4279,7 @@ ${formattedCitations.trim()}`
                                                             {tpl.category === "ILLUSTRATED" ? "With Visuals" : "No Images"}
                                                         </span>
                                                     </div>
-                                                    <p className="mt-0.5 text-[10px] text-slate-600 line-clamp-2">
+                                                    <p className="mt-0.5 text-xs text-slate-600 line-clamp-2">
                                                         {tpl.description}
                                                     </p>
                                                 </button>
@@ -4385,7 +4385,7 @@ ${formattedCitations.trim()}`
                                     <div className="rounded-2xl border-2 border-teal-300 bg-gradient-to-br from-teal-50/80 via-white to-emerald-50/60 p-4 space-y-3.5">
                                         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-teal-100 pb-2.5">
                                             <div>
-                                                <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-800">
+                                                <span className="text-xs font-extrabold uppercase tracking-wider text-teal-800">
                                                     Academic Integrity &amp; Oral Defense Readiness
                                                 </span>
                                                 <h4 className="text-sm sm:text-base font-black text-slate-900">
@@ -4461,11 +4461,11 @@ ${formattedCitations.trim()}`
                                 {isPro && bodySections.length > 0 && (
                                     <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-3 space-y-2">
                                         <div className="flex flex-wrap items-center justify-between gap-1">
-                                            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-700">
+                                            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
                                                 Section-by-Section Deepener (Expand Any Weak Section)
                                             </span>
                                             {expandingSection && (
-                                                <span className="text-[11px] font-bold text-teal-700">
+                                                <span className="text-xs font-bold text-teal-700">
                                                     Expanding {expandingSection.replace(/^##\s*/, "")}...
                                                 </span>
                                             )}
@@ -4484,7 +4484,7 @@ ${formattedCitations.trim()}`
                                                     type="button"
                                                     disabled={Boolean(expandingSection)}
                                                     onClick={() => handleExpandSingleSection(sec)}
-                                                    className="rounded-lg border border-teal-300 bg-white hover:bg-teal-50 disabled:opacity-50 px-2.5 py-1 text-[11px] font-bold text-teal-900 transition cursor-pointer"
+                                                    className="rounded-lg border border-teal-300 bg-white hover:bg-teal-50 disabled:opacity-50 px-2.5 py-1 text-xs font-bold text-teal-900 transition cursor-pointer"
                                                 >
                                                     + Expand: {sec.replace(/^##\s*/, "").slice(0, 34)}
                                                 </button>
@@ -4519,7 +4519,7 @@ ${formattedCitations.trim()}`
                             {/* Modal Top Bar */}
                             <div className="shrink-0 z-10 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3">
                                 <div>
-                                    <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                                    <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
                                         Print-Ready Paper &amp; Pre-Submission Check
                                     </span>
                                     <h3 className="text-sm sm:text-base font-bold text-slate-900">
@@ -4572,7 +4572,7 @@ ${formattedCitations.trim()}`
                                 <div className="lg:col-span-8 space-y-6">
                                     {/* Sheet 1: Official Institutional Cover Page */}
                                     <div className="mx-auto max-w-[760px] shadow-lg">
-                                        <div className="mb-1.5 flex items-center justify-between text-[11px] font-bold text-slate-600 px-1">
+                                        <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-slate-600 px-1">
                                             <span>PAGE 1 • INSTITUTIONAL COVER SHEET</span>
                                             <span>A4 (210 × 297 mm) • 1&quot; MARGINS</span>
                                         </div>
@@ -4581,7 +4581,7 @@ ${formattedCitations.trim()}`
 
                                     {/* Sheet 2+: Formal Academic Body & Reference List */}
                                     <div className="mx-auto max-w-[760px] shadow-lg">
-                                        <div className="mb-1.5 flex items-center justify-between text-[11px] font-bold text-slate-600 px-1">
+                                        <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-slate-600 px-1">
                                             <span>PAGE 2+ • FORMAL ACADEMIC MANUSCRIPT</span>
                                             <span>{fontFamily} {fontSize} • {lineSpacing} SPACING • B&amp;W TABLES</span>
                                         </div>
@@ -4601,7 +4601,7 @@ ${formattedCitations.trim()}`
                                             }}
                                         >
                                             {/* Running Academic Header */}
-                                            <div className="flex items-center justify-between border-b border-slate-300 pb-2 text-[10px] uppercase tracking-wider text-slate-500">
+                                            <div className="flex items-center justify-between border-b border-slate-300 pb-2 text-xs uppercase tracking-wider text-slate-500">
                                                 <span className="truncate max-w-[70%]">
                                                     {[courseCode, formattedPaperTitle || topic].filter(Boolean).join(" • ")}
                                                 </span>
@@ -4792,7 +4792,7 @@ ${formattedCitations.trim()}`
                                         <h4 className="text-xs font-extrabold uppercase tracking-wider text-teal-800">
                                             Submission Checklist
                                         </h4>
-                                        <span className="rounded-full bg-teal-100 px-2.5 py-0.5 text-[11px] font-bold text-teal-900">
+                                        <span className="rounded-full bg-teal-100 px-2.5 py-0.5 text-xs font-bold text-teal-900">
                                             {checkedCount}/{checklistItems.length} Done
                                         </span>
                                     </div>
@@ -4850,17 +4850,17 @@ ${formattedCitations.trim()}`
                             {/* Modal Header */}
                             <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3.5 bg-slate-900 text-white">
                                 <div className="flex items-center gap-2.5">
-                                    <span className="rounded-lg bg-amber-500/20 border border-amber-400/40 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-amber-300">
+                                    <span className="rounded-lg bg-amber-500/20 border border-amber-400/40 px-2.5 py-0.5 text-xs font-black uppercase tracking-wider text-amber-300">
                                         16:9 Slide Deck Preview
                                     </span>
                                     <span className="text-xs sm:text-sm font-bold text-slate-200">
                                         Slide {safeIdx + 1} of {previewSlides.length}
                                     </span>
-                                    <span className="hidden md:inline text-[11px] text-slate-400">
+                                    <span className="hidden md:inline text-xs text-slate-400">
                                         (← / → keys to navigate • Esc to close)
                                     </span>
                                     {pptxPreviewLoading && (
-                                        <span className="text-[11px] font-semibold text-teal-300 animate-pulse">
+                                        <span className="text-xs font-semibold text-teal-300 animate-pulse">
                                             Fetching topic visuals...
                                         </span>
                                     )}
@@ -5029,7 +5029,7 @@ ${formattedCitations.trim()}`
                                                     )}
                                                 </div>
 
-                                                <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 pt-1 border-t border-slate-200">
+                                                <div className="flex items-center justify-between text-xs font-semibold text-slate-500 pt-1 border-t border-slate-200">
                                                     <span>{activeMeta.courseCode || activeMeta.programme}</span>
                                                     <span>Slide {safeIdx + 1}</span>
                                                 </div>
@@ -5054,7 +5054,7 @@ ${formattedCitations.trim()}`
                                                     key={idx}
                                                     type="button"
                                                     onClick={() => setPptxPreviewIndex(idx)}
-                                                    className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition cursor-pointer shrink-0 ${
+                                                    className={`px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer shrink-0 ${
                                                         idx === safeIdx
                                                             ? "bg-teal-800 text-white"
                                                             : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"
@@ -5077,7 +5077,7 @@ ${formattedCitations.trim()}`
 
                                     {/* Speaker Notes Box */}
                                     <div className="rounded-xl border border-slate-200 bg-white p-3.5">
-                                        <div className="text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">
+                                        <div className="text-xs font-black uppercase tracking-wider text-slate-500 mb-1">
                                             {pptxIncludeSpeakerNotes ? "Presenter Speaker Notes (Included in .pptx)" : "Presenter Speaker Notes (Disabled for this export)"}
                                         </div>
                                         <p className="text-xs text-slate-700 leading-relaxed">
