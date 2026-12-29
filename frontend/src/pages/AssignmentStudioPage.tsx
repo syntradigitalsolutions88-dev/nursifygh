@@ -17,50 +17,155 @@ import {
 import { getProgramLabel, isAlliedHealthProgram, hasClinicalPractice, getRegulatoryCouncilCode } from "../types/api"
 interface SchoolPreset {
     id: string
+    shortLabel?: string
     label: string
     institution: string
     defaultDepartment: string
     citationStyle: string
-    fontFamily: "Times New Roman" | "Arial"
-    lineSpacing: "1.5" | "2.0"
+    fontFamily: string
+    fontSize?: AcademicFontSize
+    lineSpacing: AcademicLineSpacing
+    showLecturer?: boolean
+    pageNumberFormat?: "arabic" | "page_x_of_y" | "roman_lower" | "none"
+    pageNumberPosition?: "bottom_center" | "bottom_right" | "top_right"
+    numberCoverPage?: boolean
 }
 
 const SCHOOL_PRESETS: SchoolPreset[] = [
     {
-        id: "cohy",
-        label: "College of Health, Yamfo (CoHY / UCC Affiliated)",
-        institution: "College of Health, Yamfo",
-        defaultDepartment: "Department of Health Sciences",
-        citationStyle: "APA 7th Edition",
-        fontFamily: "Times New Roman",
-        lineSpacing: "1.5",
-    },
-    {
-        id: "cohy_nursing",
-        label: "College of Health, Yamfo — Nursing & Midwifery",
-        institution: "College of Health, Yamfo",
-        defaultDepartment: "Department of Nursing and Midwifery",
-        citationStyle: "APA 7th Edition",
-        fontFamily: "Times New Roman",
-        lineSpacing: "1.5",
-    },
-    {
         id: "nmtc_moh",
+        shortLabel: "NMTC / MoH",
         label: "MoH Nursing & Midwifery Training College (N&MC Standard)",
         institution: "Nursing and Midwifery Training College",
         defaultDepartment: "Department of Nursing and Midwifery",
         citationStyle: "APA 7th Edition",
         fontFamily: "Times New Roman",
+        fontSize: "12pt",
         lineSpacing: "1.5",
+        showLecturer: false,
+        pageNumberFormat: "arabic",
+        pageNumberPosition: "bottom_center",
+        numberCoverPage: false,
     },
     {
         id: "holy_family_berekum",
+        shortLabel: "Holy Family NMTC",
         label: "Holy Family NMTC, Berekum (CHAG / N&MC)",
         institution: "Holy Family Nursing and Midwifery Training College, Berekum",
         defaultDepartment: "Department of Nursing and Midwifery",
         citationStyle: "APA 7th Edition",
         fontFamily: "Times New Roman",
+        fontSize: "12pt",
         lineSpacing: "1.5",
+        showLecturer: false,
+        pageNumberFormat: "arabic",
+        pageNumberPosition: "bottom_center",
+        numberCoverPage: false,
+    },
+    {
+        id: "cohy",
+        shortLabel: "CoHY Yamfo",
+        label: "College of Health, Yamfo (CoHY / UCC Affiliated)",
+        institution: "College of Health, Yamfo",
+        defaultDepartment: "Department of Health Information Management",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        fontSize: "12pt",
+        lineSpacing: "1.5",
+        showLecturer: true,
+        pageNumberFormat: "arabic",
+        pageNumberPosition: "bottom_center",
+        numberCoverPage: false,
+    },
+    {
+        id: "cohy_nursing",
+        shortLabel: "CoHY Nursing",
+        label: "College of Health, Yamfo — Nursing & Midwifery",
+        institution: "College of Health, Yamfo",
+        defaultDepartment: "Department of Nursing and Midwifery",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        fontSize: "12pt",
+        lineSpacing: "1.5",
+        showLecturer: true,
+        pageNumberFormat: "arabic",
+        pageNumberPosition: "bottom_center",
+        numberCoverPage: false,
+    },
+    {
+        id: "uds_quick",
+        shortLabel: "UDS",
+        label: "University for Development Studies (UDS)",
+        institution: "University for Development Studies",
+        defaultDepartment: "School of Nursing and Midwifery",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        fontSize: "12pt",
+        lineSpacing: "2.0",
+        showLecturer: true,
+        pageNumberFormat: "arabic",
+        pageNumberPosition: "top_right",
+        numberCoverPage: false,
+    },
+    {
+        id: "knust_quick",
+        shortLabel: "KNUST",
+        label: "Kwame Nkrumah University of Science & Technology (KNUST)",
+        institution: "Kwame Nkrumah University of Science and Technology",
+        defaultDepartment: "Department of Nursing",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        fontSize: "12pt",
+        lineSpacing: "1.5",
+        showLecturer: true,
+        pageNumberFormat: "arabic",
+        pageNumberPosition: "bottom_right",
+        numberCoverPage: false,
+    },
+    {
+        id: "ug_quick",
+        shortLabel: "UG Legon",
+        label: "University of Ghana, Legon (UG)",
+        institution: "University of Ghana",
+        defaultDepartment: "School of Nursing and Midwifery",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        fontSize: "12pt",
+        lineSpacing: "2.0",
+        showLecturer: true,
+        pageNumberFormat: "arabic",
+        pageNumberPosition: "top_right",
+        numberCoverPage: false,
+    },
+    {
+        id: "ucc_quick",
+        shortLabel: "UCC",
+        label: "University of Cape Coast (UCC)",
+        institution: "University of Cape Coast",
+        defaultDepartment: "School of Nursing and Midwifery",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        fontSize: "12pt",
+        lineSpacing: "2.0",
+        showLecturer: true,
+        pageNumberFormat: "arabic",
+        pageNumberPosition: "bottom_center",
+        numberCoverPage: false,
+    },
+    {
+        id: "uhas_quick",
+        shortLabel: "UHAS",
+        label: "University of Health and Allied Sciences (UHAS)",
+        institution: "University of Health and Allied Sciences",
+        defaultDepartment: "School of Nursing and Midwifery",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        fontSize: "12pt",
+        lineSpacing: "1.5",
+        showLecturer: true,
+        pageNumberFormat: "page_x_of_y",
+        pageNumberPosition: "bottom_center",
+        numberCoverPage: false,
     },
     {
         id: "korle_bu_nmtc",
@@ -437,6 +542,46 @@ function computeRequirementProof(params: {
     }
 }
 
+const ACADEMIC_FONT_FAMILIES = [
+    "Times New Roman",
+    "Arial",
+    "Calibri",
+    "Georgia",
+    "Cambria",
+    "Garamond",
+    "Verdana",
+    "Tahoma",
+    "Century Gothic",
+] as const
+
+const ACADEMIC_FONT_SIZES = ["10pt", "11pt", "12pt", "13pt", "14pt"] as const
+type AcademicFontSize = (typeof ACADEMIC_FONT_SIZES)[number]
+type AcademicLineSpacing = "1.0" | "1.15" | "1.5" | "2.0"
+
+function resolveCssFontFamily(fontName: string): string {
+    switch (fontName) {
+        case "Arial":
+            return 'Arial, "Helvetica Neue", Helvetica, sans-serif'
+        case "Calibri":
+            return 'Calibri, "Segoe UI", Arial, sans-serif'
+        case "Georgia":
+            return 'Georgia, "Times New Roman", serif'
+        case "Cambria":
+            return 'Cambria, Georgia, "Times New Roman", serif'
+        case "Garamond":
+            return 'Garamond, "EB Garamond", Georgia, serif'
+        case "Verdana":
+            return 'Verdana, Geneva, sans-serif'
+        case "Tahoma":
+            return 'Tahoma, Verdana, sans-serif'
+        case "Century Gothic":
+            return '"Century Gothic", Futura, Arial, sans-serif'
+        case "Times New Roman":
+        default:
+            return '"Times New Roman", Times, Georgia, serif'
+    }
+}
+
 const SAVED_SCHOOL_TEMPLATE_KEY = "nursifygh_school_cover_template_v1"
 
 interface SavedSchoolTemplate {
@@ -447,8 +592,18 @@ interface SavedSchoolTemplate {
     level: string
     indexNumber: string
     citationStyle: string
-    fontFamily: "Times New Roman" | "Arial"
-    lineSpacing: "1.5" | "2.0"
+    fontFamily: string
+    fontSize?: AcademicFontSize
+    lineSpacing: AcademicLineSpacing
+    showLecturer?: boolean
+    showProgrammeLevel?: boolean
+    showIndexNumber?: boolean
+    showCitationStyle?: boolean
+    showSubmissionDate?: boolean
+    showBlankLinesWhenEmpty?: boolean
+    pageNumberFormat?: "arabic" | "page_x_of_y" | "roman_lower" | "none"
+    pageNumberPosition?: "bottom_center" | "bottom_right" | "top_right"
+    numberCoverPage?: boolean
     includeDeclaration: boolean
     declarationText: string
     extraCoverFields: ExtraCoverField[]
@@ -528,8 +683,9 @@ interface SavedAssignmentRecord {
     groupMembers: GroupMember[]
     assignmentType: "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SOP_AUDIT" | "SEMINAR" | "PRACTICUM" | "PROPOSAL" | "LIT_REVIEW"
     citationStyle: string
-    fontFamily: "Times New Roman" | "Arial"
-    lineSpacing: "1.5" | "2.0"
+    fontFamily: string
+    fontSize?: AcademicFontSize
+    lineSpacing: AcademicLineSpacing
     wordTarget: string
     paperApproach?: string
     formattedPaperTitle?: string
@@ -745,7 +901,17 @@ export default function AssignmentStudioPage() {
                 setCitationStyleInput(tpl.citationStyle)
             }
             if (tpl.fontFamily) setFontFamily(tpl.fontFamily)
+            if (tpl.fontSize) setFontSize(tpl.fontSize)
             if (tpl.lineSpacing) setLineSpacing(tpl.lineSpacing)
+            if (typeof tpl.showLecturer === "boolean") setShowLecturer(tpl.showLecturer)
+            if (typeof tpl.showProgrammeLevel === "boolean") setShowProgrammeLevel(tpl.showProgrammeLevel)
+            if (typeof tpl.showIndexNumber === "boolean") setShowIndexNumber(tpl.showIndexNumber)
+            if (typeof tpl.showCitationStyle === "boolean") setShowCitationStyle(tpl.showCitationStyle)
+            if (typeof tpl.showSubmissionDate === "boolean") setShowSubmissionDate(tpl.showSubmissionDate)
+            if (typeof tpl.showBlankLinesWhenEmpty === "boolean") setShowBlankLinesWhenEmpty(tpl.showBlankLinesWhenEmpty)
+            if (tpl.pageNumberFormat) setPageNumberFormat(tpl.pageNumberFormat)
+            if (tpl.pageNumberPosition) setPageNumberPosition(tpl.pageNumberPosition)
+            if (typeof tpl.numberCoverPage === "boolean") setNumberCoverPage(tpl.numberCoverPage)
             if (typeof tpl.includeDeclaration === "boolean") setIncludeDeclaration(tpl.includeDeclaration)
             if (tpl.declarationText) setDeclarationText(tpl.declarationText)
             if (Array.isArray(tpl.extraCoverFields)) setExtraCoverFields(tpl.extraCoverFields)
@@ -774,7 +940,17 @@ export default function AssignmentStudioPage() {
                 indexNumber,
                 citationStyle,
                 fontFamily,
+                fontSize,
                 lineSpacing,
+                showLecturer,
+                showProgrammeLevel,
+                showIndexNumber,
+                showCitationStyle,
+                showSubmissionDate,
+                showBlankLinesWhenEmpty,
+                pageNumberFormat,
+                pageNumberPosition,
+                numberCoverPage,
                 includeDeclaration,
                 declarationText,
                 extraCoverFields,
@@ -1049,8 +1225,12 @@ export default function AssignmentStudioPage() {
     const [newFieldLabel, setNewFieldLabel] = useState<string>("")
     const [newFieldValue, setNewFieldValue] = useState<string>("")
     const [citationStyle, setCitationStyle] = useState<string>("APA 7th Edition")
-    const [fontFamily, setFontFamily] = useState<"Times New Roman" | "Arial">("Times New Roman")
-    const [lineSpacing, setLineSpacing] = useState<"1.5" | "2.0">("1.5")
+    const [fontFamily, setFontFamily] = useState<string>("Times New Roman")
+    const [fontSize, setFontSize] = useState<AcademicFontSize>("12pt")
+    const [lineSpacing, setLineSpacing] = useState<AcademicLineSpacing>("1.5")
+    const [pageNumberFormat, setPageNumberFormat] = useState<"arabic" | "page_x_of_y" | "roman_lower" | "none">("arabic")
+    const [pageNumberPosition, setPageNumberPosition] = useState<"bottom_center" | "bottom_right" | "top_right">("bottom_center")
+    const [numberCoverPage, setNumberCoverPage] = useState<boolean>(false)
     const [wordTarget, setWordTarget] = useState<string>("1200-1500 words")
     const [paperApproach, setPaperApproach] = useState<string>("Analytical & Explanatory")
 
@@ -1216,6 +1396,7 @@ ${formattedCitations.trim()}`
             assignmentType,
             citationStyle,
             fontFamily,
+            fontSize,
             lineSpacing,
             wordTarget,
             paperApproach,
@@ -1254,6 +1435,7 @@ ${formattedCitations.trim()}`
         setCitationStyle(rec.citationStyle)
         setCitationStyleInput(rec.citationStyle)
         setFontFamily(rec.fontFamily)
+        if (rec.fontSize) setFontSize(rec.fontSize)
         setLineSpacing(rec.lineSpacing)
         setWordTarget(rec.wordTarget)
         if (rec.paperApproach) setPaperApproach(rec.paperApproach)
@@ -1285,7 +1467,7 @@ ${formattedCitations.trim()}`
         },
         {
             key: "citations",
-            label: `In-text citations and reference list match ${citationStyle} (${fontFamily}, ${lineSpacing} spacing)`,
+            label: `In-text citations and reference list match ${citationStyle} (${fontFamily} ${fontSize}, ${lineSpacing} spacing)`,
         },
         {
             key: "tables_or_refs",
@@ -1310,7 +1492,12 @@ ${formattedCitations.trim()}`
             setCitationStyle(found.citationStyle)
             setCitationStyleInput(found.citationStyle)
             setFontFamily(found.fontFamily)
-            setLineSpacing(found.lineSpacing)
+        if (found.fontSize) setFontSize(found.fontSize)
+        setLineSpacing(found.lineSpacing)
+        if (typeof found.showLecturer === "boolean") setShowLecturer(found.showLecturer)
+        if (found.pageNumberFormat) setPageNumberFormat(found.pageNumberFormat)
+        if (found.pageNumberPosition) setPageNumberPosition(found.pageNumberPosition)
+        if (typeof found.numberCoverPage === "boolean") setNumberCoverPage(found.numberCoverPage)
         }
     }
 
@@ -1463,7 +1650,11 @@ ${formattedCitations.trim()}`
         submissionDate: submissionDate.trim(),
         citationStyle,
         fontFamily,
+        fontSize,
         lineSpacing,
+        pageNumberFormat,
+        pageNumberPosition,
+        numberCoverPage,
         includeDeclaration,
         declarationText,
         coverVisibility: {
@@ -1537,10 +1728,7 @@ ${formattedCitations.trim()}`
                           }`
                 }
                 style={{
-                    fontFamily:
-                        fontFamily === "Times New Roman"
-                            ? '"Times New Roman", Times, Georgia, serif'
-                            : 'Arial, "Helvetica Neue", sans-serif',
+                    fontFamily: resolveCssFontFamily(fontFamily),
                 }}
             >
                 {/* Top Institutional Header */}
@@ -1809,6 +1997,33 @@ ${formattedCitations.trim()}`
                                     </select>
                                 </div>
 
+                                <div className="sm:col-span-2 space-y-1.5">
+                                    <div className="flex items-center justify-between">
+                                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                                            Quick School Rule Presets (1-Click Auto-Format)
+                                        </span>
+                                        <span className="text-[10px] text-slate-500">
+                                            Sets font, size, lecturer rule &amp; page numbers
+                                        </span>
+                                    </div>
+                                    <div className="flex flex-wrap gap-1.5">
+                                        {SCHOOL_PRESETS.filter((p) => p.shortLabel).map((p) => (
+                                            <button
+                                                key={p.id}
+                                                type="button"
+                                                onClick={() => handlePresetChange(p.id)}
+                                                className={`rounded-full px-2.5 py-1 text-[11px] font-bold border transition cursor-pointer ${
+                                                    presetId === p.id
+                                                        ? "border-teal-700 bg-teal-800 text-white"
+                                                        : "border-slate-300 bg-white text-slate-700 hover:border-teal-600 hover:text-teal-800"
+                                                }`}
+                                            >
+                                                {p.shortLabel}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+
                                 <div className="sm:col-span-2">
                                     <label className="block text-xs font-bold text-slate-700 mb-1">
                                         Exact Institution Name (Printed on Cover Page)
@@ -2019,15 +2234,27 @@ ${formattedCitations.trim()}`
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-700 mb-1">
-                                        Lecturer / Preceptor Name
-                                    </label>
+                                    <div className="flex items-center justify-between gap-2 mb-1">
+                                        <label className="block text-xs font-bold text-slate-700">
+                                            Lecturer / Preceptor <span className="font-normal text-slate-500">(Optional)</span>
+                                        </label>
+                                        <label className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-800 cursor-pointer">
+                                            <input
+                                                type="checkbox"
+                                                checked={showLecturer}
+                                                onChange={(e) => setShowLecturer(e.target.checked)}
+                                                className="h-3 w-3 accent-teal-700 rounded cursor-pointer"
+                                            />
+                                            <span>Show on Cover</span>
+                                        </label>
+                                    </div>
                                     <input
                                         type="text"
                                         value={lecturerName}
                                         onChange={(e) => setLecturerName(e.target.value)}
-                                        placeholder="e.g. Mr. Kwame Mensah"
-                                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                        disabled={!showLecturer}
+                                        placeholder={showLecturer ? "e.g. Mr. Kwame Mensah (or leave blank)" : "Hidden on cover page (school rule)"}
+                                        className="w-full rounded-xl border border-slate-300 disabled:bg-slate-100 disabled:text-slate-400 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
                                     />
                                 </div>
 
@@ -2149,7 +2376,7 @@ ${formattedCitations.trim()}`
                             </div>
 
                             {/* Typography & Citation Rules */}
-                            <div className="pt-2 border-t border-slate-100 grid grid-cols-3 gap-2.5">
+                            <div className="pt-2 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                                 <div>
                                     <label className="block text-[11px] font-bold text-slate-700 mb-1">
                                         Citation Style
@@ -2162,19 +2389,40 @@ ${formattedCitations.trim()}`
                                         <option value="APA 7th Edition">APA 7th Ed.</option>
                                         <option value="Vancouver Style">Vancouver</option>
                                         <option value="Harvard Style">Harvard</option>
+                                        <option value="MLA 9th Edition">MLA 9th Ed.</option>
+                                        <option value="Chicago Style">Chicago</option>
                                     </select>
                                 </div>
                                 <div>
                                     <label className="block text-[11px] font-bold text-slate-700 mb-1">
-                                        Font Standard
+                                        Font Family
                                     </label>
                                     <select
                                         value={fontFamily}
-                                        onChange={(e) => setFontFamily(e.target.value as "Times New Roman" | "Arial")}
+                                        onChange={(e) => setFontFamily(e.target.value)}
                                         className="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-900 focus:border-teal-600 focus:outline-none"
                                     >
-                                        <option value="Times New Roman">Times New Roman 12pt</option>
-                                        <option value="Arial">Arial 12pt</option>
+                                        {ACADEMIC_FONT_FAMILIES.map((f) => (
+                                            <option key={f} value={f}>
+                                                {f}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+                                <div>
+                                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                                        Font Size
+                                    </label>
+                                    <select
+                                        value={fontSize}
+                                        onChange={(e) => setFontSize(e.target.value as AcademicFontSize)}
+                                        className="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-900 focus:border-teal-600 focus:outline-none"
+                                    >
+                                        {ACADEMIC_FONT_SIZES.map((sz) => (
+                                            <option key={sz} value={sz}>
+                                                {sz} {sz === "12pt" ? "(Standard)" : ""}
+                                            </option>
+                                        ))}
                                     </select>
                                 </div>
                                 <div>
@@ -2183,9 +2431,11 @@ ${formattedCitations.trim()}`
                                     </label>
                                     <select
                                         value={lineSpacing}
-                                        onChange={(e) => setLineSpacing(e.target.value as "1.5" | "2.0")}
+                                        onChange={(e) => setLineSpacing(e.target.value as AcademicLineSpacing)}
                                         className="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-900 focus:border-teal-600 focus:outline-none"
                                     >
+                                        <option value="1.0">Single (1.0)</option>
+                                        <option value="1.15">1.15 Spacing</option>
                                         <option value="1.5">1.5 Spacing</option>
                                         <option value="2.0">Double (2.0)</option>
                                     </select>
@@ -2248,6 +2498,78 @@ ${formattedCitations.trim()}`
                                         />
                                     </div>
                                 )}
+
+                                {/* Page Numbering Rules */}
+                                <div className="pt-2 border-t border-slate-200/80 space-y-2">
+                                    <div className="flex flex-wrap items-center justify-between gap-2">
+                                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                                            Page Numbering Rules
+                                        </span>
+                                        <label className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 cursor-pointer">
+                                            <input
+                                                type="checkbox"
+                                                checked={numberCoverPage}
+                                                onChange={(e) => setNumberCoverPage(e.target.checked)}
+                                                className="h-3.5 w-3.5 accent-teal-700 rounded cursor-pointer"
+                                            />
+                                            <span>Number cover page (Page 1)</span>
+                                        </label>
+                                    </div>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <div>
+                                            <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                                                Number Format
+                                            </label>
+                                            <select
+                                                value={pageNumberFormat}
+                                                onChange={(e) =>
+                                                    setPageNumberFormat(
+                                                        e.target.value as "arabic" | "page_x_of_y" | "roman_lower" | "none"
+                                                    )
+                                                }
+                                                className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:border-teal-600 focus:outline-none"
+                                            >
+                                                <option value="arabic">1, 2, 3 (Standard Arabic)</option>
+                                                <option value="page_x_of_y">Page 1 of N</option>
+                                                <option value="roman_lower">i, ii, iii (Roman Numerals)</option>
+                                                <option value="none">No Page Numbers</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                                                Number Position
+                                            </label>
+                                            <select
+                                                value={pageNumberPosition}
+                                                onChange={(e) =>
+                                                    setPageNumberPosition(
+                                                        e.target.value as "bottom_center" | "bottom_right" | "top_right"
+                                                    )
+                                                }
+                                                disabled={pageNumberFormat === "none"}
+                                                className="w-full rounded-lg border border-slate-300 disabled:bg-slate-100 disabled:text-slate-400 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:border-teal-600 focus:outline-none"
+                                            >
+                                                <option value="bottom_center">Bottom Center</option>
+                                                <option value="bottom_right">Bottom Right</option>
+                                                <option value="top_right">Top Right (APA 7th)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Save My School Rules Lock-In Bar */}
+                                <div className="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+                                    <span className="text-[11px] text-slate-600">
+                                        Lock in font, font size, lecturer toggle &amp; page numbering for future assignments:
+                                    </span>
+                                    <button
+                                        type="button"
+                                        onClick={handleSaveSchoolTemplate}
+                                        className="rounded-lg bg-teal-800 hover:bg-teal-900 px-3 py-1.5 text-xs font-extrabold text-white transition cursor-pointer"
+                                    >
+                                        {schoolTemplateSaved ? "✓ School Rules Saved!" : "Save My School Rules"}
+                                    </button>
+                                </div>
 
                                 <div className="space-y-1.5">
                                     <span className="block text-[11px] font-bold text-slate-700">
@@ -3309,16 +3631,21 @@ ${formattedCitations.trim()}`
                                     <div className="mx-auto max-w-[760px] shadow-lg">
                                         <div className="mb-1.5 flex items-center justify-between text-[11px] font-bold text-slate-600 px-1">
                                             <span>PAGE 2+ • FORMAL ACADEMIC MANUSCRIPT</span>
-                                            <span>{fontFamily} • {lineSpacing} SPACING</span>
+                                            <span>{fontFamily} {fontSize} • {lineSpacing} SPACING • B&amp;W TABLES</span>
                                         </div>
                                         <div
-                                            className="rounded-sm border border-slate-300 bg-white px-7 py-8 sm:px-12 sm:py-12 text-slate-950 space-y-4"
+                                            className="rounded-sm border border-slate-300 bg-white px-7 py-8 sm:px-12 sm:py-12 text-black space-y-4"
                                             style={{
-                                                fontFamily:
-                                                    fontFamily === "Times New Roman"
-                                                        ? '"Times New Roman", Times, Georgia, serif'
-                                                        : 'Arial, "Helvetica Neue", sans-serif',
-                                                lineHeight: lineSpacing === "2.0" ? 2.0 : 1.55,
+                                                fontFamily: resolveCssFontFamily(fontFamily),
+                                                fontSize,
+                                                lineHeight:
+                                                    lineSpacing === "2.0"
+                                                        ? 2.0
+                                                        : lineSpacing === "1.5"
+                                                          ? 1.5
+                                                          : lineSpacing === "1.15"
+                                                            ? 1.15
+                                                            : 1.0,
                                             }}
                                         >
                                             {/* Running Academic Header */}
@@ -3326,7 +3653,19 @@ ${formattedCitations.trim()}`
                                                 <span className="truncate max-w-[70%]">
                                                     {[courseCode, formattedPaperTitle || topic].filter(Boolean).join(" • ")}
                                                 </span>
-                                                <span>Page 2</span>
+                                                <span>
+                                                    {pageNumberFormat === "none"
+                                                        ? "Unnumbered"
+                                                        : pageNumberPosition === "top_right"
+                                                          ? pageNumberFormat === "page_x_of_y"
+                                                              ? `Page ${numberCoverPage ? 2 : 1} of ${numberCoverPage ? 2 : 1}`
+                                                              : pageNumberFormat === "roman_lower"
+                                                                ? numberCoverPage
+                                                                    ? "ii"
+                                                                    : "i"
+                                                                : `${numberCoverPage ? 2 : 1}`
+                                                          : "Running Header"}
+                                                </span>
                                             </div>
 
                                             {/* Formal Centered Paper Title Block */}
@@ -3349,13 +3688,13 @@ ${formattedCitations.trim()}`
                                                     const bodyRows = tableBuffer.slice(1)
                                                     blocks.push(
                                                         <div key={`tbl-${keyPrefix}`} className="my-3 overflow-x-auto">
-                                                            <table className="w-full border-collapse border border-slate-400 text-left text-xs">
+                                                            <table className="w-full border-collapse border border-black bg-white text-left text-xs text-black">
                                                                 <thead>
-                                                                    <tr className="bg-slate-100">
+                                                                    <tr className="bg-white border-b-2 border-black">
                                                                         {headerRow.map((h, hIdx) => (
                                                                             <th
                                                                                 key={hIdx}
-                                                                                className="border border-slate-400 px-2.5 py-2 font-bold text-slate-950 align-top"
+                                                                                className="border border-black bg-white px-2.5 py-2 font-bold text-black align-top"
                                                                             >
                                                                                 {h.replace(/\*\*/g, "")}
                                                                             </th>
@@ -3364,11 +3703,11 @@ ${formattedCitations.trim()}`
                                                                 </thead>
                                                                 <tbody>
                                                                     {bodyRows.map((row, rIdx) => (
-                                                                        <tr key={rIdx} className={rIdx % 2 === 1 ? "bg-slate-50/70" : "bg-white"}>
+                                                                        <tr key={rIdx} className="bg-white">
                                                                             {row.map((cell, cIdx) => (
                                                                                 <td
                                                                                     key={cIdx}
-                                                                                    className="border border-slate-400 px-2.5 py-1.5 text-slate-900 align-top"
+                                                                                    className="border border-black bg-white px-2.5 py-1.5 text-black align-top"
                                                                                 >
                                                                                     {cell.replace(/\*\*/g, "")}
                                                                                 </td>
@@ -3453,7 +3792,7 @@ ${formattedCitations.trim()}`
                                                     }
 
                                                     blocks.push(
-                                                        <p key={`p-${idx}`} className="text-xs sm:text-sm text-slate-900 text-justify">
+                                                        <p key={`p-${idx}`} className="text-black text-justify">
                                                             {trimmed.replace(/\*\*/g, "")}
                                                         </p>
                                                     )
@@ -3464,6 +3803,23 @@ ${formattedCitations.trim()}`
                                                 }
                                                 return <div className="space-y-2.5">{blocks}</div>
                                             })()}
+
+                                            {/* Live Page Number Footer Preview */}
+                                            {pageNumberFormat !== "none" && pageNumberPosition !== "top_right" && (
+                                                <div
+                                                    className={`pt-4 mt-6 border-t border-slate-200 text-xs text-slate-700 font-medium ${
+                                                        pageNumberPosition === "bottom_right" ? "text-right" : "text-center"
+                                                    }`}
+                                                >
+                                                    {pageNumberFormat === "page_x_of_y"
+                                                        ? `Page ${numberCoverPage ? 2 : 1} of ${numberCoverPage ? 2 : 1}`
+                                                        : pageNumberFormat === "roman_lower"
+                                                          ? numberCoverPage
+                                                              ? "ii"
+                                                              : "i"
+                                                          : `${numberCoverPage ? 2 : 1}`}
+                                                </div>
+                                            )}
                                         </div>
                                     </div>
                                 </div>

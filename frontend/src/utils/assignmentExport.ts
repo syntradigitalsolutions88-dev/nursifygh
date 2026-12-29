@@ -38,8 +38,12 @@ export interface AssignmentCoverMeta {
     lecturerName: string
     submissionDate: string
     citationStyle: string
-    fontFamily: "Times New Roman" | "Arial"
-    lineSpacing: "1.5" | "2.0"
+    fontFamily: string
+    fontSize?: "10pt" | "11pt" | "12pt" | "13pt" | "14pt"
+    lineSpacing: "1.0" | "1.15" | "1.5" | "2.0"
+    pageNumberFormat?: "arabic" | "page_x_of_y" | "roman_lower" | "none"
+    pageNumberPosition?: "bottom_center" | "bottom_right" | "top_right"
+    numberCoverPage?: boolean
     includeDeclaration?: boolean
     declarationText?: string
     coverVisibility?: CoverFieldVisibility
@@ -383,11 +387,48 @@ function wrapLines(text: string, maxChars: number): string[] {
     return out
 }
 
+function toLowerRoman(num: number): string {
+    if (num <= 0) return "i"
+    const pairs: Array<[number, string]> = [
+        [1000, "m"], [900, "cm"], [500, "d"], [400, "cd"],
+        [100, "c"], [90, "xc"], [50, "l"], [40, "xl"],
+        [10, "x"], [9, "ix"], [5, "v"], [4, "iv"], [1, "i"],
+    ]
+    let n = Math.floor(num)
+    let out = ""
+    for (const [val, sym] of pairs) {
+        while (n >= val) {
+            out += sym
+            n -= val
+        }
+    }
+    return out
+}
+
+function formatPageNumberLabel(
+    pageNum: number,
+    totalPages: number,
+    fmt: "arabic" | "page_x_of_y" | "roman_lower" | "none"
+): string {
+    if (fmt === "none") return ""
+    if (fmt === "page_x_of_y") return `Page ${pageNum} of ${totalPages}`
+    if (fmt === "roman_lower") return toLowerRoman(pageNum)
+    return String(pageNum)
+}
+
 export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: string) {
-    const isSerif = meta.fontFamily === "Times New Roman"
+    const serifFonts = new Set(["Times New Roman", "Georgia", "Cambria", "Garamond"])
+    const isSerif = serifFonts.has(meta.fontFamily)
     const regFont = isSerif ? "Times-Roman" : "Helvetica"
     const boldFont = isSerif ? "Times-Bold" : "Helvetica-Bold"
-    const lineStep = meta.lineSpacing === "2.0" ? 21 : 17
+    const basePt = Number.parseInt(String(meta.fontSize || "12pt").replace(/[^0-9]/g, ""), 10) || 12
+    const headingPt = Math.min(16, basePt + 1)
+    const tablePt = Math.max(8.5, basePt - 2)
+    const spacingMult =
+        meta.lineSpacing === "2.0" ? 1.85 : meta.lineSpacing === "1.5" ? 1.48 : meta.lineSpacing === "1.15" ? 1.25 : 1.15
+    const lineStep = Math.round(basePt * spacingMult * 10) / 10
+    const bodyCharsPerLine = Math.max(54, Math.round(72 * (12 / basePt)))
+    const headingCharsPerLine = Math.max(46, Math.round(60 * (12 / basePt)))
     const jpeg = decodeJpegDataUrl(meta.crestDataUrl)
     const affJpeg = decodeJpegDataUrl(meta.affiliateCrestDataUrl)
     const layout = meta.coverLayout || "centered_classic"
@@ -572,24 +613,18 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
                 for (let cIdx = 0; cIdx < cols; cIdx++) {
                     const cx = xStart + cIdx * wCol
                     ops.push("q")
-                    ops.push("0.65 w")
-                    ops.push("0.35 0.39 0.45 RG")
-                    if (isHdr) {
-                        ops.push("0.06 0.37 0.33 rg")
-                        ops.push(`${cx.toFixed(1)} ${yBottom.toFixed(1)} ${wCol.toFixed(1)} ${rowH.toFixed(1)} re B`)
-                    } else {
-                        ops.push("1 1 1 rg")
-                        ops.push(`${cx.toFixed(1)} ${yBottom.toFixed(1)} ${wCol.toFixed(1)} ${rowH.toFixed(1)} re B`)
-                    }
+                    ops.push(isHdr ? "0.95 w" : "0.6 w")
+                    ops.push("0 0 0 RG")
+                    ops.push("1 1 1 rg")
+                    ops.push(`${cx.toFixed(1)} ${yBottom.toFixed(1)} ${wCol.toFixed(1)} ${rowH.toFixed(1)} re B`)
                     ops.push("Q")
 
                     ops.push("BT")
+                    ops.push("0 0 0 rg")
                     if (isHdr) {
-                        ops.push("1 1 1 rg")
-                        ops.push(`/F2 9.5 Tf`)
+                        ops.push(`/F2 ${tablePt.toFixed(1)} Tf`)
                     } else {
-                        ops.push("0.08 0.10 0.14 rg")
-                        ops.push(`/F1 9 Tf`)
+                        ops.push(`/F1 ${tablePt.toFixed(1)} Tf`)
                     }
                     let ty = yTop - pv - 8.5
                     for (const wLine of wrappedCells[cIdx]) {
@@ -638,7 +673,7 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         }
 
         const prefix = blk.kind === "bullet" && !inReferences ? "- " : ""
-        const wrapped = wrapLines(prefix + blk.text, isHeading ? 60 : 72)
+        const wrapped = wrapLines(prefix + blk.text, isHeading ? headingCharsPerLine : bodyCharsPerLine)
         const neededH = wrapped.length * (isHeading ? lineStep + 4 : lineStep) + (isHeading ? 12 : 6)
 
         if (y - neededH < bottomLimit) {
@@ -649,7 +684,7 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         if (isHeading) y -= 4
         wrapped.forEach((w, lineIdx) => {
             const xPos = !isHeading && inReferences && lineIdx > 0 ? leftMargin + 28 : leftMargin
-            curOps.push(`${isHeading ? "/F2 12" : "/F1 11.5"} Tf 1 0 0 1 ${xPos} ${y.toFixed(1)} Tm (${escapePdf(w)}) Tj`)
+            curOps.push(`${isHeading ? `/F2 ${headingPt}` : `/F1 ${basePt}`} Tf 1 0 0 1 ${xPos} ${y.toFixed(1)} Tm (${escapePdf(w)}) Tj`)
             y -= isHeading ? lineStep + 3 : lineStep
         })
         y -= isHeading ? 6 : 5
@@ -663,22 +698,45 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         bodyPageOps.push(["BT", `/F2 12 Tf 1 0 0 1 ${leftMargin} 750 Tm (${escapePdf(meta.assignmentTitle)}) Tj`, "ET"])
     }
 
-    const pageStreams: string[] = [coverOps.join("\n")]
+    const pgFmt = meta.pageNumberFormat || "arabic"
+    const pgPos = meta.pageNumberPosition || "bottom_center"
+    const includeCoverNum = Boolean(meta.numberCoverPage)
     const totalBodyPages = bodyPageOps.length
+    const totalLogicalPages = totalBodyPages + (includeCoverNum ? 1 : 0)
+
+    const buildPdfPageNumOp = (pageNum: number): string[] => {
+        const label = formatPageNumberLabel(pageNum, totalLogicalPages, pgFmt)
+        if (!label) return []
+        const approxW = label.length * 9.5 * 0.48
+        let px = (595 - approxW) / 2
+        let py = 42
+        if (pgPos === "bottom_right") {
+            px = Math.max(leftMargin, 595 - leftMargin - approxW)
+            py = 42
+        } else if (pgPos === "top_right") {
+            px = Math.max(leftMargin, 595 - leftMargin - approxW)
+            py = 798
+        }
+        return ["BT", `/F1 9.5 Tf 1 0 0 1 ${px.toFixed(1)} ${py.toFixed(1)} Tm (${escapePdf(label)}) Tj`, "ET"]
+    }
+
+    const coverStreamParts = [coverOps.join("\n")]
+    if (includeCoverNum && pgFmt !== "none") {
+        coverStreamParts.push(...buildPdfPageNumOp(1))
+    }
+    const pageStreams: string[] = [coverStreamParts.join("\n")]
 
     bodyPageOps.forEach((bOps, pIdx) => {
+        const runningText = `${meta.courseCode || meta.institution}  |  ${meta.studentName || meta.groupName}`
+        const safeRunning = pgPos === "top_right" ? runningText.slice(0, 56) : runningText
         const headerOp = [
             "BT",
-            `/F1 8.5 Tf 1 0 0 1 ${leftMargin} 798 Tm (${escapePdf(`${meta.courseCode || meta.institution}  |  ${meta.studentName || meta.groupName}`)}) Tj`,
+            `/F1 8.5 Tf 1 0 0 1 ${leftMargin} 798 Tm (${escapePdf(safeRunning)}) Tj`,
             "ET",
         ]
-        // Academic pagination: Cover page unnumbered; Arabic Page 1 begins on Introduction page
-        const footerOp = [
-            "BT",
-            `/F1 9.5 Tf 1 0 0 1 272 42 Tm (Page ${pIdx + 1} of ${totalBodyPages}) Tj`,
-            "ET",
-        ]
-        pageStreams.push([...headerOp, ...bOps, ...footerOp].join("\n"))
+        const logicalPageNum = pIdx + 1 + (includeCoverNum ? 1 : 0)
+        const pageNumOp = buildPdfPageNumOp(logicalPageNum)
+        pageStreams.push([...headerOp, ...bOps, ...pageNumOp].join("\n"))
     })
 
     const objects: Array<string | Uint8Array> = []
@@ -774,8 +832,19 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
 }
 
 export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: string) {
-    const fontName = meta.fontFamily
-    const lineTwips = meta.lineSpacing === "2.0" ? "480" : "360"
+    const fontName = meta.fontFamily || "Times New Roman"
+    const basePt = Number.parseInt(String(meta.fontSize || "12pt").replace(/[^0-9]/g, ""), 10) || 12
+    const bodyHalfPts = basePt * 2
+    const headingHalfPts = Math.min(32, (basePt + 1) * 2)
+    const tableHalfPts = Math.max(18, (basePt - 2) * 2)
+    const lineTwips =
+        meta.lineSpacing === "2.0"
+            ? "480"
+            : meta.lineSpacing === "1.5"
+              ? "360"
+              : meta.lineSpacing === "1.15"
+                ? "276"
+                : "240"
     const rFonts = `<w:rFonts w:ascii="${fontName}" w:hAnsi="${fontName}" w:cs="${fontName}"/>`
     const jpeg = decodeJpegDataUrl(meta.crestDataUrl)
     const affJpeg = decodeJpegDataUrl(meta.affiliateCrestDataUrl)
@@ -817,7 +886,7 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         crestBlock = `<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="180"/></w:pPr>${runs}</w:p>`
     }
 
-    const buildWordTable = (headers: string[], rows: string[][], headerFill = "0F766E"): string => {
+    const buildWordTable = (headers: string[], rows: string[][]): string => {
         const cols = Math.max(1, headers.length)
         const totalDxa = 9026
         const colDxa = Math.floor(totalDxa / cols)
@@ -828,12 +897,12 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
             `<w:tblW w:w="${totalDxa}" w:type="dxa"/>` +
             `<w:tblLayout w:type="fixed"/>` +
             `<w:tblBorders>` +
-            `<w:top w:val="single" w:sz="6" w:space="0" w:color="475569"/>` +
-            `<w:bottom w:val="single" w:sz="6" w:space="0" w:color="475569"/>` +
-            `<w:left w:val="single" w:sz="6" w:space="0" w:color="475569"/>` +
-            `<w:right w:val="single" w:sz="6" w:space="0" w:color="475569"/>` +
-            `<w:insideH w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/>` +
-            `<w:insideV w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/>` +
+            `<w:top w:val="single" w:sz="8" w:space="0" w:color="000000"/>` +
+            `<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>` +
+            `<w:left w:val="single" w:sz="6" w:space="0" w:color="000000"/>` +
+            `<w:right w:val="single" w:sz="6" w:space="0" w:color="000000"/>` +
+            `<w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/>` +
+            `<w:insideV w:val="single" w:sz="4" w:space="0" w:color="000000"/>` +
             `</w:tblBorders>` +
             `<w:tblCellMar><w:top w:w="85" w:type="dxa"/><w:bottom w:w="85" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar>` +
             `</w:tblPr>`
@@ -841,13 +910,15 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         const makeRowXml = (cells: string[], isHdr: boolean) => {
             const tcXml = Array.from({ length: cols }, (_, idx) => {
                 const txt = cells[idx] || "-"
-                const shd = isHdr ? `<w:shd w:val="clear" w:color="auto" w:fill="${headerFill}"/>` : ""
-                const color = isHdr ? `<w:color w:val="FFFFFF"/>` : `<w:color w:val="0F172A"/>`
+                const hdrBorders = isHdr
+                    ? `<w:tcBorders><w:bottom w:val="double" w:sz="6" w:space="0" w:color="000000"/></w:tcBorders>`
+                    : ""
+                const color = `<w:color w:val="000000"/>`
                 const bold = isHdr ? `<w:b/>` : ""
                 return (
-                    `<w:tc><w:tcPr><w:tcW w:w="${colDxa}" w:type="dxa"/>${shd}</w:tcPr>` +
+                    `<w:tc><w:tcPr><w:tcW w:w="${colDxa}" w:type="dxa"/>${hdrBorders}</w:tcPr>` +
                     `<w:p><w:pPr><w:spacing w:after="40" w:line="240" w:lineRule="auto"/></w:pPr>` +
-                    `<w:r><w:rPr>${rFonts}${bold}${color}<w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr>` +
+                    `<w:r><w:rPr>${rFonts}${bold}${color}<w:sz w:val="${tableHalfPts}"/><w:szCs w:val="${tableHalfPts}"/></w:rPr>` +
                     `<w:t xml:space="preserve">${escapeXml(txt)}</w:t></w:r></w:p></w:tc>`
                 )
             }).join("")
@@ -875,30 +946,63 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         centerPara(meta.assignmentTitle, 26, true, 260),
     ]
 
+    const vis = meta.coverVisibility || {}
+    const showProg = vis.showProgrammeLevel !== false
+    const showIdx = vis.showIndexNumber !== false
+    const showLec = vis.showLecturer !== false
+    const showCit = vis.showCitationStyle !== false
+    const showDate = vis.showSubmissionDate !== false
+    const allowBlanks = Boolean(vis.showBlankLinesWhenEmpty)
+    const useBorder = Boolean(meta.showPageBorder || layout === "bordered_frame")
+
     if (meta.submissionMode === "GROUP") {
-        coverBlocks.push(metaRow("GROUP NAME", meta.groupName || "Study Group"))
+        if (meta.groupName.trim()) {
+            coverBlocks.push(metaRow("GROUP NAME", meta.groupName.trim()))
+        }
         const members = meta.groupMembers.filter((m) => m.name.trim() || m.indexNumber.trim())
+        const tableHeaders = showIdx ? ["S/N", "Student Full Name", "Index Number"] : ["S/N", "Student Full Name"]
         const tableRows =
             members.length > 0
-                ? members.map((m, idx) => [String(idx + 1), m.name.trim() || "Member", m.indexNumber.trim() || "N/A"])
-                : [["1", meta.studentName || "Student", meta.indexNumber || "N/A"]]
-        coverBlocks.push(buildWordTable(["S/N", "Student Full Name", "Index Number"], tableRows, "1E293B"))
+                ? members.map((m, idx) =>
+                      showIdx
+                          ? [String(idx + 1), m.name.trim() || "Member", m.indexNumber.trim() || "N/A"]
+                          : [String(idx + 1), m.name.trim() || "Member"]
+                  )
+                : [
+                      showIdx
+                          ? ["1", meta.studentName || "Student", meta.indexNumber || "N/A"]
+                          : ["1", meta.studentName || "Student"],
+                  ]
+        coverBlocks.push(buildWordTable(tableHeaders, tableRows))
     } else {
-        coverBlocks.push(metaRow("STUDENT NAME", meta.studentName || "________________________"))
-        coverBlocks.push(metaRow("INDEX NUMBER", meta.indexNumber || "________________________"))
+        if (meta.studentName.trim() || allowBlanks) {
+            coverBlocks.push(metaRow("STUDENT NAME", meta.studentName.trim() || "________________________"))
+        }
+        if (showIdx && (meta.indexNumber.trim() || allowBlanks)) {
+            coverBlocks.push(metaRow("INDEX NUMBER", meta.indexNumber.trim() || "________________________"))
+        }
     }
 
-    coverBlocks.push(
-        metaRow("PROGRAMME & LEVEL", `${meta.programme} (${meta.level})`),
-        metaRow("LECTURER / PRECEPTOR", meta.lecturerName || "________________________"),
-        metaRow("CITATION STANDARD", meta.citationStyle),
-        metaRow("SUBMISSION DATE", meta.submissionDate || new Date().toLocaleDateString("en-GB"))
-    )
+    if (showProg) {
+        const progVal = [meta.programme.trim(), meta.level.trim() ? `(${meta.level.trim()})` : ""].filter(Boolean).join(" ")
+        if (progVal) coverBlocks.push(metaRow("PROGRAMME & LEVEL", progVal))
+    }
+    if (showLec) {
+        const lecVal = meta.lecturerName.trim() || (allowBlanks ? "________________________" : "")
+        if (lecVal) coverBlocks.push(metaRow("LECTURER / PRECEPTOR", lecVal))
+    }
+    if (showCit && meta.citationStyle.trim()) {
+        coverBlocks.push(metaRow("CITATION STANDARD", meta.citationStyle.trim()))
+    }
+    if (showDate) {
+        const dateVal = meta.submissionDate.trim() || (allowBlanks ? "________________________" : "")
+        if (dateVal) coverBlocks.push(metaRow("SUBMISSION DATE", dateVal))
+    }
 
     for (const ef of meta.extraCoverFields || []) {
-        if (ef.label.trim() && ef.value.trim()) {
-            coverBlocks.push(metaRow(ef.label.trim().toUpperCase(), ef.value.trim()))
-        }
+        const lbl = ef.label.trim()
+        const val = ef.value.trim() || (allowBlanks ? "________________________" : "")
+        if (lbl && val) coverBlocks.push(metaRow(lbl.toUpperCase(), val))
     }
     if (meta.includeDeclaration !== false) {
         const dText =
@@ -911,9 +1015,27 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         )
     }
 
-    // Section break so Cover Page is unnumbered and Body Page 1 starts Arabic numbering at 1
+    const coverBorderXml = useBorder
+        ? `<w:pgBorders w:offsetFrom="page"><w:top w:val="double" w:sz="12" w:space="24" w:color="0F766E"/><w:left w:val="double" w:sz="12" w:space="24" w:color="0F766E"/><w:bottom w:val="double" w:sz="12" w:space="24" w:color="0F766E"/><w:right w:val="double" w:sz="12" w:space="24" w:color="0F766E"/></w:pgBorders>`
+        : ""
+
+    const pgFmt = meta.pageNumberFormat || "arabic"
+    const pgPos = meta.pageNumberPosition || "bottom_center"
+    const includeCoverNum = Boolean(meta.numberCoverPage)
+    const docxNumFmt = pgFmt === "roman_lower" ? "lowerRoman" : "decimal"
+    const useHeaderNum = pgFmt !== "none" && pgPos === "top_right"
+    const useFooterNum = pgFmt !== "none" && pgPos !== "top_right"
+
+    const coverHeaderRef =
+        includeCoverNum && useHeaderNum ? `<w:headerReference w:type="default" r:id="rIdHeader1"/>` : ""
+    const coverFooterRef =
+        includeCoverNum && useFooterNum ? `<w:footerReference w:type="default" r:id="rIdFooter1"/>` : ""
+    const coverPgNumType =
+        includeCoverNum && pgFmt !== "none" ? `<w:pgNumType w:start="1" w:fmt="${docxNumFmt}"/>` : ""
+
+    // Section break separating Cover Page from Body Page 1
     coverBlocks.push(
-        `<w:p><w:pPr><w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:pPr></w:p>`,
+        `<w:p><w:pPr><w:sectPr>${coverHeaderRef}${coverFooterRef}${coverPgNumType}${coverBorderXml}<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:pPr></w:p>`,
         centerPara(meta.assignmentTitle.toUpperCase(), 26, true, 240)
     )
 
@@ -930,42 +1052,63 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
                 bodyBlocks.push(`<w:p><w:r><w:br w:type="page"/></w:r></w:p>`)
             }
             bodyBlocks.push(
-                `<w:p><w:pPr><w:spacing w:before="220" w:after="100" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
+                `<w:p><w:pPr><w:spacing w:before="220" w:after="100" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="${headingHalfPts}"/><w:szCs w:val="${headingHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
             )
         } else if (blk.kind === "bullet") {
             if (inReferences) {
                 bodyBlocks.push(
-                    `<w:p><w:pPr><w:ind w:left="720" w:hanging="720"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
+                    `<w:p><w:pPr><w:ind w:left="720" w:hanging="720"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="${bodyHalfPts}"/><w:szCs w:val="${bodyHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
                 )
             } else {
                 bodyBlocks.push(
-                    `<w:p><w:pPr><w:ind w:left="420"/><w:spacing w:after="100" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">•  ${escapeXml(blk.text)}</w:t></w:r></w:p>`
+                    `<w:p><w:pPr><w:ind w:left="420"/><w:spacing w:after="100" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="${bodyHalfPts}"/><w:szCs w:val="${bodyHalfPts}"/></w:rPr><w:t xml:space="preserve">•  ${escapeXml(blk.text)}</w:t></w:r></w:p>`
                 )
             }
         } else {
             if (inReferences) {
                 bodyBlocks.push(
-                    `<w:p><w:pPr><w:ind w:left="720" w:hanging="720"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
+                    `<w:p><w:pPr><w:ind w:left="720" w:hanging="720"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="${bodyHalfPts}"/><w:szCs w:val="${bodyHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
                 )
             } else {
                 bodyBlocks.push(
-                    `<w:p><w:pPr><w:jc w:val="both"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
+                    `<w:p><w:pPr><w:jc w:val="both"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="${bodyHalfPts}"/><w:szCs w:val="${bodyHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
                 )
             }
         }
     }
 
+    const fieldRun = (instr: string) =>
+        `<w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r>` +
+        `<w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:instrText xml:space="preserve"> ${instr} </w:instrText></w:r>` +
+        `<w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r>` +
+        `<w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:t>1</w:t></w:r>` +
+        `<w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>`
+
+    const pageFieldRuns =
+        pgFmt === "page_x_of_y"
+            ? `<w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">Page </w:t></w:r>` +
+              fieldRun("PAGE") +
+              `<w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:t xml:space="preserve"> of </w:t></w:r>` +
+              fieldRun("NUMPAGES")
+            : fieldRun("PAGE")
+
+    const jcVal = pgPos === "bottom_right" || pgPos === "top_right" ? "right" : "center"
+
     const footerXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
   <w:p>
-    <w:pPr><w:jc w:val="center"/></w:pPr>
-    <w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r>
-    <w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>
-    <w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r>
-    <w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:t>1</w:t></w:r>
-    <w:r><w:rPr>${rFonts}<w:sz w:val="20"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>
+    <w:pPr><w:jc w:val="${jcVal}"/></w:pPr>
+    ${pageFieldRuns}
   </w:p>
 </w:ftr>`
+
+    const headerXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:p>
+    <w:pPr><w:jc w:val="right"/></w:pPr>
+    ${pageFieldRuns}
+  </w:p>
+</w:hdr>`
 
     const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
@@ -974,6 +1117,7 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
   ${(jpeg || affJpeg) ? `<Default Extension="jpg" ContentType="image/jpeg"/>` : ""}
   <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
   <Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
+  <Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>
 </Types>`
 
     const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -984,9 +1128,15 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
     const docRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="rIdFooter1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>
+  <Relationship Id="rIdHeader1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>
   ${jpeg ? `<Relationship Id="rIdCrest" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/crest.jpg"/>` : ""}
   ${affJpeg ? `<Relationship Id="rIdAffCrest" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/aff_crest.jpg"/>` : ""}
 </Relationships>`
+
+    const bodyHeaderRef = useHeaderNum ? `<w:headerReference w:type="default" r:id="rIdHeader1"/>` : ""
+    const bodyFooterRef = useFooterNum ? `<w:footerReference w:type="default" r:id="rIdFooter1"/>` : ""
+    const bodyPgNumType =
+        pgFmt !== "none" ? `<w:pgNumType w:start="${includeCoverNum ? 2 : 1}" w:fmt="${docxNumFmt}"/>` : ""
 
     const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
@@ -994,8 +1144,9 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
     ${coverBlocks.join("\n    ")}
     ${bodyBlocks.join("\n    ")}
     <w:sectPr>
-      <w:footerReference w:type="default" r:id="rIdFooter1"/>
-      <w:pgNumType w:start="1"/>
+      ${bodyHeaderRef}
+      ${bodyFooterRef}
+      ${bodyPgNumType}
       <w:pgSz w:w="11906" w:h="16838"/>
       <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/>
     </w:sectPr>
@@ -1007,6 +1158,7 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         { path: "_rels/.rels", content: rels },
         { path: "word/_rels/document.xml.rels", content: docRels },
         { path: "word/footer1.xml", content: footerXml },
+        { path: "word/header1.xml", content: headerXml },
         { path: "word/document.xml", content: documentXml },
     ]
     if (jpeg) {
@@ -1366,13 +1518,20 @@ export function exportAssignmentPptx(
     const mediaOverrides: string[] = []
     let mediaCounter = 0
 
-    // Optional uploaded school crest on Cover Slide
+    // Optional uploaded school crest(s) on Cover Slide
     const crestDecoded = decodeJpegDataUrl(meta.crestDataUrl)
     let crestMediaName = ""
     if (crestDecoded) {
         mediaCounter += 1
         crestMediaName = `image${mediaCounter}.jpg`
         entries.push({ path: `ppt/media/${crestMediaName}`, content: crestDecoded.bytes })
+    }
+    const affCrestDecoded = decodeJpegDataUrl(meta.affiliateCrestDataUrl)
+    let affCrestMediaName = ""
+    if (affCrestDecoded) {
+        mediaCounter += 1
+        affCrestMediaName = `image${mediaCounter}.jpg`
+        entries.push({ path: `ppt/media/${affCrestMediaName}`, content: affCrestDecoded.bytes })
     }
 
     const slideImageMap = new Map<number, string>()
@@ -1433,6 +1592,7 @@ export function exportAssignmentPptx(
         const sNum = idx + 1
         const slideImg = sl.isCover ? crestMediaName : slideImageMap.get(idx) || ""
         const hasSlideImg = Boolean(slideImg)
+        const hasAffCoverImg = Boolean(sl.isCover && affCrestMediaName)
 
         const relsList = [
             `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesSlide" Target="../notesSlides/notesSlide${sNum}.xml"/>`,
@@ -1440,6 +1600,11 @@ export function exportAssignmentPptx(
         if (hasSlideImg) {
             relsList.push(
                 `<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/${slideImg}"/>`
+            )
+        }
+        if (hasAffCoverImg) {
+            relsList.push(
+                `<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/${affCrestMediaName}"/>`
             )
         }
 
@@ -1460,13 +1625,22 @@ export function exportAssignmentPptx(
             const metaColor = isIllustrated ? "E2E8F0" : "334155"
             const badgeText = [meta.courseCode, meta.courseTitle].filter(Boolean).join(" • ") || meta.programme
 
-            const crestXml = hasSlideImg
-                ? `<p:pic>
-                    <p:nvPicPr><p:cNvPr id="10" name="Crest"/><p:cNvPicPr/><p:nvPr/></p:nvPicPr>
-                    <p:blipFill><a:blip r:embed="rId2"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>
-                    <p:spPr><a:xfrm><a:off x="9800000" y="760000"/><a:ext cx="1524000" cy="1524000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
-                  </p:pic>`
-                : ""
+            const crestXml = [
+                hasSlideImg
+                    ? `<p:pic>
+                        <p:nvPicPr><p:cNvPr id="10" name="Crest"/><p:cNvPicPr/><p:nvPr/></p:nvPicPr>
+                        <p:blipFill><a:blip r:embed="rId2"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>
+                        <p:spPr><a:xfrm><a:off x="9850000" y="760000"/><a:ext cx="1450000" cy="1450000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
+                      </p:pic>`
+                    : "",
+                hasAffCoverImg
+                    ? `<p:pic>
+                        <p:nvPicPr><p:cNvPr id="12" name="AffiliateCrest"/><p:cNvPicPr/><p:nvPr/></p:nvPicPr>
+                        <p:blipFill><a:blip r:embed="rId3"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>
+                        <p:spPr><a:xfrm><a:off x="9850000" y="2320000"/><a:ext cx="1450000" cy="1450000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
+                      </p:pic>`
+                    : "",
+            ].join("")
 
             const coverMetaParas = sl.bullets
                 .map(
