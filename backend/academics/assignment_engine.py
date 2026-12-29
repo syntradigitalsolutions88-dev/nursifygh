@@ -7,10 +7,9 @@ from django.core.cache import cache
 
 
 def _has_studio_pro_access(user) -> bool:
-    # Open Assignment Hub access to all authenticated students (Expired, Free, Trial, and Paid) for community testing
-    if not user or not getattr(user, "is_authenticated", False):
-        return False
-    return True
+    """Open access unlocked for all authenticated tiers (Expired, Free, Trial, Paid) for full-length assignment generation."""
+    return bool(user and getattr(user, "is_authenticated", False))
+
 
 import json
 import logging
