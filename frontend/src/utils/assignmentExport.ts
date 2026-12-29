@@ -3250,7 +3250,7 @@ export function exportAssignmentPptx(
       <p:sp>
         <p:nvSpPr><p:cNvPr id="4" name="Footer"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
         <p:spPr><a:xfrm><a:off x="685800" y="6248400"/><a:ext cx="10820400" cy="365760"/></a:xfrm></p:spPr>
-        <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1150"><a:solidFill><a:srgbClr val="64748B"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(`${meta.institution}  •  ${tpl.name}  |  Slide ${sNum} of ${slides.length}`)}</a:t></a:r></a:p></p:txBody>
+        <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:pPr algn="l"/><a:r><a:rPr lang="en-GB" sz="1100"><a:solidFill><a:srgbClr val="64748B"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(`${[meta.courseCode, meta.institution].filter(Boolean).join("  •  ") ? `${[meta.courseCode, meta.institution].filter(Boolean).join("  •  ")}  |  Slide ${sNum} of ${slides.length}` : `Slide ${sNum} of ${slides.length}`}`)}</a:t></a:r></a:p></p:txBody>
       </p:sp>
     </p:spTree>
   </p:cSld>

@@ -1514,7 +1514,7 @@ export default function PowerPointStudioPage() {
                                                 </div>
 
                                                 <div className="flex items-center justify-between text-[11px] font-semibold text-slate-400 pt-1 border-t border-slate-200/70">
-                                                    <span>{studentName || "NursifyGH Academic Presentation"}</span>
+                                                    <span>{[courseCode, institution].filter(Boolean).join(" • ") || studentName || "Academic Seminar"}</span>
                                                     <span>
                                                         {activeSlideIndex + 1} / {slides.length}
                                                     </span>
@@ -1907,7 +1907,7 @@ export default function PowerPointStudioPage() {
                                     </div>
 
                                     <div className="flex items-center justify-between text-xs font-semibold text-slate-400 pt-2 border-t border-slate-200/70">
-                                        <span>{studentName || "NursifyGH Academic Presentation"}</span>
+                                        <span>{[courseCode, institution].filter(Boolean).join(" • ") || studentName || "Academic Seminar"}</span>
                                         <span>
                                             {activeSlideIndex + 1} / {slides.length}
                                         </span>
