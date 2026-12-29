@@ -1663,6 +1663,7 @@ ${formattedCitations.trim()}`
         loadSavedAssignments(user?.id)
     )
     const [confirmClearDrafts, setConfirmClearDrafts] = useState<boolean>(false)
+    const [studioFormatMode, setStudioFormatMode] = useState<"all" | "document" | "slides">("all")
 
     const saveCurrentAssignmentToHistory = (contentText: string, resolvedTitle?: string) => {
         const cleanTopic = topic.trim()
@@ -4238,7 +4239,33 @@ ${formattedCitations.trim()}`
                                                             : "border-slate-200 bg-white/80 hover:bg-white"
                                                     }`}
                                                 >
-                                                    <div className="flex items-center justify-between gap-1">
+                                                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2">
+    <span className="text-[11px] font-extrabold text-slate-700 px-1">Workspace Focus:</span>
+    <div className="flex flex-wrap items-center gap-1.5">
+        <button
+            type="button"
+            onClick={() => setStudioFormatMode("all")}
+            className={`rounded-lg px-2.5 py-1 text-[11px] font-extrabold cursor-pointer ${studioFormatMode === "all" ? "bg-slate-900 text-white" : "bg-white text-slate-700 border border-slate-200"}`}
+        >
+            All Formats
+        </button>
+        <button
+            type="button"
+            onClick={() => setStudioFormatMode("document")}
+            className={`rounded-lg px-2.5 py-1 text-[11px] font-extrabold cursor-pointer ${studioFormatMode === "document" ? "bg-teal-700 text-white" : "bg-white text-slate-700 border border-slate-200"}`}
+        >
+            Documents (PDF &amp; Word)
+        </button>
+        <button
+            type="button"
+            onClick={() => setStudioFormatMode("slides")}
+            className={`rounded-lg px-2.5 py-1 text-[11px] font-extrabold cursor-pointer ${studioFormatMode === "slides" ? "bg-amber-600 text-white" : "bg-white text-slate-700 border border-slate-200"}`}
+        >
+            PowerPoint Studio (.pptx)
+        </button>
+    </div>
+</div>
+<div className="flex items-center justify-between gap-1">
                                                         <span className="text-[11px] font-extrabold text-slate-900 truncate">
                                                             {tpl.name}
                                                         </span>
