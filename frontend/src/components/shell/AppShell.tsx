@@ -765,6 +765,25 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                             <span className="shrink-0 text-xs font-black text-teal-900">Open →</span>
                         </Link>
 
+                        <Link
+                            to="/powerpoint"
+                            onClick={() => setMoreOpen(false)}
+                            className="w-full text-left rounded-2xl border border-amber-300 bg-amber-50/90 hover:bg-amber-100/80 p-3 flex items-center justify-between gap-3 transition-colors"
+                        >
+                            <div className="min-w-0">
+                                <div className="flex items-center gap-1.5">
+                                    <span className="text-xs font-black text-slate-900">PowerPoint Studio</span>
+                                    <span className="rounded-full bg-amber-600 text-white px-2 py-0.5 text-[10px] font-black">
+                                        SLIDES
+                                    </span>
+                                </div>
+                                <p className="text-[11px] font-semibold text-slate-700 mt-0.5">
+                                    Generate 16:9 seminar &amp; ward PowerPoint decks with slide images &amp; speaker notes
+                                </p>
+                            </div>
+                            <span className="shrink-0 text-xs font-black text-amber-900">Open →</span>
+                        </Link>
+
                         <div>
                             <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                                 {isAlliedHealthProgram(user?.program) && !(user?.is_staff || user?.is_superuser) ? "Practicum & Study Tools" : "Clinical & Ward Practice"}

@@ -1088,7 +1088,7 @@ export default function AssignmentStudioPage({ defaultFormatMode = "document" }:
                 localStorage.setItem(getSchoolProfilesKey(user?.id), JSON.stringify(nextProfiles))
                 setNewRuleProfileName("")
             }
-            setSchoolTemplateSaved(true)
+            setSchoolTemplateSaved(true); setSchoolSetupExpanded(false)
             setTimeout(() => setSchoolTemplateSaved(false), 2800)
         } catch {
             // ignore storage quota errors
@@ -1210,6 +1210,12 @@ export default function AssignmentStudioPage({ defaultFormatMode = "document" }:
             // ignore malformed handoff payload
         }
     }, [defaultFormatMode])
+
+    useEffect(() => {
+        if (!institution.trim()) {
+            setSchoolSetupExpanded(true)
+        }
+    }, [])
 
     const handleClearSavedDrafts = () => {
         if (!confirmClearDrafts) {
@@ -1696,6 +1702,8 @@ ${formattedCitations.trim()}`
     )
     const [confirmClearDrafts, setConfirmClearDrafts] = useState<boolean>(false)
     const studioFormatMode = defaultFormatMode
+    const [schoolSetupExpanded, setSchoolSetupExpanded] = useState<boolean>(false)
+    const [showCoverAndRefsDrawer, setShowCoverAndRefsDrawer] = useState<boolean>(false)
 
     const saveCurrentAssignmentToHistory = (contentText: string, resolvedTitle?: string) => {
         const cleanTopic = topic.trim()
@@ -2278,35 +2286,101 @@ ${formattedCitations.trim()}`
     return (
         <AppShell>
             <div className="space-y-5 pb-12">
-                {/* Header Banner */}
-                <div className="rounded-2xl border border-teal-200/80 bg-gradient-to-br from-teal-900 via-teal-800 to-emerald-900 p-5 sm:p-6 text-white shadow-sm">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div>
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-100">
-                                Print-Ready Academic Studio
-                            </span>
-                            <h1 className="mt-2 text-xl sm:text-2xl font-extrabold tracking-tight">
-                                {isAllied ? "School-Compliant Assignment & Academic Studio" : "School-Compliant Assignment & Care Plan Studio"}
+                {/* Modern Studio Top Header */}
+                <div className="rounded-2xl border border-slate-200/90 bg-gradient-to-r from-slate-900 via-teal-950 to-emerald-950 p-5 sm:p-6 text-white shadow-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+                        <div className="space-y-1.5">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/20 border border-emerald-300/30 px-3 py-0.5 text-xs font-extrabold uppercase tracking-wider text-emerald-200">
+                                    {studioFormatMode === "slides" ? "16:9 Slide Deck Studio" : "Documents Studio • PDF & Word"}
+                                </span>
+                                <span className="text-xs font-semibold text-teal-200/90">
+                                    {fontFamily} • {fontSize} • {citationStyle.split(" ")[0]}
+                                </span>
+                            </div>
+                            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
+                                {studioFormatMode === "slides"
+                                    ? "Seminar & Ward PowerPoint Builder"
+                                    : isAllied
+                                      ? "Academic Assignment & Report Studio"
+                                      : "Assignment & Care Plan Document Studio"}
                             </h1>
-                            <p className="mt-1 text-xs sm:text-sm text-teal-100/90 max-w-2xl">
-                                {isAllied ? "Build submission-ready essays, research briefs, case analyses, and seminar reports with your school cover page, crest, margins, and APA 7th, Vancouver, or Harvard citations." : "Build submission-ready nursing and midwifery essays, NANDA-I care plans, clinical case studies, and seminar briefs with your school cover page, crest, margins, and APA 7th, Vancouver, or Harvard citations."}
+                            <p className="text-xs sm:text-sm text-slate-200/90 max-w-2xl leading-relaxed">
+                                {studioFormatMode === "slides"
+                                    ? "Generate clean 16:9 widescreen presentation decks with speaker notes and clinical visuals."
+                                    : "Set your school cover rules once at the top, enter your assignment topic, and export clean Print PDF or Word (.docx) files."}
                             </p>
                         </div>
-                        <div className="flex flex-wrap gap-2 text-xs font-semibold">
-                            <span className="rounded-lg bg-white/10 px-3 py-1.5 border border-white/15">
-                                1-Inch Margins • {fontFamily}
+
+                        <div className="flex flex-wrap items-center gap-2">
+                            <span className="rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-xs font-bold text-teal-100">
+                                A4 • 1&quot; Margins
                             </span>
-                            <span className="rounded-lg bg-white/10 px-3 py-1.5 border border-white/15">
-                                PDF • DOCX • PPTX Export
-                            </span>
+                            {studioFormatMode !== "slides" && (
+                                <button
+                                    type="button"
+                                    onClick={() => navigate("/powerpoint")}
+                                    className="rounded-xl bg-amber-500 hover:bg-amber-400 px-3.5 py-2 text-xs font-extrabold text-slate-950 shadow-2xs transition cursor-pointer"
+                                >
+                                    PowerPoint Studio →
+                                </button>
+                            )}
                         </div>
                     </div>
                 </div>
 
-                {/* Main Split Grid: Configuration on Left, Live Cover & Document Preview on Right */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                    {/* Left Column: School Rules & Prompt Form */}
-                    <div className="lg:col-span-7 space-y-4">
+                {/* One-Time Collapsible School Requirements & Cover Bar (Top Position) */}
+                <div className="rounded-2xl border border-teal-200/90 bg-white shadow-2xs overflow-hidden">
+                    <div className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-teal-50/90 via-white to-emerald-50/60 px-4 py-3.5 sm:px-5">
+                        <div className="flex items-start sm:items-center gap-3 min-w-0">
+                            <span className="mt-0.5 sm:mt-0 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-xs font-black text-white">
+                                1
+                            </span>
+                            <div className="min-w-0">
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <span className="text-xs font-black uppercase tracking-wider text-teal-900">
+                                        School Requirements &amp; Cover Page Setup
+                                    </span>
+                                    <span className="rounded-full bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 text-xs font-extrabold text-emerald-900">
+                                        {institution.trim() ? "✓ Saved Once — Active" : "Action Needed"}
+                                    </span>
+                                </div>
+                                <p className="text-xs font-semibold text-slate-600 truncate mt-0.5">
+                                    {institution.trim()
+                                        ? `${institution} • ${programme || "Health Sciences"} (${level || "Level 200"}) • ${citationStyle}`
+                                        : "Set your school name, crest, cover layout, and lecturer rules once — stays hidden afterwards."}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2">
+                            <button
+                                type="button"
+                                onClick={() => setSchoolSetupExpanded((prev) => !prev)}
+                                className="rounded-xl border border-teal-700 bg-teal-700 hover:bg-teal-800 px-3.5 py-2 text-xs font-extrabold text-white shadow-2xs transition cursor-pointer"
+                            >
+                                {schoolSetupExpanded ? "Hide School Requirements ▲" : "Edit School Requirements ▾"}
+                            </button>
+                        </div>
+                    </div>
+
+                    {schoolSetupExpanded && (
+                        <div className="border-t border-slate-200 bg-slate-50/50 p-4 sm:p-5 space-y-4">
+                            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200 bg-teal-50/80 px-3.5 py-2.5">
+                                <p className="text-xs font-semibold text-teal-950">
+                                    Configure your school cover page, crest, and lecturer rules below. Once saved, this section stays hidden so your workspace remains clean.
+                                </p>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        handleSaveSchoolTemplate()
+                                        setSchoolSetupExpanded(false)
+                                    }}
+                                    className="shrink-0 rounded-xl bg-emerald-700 hover:bg-emerald-800 px-3.5 py-1.5 text-xs font-extrabold text-white cursor-pointer"
+                                >
+                                    Save &amp; Hide ✓
+                                </button>
+                            </div>
                         {/* Card 1: Institutional Cover Page & Formatting Rules */}
                         <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-4">
                             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
@@ -3173,7 +3247,7 @@ ${formattedCitations.trim()}`
                                                             const raw = localStorage.getItem(getSchoolTemplateKey(user?.id))
                                                             if (raw) {
                                                                 applySavedSchoolTemplate(JSON.parse(raw) as SavedSchoolTemplate, "My Saved School Rules")
-                                                                setSchoolTemplateSaved(true)
+                                                                setSchoolTemplateSaved(true); setSchoolSetupExpanded(false)
                                                                 setTimeout(() => setSchoolTemplateSaved(false), 1800)
                                                             }
                                                         } catch {
@@ -3198,7 +3272,7 @@ ${formattedCitations.trim()}`
                                                         type="button"
                                                         onClick={() => {
                                                             applySavedSchoolTemplate(prof, label)
-                                                            setSchoolTemplateSaved(true)
+                                                            setSchoolTemplateSaved(true); setSchoolSetupExpanded(false)
                                                             setTimeout(() => setSchoolTemplateSaved(false), 1800)
                                                         }}
                                                         className={`rounded-full border px-2.5 py-0.5 text-xs font-bold transition cursor-pointer ${
@@ -3412,7 +3486,14 @@ ${formattedCitations.trim()}`
                                 </div>
                             </div>
                         </div>
+                        </div>
+                    )}
+                </div>
 
+                {/* Main Split Grid: Configuration on Left, Live Cover & Document Preview on Right */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    {/* Left Column: Prompt & Topic Builder */}
+                    <div className="lg:col-span-5 space-y-4">
                         {/* Live Assignment Intake & "How It Should Be Done" AI Copilot */}
                         <div className="rounded-2xl border-2 border-teal-200 bg-gradient-to-br from-teal-50/80 via-white to-emerald-50/60 p-4 sm:p-5 shadow-xs space-y-3.5">
                             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-teal-100 pb-2.5">
@@ -3769,279 +3850,47 @@ ${formattedCitations.trim()}`
                         </div>
                     </div>
 
-                    {/* Right Column: Live Institutional Cover Preview & Export Suite */}
-                    <div className="lg:col-span-5 space-y-4">
-                        {/* Live Cover Page Mockup */}
-                        <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
-                            <div className="flex items-center justify-between">
-                                <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
-                                    Live Cover Page Preview
-                                </span>
-                                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">
-                                    A4 • 1&quot; Margins
-                                </span>
-                            </div>
-
-                            {renderCoverPagePreview(false)}
-                        </div>
-
-                        {/* Reference & Citation Builder */}
-                        <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
-                            <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-                                <div>
-                                    <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
-                                        Citation &amp; Reference Helper
+                    {/* Right Column: Output, Exports & Collapsible Utilities */}
+                    <div className="lg:col-span-7 space-y-4">
+                        {!generatedContent && (
+                            <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-2xs space-y-5">
+                                <div className="space-y-1.5">
+                                    <span className="inline-flex items-center rounded-full bg-teal-50 border border-teal-200 px-3 py-1 text-xs font-extrabold text-teal-800">
+                                        {studioFormatMode === "slides" ? "Ready for Slides" : "Ready for PDF & Word"}
                                     </span>
-                                    <h3 className="text-sm font-bold text-slate-900">
-                                        Reference &amp; Citation Builder
-                                    </h3>
+                                    <h2 className="text-lg sm:text-xl font-black text-slate-900">
+                                        {studioFormatMode === "slides"
+                                            ? "Your 16:9 Presentation Deck Will Appear Here"
+                                            : "Your Print-Ready Assignment Will Appear Here"}
+                                    </h2>
+                                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                        {studioFormatMode === "slides"
+                                            ? "Enter your seminar topic or lecture notes on the left and click Generate to build widescreen slides with presenter notes."
+                                            : "Your school cover page and rules are saved in Step 1 above. Paste your topic on the left and click Generate to get a formatted paper ready for PDF or Word download."}
+                                    </p>
                                 </div>
-                                <select
-                                    value={citationStyleInput}
-                                    onChange={(e) => {
-                                        setCitationStyleInput(e.target.value)
-                                        setCitationStyle(e.target.value)
-                                    }}
-                                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-teal-600 focus:outline-none"
-                                >
-                                    <option value="APA 7th Edition">APA 7th</option>
-                                    <option value="Vancouver Style">Vancouver</option>
-                                    <option value="Harvard Style">Harvard</option>
-                                </select>
-                            </div>
 
-                            <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="text-xs font-bold text-slate-500">Quick Insert:</span>
-                                {quickSourcePresets.map((preset) => (
-                                    <button
-                                        key={preset.label}
-                                        type="button"
-                                        onClick={() => handleInsertSourcePreset(preset.snippet)}
-                                        className="rounded-lg border border-teal-200 bg-teal-50/80 hover:bg-teal-100 px-2.5 py-1 text-xs font-bold text-teal-900 transition cursor-pointer"
-                                    >
-                                        {preset.label}
-                                    </button>
-                                ))}
-                            </div>
-
-                            <div>
-                                <label className="block text-xs font-bold text-slate-700 mb-1">
-                                    Paste Sources, Notes, Books, or Articles
-                                </label>
-                                <textarea
-                                    rows={3}
-                                    value={rawSourcesInput}
-                                    onChange={(e) => setRawSourcesInput(e.target.value)}
-                                    placeholder="Paste author names, years, titles, URLs/DOIs, or raw lecture/clinical notes to format into clean citations..."
-                                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
-                                />
-                            </div>
-
-                            {citationError && (
-                                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800">
-                                    {citationError}
-                                </div>
-                            )}
-
-                            <div className="flex items-center gap-2">
-                                <button
-                                    type="button"
-                                    onClick={handleBuildCitations}
-                                    disabled={citationLoading}
-                                    className="flex-1 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-60 px-3.5 py-2.5 text-xs font-extrabold text-white transition cursor-pointer"
-                                >
-                                    {citationLoading ? "Formatting Citations..." : "Format Citations & References"}
-                                </button>
-                                {(rawSourcesInput || formattedCitations || citationError) && (
-                                    <button
-                                        type="button"
-                                        onClick={handleClearCitations}
-                                        className="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 px-3 py-2.5 text-xs font-bold text-slate-700 transition cursor-pointer"
-                                    >
-                                        Clear
-                                    </button>
-                                )}
-                            </div>
-
-                            {formattedCitations && (
-                                <div className="space-y-2.5 pt-1">
-                                    <div className="max-h-60 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">
-                                        {formattedCitations}
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-1">
+                                        <span className="text-xs font-black text-teal-800">Step 1 • Once</span>
+                                        <p className="text-xs font-semibold text-slate-700">
+                                            Verify your school &amp; cover rules in the top bar.
+                                        </p>
                                     </div>
-                                    <div className="flex flex-wrap gap-2">
-                                        <button
-                                            type="button"
-                                            onClick={handleAppendCitationsToDraft}
-                                            className="rounded-lg bg-teal-700 hover:bg-teal-800 px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
-                                        >
-                                            Add to Assignment Draft
-                                        </button>
-                                        <button
-                                            type="button"
-                                            onClick={handleDownloadReferencesDocx}
-                                            className="rounded-lg bg-blue-700 hover:bg-blue-800 px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
-                                        >
-                                            Download Refs (.docx)
-                                        </button>
-                                        <button
-                                            type="button"
-                                            onClick={handleDownloadReferencesTxt}
-                                            className="rounded-lg border border-teal-700 bg-teal-50 hover:bg-teal-100 px-3 py-1.5 text-xs font-bold text-teal-900 cursor-pointer"
-                                        >
-                                            Download Refs (.txt)
-                                        </button>
-                                        <button
-                                            type="button"
-                                            onClick={handleCopyCitations}
-                                            className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-800 cursor-pointer"
-                                        >
-                                            {citationCopied ? "Copied!" : "Copy Citations"}
-                                        </button>
+                                    <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-1">
+                                        <span className="text-xs font-black text-teal-800">Step 2 • Topic</span>
+                                        <p className="text-xs font-semibold text-slate-700">
+                                            Type or paste your lecturer&apos;s question on the left.
+                                        </p>
                                     </div>
-                                </div>
-                            )}
-                        </div>
-
-                        {/* Saved Assignments on This Device */}
-                        {savedAssignments.length > 0 && (
-                            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
-                                <div className="flex items-center justify-between">
-                                    <div>
-                                        <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
-                                            Device History (Offline Safe)
-                                        </span>
-                                        <h3 className="text-sm font-bold text-slate-900">
-                                            Saved Assignments ({savedAssignments.length})
-                                        </h3>
+                                    <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-1">
+                                        <span className="text-xs font-black text-teal-800">Step 3 • Export</span>
+                                        <p className="text-xs font-semibold text-slate-700">
+                                            {studioFormatMode === "slides"
+                                                ? "Preview 16:9 slides and download PowerPoint (.pptx)."
+                                                : "Download Print PDF, Word (.docx), or send to Slides."}
+                                        </p>
                                     </div>
-                                </div>
-                                <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
-                                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-200/80">
-                                    <span className="text-xs font-bold text-slate-600">
-                                        {savedAssignments.length} saved {savedAssignments.length === 1 ? "draft" : "drafts"} on this account
-                                    </span>
-                                    {!confirmClearDrafts ? (
-                                        <button
-                                            type="button"
-                                            onClick={handleClearSavedDrafts}
-                                            className="rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 text-xs font-extrabold text-rose-800 transition cursor-pointer"
-                                        >
-                                            Clear Saved Drafts
-                                        </button>
-                                    ) : (
-                                        <div className="flex items-center gap-1.5">
-                                            <button
-                                                type="button"
-                                                onClick={handleClearSavedDrafts}
-                                                className="rounded-lg bg-rose-700 hover:bg-rose-800 px-2.5 py-1 text-xs font-extrabold text-white transition cursor-pointer"
-                                            >
-                                                Confirm Wipe
-                                            </button>
-                                            <button
-                                                type="button"
-                                                onClick={() => setConfirmClearDrafts(false)}
-                                                className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2 py-1 text-xs font-bold text-slate-700 transition cursor-pointer"
-                                            >
-                                                Cancel
-                                            </button>
-                                        </div>
-                                    )}
-                                </div>
-                                    {savedAssignments.map((rec) => (
-                                        <div
-                                            key={rec.id}
-                                            className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 space-y-2"
-                                        >
-                                            <div className="flex items-start justify-between gap-2">
-                                                <div className="min-w-0">
-                                                    <p className="text-xs font-bold text-slate-900 line-clamp-2">
-                                                        {rec.topic}
-                                                    </p>
-                                                    <p className="text-xs text-slate-600 mt-0.5 truncate">
-                                                        {[rec.courseCode, rec.institution].filter(Boolean).join(" • ")} • {rec.savedAt}
-                                                    </p>
-                                                </div>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => handleDeleteSaved(rec.id)}
-                                                    className="shrink-0 rounded-md px-2 py-0.5 text-xs font-bold text-rose-700 hover:bg-rose-100 cursor-pointer"
-                                                >
-                                                    Delete
-                                                </button>
-                                            </div>
-                                            <div className="flex flex-wrap gap-1.5">
-                                                <button
-                                                    type="button"
-                                                    onClick={() => handleReopenSaved(rec)}
-                                                    className="rounded-lg border border-teal-700 bg-white hover:bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-900 cursor-pointer"
-                                                >
-                                                    Reopen
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() =>
-                                                        exportAssignmentPdf(
-                                                            {
-                                                                institution: rec.institution,
-                                                                department: rec.department,
-                                                                programme: rec.programme,
-                                                                level: rec.level,
-                                                                courseCode: rec.courseCode,
-                                                                courseTitle: rec.courseTitle,
-                                                                assignmentTitle: rec.topic,
-                                                                submissionMode: rec.submissionMode,
-                                                                studentName: rec.studentName,
-                                                                indexNumber: rec.indexNumber,
-                                                                groupName: rec.groupName,
-                                                                groupMembers: rec.groupMembers,
-                                                                lecturerName: rec.lecturerName,
-                                                                submissionDate: rec.submissionDate,
-                                                                citationStyle: rec.citationStyle,
-                                                                fontFamily: rec.fontFamily,
-                                                                lineSpacing: rec.lineSpacing,
-                                                                crestDataUrl: crestDataUrl || undefined,
-                                                            },
-                                                            rec.content
-                                                        )
-                                                    }
-                                                    className="rounded-lg bg-rose-600 hover:bg-rose-700 px-2.5 py-1 text-xs font-bold text-white cursor-pointer"
-                                                >
-                                                    PDF
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() =>
-                                                        exportAssignmentDocx(
-                                                            {
-                                                                institution: rec.institution,
-                                                                department: rec.department,
-                                                                programme: rec.programme,
-                                                                level: rec.level,
-                                                                courseCode: rec.courseCode,
-                                                                courseTitle: rec.courseTitle,
-                                                                assignmentTitle: rec.topic,
-                                                                submissionMode: rec.submissionMode,
-                                                                studentName: rec.studentName,
-                                                                indexNumber: rec.indexNumber,
-                                                                groupName: rec.groupName,
-                                                                groupMembers: rec.groupMembers,
-                                                                lecturerName: rec.lecturerName,
-                                                                submissionDate: rec.submissionDate,
-                                                                citationStyle: rec.citationStyle,
-                                                                fontFamily: rec.fontFamily,
-                                                                lineSpacing: rec.lineSpacing,
-                                                                crestDataUrl: crestDataUrl || undefined,
-                                                            },
-                                                            rec.content
-                                                        )
-                                                    }
-                                                    className="rounded-lg bg-blue-700 hover:bg-blue-800 px-2.5 py-1 text-xs font-bold text-white cursor-pointer"
-                                                >
-                                                    DOCX
-                                                </button>
-                                            </div>
-                                        </div>
-                                    ))}
                                 </div>
                             </div>
                         )}
@@ -4571,6 +4420,309 @@ ${formattedCitations.trim()}`
                             </div>
                             )
                         })()}
+
+
+                        <div className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
+                            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-5 bg-slate-50/80">
+                                <div>
+                                    <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                                        Cover Page Preview &amp; Citation Helper
+                                    </span>
+                                    <p className="text-xs text-slate-600">
+                                        Optional tools — expand to inspect your cover page mockup or insert verified references.
+                                    </p>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => setShowCoverAndRefsDrawer((prev) => !prev)}
+                                    className="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 px-3 py-1.5 text-xs font-extrabold text-slate-800 cursor-pointer"
+                                >
+                                    {showCoverAndRefsDrawer || schoolSetupExpanded ? "Hide Cover & Citations ▲" : "Show Cover & Citations ▾"}
+                                </button>
+                            </div>
+                            {(showCoverAndRefsDrawer || schoolSetupExpanded) && (
+                                <div className="p-4 sm:p-5 space-y-4 border-t border-slate-200">
+
+                        {/* Live Cover Page Mockup */}
+                        <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
+                            <div className="flex items-center justify-between">
+                                <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
+                                    Live Cover Page Preview
+                                </span>
+                                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">
+                                    A4 • 1&quot; Margins
+                                </span>
+                            </div>
+
+                            {renderCoverPagePreview(false)}
+                        </div>
+
+                        {/* Reference & Citation Builder */}
+                        <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
+                            <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                                <div>
+                                    <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
+                                        Citation &amp; Reference Helper
+                                    </span>
+                                    <h3 className="text-sm font-bold text-slate-900">
+                                        Reference &amp; Citation Builder
+                                    </h3>
+                                </div>
+                                <select
+                                    value={citationStyleInput}
+                                    onChange={(e) => {
+                                        setCitationStyleInput(e.target.value)
+                                        setCitationStyle(e.target.value)
+                                    }}
+                                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-teal-600 focus:outline-none"
+                                >
+                                    <option value="APA 7th Edition">APA 7th</option>
+                                    <option value="Vancouver Style">Vancouver</option>
+                                    <option value="Harvard Style">Harvard</option>
+                                </select>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="text-xs font-bold text-slate-500">Quick Insert:</span>
+                                {quickSourcePresets.map((preset) => (
+                                    <button
+                                        key={preset.label}
+                                        type="button"
+                                        onClick={() => handleInsertSourcePreset(preset.snippet)}
+                                        className="rounded-lg border border-teal-200 bg-teal-50/80 hover:bg-teal-100 px-2.5 py-1 text-xs font-bold text-teal-900 transition cursor-pointer"
+                                    >
+                                        {preset.label}
+                                    </button>
+                                ))}
+                            </div>
+
+                            <div>
+                                <label className="block text-xs font-bold text-slate-700 mb-1">
+                                    Paste Sources, Notes, Books, or Articles
+                                </label>
+                                <textarea
+                                    rows={3}
+                                    value={rawSourcesInput}
+                                    onChange={(e) => setRawSourcesInput(e.target.value)}
+                                    placeholder="Paste author names, years, titles, URLs/DOIs, or raw lecture/clinical notes to format into clean citations..."
+                                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                />
+                            </div>
+
+                            {citationError && (
+                                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800">
+                                    {citationError}
+                                </div>
+                            )}
+
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={handleBuildCitations}
+                                    disabled={citationLoading}
+                                    className="flex-1 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-60 px-3.5 py-2.5 text-xs font-extrabold text-white transition cursor-pointer"
+                                >
+                                    {citationLoading ? "Formatting Citations..." : "Format Citations & References"}
+                                </button>
+                                {(rawSourcesInput || formattedCitations || citationError) && (
+                                    <button
+                                        type="button"
+                                        onClick={handleClearCitations}
+                                        className="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 px-3 py-2.5 text-xs font-bold text-slate-700 transition cursor-pointer"
+                                    >
+                                        Clear
+                                    </button>
+                                )}
+                            </div>
+
+                            {formattedCitations && (
+                                <div className="space-y-2.5 pt-1">
+                                    <div className="max-h-60 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">
+                                        {formattedCitations}
+                                    </div>
+                                    <div className="flex flex-wrap gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={handleAppendCitationsToDraft}
+                                            className="rounded-lg bg-teal-700 hover:bg-teal-800 px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
+                                        >
+                                            Add to Assignment Draft
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={handleDownloadReferencesDocx}
+                                            className="rounded-lg bg-blue-700 hover:bg-blue-800 px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
+                                        >
+                                            Download Refs (.docx)
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={handleDownloadReferencesTxt}
+                                            className="rounded-lg border border-teal-700 bg-teal-50 hover:bg-teal-100 px-3 py-1.5 text-xs font-bold text-teal-900 cursor-pointer"
+                                        >
+                                            Download Refs (.txt)
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={handleCopyCitations}
+                                            className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-800 cursor-pointer"
+                                        >
+                                            {citationCopied ? "Copied!" : "Copy Citations"}
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Saved Assignments on This Device */}
+                        {savedAssignments.length > 0 && (
+                            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
+                                <div className="flex items-center justify-between">
+                                    <div>
+                                        <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
+                                            Device History (Offline Safe)
+                                        </span>
+                                        <h3 className="text-sm font-bold text-slate-900">
+                                            Saved Assignments ({savedAssignments.length})
+                                        </h3>
+                                    </div>
+                                </div>
+                                <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-200/80">
+                                    <span className="text-xs font-bold text-slate-600">
+                                        {savedAssignments.length} saved {savedAssignments.length === 1 ? "draft" : "drafts"} on this account
+                                    </span>
+                                    {!confirmClearDrafts ? (
+                                        <button
+                                            type="button"
+                                            onClick={handleClearSavedDrafts}
+                                            className="rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 text-xs font-extrabold text-rose-800 transition cursor-pointer"
+                                        >
+                                            Clear Saved Drafts
+                                        </button>
+                                    ) : (
+                                        <div className="flex items-center gap-1.5">
+                                            <button
+                                                type="button"
+                                                onClick={handleClearSavedDrafts}
+                                                className="rounded-lg bg-rose-700 hover:bg-rose-800 px-2.5 py-1 text-xs font-extrabold text-white transition cursor-pointer"
+                                            >
+                                                Confirm Wipe
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => setConfirmClearDrafts(false)}
+                                                className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2 py-1 text-xs font-bold text-slate-700 transition cursor-pointer"
+                                            >
+                                                Cancel
+                                            </button>
+                                        </div>
+                                    )}
+                                </div>
+                                    {savedAssignments.map((rec) => (
+                                        <div
+                                            key={rec.id}
+                                            className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 space-y-2"
+                                        >
+                                            <div className="flex items-start justify-between gap-2">
+                                                <div className="min-w-0">
+                                                    <p className="text-xs font-bold text-slate-900 line-clamp-2">
+                                                        {rec.topic}
+                                                    </p>
+                                                    <p className="text-xs text-slate-600 mt-0.5 truncate">
+                                                        {[rec.courseCode, rec.institution].filter(Boolean).join(" • ")} • {rec.savedAt}
+                                                    </p>
+                                                </div>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleDeleteSaved(rec.id)}
+                                                    className="shrink-0 rounded-md px-2 py-0.5 text-xs font-bold text-rose-700 hover:bg-rose-100 cursor-pointer"
+                                                >
+                                                    Delete
+                                                </button>
+                                            </div>
+                                            <div className="flex flex-wrap gap-1.5">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleReopenSaved(rec)}
+                                                    className="rounded-lg border border-teal-700 bg-white hover:bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-900 cursor-pointer"
+                                                >
+                                                    Reopen
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        exportAssignmentPdf(
+                                                            {
+                                                                institution: rec.institution,
+                                                                department: rec.department,
+                                                                programme: rec.programme,
+                                                                level: rec.level,
+                                                                courseCode: rec.courseCode,
+                                                                courseTitle: rec.courseTitle,
+                                                                assignmentTitle: rec.topic,
+                                                                submissionMode: rec.submissionMode,
+                                                                studentName: rec.studentName,
+                                                                indexNumber: rec.indexNumber,
+                                                                groupName: rec.groupName,
+                                                                groupMembers: rec.groupMembers,
+                                                                lecturerName: rec.lecturerName,
+                                                                submissionDate: rec.submissionDate,
+                                                                citationStyle: rec.citationStyle,
+                                                                fontFamily: rec.fontFamily,
+                                                                lineSpacing: rec.lineSpacing,
+                                                                crestDataUrl: crestDataUrl || undefined,
+                                                            },
+                                                            rec.content
+                                                        )
+                                                    }
+                                                    className="rounded-lg bg-rose-600 hover:bg-rose-700 px-2.5 py-1 text-xs font-bold text-white cursor-pointer"
+                                                >
+                                                    PDF
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        exportAssignmentDocx(
+                                                            {
+                                                                institution: rec.institution,
+                                                                department: rec.department,
+                                                                programme: rec.programme,
+                                                                level: rec.level,
+                                                                courseCode: rec.courseCode,
+                                                                courseTitle: rec.courseTitle,
+                                                                assignmentTitle: rec.topic,
+                                                                submissionMode: rec.submissionMode,
+                                                                studentName: rec.studentName,
+                                                                indexNumber: rec.indexNumber,
+                                                                groupName: rec.groupName,
+                                                                groupMembers: rec.groupMembers,
+                                                                lecturerName: rec.lecturerName,
+                                                                submissionDate: rec.submissionDate,
+                                                                citationStyle: rec.citationStyle,
+                                                                fontFamily: rec.fontFamily,
+                                                                lineSpacing: rec.lineSpacing,
+                                                                crestDataUrl: crestDataUrl || undefined,
+                                                            },
+                                                            rec.content
+                                                        )
+                                                    }
+                                                    className="rounded-lg bg-blue-700 hover:bg-blue-800 px-2.5 py-1 text-xs font-bold text-white cursor-pointer"
+                                                >
+                                                    DOCX
+                                                </button>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+
+                                </div>
+                            )}
+                        </div>
+
                     </div>
                 </div>
                 {/* Print-Ready Document Preview Modal with Submission Checklist */}
