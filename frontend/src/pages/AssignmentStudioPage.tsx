@@ -625,7 +625,13 @@ interface SavedSchoolTemplate {
     tableMode?: "auto" | "none" | "include"
     includeTableOfContents?: boolean
     pptxIncludeSpeakerNotes?: boolean
+    academicDepth?: "UNDERGRADUATE" | "DISSERTATION" | "CLINICAL_DEFENSE"
+    customSchoolRules?: string
+    profileName?: string
+    savedAt?: string
 }
+
+const SAVED_SCHOOL_PROFILES_KEY = "nursifygh_school_rule_profiles_v1"
 
 interface IntegrityReviewReport {
     readiness_score: number
@@ -859,6 +865,7 @@ export default function AssignmentStudioPage() {
     )
     useEffect(() => {
         if (!user) return
+        const hasSavedTemplate = Boolean(localStorage.getItem(SAVED_SCHOOL_TEMPLATE_KEY))
         if (user.institution) {
             setInstitution((prev) =>
                 !prev || prev === "College of Health / Tertiary Health Institution" || prev === "Nursing and Midwifery Training College"
@@ -876,14 +883,14 @@ export default function AssignmentStudioPage() {
                 }
             }
         }
-        if (user.program) {
+        if (user.program && !hasSavedTemplate) {
             const label = getProgramLabel(user.program)
             setProgramme(label)
             if (isAlliedHealthProgram(user.program)) {
                 setDepartment(`Department of ${label.replace(/\s*\([^)]*\)$/, "")}`)
             }
         }
-        if (user.level) {
+        if (user.level && !hasSavedTemplate) {
             setLevel(`Level ${user.level}`)
         }
         if (user.full_name) {
@@ -894,11 +901,67 @@ export default function AssignmentStudioPage() {
         }
     }, [user])
 
+    const applySavedSchoolTemplate = (tpl: SavedSchoolTemplate, sourceLabel?: string) => {
+        if (sourceLabel) setActiveRuleSourceLabel(sourceLabel)
+        if (tpl.presetId) setPresetId(tpl.presetId)
+        if (tpl.institution) setInstitution(tpl.institution)
+        if (tpl.department) setDepartment(tpl.department)
+        if (tpl.programme) setProgramme(tpl.programme)
+        if (tpl.level) setLevel(tpl.level)
+        if (tpl.indexNumber) setIndexNumber(tpl.indexNumber)
+        if (tpl.citationStyle) {
+            setCitationStyle(tpl.citationStyle)
+            setCitationStyleInput(tpl.citationStyle)
+        }
+        if (tpl.fontFamily) setFontFamily(tpl.fontFamily)
+        if (tpl.fontSize) setFontSize(tpl.fontSize)
+        if (tpl.lineSpacing) setLineSpacing(tpl.lineSpacing)
+        if (typeof tpl.showLecturer === "boolean") setShowLecturer(tpl.showLecturer)
+        if (typeof tpl.showProgrammeLevel === "boolean") setShowProgrammeLevel(tpl.showProgrammeLevel)
+        if (typeof tpl.showIndexNumber === "boolean") setShowIndexNumber(tpl.showIndexNumber)
+        if (typeof tpl.showCitationStyle === "boolean") setShowCitationStyle(tpl.showCitationStyle)
+        if (typeof tpl.showSubmissionDate === "boolean") setShowSubmissionDate(tpl.showSubmissionDate)
+        if (typeof tpl.showBlankLinesWhenEmpty === "boolean") setShowBlankLinesWhenEmpty(tpl.showBlankLinesWhenEmpty)
+        if (tpl.pageNumberFormat) setPageNumberFormat(tpl.pageNumberFormat)
+        if (tpl.pageNumberPosition) setPageNumberPosition(tpl.pageNumberPosition)
+        if (typeof tpl.numberCoverPage === "boolean") setNumberCoverPage(tpl.numberCoverPage)
+        if (tpl.bodyAlign) setBodyAlign(tpl.bodyAlign)
+        if (tpl.headingAlign) setHeadingAlign(tpl.headingAlign)
+        if (typeof tpl.includeDeclaration === "boolean") setIncludeDeclaration(tpl.includeDeclaration)
+        if (tpl.declarationText) setDeclarationText(tpl.declarationText)
+        if (Array.isArray(tpl.extraCoverFields)) setExtraCoverFields(tpl.extraCoverFields)
+        if (tpl.crestDataUrl) setCrestDataUrl(tpl.crestDataUrl)
+        if (tpl.crestName) setCrestName(tpl.crestName)
+        if (tpl.affiliateCrestDataUrl) setAffiliateCrestDataUrl(tpl.affiliateCrestDataUrl)
+        if (tpl.affiliateCrestName) setAffiliateCrestName(tpl.affiliateCrestName)
+        if (tpl.coverLayout) setCoverLayout(tpl.coverLayout)
+        if (tpl.logoPlacement) setLogoPlacement(tpl.logoPlacement)
+        if (tpl.metaAlign) setMetaAlign(tpl.metaAlign)
+        if (typeof tpl.showPageBorder === "boolean") setShowPageBorder(tpl.showPageBorder)
+        if (typeof tpl.allCapsHeadings === "boolean") setAllCapsHeadings(tpl.allCapsHeadings)
+        if (typeof tpl.showCoverRuleLines === "boolean") setShowCoverRuleLines(tpl.showCoverRuleLines)
+        if (typeof tpl.underlineCoverValues === "boolean") setUnderlineCoverValues(tpl.underlineCoverValues)
+        if (typeof tpl.pptxIncludeVisuals === "boolean") setPptxIncludeVisuals(tpl.pptxIncludeVisuals)
+        if (tpl.crestSize) setCrestSize(tpl.crestSize)
+        if (tpl.tableMode) setTableMode(tpl.tableMode)
+        if (typeof tpl.includeTableOfContents === "boolean") setIncludeTableOfContents(tpl.includeTableOfContents)
+        if (typeof tpl.pptxIncludeSpeakerNotes === "boolean") setPptxIncludeSpeakerNotes(tpl.pptxIncludeSpeakerNotes)
+        if (tpl.academicDepth) setAcademicDepth(tpl.academicDepth)
+        if (typeof tpl.customSchoolRules === "string") setCustomSchoolRules(tpl.customSchoolRules)
+    }
+
     useEffect(() => {
         try {
+            const rawProfiles = localStorage.getItem(SAVED_SCHOOL_PROFILES_KEY)
+            if (rawProfiles) {
+                const parsedProfiles = JSON.parse(rawProfiles)
+                if (Array.isArray(parsedProfiles)) setSavedRuleProfiles(parsedProfiles)
+            }
             const raw = localStorage.getItem(SAVED_SCHOOL_TEMPLATE_KEY)
             if (!raw) return
             const tpl = JSON.parse(raw) as SavedSchoolTemplate
+            applySavedSchoolTemplate(tpl, "My Saved School Rules")
+            setHasSavedSchoolRules(true)
             if (tpl.presetId) setPresetId(tpl.presetId)
             if (tpl.institution) setInstitution(tpl.institution)
             if (tpl.department) setDepartment(tpl.department)
@@ -944,47 +1007,83 @@ export default function AssignmentStudioPage() {
         }
     }, [])
 
-    const handleSaveSchoolTemplate = () => {
+    const buildCurrentSchoolRulePayload = (profileLabel?: string): SavedSchoolTemplate => ({
+        presetId,
+        institution,
+        department,
+        programme,
+        level,
+        indexNumber,
+        citationStyle,
+        fontFamily,
+        fontSize,
+        lineSpacing,
+        showLecturer,
+        showProgrammeLevel,
+        showIndexNumber,
+        showCitationStyle,
+        showSubmissionDate,
+        showBlankLinesWhenEmpty,
+        pageNumberFormat,
+        pageNumberPosition,
+        numberCoverPage,
+        bodyAlign,
+        headingAlign,
+        includeDeclaration,
+        declarationText,
+        extraCoverFields,
+        crestDataUrl: crestDataUrl || undefined,
+        crestName: crestName || undefined,
+        affiliateCrestDataUrl: affiliateCrestDataUrl || undefined,
+        affiliateCrestName: affiliateCrestName || undefined,
+        coverLayout,
+        logoPlacement,
+        metaAlign,
+        showPageBorder,
+        allCapsHeadings,
+        showCoverRuleLines,
+        underlineCoverValues,
+        pptxIncludeVisuals,
+        crestSize,
+        tableMode,
+        includeTableOfContents,
+        pptxIncludeSpeakerNotes,
+        academicDepth,
+        customSchoolRules: customSchoolRules.trim(),
+        profileName: (profileLabel || newRuleProfileName.trim() || `${institution} (${citationStyle})`).slice(0, 72),
+        savedAt: new Date().toISOString(),
+    })
+
+    const handleSaveSchoolTemplate = (saveAsProfile: boolean | unknown = false) => {
         try {
-            const payload: SavedSchoolTemplate = {
-                presetId,
-                institution,
-                department,
-                programme,
-                level,
-                indexNumber,
-                citationStyle,
-                fontFamily,
-                fontSize,
-                lineSpacing,
-                showLecturer,
-                showProgrammeLevel,
-                showIndexNumber,
-                showCitationStyle,
-                showSubmissionDate,
-                showBlankLinesWhenEmpty,
-                pageNumberFormat,
-                pageNumberPosition,
-                numberCoverPage,
-                bodyAlign,
-                headingAlign,
-                includeDeclaration,
-                declarationText,
-                extraCoverFields,
-                crestDataUrl: crestDataUrl || undefined,
-            affiliateCrestDataUrl: affiliateCrestDataUrl || undefined,
-            coverLayout,
-            logoPlacement,
-            metaAlign,
-            showPageBorder,
-            allCapsHeadings,
-                crestName: crestName || undefined,
-            }
+            const shouldSaveProfile = saveAsProfile === true
+            const payload = buildCurrentSchoolRulePayload()
             localStorage.setItem(SAVED_SCHOOL_TEMPLATE_KEY, JSON.stringify(payload))
+            setHasSavedSchoolRules(true)
+            setActiveRuleSourceLabel(shouldSaveProfile ? (payload.profileName || "Named School Profile") : "My Saved School Rules")
+            if (shouldSaveProfile) {
+                const label = payload.profileName || `${institution} (${citationStyle})`
+                const nextProfiles = [
+                    payload,
+                    ...savedRuleProfiles.filter((p) => (p.profileName || "") !== label),
+                ].slice(0, 8)
+                setSavedRuleProfiles(nextProfiles)
+                localStorage.setItem(SAVED_SCHOOL_PROFILES_KEY, JSON.stringify(nextProfiles))
+                setNewRuleProfileName("")
+            }
             setSchoolTemplateSaved(true)
-            setTimeout(() => setSchoolTemplateSaved(false), 2600)
+            setTimeout(() => setSchoolTemplateSaved(false), 2800)
         } catch {
             // ignore storage quota errors
+        }
+    }
+
+    const handleClearSavedSchoolRules = () => {
+        try {
+            localStorage.removeItem(SAVED_SCHOOL_TEMPLATE_KEY)
+            setHasSavedSchoolRules(false)
+        } catch {
+            // ignore
         }
     }
 
@@ -1000,6 +1099,7 @@ export default function AssignmentStudioPage() {
                 programme,
                 institution,
                 extra_instructions: [
+                    customSchoolRules.trim() ? `Saved School Rules: ${customSchoolRules.trim()}` : "",
                     extraInstructions.trim(),
                     academicDepth === "DISSERTATION"
                         ? "Academic Depth: Final-Year / Dissertation Rigor — employ advanced scholarly synthesis, critical evaluation of empirical literature, methodological limitations, and formal tertiary terminology."
@@ -1264,6 +1364,11 @@ export default function AssignmentStudioPage() {
     const [tableMode, setTableMode] = useState<"auto" | "none" | "include">("auto")
     const [includeTableOfContents, setIncludeTableOfContents] = useState<boolean>(false)
     const [pptxIncludeSpeakerNotes, setPptxIncludeSpeakerNotes] = useState<boolean>(true)
+    const [customSchoolRules, setCustomSchoolRules] = useState<string>("")
+    const [hasSavedSchoolRules, setHasSavedSchoolRules] = useState<boolean>(false)
+    const [activeRuleSourceLabel, setActiveRuleSourceLabel] = useState<string>("Institutional Preset")
+    const [savedRuleProfiles, setSavedRuleProfiles] = useState<SavedSchoolTemplate[]>([])
+    const [newRuleProfileName, setNewRuleProfileName] = useState<string>("")
     const [showPptxPreviewModal, setShowPptxPreviewModal] = useState<boolean>(false)
     const [pptxPreviewIndex, setPptxPreviewIndex] = useState<number>(0)
     const [pptxPreviewLoading, setPptxPreviewLoading] = useState<boolean>(false)
@@ -1602,6 +1707,23 @@ ${formattedCitations.trim()}`
                 citation_style: citationStyle,
                 word_target: wordTarget,
                 deep_research: deepResearch,
+                table_mode: tableMode,
+                school_rules: [
+                    `Institution: ${institution}; Department: ${department}; Programme: ${programme} (${level}).`,
+                    `Mandatory Citation & Reference Standard: ${citationStyle}.`,
+                    `Typography & Layout Standard: ${fontFamily}, ${fontSize}pt, ${lineSpacing} spacing, ${bodyAlign} body alignment, ${includeTableOfContents ? "Table of Contents required" : "no Table of Contents"}.`,
+                    tableMode === "none"
+                        ? "Table Rule: STRICT PROSE ONLY — zero Markdown tables permitted."
+                        : tableMode === "include"
+                          ? "Table Rule: Include a formal academic comparative/synthesis table."
+                          : "Table Rule: Smart course-appropriate tables only when genuinely needed.",
+                    academicDepth === "DISSERTATION"
+                        ? "Academic Depth: Final-Year / Dissertation Rigor."
+                        : academicDepth === "CLINICAL_DEFENSE"
+                          ? "Academic Depth: Clinical Case & Ward Defense (Ghana MoH STG protocols)."
+                          : "Academic Depth: Standard Undergraduate Tertiary.",
+                    customSchoolRules.trim() ? `Standing Departmental / Lecturer Rules: ${customSchoolRules.trim()}` : "",
+                ].filter(Boolean).join("\n"),
                 extra_instructions: [
                     `Paper approach: ${paperApproach}.`,
                     extraInstructions.trim(),
@@ -2786,18 +2908,147 @@ ${formattedCitations.trim()}`
                                     </label>
                                 </div>
 
-                                {/* Save My School Rules Lock-In Bar */}
-                                <div className="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
-                                    <span className="text-[11px] text-slate-600">
-                                        Lock in font, font size, lecturer toggle &amp; page numbering for future assignments:
-                                    </span>
-                                    <button
-                                        type="button"
-                                        onClick={handleSaveSchoolTemplate}
-                                        className="rounded-lg bg-teal-800 hover:bg-teal-900 px-3 py-1.5 text-xs font-extrabold text-white transition cursor-pointer"
-                                    >
-                                        {schoolTemplateSaved ? "✓ School Rules Saved!" : "Save My School Rules"}
-                                    </button>
+                                {/* Standing School & Departmental Rules (Always Enforced on Generation, Audit & Export) */}
+                                <div className="pt-2.5 border-t border-slate-200/80 space-y-2 rounded-xl bg-teal-50/60 border border-teal-200/80 p-3">
+                                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-950">
+                                            Standing School &amp; Lecturer Rules (System-Enforced)
+                                        </span>
+                                        {hasSavedSchoolRules ? (
+                                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 border border-emerald-300 px-2 py-0.5 text-[10px] font-extrabold text-emerald-900">
+                                                ✓ Saved Rules Active &amp; Abided By
+                                            </span>
+                                        ) : (
+                                            <span className="text-[10px] font-semibold text-slate-500">
+                                                Not locked in yet — click Save below
+                                            </span>
+                                        )}
+                                    </div>
+                                    <textarea
+                                        rows={2}
+                                        value={customSchoolRules}
+                                        onChange={(e) => setCustomSchoolRules(e.target.value)}
+                                        placeholder="Write any standing rules for your school or department (e.g. Use British English spelling only; no first-person pronouns; cite Ghanaian MoH/GHS guidelines; never include tables in essays)."
+                                        className="w-full rounded-lg border border-teal-200 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-teal-600 focus:outline-none"
+                                    />
+                                    <div className="flex flex-wrap gap-1">
+                                        {[
+                                            "Use British English spelling only.",
+                                            "Avoid first-person pronouns (I, we, my).",
+                                            "Cite Ghanaian MoH and GHS guidelines.",
+                                            "Do not use tables; write cohesive prose only.",
+                                        ].map((chip) => (
+                                            <button
+                                                key={chip}
+                                                type="button"
+                                                onClick={() => {
+                                                    if (!customSchoolRules.includes(chip)) {
+                                                        setCustomSchoolRules((prev) => (prev.trim() ? `${prev.trim()} ${chip}` : chip))
+                                                    }
+                                                    if (chip.includes("Do not use tables")) setTableMode("none")
+                                                }}
+                                                className="rounded-md border border-teal-200 bg-white hover:bg-teal-100 px-2 py-0.5 text-[10px] font-semibold text-teal-900 transition cursor-pointer"
+                                            >
+                                                + {chip}
+                                            </button>
+                                        ))}
+                                    </div>
+
+                                    <div className="pt-1.5 flex flex-wrap items-center justify-between gap-2">
+                                        <span className="text-[11px] text-slate-700">
+                                            Saves crest, font, alignment, table mode, TOC, depth &amp; rules above so every future assignment obeys them:
+                                        </span>
+                                        <div className="flex flex-wrap items-center gap-1.5">
+                                            {hasSavedSchoolRules && (
+                                                <button
+                                                    type="button"
+                                                    onClick={handleClearSavedSchoolRules}
+                                                    className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2.5 py-1.5 text-[11px] font-bold text-slate-700 transition cursor-pointer"
+                                                >
+                                                    Reset Rules
+                                                </button>
+                                            )}
+                                            <button
+                                                type="button"
+                                                onClick={() => handleSaveSchoolTemplate(false)}
+                                                className="rounded-lg bg-teal-800 hover:bg-teal-900 px-3 py-1.5 text-xs font-extrabold text-white shadow-sm transition cursor-pointer"
+                                            >
+                                                {schoolTemplateSaved ? "✓ School Rules Locked In!" : "Save My School Rules"}
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    {/* Optional Named School Rule Profiles for students/typists handling multiple schools or lecturers */}
+                                    <div className="pt-1.5 border-t border-teal-200/70 flex flex-col sm:flex-row gap-1.5">
+                                        <input
+                                            type="text"
+                                            value={newRuleProfileName}
+                                            onChange={(e) => setNewRuleProfileName(e.target.value)}
+                                            placeholder="Optional profile name (e.g. Holy Family NMTC, KNUST, Dr. Mensah)"
+                                            className="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] text-slate-800"
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() => handleSaveSchoolTemplate(true)}
+                                            className="rounded-lg border border-teal-700 bg-white hover:bg-teal-50 px-2.5 py-1 text-[11px] font-bold text-teal-900 transition cursor-pointer"
+                                        >
+                                            + Save Named Profile
+                                        </button>
+                                    </div>
+
+                                    {(hasSavedSchoolRules || savedRuleProfiles.length > 0) && (
+                                        <div className="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-teal-200/60">
+                                            <span className="text-[10px] font-extrabold text-teal-950">
+                                                Quick Switch ({activeRuleSourceLabel}):
+                                            </span>
+                                            {hasSavedSchoolRules && (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        try {
+                                                            const raw = localStorage.getItem(SAVED_SCHOOL_TEMPLATE_KEY)
+                                                            if (raw) {
+                                                                applySavedSchoolTemplate(JSON.parse(raw) as SavedSchoolTemplate, "My Saved School Rules")
+                                                                setSchoolTemplateSaved(true)
+                                                                setTimeout(() => setSchoolTemplateSaved(false), 1800)
+                                                            }
+                                                        } catch {
+                                                            // ignore
+                                                        }
+                                                    }}
+                                                    className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold transition cursor-pointer ${
+                                                        activeRuleSourceLabel === "My Saved School Rules"
+                                                            ? "border-teal-800 bg-teal-800 text-white"
+                                                            : "border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900"
+                                                    }`}
+                                                >
+                                                    ★ My Saved School Rules
+                                                </button>
+                                            )}
+                                            {savedRuleProfiles.map((prof, idx) => {
+                                                const label = prof.profileName || prof.institution
+                                                const isCurrent = activeRuleSourceLabel === label
+                                                return (
+                                                    <button
+                                                        key={`${label}-${idx}`}
+                                                        type="button"
+                                                        onClick={() => {
+                                                            applySavedSchoolTemplate(prof, label)
+                                                            setSchoolTemplateSaved(true)
+                                                            setTimeout(() => setSchoolTemplateSaved(false), 1800)
+                                                        }}
+                                                        className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold transition cursor-pointer ${
+                                                            isCurrent
+                                                                ? "border-teal-800 bg-teal-800 text-white"
+                                                                : "border-teal-300 bg-white hover:bg-teal-100 text-teal-900"
+                                                        }`}
+                                                    >
+                                                        {label}
+                                                    </button>
+                                                )
+                                            })}
+                                        </div>
+                                    )}
                                 </div>
 
                                 <div className="space-y-1.5">

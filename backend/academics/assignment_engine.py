@@ -611,6 +611,8 @@ class AssignmentGenerateView(APIView):
         deep_research = bool(data.get("deep_research", True))
         topic = str(data.get("topic") or "").strip()
         extra_instructions = str(data.get("extra_instructions") or "").strip()[:2500]
+        school_rules = str(data.get("school_rules") or "").strip()[:2500]
+        table_mode = str(data.get("table_mode") or "auto").strip().lower()
         reference_notes = str(data.get("reference_notes") or "").strip()[:12000]
 
         if not _is_valid_tertiary_context(institution, department, programme):
@@ -780,6 +782,19 @@ class AssignmentGenerateView(APIView):
         ]
         if inst_grounding:
             prompt_parts.append(f"INSTITUTIONAL CONTEXT:\n{inst_grounding}")
+        if school_rules:
+            prompt_parts.append(
+                "MANDATORY SAVED SCHOOL & DEPARTMENTAL RULES (THE SYSTEM MUST STRICTLY ABIDE BY EVERY RULE BELOW):\n"
+                f"{school_rules}"
+            )
+        if table_mode == "none":
+            prompt_parts.append(
+                "MANDATORY TABLE PROHIBITION RULE: Do NOT include any Markdown tables or pipe-delimited grids anywhere in this paper. Present all comparisons, classifications, and data in cohesive formal academic paragraphs."
+            )
+        elif table_mode == "include":
+            prompt_parts.append(
+                "MANDATORY TABLE INCLUSION RULE: Include at least one concise, structured academic Markdown table where comparative or clinical synthesis adds clarity."
+            )
         if extra_instructions:
             prompt_parts.append(
                 "LECTURER MARKING RUBRIC / MANDATORY SUB-QUESTIONS (CRITICAL — ADDRESS EVERY SINGLE POINT EXPLICITLY):\n"
