@@ -2043,243 +2043,70 @@ export async function parseUploadedPptxTemplate(file: File): Promise<PptxTemplat
     }
 }
 
-function renderSlideIllustrationJpeg(
-    tpl: PptxTemplateOption,
-    slideIndex: number,
-    slideTitle: string,
-    bullets: string[]
-): Uint8Array | null {
-    if (typeof document === "undefined") return null
-    try {
-        const canvas = document.createElement("canvas")
-        canvas.width = 640
-        canvas.height = 760
-        const ctx = canvas.getContext("2d")
-        if (!ctx) return null
+export async function searchSingleRealSlidePhoto(queryText: string): Promise<string | null> {
+    if (typeof window === "undefined" || typeof document === "undefined") return null
+    const cleanQ = queryText.replace(/[^a-zA-Z0-9\s-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 64)
+    if (!cleanQ) return null
 
-        const pColor = `#${tpl.primaryHex}`
-        const aColor = `#${tpl.accentHex}`
-        const corpus = `${slideTitle} ${bullets.join(" ")}`.toLowerCase()
-        const isDataSlide = /\b(?:rate|prevalence|incidence|percent|%|data|statistic|mortality|morbidity|survey|trend|cohort|sample|ratio)\b/.test(corpus)
-        const isProcessSlide = /\b(?:process|protocol|step|management|care|assessment|diagnosis|intervention|evaluation|workflow|stage|phase|cycle)\b/.test(corpus)
-        const isCompareSlide = /\b(?:vs\.?|versus|comparison|difference|types|classification|acute|chronic|advantage|limitation)\b/.test(corpus)
-
-        ctx.fillStyle = "#FFFFFF"
-        ctx.fillRect(0, 0, 640, 760)
-
-        // Clean academic header strip
-        ctx.fillStyle = pColor
-        ctx.fillRect(0, 0, 640, 128)
-        ctx.fillStyle = aColor
-        ctx.fillRect(0, 120, 640, 8)
-
-        ctx.fillStyle = "rgba(255,255,255,0.85)"
-        ctx.font = "bold 15px sans-serif"
-        const modeTag = isDataSlide
-            ? "QUANTITATIVE & EPIDEMIOLOGICAL SUMMARY"
-            : isProcessSlide
-              ? "CLINICAL & PROCEDURAL PATHWAY"
-              : isCompareSlide
-                ? "COMPARATIVE ANALYTICAL MATRIX"
-                : "STRUCTURED CONCEPTUAL SYNTHESIS"
-        ctx.fillText(`${modeTag}  •  0${slideIndex}`, 34, 46)
-
-        ctx.fillStyle = "#FFFFFF"
-        ctx.font = "bold 22px sans-serif"
-        const shortTitle = slideTitle.length > 38 ? `${slideTitle.slice(0, 35)}...` : slideTitle
-        ctx.fillText(shortTitle, 34, 86)
-
-        const items = (bullets.length > 0 ? bullets : [slideTitle]).slice(0, 4)
-
-        if (isDataSlide) {
-            // Quantitative Bar Chart extracted from numbers or comparative indicators
-            ctx.fillStyle = "#F8FAFC"
-            ctx.fillRect(32, 162, 576, 360)
-            ctx.strokeStyle = "#CBD5E1"
-            ctx.lineWidth = 2
-            ctx.strokeRect(32, 162, 576, 360)
-
-            // Axes
-            ctx.strokeStyle = "#64748B"
-            ctx.lineWidth = 2
-            ctx.beginPath()
-            ctx.moveTo(86, 200)
-            ctx.lineTo(86, 462)
-            ctx.lineTo(576, 462)
-            ctx.stroke()
-
-            const barColors = [pColor, aColor, "#0284C7", "#475569"]
-            items.forEach((raw, i) => {
-                const numMatch = raw.match(/(\d+(?:\.\d+)?)\s*%/)
-                const pct = numMatch ? Math.min(100, Math.max(18, parseFloat(numMatch[1]))) : [78, 64, 52, 41][i % 4]
-                const barH = Math.round((pct / 100) * 225)
-                const bx = 114 + i * 114
-                const by = 462 - barH
-
-                ctx.fillStyle = barColors[i % barColors.length]
-                ctx.fillRect(bx, by, 72, barH)
-
-                ctx.fillStyle = "#0F172A"
-                ctx.font = "bold 16px sans-serif"
-                ctx.textAlign = "center"
-                ctx.fillText(numMatch ? `${numMatch[1]}%` : `M${i + 1}`, bx + 36, by - 10)
-
-                const lbl = raw.replace(/^•\s*/, "").split(/[:—–-]/)[0].trim().slice(0, 13)
-                ctx.fillStyle = "#334155"
-                ctx.font = "13px sans-serif"
-                ctx.fillText(lbl, bx + 36, 488)
-                ctx.textAlign = "left"
-            })
-
-            // Key note strip
-            ctx.fillStyle = "#F1F5F9"
-            ctx.fillRect(32, 546, 576, 174)
-            ctx.fillStyle = pColor
-            ctx.font = "bold 16px sans-serif"
-            ctx.fillText("Key Analytical Indicators", 52, 580)
-            ctx.fillStyle = "#1E293B"
-            ctx.font = "15px sans-serif"
-            items.slice(0, 3).forEach((it, idx2) => {
-                ctx.fillText(`• ${it.replace(/^•\s*/, "").slice(0, 56)}`, 52, 614 + idx2 * 32)
-            })
-        } else if (isProcessSlide) {
-            // Connected Vertical Pathway Nodes with Chevron Arrows
-            items.forEach((raw, i) => {
-                const y = 160 + i * 144
-                ctx.fillStyle = "#F8FAFC"
-                ctx.strokeStyle = i === 0 ? pColor : "#CBD5E1"
-                ctx.lineWidth = i === 0 ? 3 : 2
-                ctx.beginPath()
-                ctx.roundRect(36, y, 568, 108, 14)
-                ctx.fill()
-                ctx.stroke()
-
-                ctx.fillStyle = i % 2 === 0 ? pColor : aColor
-                ctx.fillRect(36, y, 88, 108)
-                ctx.fillStyle = "#FFFFFF"
-                ctx.font = "bold 15px sans-serif"
-                ctx.textAlign = "center"
-                ctx.fillText("STEP", 80, y + 46)
-                ctx.font = "bold 24px sans-serif"
-                ctx.fillText(`0${i + 1}`, 80, y + 76)
-                ctx.textAlign = "left"
-
-                const txt = raw.replace(/^•\s*/, "")
-                ctx.fillStyle = "#0F172A"
-                ctx.font = "bold 17px sans-serif"
-                ctx.fillText(txt.slice(0, 42), 144, y + 46)
-                if (txt.length > 42) {
-                    ctx.fillStyle = "#475569"
-                    ctx.font = "15px sans-serif"
-                    ctx.fillText(txt.slice(42, 86) + (txt.length > 86 ? "..." : ""), 144, y + 76)
-                }
-
-                if (i < items.length - 1) {
-                    ctx.fillStyle = aColor
-                    ctx.font = "bold 22px sans-serif"
-                    ctx.textAlign = "center"
-                    ctx.fillText("▼", 320, y + 132)
-                    ctx.textAlign = "left"
-                }
-            })
-        } else if (isCompareSlide && items.length >= 2) {
-            // Side-by-Side Two-Column Comparative Matrix
-            const half = Math.ceil(items.length / 2)
-            const colA = items.slice(0, half)
-            const colB = items.slice(half)
-            const cols = [
-                { title: "Domain / Group A", list: colA, color: pColor, x: 32 },
-                { title: "Domain / Group B", list: colB, color: aColor, x: 332 },
-            ]
-            cols.forEach((col) => {
-                ctx.fillStyle = "#F8FAFC"
-                ctx.strokeStyle = "#CBD5E1"
-                ctx.lineWidth = 2
-                ctx.fillRect(col.x, 164, 276, 556)
-                ctx.strokeRect(col.x, 164, 276, 556)
-
-                ctx.fillStyle = col.color
-                ctx.fillRect(col.x, 164, 276, 54)
-                ctx.fillStyle = "#FFFFFF"
-                ctx.font = "bold 17px sans-serif"
-                ctx.fillText(col.title, col.x + 18, 198)
-
-                col.list.forEach((entry, rIdx) => {
-                    const ry = 246 + rIdx * 210
+    const toJpeg = (imgUrl: string): Promise<string | null> =>
+        new Promise((resolve) => {
+            const img = new Image()
+            img.crossOrigin = "anonymous"
+            const timer = window.setTimeout(() => resolve(null), 4500)
+            img.onload = () => {
+                window.clearTimeout(timer)
+                try {
+                    const maxDim = 960
+                    const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 800, img.naturalHeight || 600))
+                    const w = Math.max(320, Math.round((img.naturalWidth || 800) * scale))
+                    const h = Math.max(240, Math.round((img.naturalHeight || 600) * scale))
+                    const canvas = document.createElement("canvas")
+                    canvas.width = w
+                    canvas.height = h
+                    const ctx = canvas.getContext("2d")
+                    if (!ctx) return resolve(null)
                     ctx.fillStyle = "#FFFFFF"
-                    ctx.strokeStyle = "#E2E8F0"
-                    ctx.fillRect(col.x + 16, ry, 244, 180)
-                    ctx.strokeRect(col.x + 16, ry, 244, 180)
-
-                    const words = entry.replace(/^•\s*/, "").split(/\s+/)
-                    let line = ""
-                    let ly = ry + 34
-                    ctx.fillStyle = "#1E293B"
-                    ctx.font = "15px sans-serif"
-                    for (const w of words) {
-                        const test = line ? `${line} ${w}` : w
-                        if (ctx.measureText(test).width > 214) {
-                            ctx.fillText(line, col.x + 28, ly)
-                            line = w
-                            ly += 24
-                            if (ly > ry + 158) break
-                        } else {
-                            line = test
-                        }
-                    }
-                    if (line && ly <= ry + 158) ctx.fillText(line, col.x + 28, ly)
-                })
-            })
-        } else {
-            // Structured Academic Synthesis Cards
-            items.slice(0, 3).forEach((item, i) => {
-                const y = 166 + i * 184
-                ctx.fillStyle = "#F8FAFC"
-                ctx.strokeStyle = "#CBD5E1"
-                ctx.lineWidth = 2
-                ctx.beginPath()
-                ctx.roundRect(32, y, 576, 158, 16)
-                ctx.fill()
-                ctx.stroke()
-
-                ctx.fillStyle = i % 2 === 0 ? pColor : aColor
-                ctx.beginPath()
-                ctx.arc(76, y + 79, 24, 0, Math.PI * 2)
-                ctx.fill()
-
-                ctx.fillStyle = "#FFFFFF"
-                ctx.font = "bold 20px sans-serif"
-                ctx.textAlign = "center"
-                ctx.fillText(String(i + 1), 76, y + 86)
-                ctx.textAlign = "left"
-
-                const cleanItem = item.replace(/^•\s*/, "")
-                ctx.fillStyle = "#0F172A"
-                ctx.font = "bold 18px sans-serif"
-                ctx.fillText(cleanItem.slice(0, 40), 118, y + 54)
-                if (cleanItem.length > 40) {
-                    ctx.fillStyle = "#334155"
-                    ctx.font = "16px sans-serif"
-                    ctx.fillText(cleanItem.slice(40, 84), 118, y + 86)
+                    ctx.fillRect(0, 0, w, h)
+                    ctx.drawImage(img, 0, 0, w, h)
+                    resolve(canvas.toDataURL("image/jpeg", 0.88))
+                } catch {
+                    resolve(null)
                 }
-                if (cleanItem.length > 84) {
-                    ctx.fillStyle = "#64748B"
-                    ctx.font = "15px sans-serif"
-                    ctx.fillText(cleanItem.slice(84, 126) + (cleanItem.length > 126 ? "..." : ""), 118, y + 116)
-                }
-            })
+            }
+            img.onerror = () => {
+                window.clearTimeout(timer)
+                resolve(null)
+            }
+            img.src = imgUrl
+        })
+
+    try {
+        const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(
+            cleanQ + " filetype:bitmap"
+        )}&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=800&format=json&origin=*`
+        const res = await fetch(apiUrl)
+        if (!res.ok) return null
+        const data = await res.json()
+        const pages = Object.values(data?.query?.pages || {}) as Array<{
+            title?: string
+            imageinfo?: Array<{ thumburl?: string; url?: string }>
+        }>
+        const valid = pages.filter((p) => {
+            const t = (p.title || "").toLowerCase()
+            return !/logo|icon|flag|coat_of_arms|map_of|symbol|signature/.test(t)
+        })
+        // Pick a randomized match among top 4 so clicking "Swap Photo" gives a fresh real photo
+        const ordered = valid.slice(0, 4).sort(() => Math.random() - 0.5).concat(valid.slice(4))
+        for (const p of ordered) {
+            const candidate = p.imageinfo?.[0]?.thumburl || p.imageinfo?.[0]?.url || ""
+            if (!candidate) continue
+            const jpeg = await toJpeg(candidate)
+            if (jpeg) return jpeg
         }
-
-        ctx.strokeStyle = "#E2E8F0"
-        ctx.lineWidth = 4
-        ctx.strokeRect(2, 2, 636, 756)
-
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.9)
-        const decoded = decodeJpegDataUrl(dataUrl)
-        return decoded ? decoded.bytes : null
     } catch {
         return null
     }
+    return null
 }
 
 export async function enrichMetaWithRealSlideImages(
@@ -2378,6 +2205,7 @@ export interface PptxPreviewSlide {
     notes: string
     isCover?: boolean
     visualDataUrl?: string
+    visualCaption?: string
 }
 
 export function buildPptxPreviewSlides(
@@ -2389,7 +2217,6 @@ export function buildPptxPreviewSlides(
     slides: PptxPreviewSlide[]
 } {
     const tpl = PPTX_TEMPLATES.find((t) => t.id === templateId) || PPTX_TEMPLATES[0]
-    const isIllustrated = tpl.category === "ILLUSTRATED"
     const blocks = applyTableModeToBlocks(parseMarkdownBlocks(bodyMarkdown), meta.tableMode)
     const slides: PptxPreviewSlide[] = []
 
@@ -2496,25 +2323,15 @@ export function buildPptxPreviewSlides(
     flushSlide()
 
     const enableVisuals = meta.pptxIncludeVisuals !== false
-    let visualCount = 0
-    slides.forEach((sl, idx) => {
-        if (sl.isCover) return
-        const realUrl = meta.pptxSlideImages?.[idx]
-        if (realUrl) {
-            sl.visualDataUrl = realUrl
-            visualCount += 1
-            return
-        }
-        if ((isIllustrated || (enableVisuals && idx >= 2)) && visualCount < 6) {
-            const bytes = renderSlideIllustrationJpeg(tpl, idx, sl.title, sl.bullets)
-            if (bytes) {
-                let bin = ""
-                for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i])
-                sl.visualDataUrl = `data:image/jpeg;base64,${btoa(bin)}`
-                visualCount += 1
+    if (enableVisuals) {
+        slides.forEach((sl, idx) => {
+            if (sl.isCover) return
+            const realUrl = meta.pptxSlideImages?.[idx]
+            if (realUrl) {
+                sl.visualDataUrl = realUrl
             }
-        }
-    })
+        })
+    }
 
     if (meta.pptxIncludeSpeakerNotes === false) { slides.forEach((s) => { s.notes = "" }) }
     return { template: tpl, slides }
@@ -2714,16 +2531,7 @@ export function exportAssignmentPptx(
                 visualCount += 1
                 return
             }
-            if ((isIllustrated || (enableVisuals && idx >= 2)) && visualCount < 6) {
-                const imgBytes = renderSlideIllustrationJpeg(tpl, idx, sl.title, sl.bullets)
-                if (imgBytes) {
-                    mediaCounter += 1
-                    const mName = `image${mediaCounter}.jpg`
-                    entries.push({ path: `ppt/media/${mName}`, content: imgBytes })
-                    slideImageMap.set(idx, { name: mName, width: 640, height: 760 })
-                    visualCount += 1
-                }
-            }
+
         })
     }
 

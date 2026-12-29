@@ -10,6 +10,7 @@ import {
     enrichMetaWithRealSlideImages,
     exportAssignmentPptx,
     parseUploadedPptxTemplate,
+    searchSingleRealSlidePhoto,
     type AssignmentCoverMeta,
     type PptxPreviewSlide,
     type PptxTemplateId,
@@ -126,7 +127,7 @@ export default function PowerPointStudioPage() {
     const [sourceNotes, setSourceNotes] = useState<string>("")
     const [showSourceDrawer, setShowSourceDrawer] = useState<boolean>(false)
 
-    const [selectedTemplate, setSelectedTemplate] = useState<PptxTemplateId>("visual_clinical_rounds")
+    const [selectedTemplate, setSelectedTemplate] = useState<PptxTemplateId>("ms_ppt_facet")
     const [customUploadedTemplate, setCustomUploadedTemplate] = useState<PptxTemplateOption | null>(null)
     const [customPrimaryHex, setCustomPrimaryHex] = useState<string>("")
     const [customAccentHex, setCustomAccentHex] = useState<string>("")
@@ -140,10 +141,13 @@ export default function PowerPointStudioPage() {
     const [rawDeckMarkdown, setRawDeckMarkdown] = useState<string>("")
 
     const [generating, setGenerating] = useState<boolean>(false)
-    const [fetchingPhotos, setFetchingPhotos] = useState<boolean>(false)
     const [errorMsg, setErrorMsg] = useState<string>("")
     const [statusBanner, setStatusBanner] = useState<string>("")
     const [notesCopied, setNotesCopied] = useState<boolean>(false)
+
+    // Full-Deck Slide Show Preview & Single-Slide Real Photo Fetch
+    const [fullPreviewOpen, setFullPreviewOpen] = useState<boolean>(false)
+    const [singlePhotoLoading, setSinglePhotoLoading] = useState<boolean>(false)
 
     // Presenter Rehearsal Mode
     const [rehearsalOpen, setRehearsalOpen] = useState<boolean>(false)
@@ -221,7 +225,7 @@ export default function PowerPointStudioPage() {
                         crestDataUrl: data.crestDataUrl || undefined,
                     },
                     data.generatedContent,
-                    "visual_clinical_rounds"
+                    "ms_ppt_facet"
                 )
                 setSlides(built.slides)
                 setActiveSlideIndex(0)
@@ -380,6 +384,21 @@ export default function PowerPointStudioPage() {
         setActiveSlideIndex(0)
         setErrorMsg("")
         setStatusBanner(`Converted "${rec.topic}" into ${built.slides.length} presentation slides.`)
+        if (includeVisuals) {
+            enrichMetaWithRealSlideImages(
+                { ...buildMeta(rec.topic), pptxIncludeVisuals: true },
+                rec.content
+            )
+                .then((enr) => {
+                    setSlides((prev) =>
+                        prev.map((sl, idx) => ({
+                            ...sl,
+                            visualDataUrl: enr.pptxSlideImages?.[idx] || sl.visualDataUrl,
+                        }))
+                    )
+                })
+                .catch(() => {})
+        }
     }
 
     const persistCurrentDeckToHistory = (deckTitle: string, deckMarkdown: string) => {
@@ -479,21 +498,21 @@ export default function PowerPointStudioPage() {
 
             const baseM = buildMeta(finalTitle)
             const built = buildPptxPreviewSlides(baseM, content, selectedTemplate)
-            setSlides(built.slides)
+            const targetTotal = Math.max(3, Math.min(25, Number(slideCountTarget) || 8))
+            const trimmedSlides = built.slides.slice(0, targetTotal)
+            setSlides(trimmedSlides)
             setActiveSlideIndex(0)
             persistCurrentDeckToHistory(finalTitle, content)
-            setStatusBanner(`Generated ${built.slides.length} widescreen slides & saved to your history.`)
+            setStatusBanner(`Generated ${trimmedSlides.length} widescreen slides & saved to your history.`)
 
             if (includeVisuals) {
-                setFetchingPhotos(true)
-                try {
+                    try {
                     const enrichedM = await enrichMetaWithRealSlideImages(baseM, content)
                     const enrichedBuilt = buildPptxPreviewSlides(enrichedM, content, selectedTemplate)
                     setSlides(enrichedBuilt.slides)
                 } catch {
                     // keep built-in vector/canvas illustrations if network photo lookup fails
                 } finally {
-                    setFetchingPhotos(false)
                 }
             }
         } catch (err: unknown) {
@@ -518,29 +537,21 @@ export default function PowerPointStudioPage() {
         }
     }
 
-    const handleEnrichSlidePhotos = async () => {
-        if (slides.length === 0) return
-        setFetchingPhotos(true)
+    const handleFindRealPhotoForCurrentSlide = async () => {
+        if (!currentSlide) return
+        setSinglePhotoLoading(true)
         setErrorMsg("")
         try {
-            const mdForLookup =
-                rawDeckMarkdown.trim() ||
-                slides
-                    .filter((s) => !s.isCover)
-                    .map((s) => `## ${s.title}\n${s.bullets.map((b) => `- ${b}`).join("\n")}`)
-                    .join("\n\n")
-            const enrichedM = await enrichMetaWithRealSlideImages(buildMeta(), mdForLookup)
-            setSlides((prev) =>
-                prev.map((sl, idx) => ({
-                    ...sl,
-                    visualDataUrl: enrichedM.pptxSlideImages?.[idx] || sl.visualDataUrl,
-                }))
-            )
-            setStatusBanner("Updated slides with relevant educational visuals.")
-        } catch {
-            setErrorMsg("Could not fetch additional slide visuals right now.")
+            const q = currentSlide.isCover ? topic : `${currentSlide.title} ${topic}`.trim()
+            const photoUrl = await searchSingleRealSlidePhoto(q)
+            if (photoUrl) {
+                updateSlideField(activeSlideIndex, { visualDataUrl: photoUrl })
+                setStatusBanner(`Attached real photo to Slide ${activeSlideIndex + 1}.`)
+            } else {
+                setErrorMsg("No matching public photo found for that heading—you can upload any picture from your phone/PC.")
+            }
         } finally {
-            setFetchingPhotos(false)
+            setSinglePhotoLoading(false)
         }
     }
 
@@ -812,18 +823,39 @@ export default function PowerPointStudioPage() {
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-700 mb-1">Target Slides</label>
-                                    <select
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                                        Number of Slides (3–25)
+                                    </label>
+                                    <input
+                                        type="number"
+                                        min={3}
+                                        max={25}
                                         value={slideCountTarget}
-                                        onChange={(e) => setSlideCountTarget(Number(e.target.value))}
-                                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-900"
-                                    >
-                                        <option value={6}>6 Slides (Quick Brief)</option>
-                                        <option value={8}>8 Slides (Standard Seminar)</option>
-                                        <option value={10}>10 Slides (Detailed Case)</option>
-                                        <option value={12}>12 Slides (Full Defense)</option>
-                                    </select>
+                                        onChange={(e) => {
+                                            const val = parseInt(e.target.value, 10)
+                                            setSlideCountTarget(Number.isNaN(val) ? 8 : Math.max(3, Math.min(25, val)))
+                                        }}
+                                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-black text-slate-900"
+                                    />
                                 </div>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="text-[11px] font-bold text-slate-500 mr-1">Quick picks:</span>
+                                {[5, 8, 10, 12, 15, 20].map((cnt) => (
+                                    <button
+                                        key={cnt}
+                                        type="button"
+                                        onClick={() => setSlideCountTarget(cnt)}
+                                        className={`rounded-lg px-2 py-0.5 text-[11px] font-extrabold transition cursor-pointer ${
+                                            slideCountTarget === cnt
+                                                ? "bg-amber-600 text-white"
+                                                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                                        }`}
+                                    >
+                                        {cnt} slides
+                                    </button>
+                                ))}
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1083,23 +1115,20 @@ export default function PowerPointStudioPage() {
                                             {activeTpl.name}
                                         </h2>
                                     </div>
-                                    <div className="grid grid-cols-1 sm:flex sm:items-center gap-2 w-full sm:w-auto">
-                                        {includeVisuals && (
-                                            <button
-                                                type="button"
-                                                disabled={fetchingPhotos}
-                                                onClick={handleEnrichSlidePhotos}
-                                                className="rounded-xl border border-teal-700 bg-teal-50 hover:bg-teal-100 px-3 py-2 text-xs font-extrabold text-teal-950 transition cursor-pointer"
-                                            >
-                                                {fetchingPhotos ? "Fetching Visuals..." : "Refresh Slide Visuals"}
-                                            </button>
-                                        )}
+                                    <div className="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-center gap-2 w-full sm:w-auto">
+                                        <button
+                                            type="button"
+                                            onClick={() => setFullPreviewOpen(true)}
+                                            className="rounded-xl border border-teal-700 bg-teal-50 hover:bg-teal-100 px-3 py-2 text-xs font-extrabold text-teal-950 transition cursor-pointer"
+                                        >
+                                            👁 Preview Full Deck
+                                        </button>
                                         <button
                                             type="button"
                                             onClick={handleSaveDeckClick}
                                             className="rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 px-3 py-2 text-xs font-extrabold text-slate-900 transition cursor-pointer"
                                         >
-                                            Save Deck to History
+                                            Save Deck
                                         </button>
                                         <button
                                             type="button"
@@ -1118,6 +1147,21 @@ export default function PowerPointStudioPage() {
                                             Slide {activeSlideIndex + 1} of {slides.length}
                                         </span>
                                         <div className="flex flex-wrap items-center gap-1.5">
+                                            <button
+                                                type="button"
+                                                onClick={() => slideImageInputRef.current?.click()}
+                                                className="rounded-lg bg-teal-700 hover:bg-teal-800 px-2.5 py-1 text-xs font-extrabold text-white cursor-pointer"
+                                            >
+                                                📷 Insert Picture
+                                            </button>
+                                            <button
+                                                type="button"
+                                                disabled={singlePhotoLoading}
+                                                onClick={handleFindRealPhotoForCurrentSlide}
+                                                className="rounded-lg border border-teal-300 bg-teal-50 hover:bg-teal-100 disabled:opacity-50 px-2.5 py-1 text-xs font-extrabold text-teal-950 cursor-pointer"
+                                            >
+                                                {singlePhotoLoading ? "Finding Photo..." : "🔍 Real Photo"}
+                                            </button>
                                             <button
                                                 type="button"
                                                 onClick={handleAddSlide}
@@ -1299,12 +1343,17 @@ export default function PowerPointStudioPage() {
                                                     </div>
 
                                                     {currentSlide.visualDataUrl && includeVisuals && (
-                                                        <div className="sm:col-span-5 flex flex-col items-center justify-center">
+                                                        <div className="sm:col-span-5 flex flex-col items-center justify-center gap-1.5">
                                                             <img
                                                                 src={currentSlide.visualDataUrl}
                                                                 alt={currentSlide.title}
-                                                                className="max-h-44 sm:max-h-56 w-auto rounded-xl border border-slate-200 object-contain shadow-xs bg-white"
+                                                                className="max-h-44 sm:max-h-56 w-full rounded-xl border border-slate-200 object-cover shadow-sm bg-white"
                                                             />
+                                                            {currentSlide.visualCaption && (
+                                                                <span className="text-[10px] font-semibold text-slate-500 text-center">
+                                                                    {currentSlide.visualCaption}
+                                                                </span>
+                                                            )}
                                                         </div>
                                                     )}
                                                 </div>
@@ -1332,33 +1381,39 @@ export default function PowerPointStudioPage() {
                                                     Customize Slide Content, Visual &amp; Presenter Notes
                                                 </h3>
                                             </div>
-                                            {!currentSlide.isCover && (
-                                                <div className="flex items-center gap-2">
-                                                    <input
-                                                        ref={slideImageInputRef}
-                                                        type="file"
-                                                        accept="image/*"
-                                                        className="hidden"
-                                                        onChange={(e) => handleUploadCustomSlideImage(e.target.files?.[0])}
-                                                    />
+                                            <div className="flex flex-wrap items-center gap-2">
+                                                <input
+                                                    ref={slideImageInputRef}
+                                                    type="file"
+                                                    accept="image/*"
+                                                    className="hidden"
+                                                    onChange={(e) => handleUploadCustomSlideImage(e.target.files?.[0])}
+                                                />
+                                                <button
+                                                    type="button"
+                                                    onClick={() => slideImageInputRef.current?.click()}
+                                                    className="rounded-lg bg-teal-700 hover:bg-teal-800 px-3 py-1.5 text-xs font-extrabold text-white cursor-pointer"
+                                                >
+                                                    📷 Insert Picture from Device
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    disabled={singlePhotoLoading}
+                                                    onClick={handleFindRealPhotoForCurrentSlide}
+                                                    className="rounded-lg border border-teal-300 bg-teal-50 hover:bg-teal-100 px-3 py-1.5 text-xs font-extrabold text-teal-950 cursor-pointer"
+                                                >
+                                                    {singlePhotoLoading ? "Searching..." : "🔍 Swap Real Photo"}
+                                                </button>
+                                                {currentSlide.visualDataUrl && (
                                                     <button
                                                         type="button"
-                                                        onClick={() => slideImageInputRef.current?.click()}
-                                                        className="rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 px-3 py-1.5 text-xs font-extrabold text-slate-800 cursor-pointer"
+                                                        onClick={() => updateSlideField(activeSlideIndex, { visualDataUrl: undefined, visualCaption: undefined })}
+                                                        className="rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 px-2.5 py-1.5 text-xs font-bold text-rose-800 cursor-pointer"
                                                     >
-                                                        + Upload Slide Picture
+                                                        Remove Picture
                                                     </button>
-                                                    {currentSlide.visualDataUrl && (
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => updateSlideField(activeSlideIndex, { visualDataUrl: undefined })}
-                                                            className="rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 px-2.5 py-1.5 text-xs font-bold text-rose-800 cursor-pointer"
-                                                        >
-                                                            Remove Visual
-                                                        </button>
-                                                    )}
-                                                </div>
-                                            )}
+                                                )}
+                                            </div>
                                         </div>
 
                                         <div>
@@ -1443,6 +1498,173 @@ export default function PowerPointStudioPage() {
                     </div>
                 </div>
             </div>
+
+            {/* Full-Deck Slide Show Preview Modal */}
+            {fullPreviewOpen && currentSlide && (
+                <div className="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-xs flex flex-col justify-between p-3 sm:p-6">
+                    <div className="mx-auto w-full max-w-6xl flex flex-wrap items-center justify-between gap-2 text-white">
+                        <div className="flex items-center gap-2.5">
+                            <span className="rounded-lg bg-teal-500 px-2.5 py-1 text-xs font-black text-slate-950">
+                                FULL DECK PREVIEW
+                            </span>
+                            <span className="text-xs sm:text-sm font-bold text-slate-200">
+                                Slide {activeSlideIndex + 1} of {slides.length} • {activeTpl.name}
+                            </span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <button
+                                type="button"
+                                onClick={handleDownloadPptx}
+                                className="rounded-xl bg-amber-500 hover:bg-amber-400 px-3.5 py-1.5 text-xs font-black text-slate-950 cursor-pointer"
+                            >
+                                Download .PPTX
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setFullPreviewOpen(false)}
+                                className="rounded-xl bg-slate-800 hover:bg-slate-700 px-3.5 py-1.5 text-xs font-extrabold text-white cursor-pointer"
+                            >
+                                Close Preview ✕
+                            </button>
+                        </div>
+                    </div>
+
+                    <div className="mx-auto w-full max-w-5xl my-auto">
+                        <div
+                            className="relative rounded-2xl border border-slate-700 shadow-2xl overflow-hidden aspect-video flex flex-col justify-between p-6 sm:p-12"
+                            style={{
+                                backgroundColor: currentSlide.isCover ? `#${activeTpl.primaryHex}` : `#${activeTpl.bgHex}`,
+                                backgroundImage:
+                                    currentSlide.isCover && activeTpl.coverBgDataUrl
+                                        ? `linear-gradient(rgba(15, 23, 42, 0.62), rgba(15, 23, 42, 0.68)), url(${activeTpl.coverBgDataUrl})`
+                                        : undefined,
+                                backgroundSize: "cover",
+                                backgroundPosition: "center",
+                                color: currentSlide.isCover ? "#FFFFFF" : "#0F172A",
+                                fontFamily: activeTpl.fontFamily || "inherit",
+                            }}
+                        >
+                            {currentSlide.isCover ? (
+                                <div className="relative z-10 my-auto space-y-4 text-center max-w-3xl mx-auto">
+                                    {crestDataUrl && (
+                                        <img
+                                            src={crestDataUrl}
+                                            alt="Crest"
+                                            className="mx-auto h-16 w-16 sm:h-20 sm:w-20 object-contain rounded-xl bg-white/95 p-1.5"
+                                        />
+                                    )}
+                                    <div
+                                        className="inline-block rounded-full px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider"
+                                        style={{ backgroundColor: `#${activeTpl.accentHex}`, color: "#FFFFFF" }}
+                                    >
+                                        {courseCode || programme || "Academic Seminar"}
+                                    </div>
+                                    <h2 className="text-xl sm:text-3xl md:text-4xl font-black leading-tight text-white">
+                                        {currentSlide.title}
+                                    </h2>
+                                    <div className="space-y-1.5 text-xs sm:text-base text-white/90 font-medium">
+                                        {currentSlide.bullets.map((line, i) => (
+                                            <p key={i}>{line}</p>
+                                        ))}
+                                    </div>
+                                </div>
+                            ) : (
+                                <>
+                                    <div className="space-y-2">
+                                        <div className="flex items-center justify-between">
+                                            <span
+                                                className="text-xs font-black uppercase tracking-wider"
+                                                style={{ color: `#${activeTpl.accentHex}` }}
+                                            >
+                                                {courseCode ? `${courseCode} • ` : ""}Slide {activeSlideIndex + 1}
+                                            </span>
+                                            <span className="text-xs font-semibold text-slate-400">{institution}</span>
+                                        </div>
+                                        <h3
+                                            className="text-lg sm:text-2xl md:text-3xl font-black leading-tight border-b-2 pb-2.5"
+                                            style={{
+                                                color: `#${activeTpl.primaryHex}`,
+                                                borderColor: `#${activeTpl.accentHex}`,
+                                            }}
+                                        >
+                                            {currentSlide.title}
+                                        </h3>
+                                    </div>
+
+                                    <div
+                                        className={`my-auto py-4 grid gap-6 items-center ${
+                                            currentSlide.visualDataUrl && includeVisuals
+                                                ? "grid-cols-1 sm:grid-cols-12"
+                                                : "grid-cols-1"
+                                        }`}
+                                    >
+                                        <div className={currentSlide.visualDataUrl && includeVisuals ? "sm:col-span-7" : "col-span-1"}>
+                                            <ul className="space-y-3 text-sm sm:text-lg font-medium text-slate-800">
+                                                {currentSlide.bullets.map((b, i) => (
+                                                    <li key={i} className="flex items-start gap-3">
+                                                        <span
+                                                            className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full"
+                                                            style={{ backgroundColor: `#${activeTpl.accentHex}` }}
+                                                        />
+                                                        <span>{b}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                        {currentSlide.visualDataUrl && includeVisuals && (
+                                            <div className="sm:col-span-5 flex flex-col items-center justify-center">
+                                                <img
+                                                    src={currentSlide.visualDataUrl}
+                                                    alt={currentSlide.title}
+                                                    className="max-h-56 sm:max-h-72 w-full rounded-xl border border-slate-200 object-cover shadow-md bg-white"
+                                                />
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    <div className="flex items-center justify-between text-xs font-semibold text-slate-400 pt-2 border-t border-slate-200/70">
+                                        <span>{studentName || "NursifyGH Academic Presentation"}</span>
+                                        <span>
+                                            {activeSlideIndex + 1} / {slides.length}
+                                        </span>
+                                    </div>
+                                </>
+                            )}
+                        </div>
+                    </div>
+
+                    <div className="mx-auto w-full max-w-5xl flex items-center justify-between gap-3">
+                        <button
+                            type="button"
+                            disabled={activeSlideIndex === 0}
+                            onClick={() => setActiveSlideIndex((i) => Math.max(0, i - 1))}
+                            className="rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white cursor-pointer"
+                        >
+                            ← Previous Slide
+                        </button>
+                        <div className="flex gap-1.5 overflow-x-auto max-w-md py-1">
+                            {slides.map((_, idx) => (
+                                <button
+                                    key={idx}
+                                    type="button"
+                                    onClick={() => setActiveSlideIndex(idx)}
+                                    className={`h-2.5 rounded-full transition cursor-pointer ${
+                                        idx === activeSlideIndex ? "w-7 bg-amber-400" : "w-2.5 bg-slate-600 hover:bg-slate-400"
+                                    }`}
+                                />
+                            ))}
+                        </div>
+                        <button
+                            type="button"
+                            disabled={activeSlideIndex === slides.length - 1}
+                            onClick={() => setActiveSlideIndex((i) => Math.min(slides.length - 1, i + 1))}
+                            className="rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-40 px-4 py-2.5 text-xs sm:text-sm font-black text-slate-950 cursor-pointer"
+                        >
+                            Next Slide →
+                        </button>
+                    </div>
+                </div>
+            )}
 
             {/* Presenter Rehearsal & Viva Teleprompter Modal */}
             {rehearsalOpen && currentSlide && (
