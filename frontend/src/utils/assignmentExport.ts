@@ -50,6 +50,9 @@ export interface AssignmentCoverMeta {
     pptxIncludeVisuals?: boolean
     pptxSlideImages?: Record<number, string>
     crestSize?: "compact" | "standard" | "large"
+    tableMode?: "auto" | "none" | "include"
+    includeTableOfContents?: boolean
+    pptxIncludeSpeakerNotes?: boolean
     headingAlign?: "left" | "center" | "right"
     includeDeclaration?: boolean
     declarationText?: string
@@ -593,6 +596,34 @@ function formatPageNumberLabel(
     return String(pageNum)
 }
 
+export function applyTableModeToBlocks(
+    blocks: ReturnType<typeof parseMarkdownBlocks>,
+    tableMode?: "auto" | "none" | "include"
+) {
+    if (tableMode !== "none") return blocks
+    const out: ReturnType<typeof parseMarkdownBlocks> = []
+    for (const blk of blocks) {
+        if (blk.kind === "table") {
+            for (const row of blk.rows) {
+                const pairs = row
+                    .map((cell, idx) => {
+                        const h = (blk.headers[idx] || "").trim()
+                        const c = (cell || "").trim()
+                        if (!c || c === "-") return ""
+                        return h ? `${h}: ${c}` : c
+                    })
+                    .filter(Boolean)
+                if (pairs.length > 0) {
+                    out.push({ kind: "paragraph", text: `${pairs.join("; ")}.` })
+                }
+            }
+        } else {
+            out.push(blk)
+        }
+    }
+    return out
+}
+
 export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: string) {
     const serifFonts = new Set(["Times New Roman", "Georgia", "Cambria", "Garamond"])
     const isSerif = serifFonts.has(meta.fontFamily)
@@ -776,8 +807,9 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     coverOps.push("ET")
 
     // Build body pages (1-inch margins = 72pt; Arabic page numbering starts at 1 on Body Page 1)
-    const blocks = parseMarkdownBlocks(bodyMarkdown)
+    const blocks = applyTableModeToBlocks(parseMarkdownBlocks(bodyMarkdown), meta.tableMode)
     const bodyPageOps: string[][] = []
+    const tocEntries: Array<{ title: string; page: number }> = []
     let curOps: string[] = []
     let y = 755
     const leftMargin = 72
@@ -895,6 +927,9 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         if (y - neededH < bottomLimit) {
             startNewBodyPage()
         }
+        if (isHeading) {
+            tocEntries.push({ title: blk.text, page: bodyPageOps.length + 1 })
+        }
 
         curOps.push("BT")
         if (isHeading) y -= 4
@@ -971,6 +1006,27 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         coverStreamParts.push(...buildPdfPageNumOp(1))
     }
     const pageStreams: string[] = [coverStreamParts.join("\n")]
+
+    if (meta.includeTableOfContents && tocEntries.length > 0) {
+        let tOps: string[] = ["BT", `/F2 13 Tf 1 0 0 1 ${leftMargin} 745 Tm (TABLE OF CONTENTS) Tj`]
+        let ty = 710
+        for (const item of tocEntries) {
+            if (ty < 84) {
+                tOps.push("ET")
+                pageStreams.push(tOps.join("\n"))
+                tOps = ["BT"]
+                ty = 745
+            }
+            const cleanT = item.title.slice(0, 58)
+            const pgStr = String(item.page)
+            const dots = ".".repeat(Math.max(4, 68 - cleanT.length - pgStr.length))
+            const lineStr = `${cleanT} ${dots} ${pgStr}`
+            tOps.push(`/F1 10.5 Tf 1 0 0 1 ${leftMargin} ${ty.toFixed(1)} Tm (${escapePdf(lineStr)}) Tj`)
+            ty -= 20
+        }
+        tOps.push("ET")
+        pageStreams.push(tOps.join("\n"))
+    }
 
     bodyPageOps.forEach((bOps, pIdx) => {
         const runningText = [meta.courseCode, meta.assignmentTitle].filter(Boolean).join(" — ") || meta.institution
@@ -1304,8 +1360,38 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         centerPara(meta.assignmentTitle.toUpperCase(), 26, true, 240)
     )
 
-    const blocks = parseMarkdownBlocks(bodyMarkdown)
-    const bodyBlocks: string[] = []
+    const blocks = applyTableModeToBlocks(parseMarkdownBlocks(bodyMarkdown), meta.tableMode)
+    const tocDocxBlocks: string[] = []
+    if (meta.includeTableOfContents) {
+        const estEntries: Array<{ title: string; page: number }> = []
+        let estLines = 3
+        for (const b of blocks) {
+            if (b.kind === "heading") {
+                if (isReferencesHeading(b.text) && estLines > 4) {
+                    estLines = Math.ceil(estLines / 38) * 38 + 1
+                }
+                estEntries.push({ title: b.text, page: Math.max(1, Math.ceil(estLines / 38)) })
+                estLines += 3
+            } else if (b.kind === "table") {
+                estLines += (b.rows.length + 2) * 2
+            } else {
+                estLines += Math.max(1, Math.ceil(b.text.length / 78)) + 1
+            }
+        }
+        if (estEntries.length > 0) {
+            tocDocxBlocks.push(
+                `<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="120" w:after="240"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="28"/></w:rPr><w:t>TABLE OF CONTENTS</w:t></w:r></w:p>`
+            )
+            for (const entry of estEntries) {
+                tocDocxBlocks.push(
+                    `<w:p><w:pPr><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="9026"/></w:tabs><w:spacing w:after="120"/></w:pPr>` +
+                    `<w:r><w:rPr>${rFonts}<w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">${escapeXml(entry.title)}</w:t><w:tab/><w:t>${entry.page}</w:t></w:r></w:p>`
+                )
+            }
+            tocDocxBlocks.push(`<w:p><w:r><w:br w:type="page"/></w:r></w:p>`)
+        }
+    }
+    const bodyBlocks: string[] = [...tocDocxBlocks, ]
     let inReferences = false
     const docxHeadingJc =
         meta.headingAlign === "center" ? "center" : meta.headingAlign === "right" ? "right" : "left"
@@ -1798,7 +1884,7 @@ export async function enrichMetaWithRealSlideImages(
     bodyMarkdown: string
 ): Promise<AssignmentCoverMeta> {
     if (typeof window === "undefined" || typeof document === "undefined") return meta
-    const blocks = parseMarkdownBlocks(bodyMarkdown)
+    const blocks = applyTableModeToBlocks(parseMarkdownBlocks(bodyMarkdown), meta.tableMode)
     const headings = blocks
         .filter((b): b is { kind: "heading"; text: string } => b.kind === "heading")
         .map((h) => h.text.replace(/^\d+(?:\.\d+)*\.?\s*/, "").trim())
@@ -1901,7 +1987,7 @@ export function buildPptxPreviewSlides(
 } {
     const tpl = PPTX_TEMPLATES.find((t) => t.id === templateId) || PPTX_TEMPLATES[0]
     const isIllustrated = tpl.category === "ILLUSTRATED"
-    const blocks = parseMarkdownBlocks(bodyMarkdown)
+    const blocks = applyTableModeToBlocks(parseMarkdownBlocks(bodyMarkdown), meta.tableMode)
     const slides: PptxPreviewSlide[] = []
 
     const presenterLine =
@@ -2027,6 +2113,7 @@ export function buildPptxPreviewSlides(
         }
     })
 
+    if (meta.pptxIncludeSpeakerNotes === false) { slides.forEach((s) => { s.notes = "" }) }
     return { template: tpl, slides }
 }
 
@@ -2041,7 +2128,7 @@ export function exportAssignmentPptx(
     const isGrid = tpl.id === "clean_seminar_grid"
     const fontName = isSerif ? "Georgia" : "Calibri"
 
-    const blocks = parseMarkdownBlocks(bodyMarkdown)
+    const blocks = applyTableModeToBlocks(parseMarkdownBlocks(bodyMarkdown), meta.tableMode)
     const slides: Array<{ title: string; bullets: string[]; notes: string; isCover?: boolean }> = []
 
     const presenterLine =

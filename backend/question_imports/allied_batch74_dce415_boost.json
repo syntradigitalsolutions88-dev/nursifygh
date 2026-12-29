@@ -1,0 +1,264 @@
+{
+  "DCE-415": [
+    {
+      "text": "A Municipal Health Directorate trains 45 Community Health Nurses on cold-chain vaccine temperature logging. In a programme logic model, the number of nurses trained is classified as which indicator?",
+      "rationale": "Output indicators measure the direct, immediate deliverables resulting from programme activities (such as staff trained or sessions held), whereas outcome and impact indicators capture behavioral change and morbidity/mortality reductions.",
+      "choices": [
+        {
+          "text": "Input indicator",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Output indicator",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Outcome indicator",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Impact indicator",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A CHPS compound submits its monthly outpatient morbidity return to DHIMS2 on the 14th of the following month instead of the Ghana Health Service 5th-day deadline. Which data quality dimension is compromised?",
+      "rationale": "Timeliness measures whether health facility reports are submitted and entered into DHIMS2 within the officially mandated reporting window so managers can act on current trends.",
+      "choices": [
+        {
+          "text": "Completeness",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Timeliness",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Internal consistency",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "External validity",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Six months after launching an Adolescent Health Corner programme, a District Health Management Team assesses workflow bottlenecks to refine nurse counseling protocols. Which evaluation type is being conducted?",
+      "rationale": "Process (formative) evaluation examines how a programme is operating during implementation to identify operational gaps and improve service delivery before final outcomes are judged.",
+      "choices": [
+        {
+          "text": "Summative impact evaluation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Cost-benefit evaluation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Process evaluation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ex-post economic audit",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Which formulation best satisfies SMART criteria for a district antenatal care (ANC) monitoring objective?",
+      "rationale": "A SMART indicator is Specific, Measurable, Achievable, Relevant, and Time-bound, defining both a baseline/target percentage and a clear deadline.",
+      "choices": [
+        {
+          "text": "Improve maternal health services across all sub-districts soon",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Increase the proportion of pregnant women completing at least 4 ANC visits from 68% to 85% by December 2027",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ensure every pregnant woman in Ghana attends clinic weekly forever",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Reduce maternal complaints in the outpatient department",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "An M&E officer combines quantitative DHIMS2 Penta-3 coverage figures with caregiver focus group discussions to explain dropout rates. What evaluation principle does this illustrate?",
+      "rationale": "Methodological triangulation integrates quantitative routine data with qualitative findings to cross-verify patterns and explain underlying causes of service utilization gaps.",
+      "choices": [
+        {
+          "text": "Methodological triangulation",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Ecological fallacy",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Selection bias",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Attrition weighting",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Why does a Disease Control Officer conduct a baseline survey prior to mass distribution of Long-Lasting Insecticidal Nets (LLINs)?",
+      "rationale": "Baseline measurements establish the pre-intervention reference point against which subsequent changes in net ownership and malaria parasitaemia can be objectively compared.",
+      "choices": [
+        {
+          "text": "To establish a pre-intervention benchmark for measuring net programme change",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "To replace routine DHIMS2 monthly morbidity reporting permanently",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To eliminate the need for post-distribution supervision",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "To calculate staff payroll allowances",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "When computing district Measles-Rubella 1 (MR1) immunization coverage in DHIMS2, which denominator is standard?",
+      "rationale": "Routine infant immunization coverage for vaccines given at 9 months uses the estimated number of surviving infants (children under 1 year) in the catchment population.",
+      "choices": [
+        {
+          "text": "Total district population across all age groups",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Estimated surviving infants (under 1 year) in the catchment area",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Women of reproductive age (15\u201349 years)",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Total outpatient department attendance for the quarter",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "A DHMT samples 19 households per supervision area using a decision threshold to rapidly classify sub-districts as meeting or missing an 80% Vitamin A target. Which M&E method is this?",
+      "rationale": "Lot Quality Assurance Sampling (LQAS) uses small random samples (often n=19) per supervision area to classify local performance against a predetermined coverage benchmark.",
+      "choices": [
+        {
+          "text": "Lot Quality Assurance Sampling (LQAS)",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Capture-recapture census estimation",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Matched case-control regression",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Delphi expert consensus",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "Under Ghana's National Tuberculosis Control Programme (NTP), how is the TB Treatment Success Rate categorized in an M&E framework?",
+      "rationale": "The proportion of bacteriologically confirmed TB patients who are cured or complete treatment reflects intermediate clinical effectiveness, making it a core outcome indicator.",
+      "choices": [
+        {
+          "text": "Input indicator",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Process indicator",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Outcome indicator",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Infrastructure indicator",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    },
+    {
+      "text": "During a rainy-season cholera outbreak, what attribute of a public health surveillance system measures the proportion of true community cholera cases detected and reported by facilities?",
+      "rationale": "Surveillance sensitivity is the proportion of true cases of a health event in the population that are detected and captured by the reporting system.",
+      "choices": [
+        {
+          "text": "Positive predictive value",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Simplicity",
+          "is_correct": false,
+          "rationale": ""
+        },
+        {
+          "text": "Sensitivity",
+          "is_correct": true,
+          "rationale": ""
+        },
+        {
+          "text": "Acceptability",
+          "is_correct": false,
+          "rationale": ""
+        }
+      ]
+    }
+  ]
+}

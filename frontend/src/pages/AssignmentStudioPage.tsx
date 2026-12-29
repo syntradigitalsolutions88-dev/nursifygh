@@ -622,6 +622,9 @@ interface SavedSchoolTemplate {
     underlineCoverValues?: boolean
     pptxIncludeVisuals?: boolean
     crestSize?: "compact" | "standard" | "large"
+    tableMode?: "auto" | "none" | "include"
+    includeTableOfContents?: boolean
+    pptxIncludeSpeakerNotes?: boolean
 }
 
 interface IntegrityReviewReport {
@@ -921,6 +924,9 @@ export default function AssignmentStudioPage() {
             if (tpl.bodyAlign) setBodyAlign(tpl.bodyAlign)
             if (tpl.headingAlign) setHeadingAlign(tpl.headingAlign)
             if (tpl.crestSize) setCrestSize(tpl.crestSize)
+            if (tpl.tableMode) setTableMode(tpl.tableMode)
+            if (typeof tpl.includeTableOfContents === "boolean") setIncludeTableOfContents(tpl.includeTableOfContents)
+            if (typeof tpl.pptxIncludeSpeakerNotes === "boolean") setPptxIncludeSpeakerNotes(tpl.pptxIncludeSpeakerNotes)
             if (typeof tpl.includeDeclaration === "boolean") setIncludeDeclaration(tpl.includeDeclaration)
             if (tpl.declarationText) setDeclarationText(tpl.declarationText)
             if (Array.isArray(tpl.extraCoverFields)) setExtraCoverFields(tpl.extraCoverFields)
@@ -1255,6 +1261,9 @@ export default function AssignmentStudioPage() {
     const [underlineCoverValues, setUnderlineCoverValues] = useState<boolean>(true)
     const [pptxIncludeVisuals, setPptxIncludeVisuals] = useState<boolean>(true)
     const [crestSize, setCrestSize] = useState<"compact" | "standard" | "large">("standard")
+    const [tableMode, setTableMode] = useState<"auto" | "none" | "include">("auto")
+    const [includeTableOfContents, setIncludeTableOfContents] = useState<boolean>(false)
+    const [pptxIncludeSpeakerNotes, setPptxIncludeSpeakerNotes] = useState<boolean>(true)
     const [showPptxPreviewModal, setShowPptxPreviewModal] = useState<boolean>(false)
     const [pptxPreviewIndex, setPptxPreviewIndex] = useState<number>(0)
     const [pptxPreviewLoading, setPptxPreviewLoading] = useState<boolean>(false)
@@ -2616,6 +2625,40 @@ ${formattedCitations.trim()}`
                                     </div>
                                 </div>
 
+                                {/* Table Formatting Mode (Some schools forbid tables in essays) */}
+                                <div className="pt-2 border-t border-slate-200/80 space-y-1.5">
+                                    <div className="flex flex-wrap items-center justify-between gap-1">
+                                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                                            Tables &amp; Structure Mode
+                                        </span>
+                                        <span className="text-[10px] text-slate-500">
+                                            Choose Prose Only if your lecturer forbids tables
+                                        </span>
+                                    </div>
+                                    <div className="grid grid-cols-3 gap-1.5 rounded-lg border border-slate-300 bg-white p-1">
+                                        {(
+                                            [
+                                                { id: "auto", label: "Smart (Auto)" },
+                                                { id: "none", label: "Prose Only (No Tables)" },
+                                                { id: "include", label: "Include Tables" },
+                                            ] as const
+                                        ).map((opt) => (
+                                            <button
+                                                key={opt.id}
+                                                type="button"
+                                                onClick={() => setTableMode(opt.id)}
+                                                className={`rounded-md py-1.5 px-2 text-[11px] font-bold transition cursor-pointer ${
+                                                    tableMode === opt.id
+                                                        ? "bg-teal-800 text-white"
+                                                        : "text-slate-700 hover:bg-slate-100"
+                                                }`}
+                                            >
+                                                {opt.label}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+
                                 {/* School Crest / Logo Scale (Defaults to Standard) */}
                                 <div className="pt-2 border-t border-slate-200/80 space-y-1.5">
                                     <div className="flex flex-wrap items-center justify-between gap-1">
@@ -2730,8 +2773,16 @@ ${formattedCitations.trim()}`
                                         <span>Underline cover fields</span>
                                     </label>
                                     <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" checked={includeTableOfContents} onChange={(e) => setIncludeTableOfContents(e.target.checked)} className="rounded border-slate-300" />
+                                        <span>Include Table of Contents (PDF/Word)</span>
+                                    </label>
+                                    <label className="inline-flex items-center gap-1.5 cursor-pointer">
                                         <input type="checkbox" checked={pptxIncludeVisuals} onChange={(e) => setPptxIncludeVisuals(e.target.checked)} className="rounded border-slate-300" />
-                                        <span>PPTX synthesis diagrams</span>
+                                        <span>PPTX visuals &amp; diagrams</span>
+                                    </label>
+                                    <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" checked={pptxIncludeSpeakerNotes} onChange={(e) => setPptxIncludeSpeakerNotes(e.target.checked)} className="rounded border-slate-300" />
+                                        <span>PPTX presenter speaker notes</span>
                                     </label>
                                 </div>
 
@@ -4452,7 +4503,7 @@ ${formattedCitations.trim()}`
                                     {/* Speaker Notes Box */}
                                     <div className="rounded-xl border border-slate-200 bg-white p-3.5">
                                         <div className="text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">
-                                            Presenter Speaker Notes (Included in .pptx)
+                                            {pptxIncludeSpeakerNotes ? "Presenter Speaker Notes (Included in .pptx)" : "Presenter Speaker Notes (Disabled for this export)"}
                                         </div>
                                         <p className="text-xs text-slate-700 leading-relaxed">
                                             {curSlide.notes}
