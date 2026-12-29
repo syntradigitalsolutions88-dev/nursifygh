@@ -6,6 +6,7 @@ import { openUpgradeModal } from "../components/UpgradeModal"
 import api from "../api/client"
 import {
     exportAssignmentDocx,
+    formatInstitutionTitleCase,
     auditAcademicFormalism, cleanAcademicFormalism, exportAssignmentPdf,
     exportAssignmentPptx, enrichMetaWithRealSlideImages, buildPptxPreviewSlides,
     PPTX_TEMPLATES,
@@ -420,11 +421,12 @@ function computeRequirementProof(params: {
     hasInstitution: boolean
     includeDeclaration: boolean
 }): RequirementProofMetrics {
-    const text = params.content.trim()
+    const text = String(params.content || "").trim()
     const words = text ? text.split(/\s+/).filter(Boolean) : []
     const wordCount = words.length
 
-    const nums = (params.wordTarget.match(/\d+/g) || []).map(Number)
+    const safeWordTarget = String(params.wordTarget || "1200-1500 words")
+    const nums = (safeWordTarget.match(/\d+/g) || []).map(Number)
     const targetMin = nums[0] || 1000
     const targetMax = nums[1] || Math.round(targetMin * 1.35)
     const wordTargetMet = wordCount >= Math.round(targetMin * 0.85)
@@ -443,7 +445,7 @@ function computeRequirementProof(params: {
         .filter((l) => l.length > 18 && !l.startsWith("#"))
     const referenceItemsCount = referenceLines.length
 
-    const isVancouver = params.citationStyle.toLowerCase().includes("vancouver")
+    const isVancouver = String(params.citationStyle || "APA 7th Edition").toLowerCase().includes("vancouver")
     let inTextCount = 0
     let matchedCitations = 0
     const unmatchedCitations: string[] = []
@@ -722,12 +724,54 @@ function getSchoolProfilesKey(userId?: string | number | null): string {
     return userId ? `${SAVED_SCHOOL_PROFILES_KEY}_${userId}` : `${SAVED_SCHOOL_PROFILES_KEY}_guest`
 }
 
+function normalizeSavedAssignmentRecord(raw: Partial<SavedAssignmentRecord>): SavedAssignmentRecord {
+    const cleanInst = formatInstitutionTitleCase(raw.institution || "") || "Tertiary Health Institution"
+    const sName = String(raw.studentName || "")
+    const idxNum = String(raw.indexNumber || "")
+    return {
+        id: String(raw.id || `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`),
+        savedAt: String(raw.savedAt || "Saved Draft"),
+        presetId: String(raw.presetId || "nmtc_moh"),
+        institution: cleanInst,
+        department: String(raw.department || "Department of Health Sciences"),
+        programme: String(raw.programme || "Health Sciences"),
+        level: String(raw.level || "Level 200"),
+        courseCode: String(raw.courseCode || ""),
+        courseTitle: String(raw.courseTitle || ""),
+        lecturerName: String(raw.lecturerName || ""),
+        submissionDate: String(raw.submissionDate || ""),
+        submissionMode: raw.submissionMode === "GROUP" ? "GROUP" : "INDIVIDUAL",
+        studentName: sName,
+        indexNumber: idxNum,
+        groupName: String(raw.groupName || ""),
+        groupMembers:
+            Array.isArray(raw.groupMembers) && raw.groupMembers.length > 0
+                ? raw.groupMembers
+                : [{ name: sName, indexNumber: idxNum }],
+        assignmentType: raw.assignmentType || "ESSAY",
+        citationStyle: String(raw.citationStyle || "APA 7th Edition"),
+        fontFamily: String(raw.fontFamily || "Times New Roman"),
+        fontSize: raw.fontSize || "12pt",
+        lineSpacing: raw.lineSpacing || "1.5",
+        wordTarget: String(raw.wordTarget || "1200-1500 words"),
+        paperApproach: raw.paperApproach,
+        formattedPaperTitle: String(raw.formattedPaperTitle || raw.topic || "Academic Assignment"),
+        topic: String(raw.topic || "Academic Assignment"),
+        content: String(raw.content || ""),
+    }
+}
+
 function loadSavedAssignments(userId?: string | number | null): SavedAssignmentRecord[] {
     try {
-        const raw = localStorage.getItem(getSavedAssignmentsKey(userId))
+        const primaryKey = getSavedAssignmentsKey(userId)
+        let raw = localStorage.getItem(primaryKey)
+        if (!raw && userId) {
+            raw = localStorage.getItem("nursifygh_saved_assignments_v2_guest")
+        }
         if (!raw) return []
         const parsed = JSON.parse(raw)
-        return Array.isArray(parsed) ? parsed : []
+        if (!Array.isArray(parsed)) return []
+        return parsed.map((item) => normalizeSavedAssignmentRecord(item))
     } catch {
         return []
     }
@@ -1814,13 +1858,9 @@ ${formattedCitations.trim()}`
         })
     }
 
-    const handleReopenSaved = (rec: SavedAssignmentRecord) => {
-        try {
-            window.scrollTo({ top: 0, behavior: "smooth" })
-        } catch {
-            // ignore scroll errors
-        }
-        setPresetId(rec.presetId || "nmtc_moh")
+    const handleReopenSaved = (rawRec: SavedAssignmentRecord) => {
+        const rec = normalizeSavedAssignmentRecord(rawRec)
+        setPresetId(rec.presetId)
         setInstitution(rec.institution)
         setDepartment(rec.department)
         setProgramme(rec.programme)
@@ -1833,11 +1873,7 @@ ${formattedCitations.trim()}`
         setStudentName(rec.studentName)
         setIndexNumber(rec.indexNumber)
         setGroupName(rec.groupName)
-        setGroupMembers(
-            rec.groupMembers && rec.groupMembers.length > 0
-                ? rec.groupMembers
-                : [{ name: rec.studentName || "", indexNumber: rec.indexNumber || "" }]
-        )
+        setGroupMembers(rec.groupMembers)
         setAssignmentType(rec.assignmentType)
         setCitationStyle(rec.citationStyle)
         setCitationStyleInput(rec.citationStyle)
@@ -1848,8 +1884,30 @@ ${formattedCitations.trim()}`
         if (rec.paperApproach) setPaperApproach(rec.paperApproach)
         setFormattedPaperTitle(rec.formattedPaperTitle || rec.topic)
         setTopic(rec.topic)
+        setIsEditingDraft(false)
+        setReviewReport(null)
+
+        if (!rec.content.trim()) {
+            setGeneratedContent("")
+            setErrorMsg("That saved entry did not contain body text. Your topic and school settings have been restored — click Generate to rebuild it.")
+            try {
+                window.scrollTo({ top: 0, behavior: "smooth" })
+            } catch {
+                // ignore scroll errors
+            }
+            return
+        }
+
         setGeneratedContent(rec.content)
         setErrorMsg("")
+        window.setTimeout(() => {
+            const targetEl = document.getElementById("generated-output-panel")
+            if (targetEl) {
+                targetEl.scrollIntoView({ behavior: "smooth", block: "start" })
+            } else {
+                window.scrollTo({ top: 0, behavior: "smooth" })
+            }
+        }, 80)
     }
 
     const handleDeleteSaved = (id: string) => {
@@ -2064,7 +2122,7 @@ ${formattedCitations.trim()}`
     }
 
     const buildCoverMeta = (): AssignmentCoverMeta => ({
-        institution: institution.trim() || "Tertiary Health Institution",
+        institution: formatInstitutionTitleCase(institution) || "Tertiary Health Institution",
         department: department.trim() || "Department of Health Sciences",
         programme: programme.trim() || userProgLabel,
         level: level.trim() || "Level 200",
@@ -3652,7 +3710,7 @@ ${formattedCitations.trim()}`
                                                     {rec.topic}
                                                 </p>
                                                 <p className="text-xs text-slate-600 mt-0.5 truncate">
-                                                    {[rec.courseCode, rec.institution].filter(Boolean).join(" • ")} • {rec.savedAt}
+                                                    {[rec.courseCode, formatInstitutionTitleCase(rec.institution)].filter(Boolean).join(" • ")} • {rec.savedAt}
                                                 </p>
                                             </div>
                                             <button
@@ -4276,7 +4334,7 @@ ${formattedCitations.trim()}`
                                 .map((l) => l.trim())
                                 .filter((l) => l.startsWith("## ") && !l.startsWith("### "))
                             return (
-                            <div className="rounded-2xl border border-emerald-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
+                            <div id="generated-output-panel" className="rounded-2xl border border-emerald-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
                                 {/* Live Requirement Proof Scorecard */}
                                 <div className="rounded-xl border border-teal-200 bg-gradient-to-r from-teal-50/90 via-emerald-50/70 to-white p-3.5 space-y-2.5">
                                     <div className="flex flex-wrap items-center justify-between gap-2">

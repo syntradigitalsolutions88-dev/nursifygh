@@ -9,6 +9,7 @@ import {
     buildPptxPreviewSlides,
     enrichMetaWithRealSlideImages,
     exportAssignmentPptx,
+    formatInstitutionTitleCase,
     parseUploadedPptxTemplate,
     loadPresetMsTemplatePhotos,
     searchRealSlidePhotoChoices,
@@ -166,7 +167,7 @@ export default function PowerPointStudioPage() {
     const slideImageInputRef = useRef<HTMLInputElement | null>(null)
 
     const buildMeta = (overrideTitle?: string): AssignmentCoverMeta => ({
-        institution: institution.trim() || "Tertiary Health Institution",
+        institution: formatInstitutionTitleCase(institution) || "Tertiary Health Institution",
         department: department.trim() || "Department of Health Sciences",
         programme: programme.trim() || "Health Sciences",
         level: level.trim() || "Level 200",
@@ -453,7 +454,7 @@ export default function PowerPointStudioPage() {
 
     const persistCurrentDeckToHistory = (deckTitle: string, deckMarkdown: string) => {
         const updatedList = saveDeckToLocalHistory(user?.id, {
-            institution: institution.trim() || "Tertiary Health Institution",
+            institution: formatInstitutionTitleCase(institution) || "Tertiary Health Institution",
             department: department.trim() || "Department of Health Sciences",
             programme: programme.trim() || "Health Sciences",
             level: level.trim() || "Level 200",
@@ -512,7 +513,7 @@ export default function PowerPointStudioPage() {
                 .join("\n")
 
             const payload = {
-                institution: institution.trim() || "Tertiary Health Institution",
+                institution: formatInstitutionTitleCase(institution) || "Tertiary Health Institution",
                 department: department.trim() || "Department of Health Sciences",
                 programme: programme.trim() || "Health Sciences",
                 level: level.trim() || "Level 200",
@@ -1514,7 +1515,7 @@ export default function PowerPointStudioPage() {
                                                 </div>
 
                                                 <div className="flex items-center justify-between text-[11px] font-semibold text-slate-400 pt-1 border-t border-slate-200/70">
-                                                    <span>{[courseCode, institution].filter(Boolean).join(" • ") || studentName || "Academic Seminar"}</span>
+                                                    <span>{[courseCode, formatInstitutionTitleCase(institution)].filter(Boolean).join(" • ") || studentName || "Academic Seminar"}</span>
                                                     <span>
                                                         {activeSlideIndex + 1} / {slides.length}
                                                     </span>
@@ -1907,7 +1908,7 @@ export default function PowerPointStudioPage() {
                                     </div>
 
                                     <div className="flex items-center justify-between text-xs font-semibold text-slate-400 pt-2 border-t border-slate-200/70">
-                                        <span>{[courseCode, institution].filter(Boolean).join(" • ") || studentName || "Academic Seminar"}</span>
+                                        <span>{[courseCode, formatInstitutionTitleCase(institution)].filter(Boolean).join(" • ") || studentName || "Academic Seminar"}</span>
                                         <span>
                                             {activeSlideIndex + 1} / {slides.length}
                                         </span>

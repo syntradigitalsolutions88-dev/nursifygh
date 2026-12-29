@@ -244,6 +244,35 @@ const TS_AI_CLICHE_MAP: Array<[RegExp, string]> = [
     [/\bin light of the fact that\b/gi, "because"],
 ]
 
+export function formatInstitutionTitleCase(raw: string): string {
+    const cleaned = (raw || "").replace(/\s+/g, " ").trim()
+    if (!cleaned) return ""
+    const minorWords = new Set(["of", "and", "the", "for", "in", "at", "on", "to", "by", "with"])
+    const knownAcronyms = new Set([
+        "KNUST", "UG", "UCC", "UDS", "UHAS", "UEW", "UMAT", "GIMPA", "UPSA",
+        "NMTC", "MOH", "GHS", "CHAG", "HTU", "ATU", "KTU", "TTU", "BTU", "STU",
+        "CCTU", "SDA", "PRESEC", "UENR", "CKT-UTAS", "SDD-UBIDS", "AAMUSTED",
+    ])
+    return cleaned
+        .split(" ")
+        .map((word, idx) => {
+            const match = word.match(/^([^A-Za-z0-9]*)([A-Za-z0-9.-]+)([^A-Za-z0-9]*)$/)
+            if (!match) return word
+            const [, prefix, core, suffix] = match
+            const upper = core.toUpperCase()
+            if (knownAcronyms.has(upper) || (core.length >= 2 && core.length <= 6 && core === upper && /[A-Z]/.test(core))) {
+                return `${prefix}${upper}${suffix}`
+            }
+            const lower = core.toLowerCase()
+            if (idx > 0 && minorWords.has(lower)) {
+                return `${prefix}${lower}${suffix}`
+            }
+            const titled = lower.replace(/(^|[-.])([a-z])/g, (_, sep, ch) => `${sep}${ch.toUpperCase()}`)
+            return `${prefix}${titled}${suffix}`
+        })
+        .join(" ")
+}
+
 export function cleanAcademicFormalism(raw: string): string {
     let text = (raw || "").trim()
     text = text.replace(/^```[a-zA-Z]*\s*/g, "").replace(/\s*```$/g, "")
@@ -808,7 +837,7 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     if (logoPlacement === "top" && (jpeg || affJpeg)) {
         cy = drawCrests(cy) - 6
     }
-    const instClean = cleanAcademicPunctuation(meta.institution)
+    const instClean = formatInstitutionTitleCase(cleanAcademicPunctuation(meta.institution))
     const instText = useCaps ? instClean.toUpperCase() : instClean
     for (const line of wrapLinesByPdfWidth(instText, 445, 14.5, true)) {
         centerLine(line, cy, true, 14.5)
@@ -1451,7 +1480,8 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         return `<w:tbl>${tblPr}<w:tblGrid>${gridCols}</w:tblGrid>${allRowsXml}</w:tbl><w:p/>`
     }
 
-    const instHeading = useCaps ? meta.institution.toUpperCase() : meta.institution
+    const formattedInst = formatInstitutionTitleCase(meta.institution)
+    const instHeading = useCaps ? formattedInst.toUpperCase() : formattedInst
     const deptHeading = useCaps ? meta.department.toUpperCase() : meta.department
     const courseHeading = [meta.courseCode, meta.courseTitle].filter(Boolean).join(": ")
     const coverBlocks: string[] = [
@@ -2622,7 +2652,7 @@ export function buildPptxPreviewSlides(
             : `Presented by: ${meta.studentName || "Student"}${meta.indexNumber ? ` (${meta.indexNumber})` : ""}`
 
     const pptxCoverBullets: string[] = [
-        meta.institution,
+        formatInstitutionTitleCase(meta.institution),
         [
             meta.department,
             meta.coverVisibility?.showProgrammeLevel !== false
@@ -2768,7 +2798,7 @@ export function exportAssignmentPptx(
             : `Presented by: ${meta.studentName || "Student"}${meta.indexNumber ? ` (${meta.indexNumber})` : ""}`
 
     const pptxCoverBullets: string[] = [
-        meta.institution,
+        formatInstitutionTitleCase(meta.institution),
         [meta.department, (meta.coverVisibility?.showProgrammeLevel !== false) ? [meta.programme, meta.level ? `(${meta.level})` : ""].filter(Boolean).join(" ") : ""].filter(Boolean).join(" • "),
         [meta.courseCode, meta.courseTitle].filter(Boolean).join(": "),
         presenterLine,
@@ -3250,7 +3280,7 @@ export function exportAssignmentPptx(
       <p:sp>
         <p:nvSpPr><p:cNvPr id="4" name="Footer"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
         <p:spPr><a:xfrm><a:off x="685800" y="6248400"/><a:ext cx="10820400" cy="365760"/></a:xfrm></p:spPr>
-        <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:pPr algn="l"/><a:r><a:rPr lang="en-GB" sz="1100"><a:solidFill><a:srgbClr val="64748B"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(`${[meta.courseCode, meta.institution].filter(Boolean).join("  •  ") ? `${[meta.courseCode, meta.institution].filter(Boolean).join("  •  ")}  |  Slide ${sNum} of ${slides.length}` : `Slide ${sNum} of ${slides.length}`}`)}</a:t></a:r></a:p></p:txBody>
+        <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:pPr algn="l"/><a:r><a:rPr lang="en-GB" sz="1100"><a:solidFill><a:srgbClr val="64748B"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(`${[meta.courseCode, formatInstitutionTitleCase(meta.institution)].filter(Boolean).join("  •  ") ? `${[meta.courseCode, formatInstitutionTitleCase(meta.institution)].filter(Boolean).join("  •  ")}  |  Slide ${sNum} of ${slides.length}` : `Slide ${sNum} of ${slides.length}`}`)}</a:t></a:r></a:p></p:txBody>
       </p:sp>
     </p:spTree>
   </p:cSld>
