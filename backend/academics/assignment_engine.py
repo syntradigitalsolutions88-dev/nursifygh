@@ -251,6 +251,26 @@ AI_CLICHE_REPLACEMENTS: list[tuple[str, str]] = [
     (r"\bmyriad of\b", "range of"),
     (r"\bplethora of\b", "wide range of"),
     (r"\bseamless integration\b", "coordinated integration"),
+    (r"\bplays a pivotal role in\b", "contributes directly to"),
+    (r"\bpivotal role\b", "central role"),
+    (r"\bparamount importance\b", "high clinical significance"),
+    (r"\bof paramount\b", "of major"),
+    (r"\bgame[- ]changer\b", "significant clinical advancement"),
+    (r"\bcutting[- ]edge\b", "current evidence-based"),
+    (r"\bstate[- ]of[- ]the[- ]art\b", "modern standard"),
+    (r"\brobust framework\b", "structured framework"),
+    (r"\bharness(?:ing)? the power of\b", "applying"),
+    (r"\bunlock(?:ing)? the potential of\b", "improving"),
+    (r"\bshed(?:ding)? light on\b", "clarifying"),
+    (r"\bpave(?:s|d|ing)? the way for\b", "support"),
+    (r"\bembark(?:ing)? on\b", "initiating"),
+    (r"\bin light of the fact that\b", "because"),
+    (r"\bdue to the fact that\b", "because"),
+    (r"\bat the end of the day\b", "ultimately"),
+    (r"\bthereby ensuring that\b", "which ensures that"),
+    (r"\baims to provide a comprehensive overview of\b", "examines"),
+    (r"\bthis essay will delve into\b", "this paper examines"),
+    (r"\bthis paper will explore\b", "this paper examines"),
 ]
 
 
@@ -296,15 +316,104 @@ def _format_academic_title(raw_topic: str) -> str:
     return " ".join(titled)
 
 
+_CONTRACTION_EXPANSIONS: list[tuple[str, str]] = [
+    (r"\bcan't\b", "cannot"),
+    (r"\bwon't\b", "will not"),
+    (r"\bshan't\b", "shall not"),
+    (r"\bdon't\b", "do not"),
+    (r"\bdoesn't\b", "does not"),
+    (r"\bdidn't\b", "did not"),
+    (r"\bcouldn't\b", "could not"),
+    (r"\bwouldn't\b", "would not"),
+    (r"\bshouldn't\b", "should not"),
+    (r"\bisn't\b", "is not"),
+    (r"\baren't\b", "are not"),
+    (r"\bwasn't\b", "was not"),
+    (r"\bweren't\b", "were not"),
+    (r"\bhasn't\b", "has not"),
+    (r"\bhaven't\b", "have not"),
+    (r"\bhadn't\b", "had not"),
+    (r"\bit's\b", "it is"),
+    (r"\bthat's\b", "that is"),
+    (r"\bthere's\b", "there is"),
+    (r"\bhere's\b", "here is"),
+    (r"\bwhat's\b", "what is"),
+    (r"\bwho's\b", "who is"),
+    (r"\bthey're\b", "they are"),
+    (r"\bwe're\b", "we are"),
+    (r"\byou're\b", "you are"),
+    (r"\bthey've\b", "they have"),
+    (r"\bwe've\b", "we have"),
+    (r"\byou've\b", "you have"),
+    (r"\bthey'll\b", "they will"),
+    (r"\bwe'll\b", "we will"),
+    (r"\byou'll\b", "you will"),
+    (r"\blet's\b", "it is necessary to"),
+]
+
+
 def _humanize_academic_prose(text: str) -> str:
-    """Scrubs stiff AI stock phrases while preserving headings, tables, and academic rigor."""
+    """Scrubs AI clichés, @ symbols, emojis, em-dashes, contractions, and informal syntax for university submission."""
     cleaned = text.strip()
     cleaned = re.sub(r"^```[a-zA-Z]*\s*", "", cleaned)
     cleaned = re.sub(r"\s*```$", "", cleaned)
+
+    # Strip conversational AI meta-openers or sign-offs
+    cleaned = re.sub(
+        r"^(?:certainly|sure|of course|here is|here are|as an ai)[^\n]*\n+",
+        "",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(
+        r"\n+(?:hope this helps|feel free to|let me know if|if you need further)[^\n]*$",
+        "",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+
+    # Remove emojis and decorative pictographs
+    cleaned = re.sub(
+        r"[\U0001F300-\U0001FAFF\u2600-\u27BF\u2705\u274C\u2B50\u26A0\uFE0F]",
+        "",
+        cleaned,
+    )
+
+    # Replace informal '@' shorthand ('500 mg @ 8h', ' @ ') and strip social '@handles'
+    cleaned = re.sub(r"(?<=\s)@(?=\s)", "at", cleaned)
+    cleaned = re.sub(r"(?<=\d)\s*@\s*(?=\d)", " at ", cleaned)
+    cleaned = re.sub(r"(?<![A-Za-z0-9._%+-])@[A-Za-z0-9_.-]+", "", cleaned)
+    cleaned = re.sub(r"(?<![A-Za-z0-9._%+-])@(?![A-Za-z0-9._%+-])", "at", cleaned)
+
+    # Replace informal texting shortcuts
+    cleaned = re.sub(r"\bw/o\b", "without", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\bw/\b", "with", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\bb/c\b", "because", cleaned, flags=re.IGNORECASE)
+
+    # Replace AI-heavy em-dashes with formal commas/colons in prose
+    cleaned = re.sub(r"\s*—\s*", ", ", cleaned)
+    cleaned = re.sub(r"\s+--\s+", ", ", cleaned)
+
+    # Expand informal contractions into formal academic English
+    for pattern, replacement in _CONTRACTION_EXPANSIONS:
+        def _preserve_case(m: re.Match, repl: str = replacement) -> str:
+            s = m.group(0)
+            return repl[:1].upper() + repl[1:] if s[:1].isupper() else repl
+        cleaned = re.sub(pattern, _preserve_case, cleaned, flags=re.IGNORECASE)
+
+    # Replace stiff AI stock phrases
     for pattern, replacement in AI_CLICHE_REPLACEMENTS:
-        cleaned = re.sub(pattern, replacement, cleaned, flags=re.IGNORECASE)
+        def _preserve_cliche_case(m: re.Match, repl: str = replacement) -> str:
+            s = m.group(0)
+            return repl[:1].upper() + repl[1:] if s[:1].isupper() else repl
+        cleaned = re.sub(pattern, _preserve_cliche_case, cleaned, flags=re.IGNORECASE)
+
+    # Strip raw HTML tags and stray backticks
+    cleaned = re.sub(r"</?(?:br|p|div|span|b|i|strong|em|u)\s*/?>", " ", cleaned, flags=re.IGNORECASE)
+    cleaned = cleaned.replace("`", "")
+    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
     cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
-    return cleaned
+    return cleaned.strip()
 
 
 def _is_valid_tertiary_context(institution: str, department: str, programme: str) -> bool:

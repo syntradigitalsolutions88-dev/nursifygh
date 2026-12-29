@@ -44,6 +44,8 @@ export interface AssignmentCoverMeta {
     pageNumberFormat?: "arabic" | "page_x_of_y" | "roman_lower" | "none"
     pageNumberPosition?: "bottom_center" | "bottom_right" | "top_right"
     numberCoverPage?: boolean
+    bodyAlign?: "justify" | "left" | "center" | "right"
+    headingAlign?: "left" | "center" | "right"
     includeDeclaration?: boolean
     declarationText?: string
     coverVisibility?: CoverFieldVisibility
@@ -163,6 +165,174 @@ function splitPipeRow(line: string): string[] {
     return raw.split("|").map((c) => stripMd(c))
 }
 
+export interface AcademicFormalismAuditResult {
+    score: number
+    atSymbolCount: number
+    emojiCount: number
+    emDashCount: number
+    contractionCount: number
+    aiClicheCount: number
+    informalVoiceCount: number
+    rawMarkdownCount: number
+    flaggedItems: string[]
+}
+
+const TS_CONTRACTION_MAP: Array<[RegExp, string]> = [
+    [/\bcan't\b/gi, "cannot"],
+    [/\bwon't\b/gi, "will not"],
+    [/\bdon't\b/gi, "do not"],
+    [/\bdoesn't\b/gi, "does not"],
+    [/\bdidn't\b/gi, "did not"],
+    [/\bcouldn't\b/gi, "could not"],
+    [/\bwouldn't\b/gi, "would not"],
+    [/\bshouldn't\b/gi, "should not"],
+    [/\bisn't\b/gi, "is not"],
+    [/\baren't\b/gi, "are not"],
+    [/\bwasn't\b/gi, "was not"],
+    [/\bweren't\b/gi, "were not"],
+    [/\bhasn't\b/gi, "has not"],
+    [/\bhaven't\b/gi, "have not"],
+    [/\bhadn't\b/gi, "had not"],
+    [/\bit's\b/gi, "it is"],
+    [/\bthat's\b/gi, "that is"],
+    [/\bthere's\b/gi, "there is"],
+    [/\bhere's\b/gi, "here is"],
+    [/\bthey're\b/gi, "they are"],
+    [/\bwe're\b/gi, "we are"],
+    [/\byou're\b/gi, "you are"],
+    [/\bthey've\b/gi, "they have"],
+    [/\bwe've\b/gi, "we have"],
+    [/\bthey'll\b/gi, "they will"],
+    [/\bwe'll\b/gi, "we will"],
+    [/\blet's\b/gi, "it is essential to"],
+]
+
+const TS_AI_CLICHE_MAP: Array<[RegExp, string]> = [
+    [/\bdelv(?:e|es|ed|ing) into\b/gi, "examining"],
+    [/\brich tapestry of\b/gi, "range of"],
+    [/\btapestry of\b/gi, "network of"],
+    [/\ba testament to\b/gi, "evidence of"],
+    [/\bunderscores? the importance of\b/gi, "highlights the need for"],
+    [/\bhealthcare landscape\b/gi, "health system"],
+    [/\bever-evolving landscape\b/gi, "changing clinical environment"],
+    [/\bnavigate the complexities of\b/gi, "manage"],
+    [/\bserves as a beacon\b/gi, "functions as a model"],
+    [/\bholistic approach\b/gi, "comprehensive approach"],
+    [/\bmyriad of\b/gi, "range of"],
+    [/\bplethora of\b/gi, "wide range of"],
+    [/\bseamless integration\b/gi, "coordinated integration"],
+    [/\bpivotal role\b/gi, "central role"],
+    [/\bparamount importance\b/gi, "major clinical significance"],
+    [/\bgame[- ]changer\b/gi, "significant clinical advancement"],
+    [/\bcutting[- ]edge\b/gi, "evidence-based"],
+    [/\bstate[- ]of[- ]the[- ]art\b/gi, "modern standard"],
+    [/\brobust framework\b/gi, "structured framework"],
+    [/\bin today's fast-paced\b/gi, "in contemporary"],
+    [/\bin the realm of\b/gi, "within"],
+    [/\bit is worth noting that\b/gi, "Notably,"],
+    [/\bdue to the fact that\b/gi, "because"],
+    [/\bin light of the fact that\b/gi, "because"],
+]
+
+export function cleanAcademicFormalism(raw: string): string {
+    let text = (raw || "").trim()
+    text = text.replace(/^```[a-zA-Z]*\s*/g, "").replace(/\s*```$/g, "")
+    text = text.replace(/^(?:certainly|sure|of course|here is|here are|as an ai)[^\n]*\n+/i, "")
+    text = text.replace(/\n+(?:hope this helps|feel free to|let me know if)[^\n]*$/i, "")
+
+    text = text.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2705\u274C\u2B50\u26A0\uFE0F]/gu, "")
+
+    text = text.replace(/(?<=\s)@(?=\s)/g, "at")
+    text = text.replace(/(?<=\d)\s*@\s*(?=\d)/g, " at ")
+    text = text.replace(/(?<![A-Za-z0-9._%+-])@[A-Za-z0-9_.-]+/g, "")
+    text = text.replace(/(?<![A-Za-z0-9._%+-])@(?![A-Za-z0-9._%+-])/g, "at")
+
+    text = text.replace(/\bw\/o\b/gi, "without")
+    text = text.replace(/\bw\/\b/gi, "with")
+    text = text.replace(/\bb\/c\b/gi, "because")
+
+    text = text.replace(/\s*—\s*/g, ", ")
+    text = text.replace(/\s+--\s+/g, ", ")
+
+    for (const [rx, repl] of TS_CONTRACTION_MAP) {
+        text = text.replace(rx, (m) => (m[0] === m[0].toUpperCase() ? repl[0].toUpperCase() + repl.slice(1) : repl))
+    }
+
+    for (const [rx, repl] of TS_AI_CLICHE_MAP) {
+        text = text.replace(rx, (m) => (m[0] === m[0].toUpperCase() ? repl[0].toUpperCase() + repl.slice(1) : repl))
+    }
+
+    text = text.replace(/<\/?(?:br|p|div|span|b|i|strong|em|u)\s*\/?>/gi, " ")
+    text = text.replace(/`/g, "")
+    text = text.replace(/[ \t]{2,}/g, " ")
+    text = text.replace(/\n{3,}/g, "\n\n")
+    return text.trim()
+}
+
+export function auditAcademicFormalism(raw: string): AcademicFormalismAuditResult {
+    const text = raw || ""
+    const flagged: string[] = []
+
+    const atMatches = text.match(/(?<![A-Za-z0-9._%+-])@[A-Za-z0-9_.-]*/g) || []
+    if (atMatches.length > 0) flagged.push(`Informal "@" symbol (${atMatches.slice(0, 3).join(", ")})`)
+
+    const emojiMatches = text.match(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2705\u274C\u2B50\u26A0]/gu) || []
+    if (emojiMatches.length > 0) flagged.push(`Decorative emoji/icon (${emojiMatches.slice(0, 3).join(" ")})`)
+
+    const emDashMatches = text.match(/—/g) || []
+    if (emDashMatches.length > 0) flagged.push(`AI-style em-dash "—" (${emDashMatches.length}x)`)
+
+    const foundContractions: string[] = []
+    for (const [rx] of TS_CONTRACTION_MAP) {
+        const m = text.match(rx)
+        if (m) foundContractions.push(...m)
+    }
+    if (foundContractions.length > 0) {
+        flagged.push(`Informal contractions (${Array.from(new Set(foundContractions)).slice(0, 4).join(", ")})`)
+    }
+
+    const foundCliches: string[] = []
+    for (const [rx] of TS_AI_CLICHE_MAP) {
+        const m = text.match(rx)
+        if (m) foundCliches.push(...m)
+    }
+    if (foundCliches.length > 0) {
+        flagged.push(`AI stock phrases (${Array.from(new Set(foundCliches)).slice(0, 4).join(", ")})`)
+    }
+
+    const voiceMatches = text.match(/\b(?:you|your|yours|let's|as an ai|here is your|hope this helps)\b/gi) || []
+    if (voiceMatches.length > 0) {
+        flagged.push(`Conversational second-person/chat tone (${Array.from(new Set(voiceMatches)).slice(0, 4).join(", ")})`)
+    }
+
+    const mdMatches = text.match(/(?:```|<br\s*\/?>|\*\*\*|___)/gi) || []
+    if (mdMatches.length > 0) {
+        flagged.push(`Unrendered markup artifact (${Array.from(new Set(mdMatches)).slice(0, 3).join(", ")})`)
+    }
+
+    const totalFlags =
+        atMatches.length * 4 +
+        emojiMatches.length * 4 +
+        emDashMatches.length * 2 +
+        foundContractions.length * 3 +
+        foundCliches.length * 3 +
+        voiceMatches.length * 2 +
+        mdMatches.length * 4
+
+    const score = Math.max(40, Math.min(100, 100 - totalFlags))
+    return {
+        score,
+        atSymbolCount: atMatches.length,
+        emojiCount: emojiMatches.length,
+        emDashCount: emDashMatches.length,
+        contractionCount: foundContractions.length,
+        aiClicheCount: foundCliches.length,
+        informalVoiceCount: voiceMatches.length,
+        rawMarkdownCount: mdMatches.length,
+        flaggedItems: flagged,
+    }
+}
+
 function isReferencesHeading(text: string): boolean {
     const clean = text.replace(/^[0-9.]+\s*/, "").trim().toLowerCase()
     return clean.startsWith("references") || clean.startsWith("bibliography") || clean.startsWith("reference list")
@@ -170,7 +340,7 @@ function isReferencesHeading(text: string): boolean {
 
 function parseMarkdownBlocks(markdown: string): DocBlock[] {
     const blocks: DocBlock[] = []
-    const lines = markdown.split(/\r?\n/)
+    const lines = cleanAcademicFormalism(markdown).split(/\r?\n/)
     let i = 0
 
     while (i < lines.length) {
@@ -675,6 +845,9 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         const prefix = blk.kind === "bullet" && !inReferences ? "- " : ""
         const wrapped = wrapLines(prefix + blk.text, isHeading ? headingCharsPerLine : bodyCharsPerLine)
         const neededH = wrapped.length * (isHeading ? lineStep + 4 : lineStep) + (isHeading ? 12 : 6)
+        const hAlign = meta.headingAlign || "left"
+        const bAlign = meta.bodyAlign || "justify"
+        const usableWidth = 595 - leftMargin * 2
 
         if (y - neededH < bottomLimit) {
             startNewBodyPage()
@@ -683,8 +856,38 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         curOps.push("BT")
         if (isHeading) y -= 4
         wrapped.forEach((w, lineIdx) => {
-            const xPos = !isHeading && inReferences && lineIdx > 0 ? leftMargin + 28 : leftMargin
-            curOps.push(`${isHeading ? `/F2 ${headingPt}` : `/F1 ${basePt}`} Tf 1 0 0 1 ${xPos} ${y.toFixed(1)} Tm (${escapePdf(w)}) Tj`)
+            const pt = isHeading ? headingPt : basePt
+            const approxW = w.length * pt * (isHeading ? 0.47 : 0.455)
+            let xPos = leftMargin
+            let wordSpacingOp = ""
+            let resetSpacingOp = ""
+
+            if (isHeading) {
+                if (hAlign === "center") {
+                    xPos = Math.max(leftMargin, (595 - approxW) / 2)
+                } else if (hAlign === "right") {
+                    xPos = Math.max(leftMargin, 595 - leftMargin - approxW)
+                }
+            } else if (inReferences) {
+                xPos = lineIdx > 0 ? leftMargin + 28 : leftMargin
+            } else {
+                if (bAlign === "center") {
+                    xPos = Math.max(leftMargin, (595 - approxW) / 2)
+                } else if (bAlign === "right") {
+                    xPos = Math.max(leftMargin, 595 - leftMargin - approxW)
+                } else if (bAlign === "justify" && lineIdx < wrapped.length - 1) {
+                    const spaces = (w.match(/ /g) || []).length
+                    if (spaces >= 3 && usableWidth > approxW) {
+                        const tw = Math.min(7.5, (usableWidth - approxW) / spaces)
+                        wordSpacingOp = `${tw.toFixed(2)} Tw `
+                        resetSpacingOp = " 0 Tw"
+                    }
+                }
+            }
+
+            curOps.push(
+                `${isHeading ? `/F2 ${headingPt}` : `/F1 ${basePt}`} Tf ${wordSpacingOp}1 0 0 1 ${xPos.toFixed(1)} ${y.toFixed(1)} Tm (${escapePdf(w)}) Tj${resetSpacingOp}`
+            )
             y -= isHeading ? lineStep + 3 : lineStep
         })
         y -= isHeading ? 6 : 5
@@ -1042,6 +1245,16 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
     const blocks = parseMarkdownBlocks(bodyMarkdown)
     const bodyBlocks: string[] = []
     let inReferences = false
+    const docxHeadingJc =
+        meta.headingAlign === "center" ? "center" : meta.headingAlign === "right" ? "right" : "left"
+    const docxBodyJc =
+        meta.bodyAlign === "center"
+            ? "center"
+            : meta.bodyAlign === "right"
+              ? "right"
+              : meta.bodyAlign === "left"
+                ? "left"
+                : "both"
 
     for (const blk of blocks) {
         if (blk.kind === "table") {
@@ -1052,26 +1265,26 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
                 bodyBlocks.push(`<w:p><w:r><w:br w:type="page"/></w:r></w:p>`)
             }
             bodyBlocks.push(
-                `<w:p><w:pPr><w:spacing w:before="220" w:after="100" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="${headingHalfPts}"/><w:szCs w:val="${headingHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
+                `<w:p><w:pPr><w:jc w:val="${docxHeadingJc}"/><w:spacing w:before="220" w:after="100" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="${headingHalfPts}"/><w:szCs w:val="${headingHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
             )
         } else if (blk.kind === "bullet") {
             if (inReferences) {
                 bodyBlocks.push(
-                    `<w:p><w:pPr><w:ind w:left="720" w:hanging="720"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="${bodyHalfPts}"/><w:szCs w:val="${bodyHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
+                    `<w:p><w:pPr><w:jc w:val="left"/><w:ind w:left="720" w:hanging="720"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="${bodyHalfPts}"/><w:szCs w:val="${bodyHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
                 )
             } else {
                 bodyBlocks.push(
-                    `<w:p><w:pPr><w:ind w:left="420"/><w:spacing w:after="100" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="${bodyHalfPts}"/><w:szCs w:val="${bodyHalfPts}"/></w:rPr><w:t xml:space="preserve">•  ${escapeXml(blk.text)}</w:t></w:r></w:p>`
+                    `<w:p><w:pPr><w:jc w:val="${docxBodyJc}"/><w:ind w:left="420"/><w:spacing w:after="100" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="${bodyHalfPts}"/><w:szCs w:val="${bodyHalfPts}"/></w:rPr><w:t xml:space="preserve">•  ${escapeXml(blk.text)}</w:t></w:r></w:p>`
                 )
             }
         } else {
             if (inReferences) {
                 bodyBlocks.push(
-                    `<w:p><w:pPr><w:ind w:left="720" w:hanging="720"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="${bodyHalfPts}"/><w:szCs w:val="${bodyHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
+                    `<w:p><w:pPr><w:jc w:val="left"/><w:ind w:left="720" w:hanging="720"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="${bodyHalfPts}"/><w:szCs w:val="${bodyHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
                 )
             } else {
                 bodyBlocks.push(
-                    `<w:p><w:pPr><w:jc w:val="both"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="${bodyHalfPts}"/><w:szCs w:val="${bodyHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
+                    `<w:p><w:pPr><w:jc w:val="${docxBodyJc}"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="${bodyHalfPts}"/><w:szCs w:val="${bodyHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
                 )
             }
         }

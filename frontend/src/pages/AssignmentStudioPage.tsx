@@ -5,7 +5,7 @@ import { openUpgradeModal } from "../components/UpgradeModal"
 import api from "../api/client"
 import {
     exportAssignmentDocx,
-    exportAssignmentPdf,
+    auditAcademicFormalism, cleanAcademicFormalism, exportAssignmentPdf,
     exportAssignmentPptx,
     PPTX_TEMPLATES,
     type AssignmentCoverMeta,
@@ -616,6 +616,8 @@ interface SavedSchoolTemplate {
     metaAlign?: "center" | "left"
     showPageBorder?: boolean
     allCapsHeadings?: boolean
+    bodyAlign?: "justify" | "left" | "center" | "right"
+    headingAlign?: "left" | "center" | "right"
 }
 
 interface IntegrityReviewReport {
@@ -912,6 +914,8 @@ export default function AssignmentStudioPage() {
             if (tpl.pageNumberFormat) setPageNumberFormat(tpl.pageNumberFormat)
             if (tpl.pageNumberPosition) setPageNumberPosition(tpl.pageNumberPosition)
             if (typeof tpl.numberCoverPage === "boolean") setNumberCoverPage(tpl.numberCoverPage)
+            if (tpl.bodyAlign) setBodyAlign(tpl.bodyAlign)
+            if (tpl.headingAlign) setHeadingAlign(tpl.headingAlign)
             if (typeof tpl.includeDeclaration === "boolean") setIncludeDeclaration(tpl.includeDeclaration)
             if (tpl.declarationText) setDeclarationText(tpl.declarationText)
             if (Array.isArray(tpl.extraCoverFields)) setExtraCoverFields(tpl.extraCoverFields)
@@ -951,6 +955,8 @@ export default function AssignmentStudioPage() {
                 pageNumberFormat,
                 pageNumberPosition,
                 numberCoverPage,
+                bodyAlign,
+                headingAlign,
                 includeDeclaration,
                 declarationText,
                 extraCoverFields,
@@ -982,7 +988,14 @@ export default function AssignmentStudioPage() {
                 citation_style: citationStyle,
                 programme,
                 institution,
-                extra_instructions: extraInstructions.trim(),
+                extra_instructions: [
+                    extraInstructions.trim(),
+                    academicDepth === "DISSERTATION"
+                        ? "Academic Depth: Final-Year / Dissertation Rigor — employ advanced scholarly synthesis, critical evaluation of empirical literature, methodological limitations, and formal tertiary terminology."
+                        : academicDepth === "CLINICAL_DEFENSE"
+                          ? "Academic Depth: Clinical Case & Ward Defense — emphasize clinical reasoning, pathophysiological rationale, Ghana MoH Standard Treatment Guidelines (STG) protocols, and patient safety justification."
+                          : "Academic Depth: Standard Undergraduate Tertiary — clear, formal academic prose aligned with Ghanaian university/NMTC marking schemes.",
+                ].filter(Boolean).join("\n"),
             })
             setReviewReport(res.data as IntegrityReviewReport)
             setOpenVivaIdx(0)
@@ -1231,6 +1244,10 @@ export default function AssignmentStudioPage() {
     const [pageNumberFormat, setPageNumberFormat] = useState<"arabic" | "page_x_of_y" | "roman_lower" | "none">("arabic")
     const [pageNumberPosition, setPageNumberPosition] = useState<"bottom_center" | "bottom_right" | "top_right">("bottom_center")
     const [numberCoverPage, setNumberCoverPage] = useState<boolean>(false)
+    const [bodyAlign, setBodyAlign] = useState<"justify" | "left" | "center" | "right">("justify")
+    const [headingAlign, setHeadingAlign] = useState<"left" | "center" | "right">("left")
+    const [academicDepth, setAcademicDepth] = useState<"UNDERGRADUATE" | "DISSERTATION" | "CLINICAL_DEFENSE">("UNDERGRADUATE")
+    const [formalismCleanedNotice, setFormalismCleanedNotice] = useState<boolean>(false)
     const [wordTarget, setWordTarget] = useState<string>("1200-1500 words")
     const [paperApproach, setPaperApproach] = useState<string>("Analytical & Explanatory")
 
@@ -1655,6 +1672,8 @@ ${formattedCitations.trim()}`
         pageNumberFormat,
         pageNumberPosition,
         numberCoverPage,
+        bodyAlign,
+        headingAlign,
         includeDeclaration,
         declarationText,
         coverVisibility: {
@@ -2557,6 +2576,75 @@ ${formattedCitations.trim()}`
                                     </div>
                                 </div>
 
+                                {/* Paragraph & Heading Text Alignment */}
+                                <div className="pt-2 border-t border-slate-200/80 space-y-2">
+                                    <div className="flex flex-wrap items-center justify-between gap-1">
+                                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                                            Body &amp; Heading Alignment
+                                        </span>
+                                        <span className="text-[10px] text-slate-500">
+                                            Applies to Preview, Word (.docx) &amp; Print PDF
+                                        </span>
+                                    </div>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <div>
+                                            <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                                                Body Paragraph Alignment
+                                            </label>
+                                            <div className="grid grid-cols-4 gap-1 rounded-lg border border-slate-300 bg-white p-1">
+                                                {(
+                                                    [
+                                                        { id: "justify", label: "Justified" },
+                                                        { id: "left", label: "Left" },
+                                                        { id: "center", label: "Center" },
+                                                        { id: "right", label: "Right" },
+                                                    ] as const
+                                                ).map((opt) => (
+                                                    <button
+                                                        key={opt.id}
+                                                        type="button"
+                                                        onClick={() => setBodyAlign(opt.id)}
+                                                        className={`rounded-md py-1 text-[11px] font-bold transition cursor-pointer ${
+                                                            bodyAlign === opt.id
+                                                                ? "bg-teal-800 text-white"
+                                                                : "text-slate-700 hover:bg-slate-100"
+                                                        }`}
+                                                    >
+                                                        {opt.label}
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                                                Section Heading Alignment
+                                            </label>
+                                            <div className="grid grid-cols-3 gap-1 rounded-lg border border-slate-300 bg-white p-1">
+                                                {(
+                                                    [
+                                                        { id: "left", label: "Left" },
+                                                        { id: "center", label: "Centered" },
+                                                        { id: "right", label: "Right" },
+                                                    ] as const
+                                                ).map((opt) => (
+                                                    <button
+                                                        key={opt.id}
+                                                        type="button"
+                                                        onClick={() => setHeadingAlign(opt.id)}
+                                                        className={`rounded-md py-1 text-[11px] font-bold transition cursor-pointer ${
+                                                            headingAlign === opt.id
+                                                                ? "bg-teal-800 text-white"
+                                                                : "text-slate-700 hover:bg-slate-100"
+                                                        }`}
+                                                    >
+                                                        {opt.label}
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 {/* Save My School Rules Lock-In Bar */}
                                 <div className="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
                                     <span className="text-[11px] text-slate-600">
@@ -2867,6 +2955,53 @@ ${formattedCitations.trim()}`
                                 <label className="block text-xs font-bold text-slate-700 mb-1">
                                     Lecturer Marking Rubric / Sub-Questions &amp; Mark Allocations (Recommended)
                                 </label>
+                                <div className="mb-3 space-y-1.5">
+                                    <div className="flex items-center justify-between">
+                                        <label className="block text-xs font-bold text-slate-700">
+                                            Academic Depth &amp; Scholarly Register
+                                        </label>
+                                        <span className="text-[10px] text-slate-500">
+                                            Zero AI clichés • Formal university prose
+                                        </span>
+                                    </div>
+                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+                                        {(
+                                            [
+                                                {
+                                                    id: "UNDERGRADUATE",
+                                                    title: "Standard Undergraduate",
+                                                    sub: "Level 100–300 / NMTC",
+                                                },
+                                                {
+                                                    id: "DISSERTATION",
+                                                    title: "Final-Year / Dissertation",
+                                                    sub: "Critical literature rigor",
+                                                },
+                                                {
+                                                    id: "CLINICAL_DEFENSE",
+                                                    title: "Clinical Case Defense",
+                                                    sub: "Ward & MoH STG reasoning",
+                                                },
+                                            ] as const
+                                        ).map((tier) => (
+                                            <button
+                                                key={tier.id}
+                                                type="button"
+                                                onClick={() => setAcademicDepth(tier.id)}
+                                                className={`text-left rounded-xl border px-3 py-2 transition cursor-pointer ${
+                                                    academicDepth === tier.id
+                                                        ? "border-teal-700 bg-teal-50/90 ring-1 ring-teal-700"
+                                                        : "border-slate-200 bg-slate-50/70 hover:bg-white"
+                                                }`}
+                                            >
+                                                <div className="text-xs font-extrabold text-slate-900">{tier.title}</div>
+                                                <div className="text-[10px] text-slate-600">{tier.sub}</div>
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+
+
                                 <textarea
                                     rows={2}
                                     value={extraInstructions}
@@ -3260,6 +3395,89 @@ ${formattedCitations.trim()}`
                                         </p>
                                     )}
                                 </div>
+
+                                {/* Academic Formalism & Anti-AI Hygiene Audit */}
+                                {(() => {
+                                    const fAudit = auditAcademicFormalism(generatedContent)
+                                    const hasFlags = fAudit.flaggedItems.length > 0
+                                    return (
+                                        <div
+                                            className={`rounded-xl border p-3.5 space-y-2 ${
+                                                hasFlags
+                                                    ? "border-amber-300 bg-amber-50/80"
+                                                    : "border-slate-200 bg-slate-50/90"
+                                            }`}
+                                        >
+                                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                                <div>
+                                                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-700">
+                                                        Academic Register &amp; Anti-AI Hygiene Audit
+                                                    </span>
+                                                    <h4 className="text-xs sm:text-sm font-black text-slate-900">
+                                                        {hasFlags
+                                                            ? `${fAudit.flaggedItems.length} Informal / AI-Style Artifact${fAudit.flaggedItems.length > 1 ? "s" : ""} Detected`
+                                                            : "Clean Formal University Prose — Zero AI Artifacts"}
+                                                    </h4>
+                                                </div>
+                                                <div className="flex items-center gap-2">
+                                                    <span
+                                                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-black text-white ${
+                                                            fAudit.score >= 95
+                                                                ? "bg-emerald-700"
+                                                                : fAudit.score >= 80
+                                                                  ? "bg-amber-600"
+                                                                  : "bg-rose-600"
+                                                        }`}
+                                                    >
+                                                        Formalism: {fAudit.score}%
+                                                    </span>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            setGeneratedContent(cleanAcademicFormalism(generatedContent))
+                                                            setFormalismCleanedNotice(true)
+                                                            setTimeout(() => setFormalismCleanedNotice(false), 3000)
+                                                        }}
+                                                        className="rounded-lg bg-slate-900 hover:bg-slate-800 px-2.5 py-1 text-[11px] font-extrabold text-white transition cursor-pointer"
+                                                    >
+                                                        {formalismCleanedNotice
+                                                            ? "✓ Formalized!"
+                                                            : hasFlags
+                                                              ? "Auto-Clean All Flags"
+                                                              : "Re-Scrub Prose"}
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div className="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                                                <span className="rounded bg-white border border-slate-200 px-2 py-0.5 text-slate-700">
+                                                    {fAudit.atSymbolCount === 0 ? "✓" : "⚠"} @ Symbols: {fAudit.atSymbolCount}
+                                                </span>
+                                                <span className="rounded bg-white border border-slate-200 px-2 py-0.5 text-slate-700">
+                                                    {fAudit.emDashCount === 0 ? "✓" : "⚠"} AI Em-Dashes: {fAudit.emDashCount}
+                                                </span>
+                                                <span className="rounded bg-white border border-slate-200 px-2 py-0.5 text-slate-700">
+                                                    {fAudit.contractionCount === 0 ? "✓" : "⚠"} Contractions: {fAudit.contractionCount}
+                                                </span>
+                                                <span className="rounded bg-white border border-slate-200 px-2 py-0.5 text-slate-700">
+                                                    {fAudit.aiClicheCount === 0 ? "✓" : "⚠"} AI Clichés: {fAudit.aiClicheCount}
+                                                </span>
+                                                <span className="rounded bg-white border border-slate-200 px-2 py-0.5 text-slate-700">
+                                                    {fAudit.emojiCount === 0 && fAudit.rawMarkdownCount === 0 ? "✓" : "⚠"} Emojis/Markup:{" "}
+                                                    {fAudit.emojiCount + fAudit.rawMarkdownCount}
+                                                </span>
+                                            </div>
+
+                                            {hasFlags && (
+                                                <ul className="list-disc pl-4 space-y-0.5 text-[11px] font-semibold text-amber-950">
+                                                    {fAudit.flaggedItems.map((item, fIdx) => (
+                                                        <li key={fIdx}>{item}</li>
+                                                    ))}
+                                                </ul>
+                                            )}
+                                        </div>
+                                    )
+                                })()}
                                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                                     <div>
                                         <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
@@ -3746,13 +3964,20 @@ ${formattedCitations.trim()}`
                                                         return
                                                     }
 
+                                                    const hAlignClass =
+                                                        headingAlign === "center"
+                                                            ? "text-center"
+                                                            : headingAlign === "right"
+                                                              ? "text-right"
+                                                              : "text-left"
+
                                                     if (/^##\s+/.test(trimmed) && !/^###\s+/.test(trimmed)) {
                                                         const headingClean = trimmed.replace(/^##\s+/, "").replace(/\*\*/g, "")
                                                         inReferencesSection = /\breferences\b/i.test(headingClean)
                                                         blocks.push(
                                                             <h3
                                                                 key={`h2-${idx}`}
-                                                                className="pt-3 pb-1 border-b border-slate-300 text-sm sm:text-base font-bold text-slate-950"
+                                                                className={`pt-3 pb-1 border-b border-slate-300 text-sm sm:text-base font-bold text-slate-950 ${hAlignClass}`}
                                                             >
                                                                 {headingClean}
                                                             </h3>
@@ -3762,7 +3987,10 @@ ${formattedCitations.trim()}`
 
                                                     if (/^###+\s+/.test(trimmed)) {
                                                         blocks.push(
-                                                            <h4 key={`h3-${idx}`} className="pt-2 text-xs sm:text-sm font-bold text-slate-900">
+                                                            <h4
+                                                                key={`h3-${idx}`}
+                                                                className={`pt-2 text-xs sm:text-sm font-bold text-slate-900 ${hAlignClass}`}
+                                                            >
                                                                 {trimmed.replace(/^###+\s+/, "").replace(/\*\*/g, "")}
                                                             </h4>
                                                         )
@@ -3792,7 +4020,7 @@ ${formattedCitations.trim()}`
                                                     }
 
                                                     blocks.push(
-                                                        <p key={`p-${idx}`} className="text-black text-justify">
+                                                        <p key={`p-${idx}`} className="text-black text-justify" style={{ textAlign: bodyAlign }}>
                                                             {trimmed.replace(/\*\*/g, "")}
                                                         </p>
                                                     )
