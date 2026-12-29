@@ -103,7 +103,7 @@ function buildCoverMetaLines(meta: AssignmentCoverMeta): string[] {
 
     if (showProg) {
         const progPart = [meta.programme.trim(), meta.level.trim() ? `(${meta.level.trim()})` : ""].filter(Boolean).join(" ")
-        if (progPart) lines.push(`PROGRAMME / LEVEL: ${progPart}`)
+        if (progPart) lines.push(`PROGRAMME AND LEVEL: ${progPart}`)
     }
 
     if (showLec) {
@@ -543,6 +543,119 @@ function toPdfSafe(text: string): string {
         .replace(/[^\x20-\x7E]/g, " ")
 }
 
+export function cleanAcademicPunctuation(text: string): string {
+    if (!text) return ""
+    return text
+        .replace(/&amp;/gi, " and ")
+        .replace(/\s*&\s*/g, " and ")
+        .replace(/(\d)\s+%/g, "$1%")
+        .replace(/[ \t]{2,}/g, " ")
+        .trim()
+}
+
+function measurePdfTextWidth(text: string, fontSize: number, isBold = false): number {
+    let units = 0
+    for (let i = 0; i < text.length; i++) {
+        const ch = text[i]
+        if (ch === " ") {
+            units += 0.27
+        } else if ("MWGOQDHNU".includes(ch)) {
+            units += 0.78
+        } else if (ch >= "A" && ch <= "Z") {
+            units += 0.68
+        } else if ("mw".includes(ch)) {
+            units += 0.72
+        } else if ("iljtfr.,;:'\"!|()[]".includes(ch)) {
+            units += 0.30
+        } else if (ch >= "0" && ch <= "9") {
+            units += 0.52
+        } else {
+            units += 0.49
+        }
+    }
+    const boldMult = isBold ? 1.12 : 1.0
+    return units * fontSize * boldMult
+}
+
+function wrapLinesByPdfWidth(
+    text: string,
+    maxWidthPt: number,
+    fontSize: number,
+    isBold = false
+): string[] {
+    const cleaned = cleanAcademicPunctuation(text)
+    if (!cleaned) return []
+    const words = cleaned.split(/\s+/)
+    const lines: string[] = []
+    let current = ""
+
+    for (const word of words) {
+        const candidate = current ? `${current} ${word}` : word
+        if (measurePdfTextWidth(candidate, fontSize, isBold) <= maxWidthPt) {
+            current = candidate
+        } else {
+            if (current) {
+                lines.push(current)
+                current = word
+            } else {
+                let chunk = ""
+                for (const ch of word) {
+                    if (measurePdfTextWidth(chunk + ch, fontSize, isBold) > maxWidthPt && chunk) {
+                        lines.push(chunk)
+                        chunk = ch
+                    } else {
+                        chunk += ch
+                    }
+                }
+                current = chunk
+            }
+        }
+    }
+    if (current) lines.push(current)
+    return lines
+}
+
+interface StyledSegment {
+    text: string
+    bold?: boolean
+    italic?: boolean
+}
+
+function parseInlineSegments(raw: string): StyledSegment[] {
+    const cleaned = cleanAcademicPunctuation(raw)
+    if (!cleaned) return []
+    const pattern = /(\*\*[^*]+?\*\*|\*[^*]+?\*|_[^_]+?_)/g
+    const out: StyledSegment[] = []
+    let lastIdx = 0
+    let match: RegExpExecArray | null
+    while ((match = pattern.exec(cleaned)) !== null) {
+        if (match.index > lastIdx) {
+            out.push({ text: cleaned.slice(lastIdx, match.index) })
+        }
+        const token = match[0]
+        if (token.startsWith("**") && token.endsWith("**")) {
+            out.push({ text: token.slice(2, -2), bold: true })
+        } else {
+            out.push({ text: token.slice(1, -1), italic: true })
+        }
+        lastIdx = match.index + token.length
+    }
+    if (lastIdx < cleaned.length) {
+        out.push({ text: cleaned.slice(lastIdx) })
+    }
+    return out.length > 0 ? out : [{ text: cleaned }]
+}
+
+function stripInlineMarkers(raw: string): string {
+    return cleanAcademicPunctuation(
+        raw
+            .replace(/\*\*([^*]+?)\*\*/g, "$1")
+            .replace(/\*([^*]+?)\*/g, "$1")
+            .replace(/(^|\s)_([^_]+?)_(?=\s|[.,;:!?]|$)/g, "$1$2")
+            .replace(/\*/g, "")
+    )
+}
+
 function escapePdf(text: string): string {
     return toPdfSafe(text)
         .replace(/\\/g, "\\\\")
@@ -635,8 +748,6 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     const spacingMult =
         meta.lineSpacing === "2.0" ? 1.85 : meta.lineSpacing === "1.5" ? 1.48 : meta.lineSpacing === "1.15" ? 1.25 : 1.15
     const lineStep = Math.round(basePt * spacingMult * 10) / 10
-    const bodyCharsPerLine = Math.max(54, Math.round(72 * (12 / basePt)))
-    const headingCharsPerLine = Math.max(46, Math.round(60 * (12 / basePt)))
     const jpeg = decodeJpegDataUrl(meta.crestDataUrl)
     const affJpeg = decodeJpegDataUrl(meta.affiliateCrestDataUrl)
     const layout = meta.coverLayout || "centered_classic"
@@ -688,26 +799,33 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     if (logoPlacement === "top" && (jpeg || affJpeg)) {
         cy = drawCrests(cy) - 6
     }
-    const instText = useCaps ? meta.institution.toUpperCase() : meta.institution
-    for (const line of wrapLines(instText, 44)) {
+    const instClean = cleanAcademicPunctuation(meta.institution)
+    const instText = useCaps ? instClean.toUpperCase() : instClean
+    for (const line of wrapLinesByPdfWidth(instText, 445, 14.5, true)) {
         centerLine(line, cy, true, 14.5)
-        cy -= 20
+        cy -= 21
     }
-    cy -= 3
-    const deptText = useCaps ? meta.department.toUpperCase() : meta.department
-    for (const line of wrapLines(deptText, 50)) {
+    cy -= 4
+    const deptClean = cleanAcademicPunctuation(meta.department)
+    const deptText = useCaps ? deptClean.toUpperCase() : deptClean
+    for (const line of wrapLinesByPdfWidth(deptText, 445, 11.5, true)) {
         centerLine(line, cy, true, 11.5)
-        cy -= 16
+        cy -= 17
     }
-    const progLine = [meta.programme.trim(), meta.level.trim() ? `(${meta.level.trim()})` : ""].filter(Boolean).join(" ")
+    const progLine = cleanAcademicPunctuation(
+        [meta.programme.trim(), meta.level.trim() ? `(${meta.level.trim()})` : ""].filter(Boolean).join(" ")
+    )
     if ((meta.coverVisibility?.showProgrammeLevel !== false) && progLine) {
-        cy -= 5
-        centerLine(progLine, cy, false, 11)
+        cy -= 6
+        for (const pLine of wrapLinesByPdfWidth(progLine, 445, 11, false)) {
+            centerLine(pLine, cy, false, 11)
+            cy -= 16
+        }
     }
     if (logoPlacement === "middle" && (jpeg || affJpeg)) {
-        cy = drawCrests(cy - 8) - 10
+        cy = drawCrests(cy - 12) - 18
     } else {
-        cy -= 18
+        cy -= 26
     }
 
     const drawPdfRule = (yRule: number, x1 = 96, x2 = 499, width = 0.9) => {
@@ -718,61 +836,89 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
 
     if (meta.showCoverRuleLines) {
         drawPdfRule(cy + 4, 88, 507, 1.0)
-        cy -= 18
-    } else {
-        cy -= 10
-    }
-    const courseBanner = [meta.courseCode, meta.courseTitle].filter(Boolean).join(": ") || "ACADEMIC ASSIGNMENT"
-    for (const line of wrapLines(useCaps ? courseBanner.toUpperCase() : courseBanner, 46)) {
-        centerLine(line, cy, true, 12.5)
-        cy -= 18
-    }
-    if (logoPlacement === "above_title" && (jpeg || affJpeg)) {
-        cy = drawCrests(cy - 6) - 10
-    }
-    cy -= 6
-    for (const line of wrapLines(meta.assignmentTitle, 48)) {
-        centerLine(line, cy, true, 12)
-        cy -= 17
-    }
-    if (meta.showCoverRuleLines) {
-        cy -= 4
-        drawPdfRule(cy + 2, 88, 507, 1.0)
         cy -= 22
     } else {
-        cy -= 20
+        cy -= 14
+    }
+    const courseBanner = cleanAcademicPunctuation(
+        [meta.courseCode, meta.courseTitle].filter(Boolean).join(": ") || "ACADEMIC ASSIGNMENT"
+    )
+    for (const line of wrapLinesByPdfWidth(useCaps ? courseBanner.toUpperCase() : courseBanner, 445, 12.5, true)) {
+        centerLine(line, cy, true, 12.5)
+        cy -= 19
+    }
+    if (logoPlacement === "above_title" && (jpeg || affJpeg)) {
+        cy = drawCrests(cy - 10) - 14
+    }
+    cy -= 10
+    for (const line of wrapLinesByPdfWidth(cleanAcademicPunctuation(meta.assignmentTitle), 445, 12.5, true)) {
+        centerLine(line, cy, true, 12.5)
+        cy -= 19
+    }
+    if (meta.showCoverRuleLines) {
+        cy -= 6
+        drawPdfRule(cy + 2, 88, 507, 1.0)
+        cy -= 30
+    } else {
+        cy -= 28
     }
 
     const leftMeta: string[] = buildCoverMetaLines(meta)
     const shouldUnderline = Boolean(meta.underlineCoverValues)
     for (const rawRow of leftMeta) {
-        const cleanRow = rawRow.replace(/_{4,}/g, "").trim()
+        const cleanRow = cleanAcademicPunctuation(rawRow.replace(/_{4,}/g, ""))
         const colonIdx = cleanRow.indexOf(":")
-        if (colonIdx > 0 && colonIdx < 32) {
+        if (colonIdx > 0 && colonIdx < 34) {
             const lblPart = cleanRow.slice(0, colonIdx + 1)
             const valPart = cleanRow.slice(colonIdx + 1).trim()
-            const lblW = lblPart.length * 10.5 * 0.52 + 6
+            const lblW = measurePdfTextWidth(lblPart, 10.5, true) + 14
             const minFillW = meta.showCoverRuleLines && !valPart ? 185 : 0
-            const valW = Math.max(minFillW, valPart.length * 10.5 * 0.48)
-            const totalW = lblW + valW
-            const startX = metaAlign === "center" ? Math.max(72, (595 - totalW) / 2) : 72
+            const rawValW = valPart ? measurePdfTextWidth(valPart, 10.5, false) : minFillW
 
-            coverOps.push(`/F2 10.5 Tf 1 0 0 1 ${startX.toFixed(1)} ${cy.toFixed(1)} Tm (${escapePdf(lblPart)}) Tj`)
-            if (valPart) {
-                coverOps.push(`/F1 10.5 Tf 1 0 0 1 ${(startX + lblW).toFixed(1)} ${cy.toFixed(1)} Tm (${escapePdf(valPart)}) Tj`)
+            if (lblW + rawValW <= 445) {
+                const totalW = lblW + rawValW
+                const startX = metaAlign === "center" ? Math.max(72, (595 - totalW) / 2) : 72
+                coverOps.push(`/F2 10.5 Tf 1 0 0 1 ${startX.toFixed(1)} ${cy.toFixed(1)} Tm (${escapePdf(lblPart)}) Tj`)
+                if (valPart) {
+                    coverOps.push(`/F1 10.5 Tf 1 0 0 1 ${(startX + lblW).toFixed(1)} ${cy.toFixed(1)} Tm (${escapePdf(valPart)}) Tj`)
+                }
+                if ((shouldUnderline && valPart) || (meta.showCoverRuleLines && !valPart)) {
+                    drawPdfRule(cy - 3, startX + lblW, Math.min(523, startX + lblW + Math.max(rawValW, 130)), 0.65)
+                }
+                cy -= 21
+            } else {
+                const firstLineCap = Math.max(140, 445 - lblW)
+                const valLines = wrapLinesByPdfWidth(valPart, firstLineCap, 10.5, false)
+                const firstVal = valLines[0] || ""
+                const totalW = lblW + measurePdfTextWidth(firstVal, 10.5, false)
+                const startX = metaAlign === "center" ? Math.max(72, (595 - totalW) / 2) : 72
+                coverOps.push(`/F2 10.5 Tf 1 0 0 1 ${startX.toFixed(1)} ${cy.toFixed(1)} Tm (${escapePdf(lblPart)}) Tj`)
+                if (firstVal) {
+                    coverOps.push(`/F1 10.5 Tf 1 0 0 1 ${(startX + lblW).toFixed(1)} ${cy.toFixed(1)} Tm (${escapePdf(firstVal)}) Tj`)
+                    if (shouldUnderline) {
+                        drawPdfRule(cy - 3, startX + lblW, startX + lblW + measurePdfTextWidth(firstVal, 10.5, false), 0.65)
+                    }
+                }
+                cy -= 18
+                for (const extraLine of valLines.slice(1)) {
+                    const exW = measurePdfTextWidth(extraLine, 10.5, false)
+                    const exX = metaAlign === "center" ? Math.max(72, (595 - exW) / 2) : 72 + lblW
+                    coverOps.push(`/F1 10.5 Tf 1 0 0 1 ${exX.toFixed(1)} ${cy.toFixed(1)} Tm (${escapePdf(extraLine)}) Tj`)
+                    if (shouldUnderline) {
+                        drawPdfRule(cy - 3, exX, exX + exW, 0.65)
+                    }
+                    cy -= 18
+                }
+                cy -= 3
             }
-            if ((shouldUnderline && valPart) || (meta.showCoverRuleLines && !valPart)) {
-                drawPdfRule(cy - 3, startX + lblW, Math.min(523, startX + lblW + Math.max(valW, 130)), 0.65)
-            }
-            cy -= 18
         } else {
-            for (const wrapped of wrapLines(cleanRow, metaAlign === "center" ? 56 : 68)) {
+            for (const wrapped of wrapLinesByPdfWidth(cleanRow, 445, 10.5, true)) {
                 if (metaAlign === "center") {
                     centerLine(wrapped, cy, true, 10.5)
                 } else {
                     coverOps.push(`/F2 10.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${escapePdf(wrapped)}) Tj`)
                 }
-                cy -= 17
+                cy -= 18
             }
         }
     }
@@ -918,54 +1064,81 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         }
 
         const prefix = blk.kind === "bullet" && !inReferences ? "- " : ""
-        const wrapped = wrapLines(prefix + blk.text, isHeading ? headingCharsPerLine : bodyCharsPerLine)
+        const cleanBlockText = cleanAcademicPunctuation(blk.text)
+        const plainForWrap = stripInlineMarkers(prefix + cleanBlockText)
+        const pt = isHeading ? headingPt : basePt
+        const usableWidth = 595 - leftMargin * 2
+        const wrapBudget = inReferences && !isHeading ? usableWidth - 34 : usableWidth - 10
+        const wrapped = wrapLinesByPdfWidth(plainForWrap, wrapBudget, pt, isHeading)
         const neededH = wrapped.length * (isHeading ? lineStep + 4 : lineStep) + (isHeading ? 12 : 6)
         const hAlign = meta.headingAlign || "left"
         const bAlign = meta.bodyAlign || "justify"
-        const usableWidth = 595 - leftMargin * 2
 
         if (y - neededH < bottomLimit) {
             startNewBodyPage()
         }
         if (isHeading) {
-            tocEntries.push({ title: blk.text, page: bodyPageOps.length + 1 })
+            tocEntries.push({ title: stripInlineMarkers(cleanBlockText), page: bodyPageOps.length + 1 })
         }
+
+        const styledSegs = isHeading ? [{ text: plainForWrap, bold: true }] : parseInlineSegments(prefix + cleanBlockText)
+        const styledTokens: Array<{ word: string; font: "/F1" | "/F2" | "/F3" }> = []
+        for (const seg of styledSegs) {
+            const fTag: "/F1" | "/F2" | "/F3" = seg.bold ? "/F2" : seg.italic ? "/F3" : "/F1"
+            for (const wPart of seg.text.split(/\s+/).filter(Boolean)) {
+                styledTokens.push({ word: wPart, font: fTag })
+            }
+        }
+        let tokenCursor = 0
 
         curOps.push("BT")
         if (isHeading) y -= 4
         wrapped.forEach((w, lineIdx) => {
-            const pt = isHeading ? headingPt : basePt
-            const approxW = w.length * pt * (isHeading ? 0.47 : 0.455)
+            const lineWordCount = w.split(/\s+/).filter(Boolean).length
+            const lineTokens = styledTokens.slice(tokenCursor, tokenCursor + lineWordCount)
+            tokenCursor += lineWordCount
+
+            const actualW = measurePdfTextWidth(w, pt, isHeading)
             let xPos = leftMargin
-            let wordSpacingOp = ""
-            let resetSpacingOp = ""
+            let extraPerSpace = 0
 
             if (isHeading) {
-                if (hAlign === "center") {
-                    xPos = Math.max(leftMargin, (595 - approxW) / 2)
-                } else if (hAlign === "right") {
-                    xPos = Math.max(leftMargin, 595 - leftMargin - approxW)
-                }
-            } else if (inReferences) {
-                xPos = lineIdx > 0 ? leftMargin + 28 : leftMargin
+                if (hAlign === "center") xPos = Math.max(leftMargin, (595 - actualW) / 2)
+                else if (hAlign === "right") xPos = Math.max(leftMargin, 595 - leftMargin - actualW)
             } else {
-                if (bAlign === "center") {
-                    xPos = Math.max(leftMargin, (595 - approxW) / 2)
-                } else if (bAlign === "right") {
-                    xPos = Math.max(leftMargin, 595 - leftMargin - approxW)
-                } else if (bAlign === "justify" && lineIdx < wrapped.length - 1) {
-                    const spaces = (w.match(/ /g) || []).length
-                    if (spaces >= 3 && usableWidth > approxW) {
-                        const tw = Math.min(7.5, (usableWidth - approxW) / spaces)
-                        wordSpacingOp = `${tw.toFixed(2)} Tw `
-                        resetSpacingOp = " 0 Tw"
+                const isLastLine = lineIdx === wrapped.length - 1
+                const activeAlign = inReferences ? "left" : bAlign
+                if (activeAlign === "center") {
+                    xPos = Math.max(leftMargin, (595 - actualW) / 2)
+                } else if (activeAlign === "right") {
+                    xPos = Math.max(leftMargin, 595 - leftMargin - actualW)
+                } else if (activeAlign === "justify" && !isLastLine) {
+                    const spaces = Math.max(0, lineWordCount - 1)
+                    if (spaces > 0 && actualW < usableWidth - 6) {
+                        extraPerSpace = Math.min(4.5, Math.max(0, (usableWidth - 6 - actualW) / spaces))
                     }
                 }
             }
 
-            curOps.push(
-                `${isHeading ? `/F2 ${headingPt}` : `/F1 ${basePt}`} Tf ${wordSpacingOp}1 0 0 1 ${xPos.toFixed(1)} ${y.toFixed(1)} Tm (${escapePdf(w)}) Tj${resetSpacingOp}`
-            )
+            if (inReferences && !isHeading && lineIdx > 0) {
+                xPos = leftMargin + 28
+            }
+
+            const hasMixedFonts = !isHeading && lineTokens.length === lineWordCount && lineTokens.some((t) => t.font !== "/F1")
+            if (hasMixedFonts) {
+                let runX = xPos
+                const spaceAdvance = measurePdfTextWidth(" ", pt, false) + extraPerSpace
+                lineTokens.forEach((tok, tIdx) => {
+                    const suffix = tIdx < lineTokens.length - 1 ? " " : ""
+                    curOps.push(`${tok.font} ${pt} Tf 1 0 0 1 ${runX.toFixed(1)} ${y.toFixed(1)} Tm (${escapePdf(tok.word + suffix)}) Tj`)
+                    runX += measurePdfTextWidth(tok.word, pt, tok.font === "/F2") + (suffix ? spaceAdvance : 0)
+                })
+            } else {
+                const fontTag = isHeading ? "/F2" : "/F1"
+                const wordSpacingOp = extraPerSpace > 0 ? `${extraPerSpace.toFixed(2)} Tw ` : ""
+                const resetSpacingOp = extraPerSpace > 0 ? " 0 Tw" : ""
+                curOps.push(`${wordSpacingOp}${fontTag} ${pt} Tf 1 0 0 1 ${xPos.toFixed(1)} ${y.toFixed(1)} Tm (${escapePdf(w)}) Tj${resetSpacingOp}`)
+            }
             y -= isHeading ? lineStep + 3 : lineStep
         })
         y -= isHeading ? 6 : 5
@@ -1029,7 +1202,7 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     }
 
     bodyPageOps.forEach((bOps, pIdx) => {
-        const runningText = [meta.courseCode, meta.assignmentTitle].filter(Boolean).join(" — ") || meta.institution
+        const runningText = cleanAcademicPunctuation([meta.courseCode, meta.assignmentTitle].filter(Boolean).join(" - ") || meta.institution)
         const safeRunning = pgPos === "top_right" ? runningText.slice(0, 56) : runningText
         const headerOp = [
             "BT",
@@ -1043,7 +1216,8 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
 
     const objects: Array<string | Uint8Array> = []
     const pageObjNums: number[] = []
-    let nextId = 5
+    const italicFont = regFont === "Helvetica" ? "Helvetica-Oblique" : "Times-Italic"
+    let nextId = 6
 
     for (let i = 0; i < pageStreams.length; i++) {
         pageObjNums.push(nextId)
@@ -1065,6 +1239,7 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     objects[2] = `<< /Type /Pages /Kids [${pageObjNums.map((n) => `${n} 0 R`).join(" ")}] /Count ${pageObjNums.length} >>`
     objects[3] = `<< /Type /Font /Subtype /Type1 /BaseFont /${regFont} >>`
     objects[4] = `<< /Type /Font /Subtype /Type1 /BaseFont /${boldFont} >>`
+    objects[5] = `<< /Type /Font /Subtype /Type1 /BaseFont /${italicFont} >>`
 
     pageStreams.forEach((stream, i) => {
         const pObj = pageObjNums[i]
@@ -1073,7 +1248,7 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         if (i === 0 && imgObjNum) xEntries.push(`/Im1 ${imgObjNum} 0 R`)
         if (i === 0 && affImgObjNum) xEntries.push(`/Im2 ${affImgObjNum} 0 R`)
         const xObjPart = xEntries.length ? ` /XObject << ${xEntries.join(" ")} >>` : ""
-        objects[pObj] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>${xObjPart} >> /Contents ${cObj} 0 R >>`
+        objects[pObj] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >>${xObjPart} >> /Contents ${cObj} 0 R >>`
         objects[cObj] = `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`
     })
 
@@ -1133,6 +1308,19 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     triggerDownload(new Blob([pdfBytes], { type: "application/pdf" }), `${sanitizeFile(meta.courseCode || meta.assignmentTitle)}.pdf`)
 }
 
+function buildDocxInlineRuns(rawText: string, rFonts: string, sizeHalfPts: number, forceBold = false): string {
+    const segs = forceBold
+        ? [{ text: stripInlineMarkers(rawText), bold: true }]
+        : parseInlineSegments(rawText)
+    return segs
+        .map((seg) => {
+            const bTag = forceBold || seg.bold ? "<w:b/>" : ""
+            const iTag = seg.italic ? "<w:i/>" : ""
+            return `<w:r><w:rPr>${rFonts}${bTag}${iTag}<w:sz w:val="${sizeHalfPts}"/><w:szCs w:val="${sizeHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(seg.text)}</w:t></w:r>`
+        })
+        .join("")
+}
+
 export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: string) {
     const fontName = meta.fontFamily || "Times New Roman"
     const basePt = Number.parseInt(String(meta.fontSize || "12pt").replace(/[^0-9]/g, ""), 10) || 12
@@ -1161,7 +1349,7 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
     const useCoverRules = Boolean(meta.showCoverRuleLines)
     const useCoverUnderline = Boolean(meta.underlineCoverValues)
     const metaRow = (label: string, value: string) => {
-        const cleanVal = value.replace(/_{4,}/g, "").trim()
+        const cleanVal = cleanAcademicPunctuation(value.replace(/_{4,}/g, ""))
         const uXml = useCoverUnderline ? `<w:u w:val="single"/>` : ""
         if (!cleanVal && useCoverRules) {
             return (
@@ -1263,8 +1451,8 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         centerPara((useCaps ? courseHeading.toUpperCase() : courseHeading) || "ACADEMIC ASSIGNMENT", 28, true, 160),
         ...(logoPlacement === "above_title" && crestBlock ? [crestBlock] : []),
         useCoverRules
-            ? `<w:p><w:pPr><w:jc w:val="center"/><w:pBdr><w:bottom w:val="single" w:sz="8" w:space="10" w:color="334155"/></w:pBdr><w:spacing w:after="260"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr><w:t xml:space="preserve">${escapeXml(meta.assignmentTitle)}</w:t></w:r></w:p>`
-            : centerPara(meta.assignmentTitle, 26, true, 260),
+            ? `<w:p><w:pPr><w:jc w:val="center"/><w:pBdr><w:bottom w:val="single" w:sz="8" w:space="10" w:color="334155"/></w:pBdr><w:spacing w:after="260"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr><w:t xml:space="preserve">${escapeXml(cleanAcademicPunctuation(meta.assignmentTitle))}</w:t></w:r></w:p>`
+            : centerPara(cleanAcademicPunctuation(meta.assignmentTitle), 26, true, 260),
     ]
 
     const vis = meta.coverVisibility || {}
@@ -1306,7 +1494,7 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
 
     if (showProg) {
         const progVal = [meta.programme.trim(), meta.level.trim() ? `(${meta.level.trim()})` : ""].filter(Boolean).join(" ")
-        if (progVal) coverBlocks.push(metaRow("PROGRAMME & LEVEL", progVal))
+        if (progVal) coverBlocks.push(metaRow("PROGRAMME AND LEVEL", progVal))
     }
     if (showLec) {
         const lecVal = meta.lecturerName.trim() || (meta.showCoverRuleLines && allowBlanks ? "____________________" : "")
@@ -1413,12 +1601,12 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
                 bodyBlocks.push(`<w:p><w:r><w:br w:type="page"/></w:r></w:p>`)
             }
             bodyBlocks.push(
-                `<w:p><w:pPr><w:jc w:val="${docxHeadingJc}"/><w:spacing w:before="220" w:after="100" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="${headingHalfPts}"/><w:szCs w:val="${headingHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
+                `<w:p><w:pPr><w:jc w:val="${docxHeadingJc}"/><w:spacing w:before="220" w:after="100" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr>${buildDocxInlineRuns(blk.text, rFonts, headingHalfPts, true)}</w:p>`
             )
         } else if (blk.kind === "bullet") {
             if (inReferences) {
                 bodyBlocks.push(
-                    `<w:p><w:pPr><w:jc w:val="left"/><w:ind w:left="720" w:hanging="720"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="${bodyHalfPts}"/><w:szCs w:val="${bodyHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
+                    `<w:p><w:pPr><w:jc w:val="left"/><w:ind w:left="720" w:hanging="720"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr>${buildDocxInlineRuns(blk.text, rFonts, bodyHalfPts, false)}</w:p>`
                 )
             } else {
                 bodyBlocks.push(
@@ -1428,11 +1616,11 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         } else {
             if (inReferences) {
                 bodyBlocks.push(
-                    `<w:p><w:pPr><w:jc w:val="left"/><w:ind w:left="720" w:hanging="720"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="${bodyHalfPts}"/><w:szCs w:val="${bodyHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
+                    `<w:p><w:pPr><w:jc w:val="left"/><w:ind w:left="720" w:hanging="720"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr>${buildDocxInlineRuns(blk.text, rFonts, bodyHalfPts, false)}</w:p>`
                 )
             } else {
                 bodyBlocks.push(
-                    `<w:p><w:pPr><w:jc w:val="${docxBodyJc}"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="${bodyHalfPts}"/><w:szCs w:val="${bodyHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(blk.text)}</w:t></w:r></w:p>`
+                    `<w:p><w:pPr><w:jc w:val="${docxBodyJc}"/><w:spacing w:after="140" w:line="${lineTwips}" w:lineRule="auto"/></w:pPr>${buildDocxInlineRuns(blk.text, rFonts, bodyHalfPts, false)}</w:p>`
                 )
             }
         }
@@ -2026,7 +2214,7 @@ export function buildPptxPreviewSlides(
 
     slides.push({
         isCover: true,
-        title: meta.assignmentTitle,
+        title: stripInlineMarkers(meta.assignmentTitle),
         bullets: pptxCoverBullets.filter(Boolean),
         notes: `Good day. Today we present on ${meta.assignmentTitle} for ${meta.courseCode || meta.programme}.`,
     })
@@ -2053,7 +2241,7 @@ export function buildPptxPreviewSlides(
             slides.push({
                 title: curTitle,
                 bullets: curBullets.slice(0, 6),
-                notes: curNotes.join(" ").slice(0, 1600) || curTitle,
+                notes: stripInlineMarkers(curNotes.join(" ")).slice(0, 1600) || curTitle,
             })
         }
         curBullets = []
@@ -2063,7 +2251,7 @@ export function buildPptxPreviewSlides(
     for (const blk of blocks) {
         if (blk.kind === "heading") {
             flushSlide()
-            curTitle = blk.text
+            curTitle = stripInlineMarkers(blk.text)
         } else if (blk.kind === "table") {
             flushSlide()
             const tableBullets = blk.rows.slice(0, 5).map((r) => r.filter(Boolean).join(" — "))
@@ -2080,12 +2268,12 @@ export function buildPptxPreviewSlides(
                 .filter((s) => s.length > 18)
             if (sentences.length >= 2 && blk.kind === "paragraph") {
                 for (const s of sentences.slice(0, 3)) {
-                    curBullets.push(s.length > 145 ? `${s.slice(0, 142)}...` : s)
+                    const cleanS = stripInlineMarkers(s); curBullets.push(cleanS.length > 145 ? `${cleanS.slice(0, 142)}...` : cleanS)
                     if (curBullets.length >= 5) flushSlide()
                 }
             } else {
                 const shortPoint = blk.text.length > 145 ? `${blk.text.slice(0, 142)}...` : blk.text
-                curBullets.push(shortPoint)
+                curBullets.push(stripInlineMarkers(shortPoint))
                 if (curBullets.length >= 5) flushSlide()
             }
         }
@@ -2160,7 +2348,7 @@ export function exportAssignmentPptx(
 
     slides.push({
         isCover: true,
-        title: meta.assignmentTitle,
+        title: stripInlineMarkers(meta.assignmentTitle),
         bullets: pptxCoverBullets.filter(Boolean),
         notes: `Good day. Today we present on ${meta.assignmentTitle} for ${meta.courseCode || meta.programme}.`,
     })
@@ -2188,7 +2376,7 @@ export function exportAssignmentPptx(
             slides.push({
                 title: curTitle,
                 bullets: curBullets.slice(0, 6),
-                notes: curNotes.join(" ").slice(0, 1600) || curTitle,
+                notes: stripInlineMarkers(curNotes.join(" ")).slice(0, 1600) || curTitle,
             })
         }
         curBullets = []
@@ -2198,7 +2386,7 @@ export function exportAssignmentPptx(
     for (const blk of blocks) {
         if (blk.kind === "heading") {
             flushSlide()
-            curTitle = blk.text
+            curTitle = stripInlineMarkers(blk.text)
         } else if (blk.kind === "table") {
             flushSlide()
             const tableBullets = blk.rows.slice(0, 5).map((r) => r.filter(Boolean).join(" — "))
@@ -2215,12 +2403,12 @@ export function exportAssignmentPptx(
                 .filter((s) => s.length > 18)
             if (sentences.length >= 2 && blk.kind === "paragraph") {
                 for (const s of sentences.slice(0, 3)) {
-                    curBullets.push(s.length > 145 ? `${s.slice(0, 142)}...` : s)
+                    const cleanS = stripInlineMarkers(s); curBullets.push(cleanS.length > 145 ? `${cleanS.slice(0, 142)}...` : cleanS)
                     if (curBullets.length >= 5) flushSlide()
                 }
             } else {
                 const shortPoint = blk.text.length > 145 ? `${blk.text.slice(0, 142)}...` : blk.text
-                curBullets.push(shortPoint)
+                curBullets.push(stripInlineMarkers(shortPoint))
                 if (curBullets.length >= 5) {
                     flushSlide()
                 }
