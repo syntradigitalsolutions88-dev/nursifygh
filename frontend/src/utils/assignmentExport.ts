@@ -179,8 +179,8 @@ function isSeparatorRow(cells: string[]): boolean {
 }
 
 function splitPipeRow(line: string): string[] {
-    const raw = line.trim().replace(/^\|/, "").replace(/\|$/, "")
-    return raw.split("|").map((c) => stripMd(c))
+    const raw = line.trim().replace(/^\||/, "").replace(/\||$/, "")
+    return raw.split("||").map((c) => stripMd(c))
 }
 
 export interface AcademicFormalismAuditResult {
@@ -255,8 +255,8 @@ const TS_AI_CLICHE_MAP: Array<[RegExp, string]> = [
 export function cleanAcademicFormalism(raw: string): string {
     let text = (raw || "").trim()
     text = text.replace(/^```[a-zA-Z]*\s*/g, "").replace(/\s*```$/g, "")
-    text = text.replace(/^(?:certainly|sure|of course|here is|here are|as an ai)[^\n]*\n+/i, "")
-    text = text.replace(/\n+(?:hope this helps|feel free to|let me know if)[^\n]*$/i, "")
+    text = text.replace(/^(?:certainly||sure||of course||here is||here are||as an ai)[^\n]*\n+/i, "")
+    text = text.replace(/\n+(?:hope this helps||feel free to||let me know if)[^\n]*$/i, "")
 
     text = text.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2705\u274C\u2B50\u26A0\uFE0F]/gu, "")
 
@@ -318,12 +318,12 @@ export function auditAcademicFormalism(raw: string): AcademicFormalismAuditResul
         flagged.push(`AI stock phrases (${Array.from(new Set(foundCliches)).slice(0, 4).join(", ")})`)
     }
 
-    const voiceMatches = text.match(/\b(?:you|your|yours|let's|as an ai|here is your|hope this helps)\b/gi) || []
+    const voiceMatches = text.match(/\b(?:you||your||yours||let's||as an ai||here is your||hope this helps)\b/gi) || []
     if (voiceMatches.length > 0) {
         flagged.push(`Conversational second-person/chat tone (${Array.from(new Set(voiceMatches)).slice(0, 4).join(", ")})`)
     }
 
-    const mdMatches = text.match(/(?:```|<br\s*\/?>|\*\*\*|___)/gi) || []
+    const mdMatches = text.match(/(?:```||<br\s*\/?>||\*\*\*||___)/gi) || []
     if (mdMatches.length > 0) {
         flagged.push(`Unrendered markup artifact (${Array.from(new Set(mdMatches)).slice(0, 3).join(", ")})`)
     }
@@ -368,11 +368,11 @@ function parseMarkdownBlocks(markdown: string): DocBlock[] {
             continue
         }
 
-        if (trimmed.includes("|") && splitPipeRow(trimmed).length >= 2) {
+        if (trimmed.includes("||") && splitPipeRow(trimmed).length >= 2) {
             const tableRows: string[][] = []
             while (i < lines.length) {
                 const cur = lines[i].trim()
-                if (!cur.includes("|")) break
+                if (!cur.includes("||")) break
                 const cells = splitPipeRow(cur)
                 if (cells.length >= 2 && !isSeparatorRow(cells)) {
                     tableRows.push(cells)
@@ -575,7 +575,7 @@ function measurePdfTextWidth(text: string, fontSize: number, isBold = false): nu
             units += 0.68
         } else if ("mw".includes(ch)) {
             units += 0.72
-        } else if ("iljtfr.,;:'\"!|()[]".includes(ch)) {
+        } else if ("iljtfr.,;:'\"!||()[]".includes(ch)) {
             units += 0.30
         } else if (ch >= "0" && ch <= "9") {
             units += 0.52
@@ -634,7 +634,7 @@ interface StyledSegment {
 function parseInlineSegments(raw: string): StyledSegment[] {
     const cleaned = cleanAcademicPunctuation(raw)
     if (!cleaned) return []
-    const pattern = /(\*\*[^*]+?\*\*|\*[^*]+?\*|_[^_]+?_)/g
+    const pattern = /(\*\*[^*]+?\*\*||\*[^*]+?\*||_[^_]+?_)/g
     const out: StyledSegment[] = []
     let lastIdx = 0
     let match: RegExpExecArray | null
@@ -661,7 +661,7 @@ function stripInlineMarkers(raw: string): string {
         raw
             .replace(/\*\*([^*]+?)\*\*/g, "$1")
             .replace(/\*([^*]+?)\*/g, "$1")
-            .replace(/(^|\s)_([^_]+?)_(?=\s|[.,;:!?]|$)/g, "$1$2")
+            .replace(/(^||\s)_([^_]+?)_(?=\s||[.,;:!?]||$)/g, "$1$2")
             .replace(/\*/g, "")
     )
 }
@@ -1740,7 +1740,7 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
 }
 
 export type PptxTemplateId =
-    | "visual_clinical_rounds"
+    "ms_photo_clinical" | "ms_photo_diagnostics" | "ms_photo_public_health" | "ms_photo_maternal" | "ms_photo_executive" | "visual_clinical_rounds"
     | "visual_public_health"
     | "visual_maternal_ward"
     | "visual_research_data"
@@ -1769,6 +1769,116 @@ export interface PptxTemplateOption {
 }
 
 export const PPTX_TEMPLATES: PptxTemplateOption[] = [
+    {
+        id: "ms_photo_clinical",
+        name: "MS Photo: Clinical & Hospital Ward",
+        category: "POWERPOINT_CLASSIC",
+        primaryHex: "0F4C5C",
+        accentHex: "E36414",
+        bgHex: "FFFFFF",
+        description: "Pre-loaded with real clinical hospital photographs on the cover and content slides.",
+        badge: "MS Photo Deck",
+        fontFamily: "Calibri, sans-serif",
+    },
+    {
+        id: "ms_photo_diagnostics",
+        name: "MS Photo: Lab & Medical Technology",
+        category: "POWERPOINT_CLASSIC",
+        primaryHex: "1E3A8A",
+        accentHex: "0284C7",
+        bgHex: "F8FAFC",
+        description: "Pre-loaded with real diagnostic laboratory and health-records photography.",
+        badge: "MS Photo Deck",
+        fontFamily: "Segoe UI, Calibri, sans-serif",
+    },
+    {
+        id: "ms_photo_public_health",
+        name: "MS Photo: Public & Community Health",
+        category: "POWERPOINT_CLASSIC",
+        primaryHex: "14532D",
+        accentHex: "16A34A",
+        bgHex: "FFFFFF",
+        description: "Pre-loaded with real public health, immunization, and community outreach photos.",
+        badge: "MS Photo Deck",
+        fontFamily: "Calibri, sans-serif",
+    },
+    {
+        id: "ms_photo_maternal",
+        name: "MS Photo: Nursing & Maternal Care",
+        category: "POWERPOINT_CLASSIC",
+        primaryHex: "881337",
+        accentHex: "E11D48",
+        bgHex: "FFFBFB",
+        description: "Pre-loaded with real nursing care, maternal ward, and patient education photos.",
+        badge: "MS Photo Deck",
+        fontFamily: "Georgia, serif",
+    },
+    {
+        id: "ms_photo_executive",
+        name: "MS Photo: Academic Defense & Seminar",
+        category: "POWERPOINT_CLASSIC",
+        primaryHex: "1E293B",
+        accentHex: "D97706",
+        bgHex: "FFFFFF",
+        description: "Pre-loaded with real university seminar, library research, and defense photography.",
+        badge: "MS Photo Deck",
+        fontFamily: "Calibri, sans-serif",
+    },
+    {
+        id: "ms_ppt_facet",
+        name: "MS PowerPoint: Facet Green",
+        category: "POWERPOINT_CLASSIC",
+        badge: "PowerPoint Theme • Facet",
+        description: "Classic Microsoft PowerPoint Facet emerald & mint geometric styling for clean academic seminars.",
+        primaryHex: "1B5E20",
+        accentHex: "2E7D32",
+        bgHex: "FFFFFF",
+        fontFamily: "Calibri",
+    },
+    {
+        id: "ms_ppt_ion_boardroom",
+        name: "MS PowerPoint: Ion Boardroom",
+        category: "POWERPOINT_CLASSIC",
+        badge: "PowerPoint Theme • Ion",
+        description: "Executive plum-violet and warm coral accents modelled on Microsoft PowerPoint Ion Boardroom.",
+        primaryHex: "4A1D4B",
+        accentHex: "C2410C",
+        bgHex: "FAF8FA",
+        fontFamily: "Calibri",
+    },
+    {
+        id: "ms_ppt_integral",
+        name: "MS PowerPoint: Integral Academic",
+        category: "POWERPOINT_CLASSIC",
+        badge: "PowerPoint Theme • Integral",
+        description: "Balanced slate-teal header rules and structured layout inspired by PowerPoint Integral.",
+        primaryHex: "134E4A",
+        accentHex: "0284C7",
+        bgHex: "FFFFFF",
+        fontFamily: "Calibri",
+    },
+    {
+        id: "ms_ppt_berlin",
+        name: "MS PowerPoint: Berlin Terracotta",
+        category: "POWERPOINT_CLASSIC",
+        badge: "PowerPoint Theme • Berlin",
+        description: "Warm terracotta-crimson and charcoal palette inspired by Microsoft PowerPoint Berlin.",
+        primaryHex: "7F1D1D",
+        accentHex: "D97706",
+        bgHex: "FFFDFB",
+        fontFamily: "Calibri",
+    },
+    {
+        id: "ms_ppt_gallery_dark",
+        name: "MS PowerPoint: Gallery Executive",
+        category: "POWERPOINT_CLASSIC",
+        badge: "PowerPoint Theme • Gallery",
+        description: "Deep obsidian cover with crisp gold accents and clean ivory content slides for thesis defenses.",
+        primaryHex: "18181B",
+        accentHex: "B45309",
+        bgHex: "FAFAF9",
+        fontFamily: "Georgia",
+    },
     {
         id: "visual_clinical_rounds",
         name: "Clinical Rounds Visual",
@@ -1848,62 +1958,7 @@ export const PPTX_TEMPLATES: PptxTemplateOption[] = [
         primaryHex: "1C1917",
         accentHex: "78350F",
         bgHex: "FFFFFF",
-    },
-    {
-        id: "ms_ppt_facet",
-        name: "MS PowerPoint: Facet Green",
-        category: "POWERPOINT_CLASSIC",
-        badge: "PowerPoint Theme • Facet",
-        description: "Classic Microsoft PowerPoint Facet emerald & mint geometric styling for clean academic seminars.",
-        primaryHex: "1B5E20",
-        accentHex: "2E7D32",
-        bgHex: "FFFFFF",
-        fontFamily: "Calibri",
-    },
-    {
-        id: "ms_ppt_ion_boardroom",
-        name: "MS PowerPoint: Ion Boardroom",
-        category: "POWERPOINT_CLASSIC",
-        badge: "PowerPoint Theme • Ion",
-        description: "Executive plum-violet and warm coral accents modelled on Microsoft PowerPoint Ion Boardroom.",
-        primaryHex: "4A1D4B",
-        accentHex: "C2410C",
-        bgHex: "FAF8FA",
-        fontFamily: "Calibri",
-    },
-    {
-        id: "ms_ppt_integral",
-        name: "MS PowerPoint: Integral Academic",
-        category: "POWERPOINT_CLASSIC",
-        badge: "PowerPoint Theme • Integral",
-        description: "Balanced slate-teal header rules and structured layout inspired by PowerPoint Integral.",
-        primaryHex: "134E4A",
-        accentHex: "0284C7",
-        bgHex: "FFFFFF",
-        fontFamily: "Calibri",
-    },
-    {
-        id: "ms_ppt_berlin",
-        name: "MS PowerPoint: Berlin Terracotta",
-        category: "POWERPOINT_CLASSIC",
-        badge: "PowerPoint Theme • Berlin",
-        description: "Warm terracotta-crimson and charcoal palette inspired by Microsoft PowerPoint Berlin.",
-        primaryHex: "7F1D1D",
-        accentHex: "D97706",
-        bgHex: "FFFDFB",
-        fontFamily: "Calibri",
-    },
-    {
-        id: "ms_ppt_gallery_dark",
-        name: "MS PowerPoint: Gallery Executive",
-        category: "POWERPOINT_CLASSIC",
-        badge: "PowerPoint Theme • Gallery",
-        description: "Deep obsidian cover with crisp gold accents and clean ivory content slides for thesis defenses.",
-        primaryHex: "18181B",
-        accentHex: "B45309",
-        bgHex: "FAFAF9",
-        fontFamily: "Georgia",
-    },
+    }
 ]
 
 export async function parseUploadedPptxTemplate(file: File): Promise<PptxTemplateOption> {
@@ -1991,7 +2046,7 @@ export async function parseUploadedPptxTemplate(file: File): Promise<PptxTemplat
     // Look for an embedded background/master image inside ppt/media/
     let coverBgDataUrl: string | undefined
     const mediaCandidates = Array.from(rawEntries.keys()).filter((k) =>
-        /^ppt\/media\/image\d+\.(?:png|jpe?g)$/i.test(k)
+        /^ppt\/media\/image\d+\.(?:png||jpe?g)$/i.test(k)
     )
     if (mediaCandidates.length > 0) {
         const mediaBytes = await extractBytes(mediaCandidates[0])
@@ -2041,6 +2096,132 @@ export async function parseUploadedPptxTemplate(file: File): Promise<PptxTemplat
         fontFamily,
         coverBgDataUrl: coverBgDataUrl || undefined,
     }
+}
+
+export const MS_PHOTO_TEMPLATE_QUERIES: Record<string, string[]> = {
+    ms_photo_clinical: [
+        "hospital ward medical care",
+        "stethoscope doctor clinical examination",
+        "electronic health record computer hospital",
+        "medical team hospital rounds",
+        "patient care hospital bed",
+    ],
+    ms_photo_diagnostics: [
+        "medical laboratory microscope scientist",
+        "blood sample test tubes laboratory",
+        "radiology x-ray medical imaging",
+        "health data analytics computer",
+        "clinical pathology lab equipment",
+    ],
+    ms_photo_public_health: [
+        "vaccination syringe public health",
+        "community health clinic outreach",
+        "epidemiology health education",
+        "clean water sanitation public health",
+        "maternal child health clinic",
+    ],
+    ms_photo_maternal: [
+        "nurse caring for patient hospital",
+        "neonatal care hospital incubator",
+        "midwife prenatal care clinic",
+        "pediatric nurse healthcare",
+        "nursing education medical training",
+    ],
+    ms_photo_executive: [
+        "university lecture hall presentation",
+        "medical library textbooks research",
+        "scientific conference presentation",
+        "healthcare leadership meeting",
+        "academic research laboratory",
+    ],
+}
+
+export async function searchRealSlidePhotoChoices(
+    queryText: string,
+    limit = 6
+): Promise<Array<{ title: string; thumbUrl: string; dataUrl: string }>> {
+    if (typeof window === "undefined" || typeof document === "undefined") return []
+    const cleanQ = queryText.replace(/[^a-zA-Z0-9\s-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 64)
+    if (!cleanQ) return []
+
+    const toJpeg = (imgUrl: string): Promise<string | null> =>
+        new Promise((resolve) => {
+            const img = new Image()
+            img.crossOrigin = "anonymous"
+            const timer = window.setTimeout(() => resolve(null), 4500)
+            img.onload = () => {
+                window.clearTimeout(timer)
+                try {
+                    const maxDim = 960
+                    const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 800, img.naturalHeight || 600))
+                    const w = Math.max(320, Math.round((img.naturalWidth || 800) * scale))
+                    const h = Math.max(240, Math.round((img.naturalHeight || 600) * scale))
+                    const canvas = document.createElement("canvas")
+                    canvas.width = w
+                    canvas.height = h
+                    const ctx = canvas.getContext("2d")
+                    if (!ctx) return resolve(null)
+                    ctx.fillStyle = "#FFFFFF"
+                    ctx.fillRect(0, 0, w, h)
+                    ctx.drawImage(img, 0, 0, w, h)
+                    resolve(canvas.toDataURL("image/jpeg", 0.88))
+                } catch {
+                    resolve(null)
+                }
+            }
+            img.onerror = () => {
+                window.clearTimeout(timer)
+                resolve(null)
+            }
+            img.src = imgUrl
+        })
+
+    try {
+        const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(
+            cleanQ + " filetype:bitmap"
+        )}&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url&iiurlwidth=720&format=json&origin=*`
+        const res = await fetch(apiUrl)
+        if (!res.ok) return []
+        const data = await res.json()
+        const pages = Object.values(data?.query?.pages || {}) as Array<{
+            title?: string
+            imageinfo?: Array<{ thumburl?: string; url?: string }>
+        }>
+        const valid = pages.filter((p) => {
+            const t = (p.title || "").toLowerCase()
+            return !/logo||icon||flag||coat_of_arms||map_of||symbol||signature||blank/.test(t)
+        })
+        const results: Array<{ title: string; thumbUrl: string; dataUrl: string }> = []
+        for (const p of valid) {
+            if (results.length >= limit) break
+            const thumb = p.imageinfo?.[0]?.thumburl || p.imageinfo?.[0]?.url || ""
+            if (!thumb) continue
+            const jpeg = await toJpeg(thumb)
+            if (jpeg) {
+                const label = (p.title || "Educational Photo")
+                    .replace(/^File:/i, "")
+                    .replace(/\.[a-z0-9]+$/i, "")
+                    .replace(/[_-]+/g, " ")
+                    .slice(0, 48)
+                results.push({ title: label, thumbUrl: thumb, dataUrl: jpeg })
+            }
+        }
+        return results
+    } catch {
+        return []
+    }
+}
+
+export async function loadPresetMsTemplatePhotos(templateId: string): Promise<string[]> {
+    const queries = MS_PHOTO_TEMPLATE_QUERIES[templateId]
+    if (!queries || queries.length === 0) return []
+    const settled = await Promise.all(
+        queries.map(async (q) => {
+            const hits = await searchRealSlidePhotoChoices(q, 1)
+            return hits[0]?.dataUrl || ""
+        })
+    )
+    return settled.filter(Boolean)
 }
 
 export async function searchSingleRealSlidePhoto(queryText: string): Promise<string | null> {
@@ -2093,7 +2274,7 @@ export async function searchSingleRealSlidePhoto(queryText: string): Promise<str
         }>
         const valid = pages.filter((p) => {
             const t = (p.title || "").toLowerCase()
-            return !/logo|icon|flag|coat_of_arms|map_of|symbol|signature/.test(t)
+            return !/logo||icon||flag||coat_of_arms||map_of||symbol||signature/.test(t)
         })
         // Pick a randomized match among top 4 so clicking "Swap Photo" gives a fresh real photo
         const ordered = valid.slice(0, 4).sort(() => Math.random() - 0.5).concat(valid.slice(4))
@@ -2180,7 +2361,7 @@ export async function enrichMetaWithRealSlideImages(
                 }>
                 for (const p of pages) {
                     const titleLower = (p.title || "").toLowerCase()
-                    if (/logo|icon|flag|coat_of_arms|map_of|symbol|signature/.test(titleLower)) continue
+                    if (/logo||icon||flag||coat_of_arms||map_of||symbol||signature/.test(titleLower)) continue
                     const candidate = p.imageinfo?.[0]?.thumburl || p.imageinfo?.[0]?.url || ""
                     if (!candidate || usedUrls.has(candidate)) continue
                     usedUrls.add(candidate)
@@ -2206,6 +2387,7 @@ export interface PptxPreviewSlide {
     isCover?: boolean
     visualDataUrl?: string
     visualCaption?: string
+    visualSide?: "right" | "left" | "top" | "bottom"
 }
 
 export function buildPptxPreviewSlides(
@@ -2299,7 +2481,7 @@ export function buildPptxPreviewSlides(
             const tableBullets = blk.rows.slice(0, 5).map((r) => r.filter(Boolean).join(" — "))
             slides.push({
                 title: curTitle,
-                bullets: tableBullets.length > 0 ? tableBullets : [blk.headers.join(" | ")],
+                bullets: tableBullets.length > 0 ? tableBullets : [blk.headers.join(" || ")],
                 notes: blk.rows.map((r) => r.join(": ")).join(". "),
             })
         } else {
@@ -2427,7 +2609,7 @@ export function exportAssignmentPptx(
             const tableBullets = blk.rows.slice(0, 5).map((r) => r.filter(Boolean).join(" — "))
             slides.push({
                 title: curTitle,
-                bullets: tableBullets.length > 0 ? tableBullets : [blk.headers.join(" | ")],
+                bullets: tableBullets.length > 0 ? tableBullets : [blk.headers.join(" || ")],
                 notes: blk.rows.map((r) => r.join(": ")).join(". "),
             })
         } else {
@@ -2452,6 +2634,8 @@ export function exportAssignmentPptx(
     }
     flushSlide()
 
+    let coverOverrideUrl = ""
+    const overrideSideMap = new Map<number, { side?: "right" | "left" | "top" | "bottom"; caption?: string }>()
     if (overrideSlides && overrideSlides.length > 0) {
         slides.length = 0
         const customImgs: Record<number, string> = { ...(meta.pptxSlideImages || {}) }
@@ -2462,10 +2646,16 @@ export function exportAssignmentPptx(
                 notes: os.notes,
                 isCover: os.isCover,
             })
-            if (os.visualDataUrl && os.visualDataUrl.startsWith("data:image/jpeg")) {
+            if (os.visualDataUrl && os.visualDataUrl.startsWith("data:image/")) {
                 customImgs[oIdx] = os.visualDataUrl
+                overrideSideMap.set(oIdx, { side: os.visualSide || "right", caption: os.visualCaption })
+            } else {
+                delete customImgs[oIdx]
             }
         })
+        if (overrideSlides[0]?.isCover && overrideSlides[0]?.visualDataUrl) {
+            coverOverrideUrl = overrideSlides[0].visualDataUrl
+        }
         meta = { ...meta, pptxSlideImages: customImgs }
     }
 
@@ -2488,7 +2678,7 @@ export function exportAssignmentPptx(
         affCrestMediaName = `image${mediaCounter}.jpg`
         entries.push({ path: `ppt/media/${affCrestMediaName}`, content: affCrestDecoded.bytes })
     }
-    const tplCoverBgDecoded = decodeJpegDataUrl(tpl.coverBgDataUrl)
+    const tplCoverBgDecoded = decodeJpegDataUrl(coverOverrideUrl || tpl.coverBgDataUrl)
     let tplCoverBgMediaName = ""
     if (tplCoverBgDecoded) {
         mediaCounter += 1
@@ -2527,7 +2717,14 @@ export function exportAssignmentPptx(
                 mediaCounter += 1
                 const mName = `image${mediaCounter}.jpg`
                 entries.push({ path: `ppt/media/${mName}`, content: realDecoded.bytes })
-                slideImageMap.set(idx, { name: mName, width: realDecoded.width, height: realDecoded.height })
+                const ovMeta = overrideSideMap.get(idx)
+                slideImageMap.set(idx, {
+                    name: mName,
+                    width: realDecoded.width,
+                    height: realDecoded.height,
+                    side: ovMeta?.side,
+                    caption: ovMeta?.caption,
+                })
                 visualCount += 1
                 return
             }
@@ -2806,7 +3003,7 @@ export function exportAssignmentPptx(
       <p:sp>
         <p:nvSpPr><p:cNvPr id="4" name="Footer"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
         <p:spPr><a:xfrm><a:off x="685800" y="6248400"/><a:ext cx="10820400" cy="365760"/></a:xfrm></p:spPr>
-        <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1150"><a:solidFill><a:srgbClr val="64748B"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(`${meta.institution}  •  ${tpl.name}  |  Slide ${sNum} of ${slides.length}`)}</a:t></a:r></a:p></p:txBody>
+        <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1150"><a:solidFill><a:srgbClr val="64748B"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(`${meta.institution}  •  ${tpl.name}  ||  Slide ${sNum} of ${slides.length}`)}</a:t></a:r></a:p></p:txBody>
       </p:sp>
     </p:spTree>
   </p:cSld>

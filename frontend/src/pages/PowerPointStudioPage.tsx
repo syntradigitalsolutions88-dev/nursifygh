@@ -10,6 +10,8 @@ import {
     enrichMetaWithRealSlideImages,
     exportAssignmentPptx,
     parseUploadedPptxTemplate,
+    loadPresetMsTemplatePhotos,
+    searchRealSlidePhotoChoices,
     searchSingleRealSlidePhoto,
     type AssignmentCoverMeta,
     type PptxPreviewSlide,
@@ -148,6 +150,13 @@ export default function PowerPointStudioPage() {
     // Full-Deck Slide Show Preview & Single-Slide Real Photo Fetch
     const [fullPreviewOpen, setFullPreviewOpen] = useState<boolean>(false)
     const [singlePhotoLoading, setSinglePhotoLoading] = useState<boolean>(false)
+    const [picModalOpen, setPicModalOpen] = useState<boolean>(false)
+    const [picTargetSlideIdx, setPicTargetSlideIdx] = useState<number>(0)
+    const [picPosition, setPicPosition] = useState<"right" | "left" | "top" | "bottom">("right")
+    const [picCaption, setPicCaption] = useState<string>("")
+    const [picSearchQuery, setPicSearchQuery] = useState<string>("")
+    const [picSearchLoading, setPicSearchLoading] = useState<boolean>(false)
+    const [picSearchResults, setPicSearchResults] = useState<Array<{ title: string; thumbUrl: string; dataUrl: string }>>([])
 
     // Presenter Rehearsal Mode
     const [rehearsalOpen, setRehearsalOpen] = useState<boolean>(false)
@@ -316,6 +325,7 @@ export default function PowerPointStudioPage() {
     }
 
     const handleSwitchTemplate = (tplId: PptxTemplateId) => {
+        void applyPresetMsPhotosIfNeeded(tplId)
         setSelectedTemplate(tplId)
         setCustomPrimaryHex("")
         setCustomAccentHex("")
@@ -380,10 +390,12 @@ export default function PowerPointStudioPage() {
             rec.content,
             selectedTemplate
         )
-        setSlides(built.slides)
+        const targetTotal = Math.max(3, Math.min(25, Number(slideCountTarget) || 8))
+        const trimmedImport = built.slides.slice(0, targetTotal)
+        setSlides(trimmedImport)
         setActiveSlideIndex(0)
         setErrorMsg("")
-        setStatusBanner(`Converted "${rec.topic}" into ${built.slides.length} presentation slides.`)
+        setStatusBanner(`Converted "${rec.topic}" into ${trimmedImport.length} presentation slides.`)
         if (includeVisuals) {
             enrichMetaWithRealSlideImages(
                 { ...buildMeta(rec.topic), pptxIncludeVisuals: true },
@@ -663,6 +675,84 @@ export default function PowerPointStudioPage() {
         reader.readAsDataURL(file)
     }
 
+    const openPicturePlacementModal = (slideIdx = activeSlideIndex) => {
+        const clampedIdx = Math.max(0, Math.min(Math.max(0, slides.length - 1), slideIdx))
+        const target = slides[clampedIdx]
+        setPicTargetSlideIdx(clampedIdx)
+        setPicPosition(target?.visualSide || "right")
+        setPicCaption(target?.visualCaption || "")
+        const defaultQuery = (target?.isCover ? topic : target?.title || topic)
+            .replace(/^Slide\s+\d+\s*[:\-–]\s*/i, "")
+            .trim()
+        setPicSearchQuery(defaultQuery)
+        setPicSearchResults([])
+        setPicModalOpen(true)
+    }
+
+    const applyPictureToTargetSlide = (dataUrl: string, sourceLabel: string) => {
+        const targetIdx = Math.max(0, Math.min(Math.max(0, slides.length - 1), picTargetSlideIdx))
+        updateSlideField(targetIdx, {
+            visualDataUrl: dataUrl,
+            visualSide: picPosition,
+            visualCaption: picCaption.trim() || undefined,
+        })
+        setActiveSlideIndex(targetIdx)
+        setIncludeVisuals(true)
+        setPicModalOpen(false)
+        const posLabel =
+            targetIdx === 0
+                ? "Cover Background"
+                : picPosition === "left"
+                  ? "Left Side"
+                  : picPosition === "top"
+                    ? "Top Banner"
+                    : picPosition === "bottom"
+                      ? "Bottom Panel"
+                      : "Right Side"
+        setStatusBanner(`Inserted ${sourceLabel} on Slide ${targetIdx + 1} (${posLabel}).`)
+    }
+
+    const handleSearchPicturesInModal = async () => {
+        if (!picSearchQuery.trim()) return
+        setPicSearchLoading(true)
+        try {
+            const items = await searchRealSlidePhotoChoices(picSearchQuery.trim(), 6)
+            setPicSearchResults(items)
+            if (items.length === 0) {
+                setErrorMsg("No public photos matched that keyword—try a shorter topic word or upload from your device.")
+            } else {
+                setErrorMsg("")
+            }
+        } finally {
+            setPicSearchLoading(false)
+        }
+    }
+
+    const applyPresetMsPhotosIfNeeded = async (tplId: string) => {
+        if (!tplId.startsWith("ms_photo_")) return
+        setSinglePhotoLoading(true)
+        setStatusBanner("Loading real photographs built into this MS PowerPoint template...")
+        try {
+            const photos = await loadPresetMsTemplatePhotos(tplId)
+            if (photos.length > 0) {
+                setIncludeVisuals(true)
+                setSlides((prev) =>
+                    prev.map((sl, idx) => {
+                        if (idx === 0) return { ...sl, visualDataUrl: photos[0] }
+                        const photoForSlide =
+                            photos[((idx - 1) % Math.max(1, photos.length - 1)) + (photos.length > 1 ? 1 : 0)]
+                        return photoForSlide
+                            ? { ...sl, visualDataUrl: photoForSlide, visualSide: idx % 2 === 0 ? "left" : "right" }
+                            : sl
+                    })
+                )
+                setStatusBanner("Applied MS Photo Template with real embedded photographs across your slides.")
+            }
+        } finally {
+            setSinglePhotoLoading(false)
+        }
+    }
+
     const handleDownloadPptx = () => {
         if (slides.length === 0) return
         const mdFallback =
@@ -701,7 +791,7 @@ export default function PowerPointStudioPage() {
                                     16:9 PowerPoint Studio
                                 </span>
                                 <span className="rounded-full bg-emerald-400/20 border border-emerald-300/35 px-3 py-0.5 text-xs font-extrabold text-emerald-200">
-                                    ✓ Human-Grade Speaker Notes • 8 Templates • .PPTX
+                                    ✓ Pre-Illustrated MS Photo Themes • Custom .PPTX • Real Photos
                                 </span>
                             </div>
                             <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
@@ -1149,7 +1239,7 @@ export default function PowerPointStudioPage() {
                                         <div className="flex flex-wrap items-center gap-1.5">
                                             <button
                                                 type="button"
-                                                onClick={() => slideImageInputRef.current?.click()}
+                                                onClick={() => openPicturePlacementModal(activeSlideIndex)}
                                                 className="rounded-lg bg-teal-700 hover:bg-teal-800 px-2.5 py-1 text-xs font-extrabold text-white cursor-pointer"
                                             >
                                                 📷 Insert Picture
@@ -1391,7 +1481,7 @@ export default function PowerPointStudioPage() {
                                                 />
                                                 <button
                                                     type="button"
-                                                    onClick={() => slideImageInputRef.current?.click()}
+                                                    onClick={() => openPicturePlacementModal(activeSlideIndex)}
                                                     className="rounded-lg bg-teal-700 hover:bg-teal-800 px-3 py-1.5 text-xs font-extrabold text-white cursor-pointer"
                                                 >
                                                     📷 Insert Picture from Device
@@ -1498,6 +1588,135 @@ export default function PowerPointStudioPage() {
                     </div>
                 </div>
             </div>
+
+            {picModalOpen && slides.length > 0 && (
+                <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+                    <div className="w-full max-w-2xl rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+                        <div className="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+                            <div>
+                                <span className="text-[11px] font-black uppercase tracking-wider text-amber-400">
+                                    Slide Visual Studio
+                                </span>
+                                <h3 className="text-base sm:text-lg font-black">
+                                    Insert &amp; Position Picture on Slide
+                                </h3>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => setPicModalOpen(false)}
+                                className="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-1.5 text-xs font-extrabold text-white cursor-pointer"
+                            >
+                                ✕
+                            </button>
+                        </div>
+                        <div className="p-5 overflow-y-auto space-y-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label className="block text-xs font-extrabold text-slate-800 mb-1">1. Choose Target Slide</label>
+                                    <select
+                                        value={picTargetSlideIdx}
+                                        onChange={(e) => setPicTargetSlideIdx(Number(e.target.value))}
+                                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-900"
+                                    >
+                                        {slides.map((sl, idx) => (
+                                            <option key={idx} value={idx}>
+                                                Slide {idx + 1} {sl.isCover ? "(Cover Slide)" : `— ${sl.title.slice(0, 34)}`}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+                                <div>
+                                    <label className="block text-xs font-extrabold text-slate-800 mb-1">2. Picture Position on Slide</label>
+                                    {picTargetSlideIdx === 0 ? (
+                                        <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-950">
+                                            Full-Bleed Cover Background (Slide 1)
+                                        </div>
+                                    ) : (
+                                        <div className="grid grid-cols-2 gap-1.5">
+                                            {(
+                                                [
+                                                    { id: "right", label: "Right Side →" },
+                                                    { id: "left", label: "← Left Side" },
+                                                    { id: "top", label: "↑ Top Banner" },
+                                                    { id: "bottom", label: "↓ Bottom Panel" },
+                                                ] as const
+                                            ).map((pos) => (
+                                                <button
+                                                    key={pos.id}
+                                                    type="button"
+                                                    onClick={() => setPicPosition(pos.id)}
+                                                    className={`rounded-lg border px-2.5 py-1.5 text-xs font-extrabold transition cursor-pointer ${
+                                                        picPosition === pos.id
+                                                            ? "border-teal-700 bg-teal-700 text-white"
+                                                            : "border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100"
+                                                    }`}
+                                                >
+                                                    {pos.label}
+                                                </button>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                            <div>
+                                <label className="block text-xs font-extrabold text-slate-800 mb-1">3. Optional Photo Caption</label>
+                                <input
+                                    type="text"
+                                    value={picCaption}
+                                    onChange={(e) => setPicCaption(e.target.value)}
+                                    placeholder="e.g., Figure 1: Clinical Workflow"
+                                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium text-slate-900"
+                                />
+                            </div>
+                            <div className="rounded-xl border border-teal-200 bg-teal-50/60 p-3.5 space-y-2">
+                                <button
+                                    type="button"
+                                    onClick={() => slideImageInputRef.current?.click()}
+                                    className="w-full rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-2.5 text-xs sm:text-sm font-black text-white cursor-pointer"
+                                >
+                                    📁 Choose Image File &amp; Place on Slide {picTargetSlideIdx + 1}
+                                </button>
+                            </div>
+                            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2.5">
+                                <div className="flex gap-2">
+                                    <input
+                                        type="text"
+                                        value={picSearchQuery}
+                                        onChange={(e) => setPicSearchQuery(e.target.value)}
+                                        placeholder="Search real photos by keyword..."
+                                        className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900"
+                                    />
+                                    <button
+                                        type="button"
+                                        disabled={picSearchLoading}
+                                        onClick={handleSearchPicturesInModal}
+                                        className="rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-50 px-4 py-2 text-xs font-extrabold text-white cursor-pointer"
+                                    >
+                                        {picSearchLoading ? "Searching..." : "Search Photos"}
+                                    </button>
+                                </div>
+                                {picSearchResults.length > 0 && (
+                                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                                        {picSearchResults.map((item, idx) => (
+                                            <button
+                                                key={idx}
+                                                type="button"
+                                                onClick={() => applyPictureToTargetSlide(item.dataUrl, `"${item.title}"`)}
+                                                className="rounded-xl border border-slate-200 bg-white overflow-hidden text-left hover:border-teal-600 cursor-pointer"
+                                            >
+                                                <img src={item.dataUrl} alt={item.title} className="h-24 w-full object-cover" />
+                                                <div className="p-2">
+                                                    <p className="text-[11px] font-bold text-slate-800 line-clamp-1">{item.title}</p>
+                                                </div>
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {/* Full-Deck Slide Show Preview Modal */}
             {fullPreviewOpen && currentSlide && (
