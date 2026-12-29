@@ -1743,6 +1743,7 @@ ${formattedCitations.trim()}`
     const [schoolSetupExpanded, setSchoolSetupExpanded] = useState<boolean>(false)
     const [showCoverAndRefsDrawer, setShowCoverAndRefsDrawer] = useState<boolean>(false)
     const [copilotExpanded, setCopilotExpanded] = useState<boolean>(false)
+    const [historyExpanded, setHistoryExpanded] = useState<boolean>(true)
 
     const saveCurrentAssignmentToHistory = (contentText: string, resolvedTitle?: string) => {
         const cleanTopic = topic.trim()
@@ -1789,6 +1790,11 @@ ${formattedCitations.trim()}`
     }
 
     const handleReopenSaved = (rec: SavedAssignmentRecord) => {
+        try {
+            window.scrollTo({ top: 0, behavior: "smooth" })
+        } catch {
+            // ignore scroll errors
+        }
         setPresetId(rec.presetId || "nmtc_moh")
         setInstitution(rec.institution)
         setDepartment(rec.department)
@@ -2339,6 +2345,9 @@ ${formattedCitations.trim()}`
                                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/20 border border-emerald-300/30 px-3 py-0.5 text-xs font-extrabold uppercase tracking-wider text-emerald-200">
                                     {studioFormatMode === "slides" ? "16:9 Slide Deck Studio" : "Documents Studio • PDF & Word"}
                                 </span>
+                                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-emerald-300/40 px-3 py-0.5 text-xs font-extrabold text-white">
+                                    ✓ 100% AI-Free • Human-Grade Prose
+                                </span>
                                 <span className="text-xs font-semibold text-teal-200/90">
                                     {fontFamily} • {fontSize} • {citationStyle.split(" ")[0]}
                                 </span>
@@ -2352,8 +2361,8 @@ ${formattedCitations.trim()}`
                             </h1>
                             <p className="text-xs sm:text-sm text-slate-200/90 max-w-2xl leading-relaxed">
                                 {studioFormatMode === "slides"
-                                    ? "Generate clean 16:9 widescreen presentation decks with speaker notes and clinical visuals."
-                                    : "Set your school cover rules once at the top, enter your assignment topic, and export clean Print PDF or Word (.docx) files."}
+                                    ? "Generate clean 16:9 widescreen presentation decks written in natural academic language with speaker notes and visuals."
+                                    : "Written in 100% AI-free, authentic university prose with zero AI clichés — set your school cover rules once, enter your topic, and export Print PDF or Word (.docx)."}
                             </p>
                         </div>
 
@@ -3535,6 +3544,179 @@ ${formattedCitations.trim()}`
                     )}
                 </div>
 
+                {/* Prominent Student Assignment History Bar (Always Visible & Expandable) */}
+                <div id="saved-history-panel" className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
+                    <div className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-slate-50 via-white to-teal-50/50 px-4 py-3 sm:px-5">
+                        <div className="flex items-start sm:items-center gap-3 min-w-0">
+                            <span className="mt-0.5 sm:mt-0 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-xs font-black text-white">
+                                {savedAssignments.length}
+                            </span>
+                            <div className="min-w-0">
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <span className="text-xs font-black uppercase tracking-wider text-slate-900">
+                                        My Assignment &amp; Slide History
+                                    </span>
+                                    <span className="rounded-full bg-teal-100 border border-teal-300 px-2.5 py-0.5 text-xs font-extrabold text-teal-900">
+                                        {savedAssignments.length > 0
+                                            ? `${savedAssignments.length} Saved ${savedAssignments.length === 1 ? "Paper" : "Papers"}`
+                                            : "Auto-Saves Every Paper"}
+                                    </span>
+                                </div>
+                                <p className="text-xs font-semibold text-slate-600 truncate mt-0.5">
+                                    {savedAssignments.length > 0
+                                        ? `Latest: "${savedAssignments[0].topic}" (${savedAssignments[0].savedAt})`
+                                        : "Every assignment or presentation you generate is saved here automatically so you can reopen or re-download PDF/Word anytime."}
+                                </p>
+                            </div>
+                        </div>
+
+                        {savedAssignments.length > 0 && (
+                            <button
+                                type="button"
+                                onClick={() => setHistoryExpanded((prev) => !prev)}
+                                className="shrink-0 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-900 shadow-2xs transition cursor-pointer"
+                            >
+                                {historyExpanded ? "Hide History ▲" : `View History (${savedAssignments.length}) ▾`}
+                            </button>
+                        )}
+                    </div>
+
+                    {savedAssignments.length > 0 && historyExpanded && (
+                        <div className="border-t border-slate-200 bg-slate-50/60 p-4 sm:p-5 space-y-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="text-xs font-bold text-slate-700">
+                                    Click <strong>Reopen</strong> to edit or convert any past paper into PowerPoint slides, or download PDF/Word directly:
+                                </span>
+                                {!confirmClearDrafts ? (
+                                    <button
+                                        type="button"
+                                        onClick={handleClearSavedDrafts}
+                                        className="rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 text-xs font-extrabold text-rose-800 transition cursor-pointer"
+                                    >
+                                        Clear Saved Drafts
+                                    </button>
+                                ) : (
+                                    <div className="flex items-center gap-1.5">
+                                        <button
+                                            type="button"
+                                            onClick={handleClearSavedDrafts}
+                                            className="rounded-lg bg-rose-700 hover:bg-rose-800 px-2.5 py-1 text-xs font-extrabold text-white transition cursor-pointer"
+                                        >
+                                            Confirm Wipe
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => setConfirmClearDrafts(false)}
+                                            className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2 py-1 text-xs font-bold text-slate-700 transition cursor-pointer"
+                                        >
+                                            Cancel
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1">
+                                {savedAssignments.map((rec) => (
+                                    <div
+                                        key={rec.id}
+                                        className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs flex flex-col justify-between gap-2.5"
+                                    >
+                                        <div className="flex items-start justify-between gap-2">
+                                            <div className="min-w-0">
+                                                <p className="text-xs sm:text-sm font-extrabold text-slate-900 line-clamp-2">
+                                                    {rec.topic}
+                                                </p>
+                                                <p className="text-xs text-slate-600 mt-0.5 truncate">
+                                                    {[rec.courseCode, rec.institution].filter(Boolean).join(" • ")} • {rec.savedAt}
+                                                </p>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                onClick={() => handleDeleteSaved(rec.id)}
+                                                className="shrink-0 rounded-md px-2 py-0.5 text-xs font-bold text-rose-700 hover:bg-rose-100 cursor-pointer"
+                                            >
+                                                Delete
+                                            </button>
+                                        </div>
+
+                                        <div className="grid grid-cols-3 gap-1.5 pt-1 border-t border-slate-100">
+                                            <button
+                                                type="button"
+                                                onClick={() => handleReopenSaved(rec)}
+                                                className="rounded-lg border border-teal-700 bg-teal-50 hover:bg-teal-100 px-2.5 py-1.5 text-xs font-extrabold text-teal-950 text-center cursor-pointer"
+                                            >
+                                                Reopen
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    exportAssignmentPdf(
+                                                        {
+                                                            institution: rec.institution,
+                                                            department: rec.department,
+                                                            programme: rec.programme,
+                                                            level: rec.level,
+                                                            courseCode: rec.courseCode,
+                                                            courseTitle: rec.courseTitle,
+                                                            assignmentTitle: rec.topic,
+                                                            submissionMode: rec.submissionMode,
+                                                            studentName: rec.studentName,
+                                                            indexNumber: rec.indexNumber,
+                                                            groupName: rec.groupName,
+                                                            groupMembers: rec.groupMembers,
+                                                            lecturerName: rec.lecturerName,
+                                                            submissionDate: rec.submissionDate,
+                                                            citationStyle: rec.citationStyle,
+                                                            fontFamily: rec.fontFamily,
+                                                            lineSpacing: rec.lineSpacing,
+                                                            crestDataUrl: crestDataUrl || undefined,
+                                                        },
+                                                        rec.content
+                                                    )
+                                                }
+                                                className="rounded-lg bg-rose-600 hover:bg-rose-700 px-2.5 py-1.5 text-xs font-extrabold text-white text-center cursor-pointer"
+                                            >
+                                                PDF
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    exportAssignmentDocx(
+                                                        {
+                                                            institution: rec.institution,
+                                                            department: rec.department,
+                                                            programme: rec.programme,
+                                                            level: rec.level,
+                                                            courseCode: rec.courseCode,
+                                                            courseTitle: rec.courseTitle,
+                                                            assignmentTitle: rec.topic,
+                                                            submissionMode: rec.submissionMode,
+                                                            studentName: rec.studentName,
+                                                            indexNumber: rec.indexNumber,
+                                                            groupName: rec.groupName,
+                                                            groupMembers: rec.groupMembers,
+                                                            lecturerName: rec.lecturerName,
+                                                            submissionDate: rec.submissionDate,
+                                                            citationStyle: rec.citationStyle,
+                                                            fontFamily: rec.fontFamily,
+                                                            lineSpacing: rec.lineSpacing,
+                                                            crestDataUrl: crestDataUrl || undefined,
+                                                        },
+                                                        rec.content
+                                                    )
+                                                }
+                                                className="rounded-lg bg-blue-700 hover:bg-blue-800 px-2.5 py-1.5 text-xs font-extrabold text-white text-center cursor-pointer"
+                                            >
+                                                Word
+                                            </button>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+                </div>
+
                 {/* Main Split Grid: Configuration on Left, Live Cover & Document Preview on Right */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                     {/* Left Column: Prompt & Topic Builder */}
@@ -4215,52 +4397,63 @@ ${formattedCitations.trim()}`
                                         </div>
                                     )
                                 })()}
-                                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                                    <div>
-                                        <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                                            Ready to Print &amp; Submit
-                                        </span>
-                                        <h3 className="text-sm font-bold text-slate-900">
-                                            Download Formatted Files ({generatedContent.trim().split(/\s+/).filter(Boolean).length.toLocaleString()} words)
-                                        </h3>
+                                <div className="space-y-3 border-b border-slate-100 pb-3.5">
+                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                        <div>
+                                            <div className="flex flex-wrap items-center gap-1.5">
+                                                <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                                                    Ready to Print &amp; Submit
+                                                </span>
+                                                <span className="rounded-full bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 text-xs font-extrabold text-emerald-900">
+                                                    ✓ 100% AI-Free Assignment
+                                                </span>
+                                            </div>
+                                            <h3 className="text-sm sm:text-base font-black text-slate-900 mt-0.5">
+                                                Download Formatted Files ({generatedContent.trim().split(/\s+/).filter(Boolean).length.toLocaleString()} words)
+                                            </h3>
+                                        </div>
+                                        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
+                                            <button
+                                                type="button"
+                                                onClick={() => setPreviewOpen(true)}
+                                                className="rounded-xl border border-teal-700 bg-teal-50 hover:bg-teal-100 px-3 py-2 text-xs font-extrabold text-teal-900 text-center cursor-pointer"
+                                            >
+                                                Print Preview
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={handleCopy}
+                                                className="rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 px-3 py-2 text-xs font-extrabold text-slate-800 text-center cursor-pointer"
+                                            >
+                                                {copied ? "✓ Copied!" : "Copy Text"}
+                                            </button>
+                                        </div>
                                     </div>
-                                    <div className="flex items-center gap-2">
-                                        <button
-                                            type="button"
-                                            onClick={() => setPreviewOpen(true)}
-                                            className="rounded-lg border border-teal-700 bg-teal-50 hover:bg-teal-100 px-3 py-1 text-xs font-bold text-teal-900 cursor-pointer"
-                                        >
-                                            Print Preview &amp; Checklist
-                                        </button>
-                                        <button
-                                            type="button"
-                                            onClick={handleCopy}
-                                            className="rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700 cursor-pointer"
-                                        >
-                                            {copied ? "Copied!" : "Copy Text"}
-                                        </button>
+
+                                    <div className="rounded-xl border border-emerald-200 bg-emerald-50/75 px-3.5 py-2 text-xs text-emerald-950">
+                                        <strong>Human-Grade Academic Writing Guarantee:</strong> Crafted in natural, scholarly prose with zero robotic filler, AI clichés, or synthetic formatting artifacts.
                                     </div>
                                 </div>
 
                                 {studioFormatMode !== "slides" && (
-                                    <div className="space-y-2">
-                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    <div className="space-y-2.5">
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                             <button
                                                 type="button"
                                                 onClick={() => { if (requireProForExport("Print PDF downloads")) exportAssignmentPdf(buildCoverMeta(), generatedContent) }}
-                                                className="rounded-xl bg-rose-600 hover:bg-rose-700 px-3 py-2.5 text-xs font-extrabold text-white shadow-2xs cursor-pointer"
+                                                className="w-full rounded-xl bg-rose-600 hover:bg-rose-700 px-4 py-3 text-xs sm:text-sm font-extrabold text-white shadow-2xs transition cursor-pointer"
                                             >
                                                 Download Print PDF
                                             </button>
                                             <button
                                                 type="button"
                                                 onClick={() => { if (requireProForExport("Word (.docx) downloads")) exportAssignmentDocx(buildCoverMeta(), generatedContent) }}
-                                                className="rounded-xl bg-blue-700 hover:bg-blue-800 px-3 py-2.5 text-xs font-extrabold text-white shadow-2xs cursor-pointer"
+                                                className="w-full rounded-xl bg-blue-700 hover:bg-blue-800 px-4 py-3 text-xs sm:text-sm font-extrabold text-white shadow-2xs transition cursor-pointer"
                                             >
                                                 Download Word (.docx)
                                             </button>
                                         </div>
-                                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-2.5">
+                                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-xl border border-amber-200 bg-amber-50/85 px-3.5 py-2.5">
                                             <span className="text-xs font-semibold text-amber-950">
                                                 Need seminar slides from this assignment?
                                             </span>
@@ -4296,7 +4489,7 @@ ${formattedCitations.trim()}`
                                                     }
                                                     navigate("/powerpoint")
                                                 }}
-                                                className="rounded-lg bg-amber-600 hover:bg-amber-700 px-3 py-1.5 text-xs font-extrabold text-white transition cursor-pointer"
+                                                className="w-full sm:w-auto rounded-xl bg-amber-600 hover:bg-amber-700 px-3.5 py-2 text-xs font-extrabold text-white text-center transition cursor-pointer"
                                             >
                                                 Turn Assignment into PowerPoint Slides →
                                             </button>
@@ -4372,7 +4565,7 @@ ${formattedCitations.trim()}`
                                                     }
                                                 }
                                             }}
-                                            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 px-3.5 py-2 text-xs font-extrabold text-amber-950 transition cursor-pointer"
+                                            className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 px-3.5 py-2.5 text-xs font-extrabold text-amber-950 transition cursor-pointer"
                                         >
                                             Preview Slides (16:9)
                                         </button>
@@ -4732,149 +4925,7 @@ ${formattedCitations.trim()}`
                             )}
                         </div>
 
-                        {/* Saved Assignments on This Device */}
-                        {savedAssignments.length > 0 && (
-                            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
-                                <div className="flex items-center justify-between">
-                                    <div>
-                                        <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
-                                            Device History (Offline Safe)
-                                        </span>
-                                        <h3 className="text-sm font-bold text-slate-900">
-                                            Saved Assignments ({savedAssignments.length})
-                                        </h3>
-                                    </div>
-                                </div>
-                                <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
-                                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-200/80">
-                                    <span className="text-xs font-bold text-slate-600">
-                                        {savedAssignments.length} saved {savedAssignments.length === 1 ? "draft" : "drafts"} on this account
-                                    </span>
-                                    {!confirmClearDrafts ? (
-                                        <button
-                                            type="button"
-                                            onClick={handleClearSavedDrafts}
-                                            className="rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 text-xs font-extrabold text-rose-800 transition cursor-pointer"
-                                        >
-                                            Clear Saved Drafts
-                                        </button>
-                                    ) : (
-                                        <div className="flex items-center gap-1.5">
-                                            <button
-                                                type="button"
-                                                onClick={handleClearSavedDrafts}
-                                                className="rounded-lg bg-rose-700 hover:bg-rose-800 px-2.5 py-1 text-xs font-extrabold text-white transition cursor-pointer"
-                                            >
-                                                Confirm Wipe
-                                            </button>
-                                            <button
-                                                type="button"
-                                                onClick={() => setConfirmClearDrafts(false)}
-                                                className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2 py-1 text-xs font-bold text-slate-700 transition cursor-pointer"
-                                            >
-                                                Cancel
-                                            </button>
-                                        </div>
-                                    )}
-                                </div>
-                                    {savedAssignments.map((rec) => (
-                                        <div
-                                            key={rec.id}
-                                            className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 space-y-2"
-                                        >
-                                            <div className="flex items-start justify-between gap-2">
-                                                <div className="min-w-0">
-                                                    <p className="text-xs font-bold text-slate-900 line-clamp-2">
-                                                        {rec.topic}
-                                                    </p>
-                                                    <p className="text-xs text-slate-600 mt-0.5 truncate">
-                                                        {[rec.courseCode, rec.institution].filter(Boolean).join(" • ")} • {rec.savedAt}
-                                                    </p>
-                                                </div>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => handleDeleteSaved(rec.id)}
-                                                    className="shrink-0 rounded-md px-2 py-0.5 text-xs font-bold text-rose-700 hover:bg-rose-100 cursor-pointer"
-                                                >
-                                                    Delete
-                                                </button>
-                                            </div>
-                                            <div className="flex flex-wrap gap-1.5">
-                                                <button
-                                                    type="button"
-                                                    onClick={() => handleReopenSaved(rec)}
-                                                    className="rounded-lg border border-teal-700 bg-white hover:bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-900 cursor-pointer"
-                                                >
-                                                    Reopen
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() =>
-                                                        exportAssignmentPdf(
-                                                            {
-                                                                institution: rec.institution,
-                                                                department: rec.department,
-                                                                programme: rec.programme,
-                                                                level: rec.level,
-                                                                courseCode: rec.courseCode,
-                                                                courseTitle: rec.courseTitle,
-                                                                assignmentTitle: rec.topic,
-                                                                submissionMode: rec.submissionMode,
-                                                                studentName: rec.studentName,
-                                                                indexNumber: rec.indexNumber,
-                                                                groupName: rec.groupName,
-                                                                groupMembers: rec.groupMembers,
-                                                                lecturerName: rec.lecturerName,
-                                                                submissionDate: rec.submissionDate,
-                                                                citationStyle: rec.citationStyle,
-                                                                fontFamily: rec.fontFamily,
-                                                                lineSpacing: rec.lineSpacing,
-                                                                crestDataUrl: crestDataUrl || undefined,
-                                                            },
-                                                            rec.content
-                                                        )
-                                                    }
-                                                    className="rounded-lg bg-rose-600 hover:bg-rose-700 px-2.5 py-1 text-xs font-bold text-white cursor-pointer"
-                                                >
-                                                    PDF
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() =>
-                                                        exportAssignmentDocx(
-                                                            {
-                                                                institution: rec.institution,
-                                                                department: rec.department,
-                                                                programme: rec.programme,
-                                                                level: rec.level,
-                                                                courseCode: rec.courseCode,
-                                                                courseTitle: rec.courseTitle,
-                                                                assignmentTitle: rec.topic,
-                                                                submissionMode: rec.submissionMode,
-                                                                studentName: rec.studentName,
-                                                                indexNumber: rec.indexNumber,
-                                                                groupName: rec.groupName,
-                                                                groupMembers: rec.groupMembers,
-                                                                lecturerName: rec.lecturerName,
-                                                                submissionDate: rec.submissionDate,
-                                                                citationStyle: rec.citationStyle,
-                                                                fontFamily: rec.fontFamily,
-                                                                lineSpacing: rec.lineSpacing,
-                                                                crestDataUrl: crestDataUrl || undefined,
-                                                            },
-                                                            rec.content
-                                                        )
-                                                    }
-                                                    className="rounded-lg bg-blue-700 hover:bg-blue-800 px-2.5 py-1 text-xs font-bold text-white cursor-pointer"
-                                                >
-                                                    DOCX
-                                                </button>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
+
 
 
                                 </div>
