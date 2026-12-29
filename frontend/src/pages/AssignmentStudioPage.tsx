@@ -963,6 +963,7 @@ export default function AssignmentStudioPage() {
 
     useEffect(() => {
         setSavedAssignments(loadSavedAssignments(user?.id))
+        setConfirmClearDrafts(false)
         setSavedRuleProfiles([])
         setHasSavedSchoolRules(false)
         try {
@@ -1176,6 +1177,20 @@ export default function AssignmentStudioPage() {
         } finally {
             setOnlineImgLoading(false)
         }
+    }
+
+    const handleClearSavedDrafts = () => {
+        if (!confirmClearDrafts) {
+            setConfirmClearDrafts(true)
+            return
+        }
+        try {
+            localStorage.removeItem(getSavedAssignmentsKey(user?.id))
+        } catch {
+            // ignore storage errors
+        }
+        setSavedAssignments([])
+        setConfirmClearDrafts(false)
     }
 
     const handleClearSavedSchoolRules = () => {
@@ -1647,6 +1662,7 @@ ${formattedCitations.trim()}`
     const [savedAssignments, setSavedAssignments] = useState<SavedAssignmentRecord[]>(() =>
         loadSavedAssignments(user?.id)
     )
+    const [confirmClearDrafts, setConfirmClearDrafts] = useState<boolean>(false)
 
     const saveCurrentAssignmentToHistory = (contentText: string, resolvedTitle?: string) => {
         const cleanTopic = topic.trim()
@@ -3859,6 +3875,37 @@ ${formattedCitations.trim()}`
                                     </div>
                                 </div>
                                 <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-200/80">
+                                    <span className="text-[11px] font-bold text-slate-600">
+                                        {savedAssignments.length} saved {savedAssignments.length === 1 ? "draft" : "drafts"} on this account
+                                    </span>
+                                    {!confirmClearDrafts ? (
+                                        <button
+                                            type="button"
+                                            onClick={handleClearSavedDrafts}
+                                            className="rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 text-[11px] font-extrabold text-rose-800 transition cursor-pointer"
+                                        >
+                                            Clear Saved Drafts
+                                        </button>
+                                    ) : (
+                                        <div className="flex items-center gap-1.5">
+                                            <button
+                                                type="button"
+                                                onClick={handleClearSavedDrafts}
+                                                className="rounded-lg bg-rose-700 hover:bg-rose-800 px-2.5 py-1 text-[11px] font-extrabold text-white transition cursor-pointer"
+                                            >
+                                                Confirm Wipe
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => setConfirmClearDrafts(false)}
+                                                className="rounded-lg border border-slate-300 bg-white hover:bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-700 transition cursor-pointer"
+                                            >
+                                                Cancel
+                                            </button>
+                                        </div>
+                                    )}
+                                </div>
                                     {savedAssignments.map((rec) => (
                                         <div
                                             key={rec.id}
