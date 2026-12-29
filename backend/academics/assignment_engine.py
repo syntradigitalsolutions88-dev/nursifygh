@@ -3,8 +3,17 @@
 from __future__ import annotations
 
 
-def _require_admin_assignment_access(user):
-    return bool(getattr(user, "is_staff", False) or getattr(user, "is_superuser", False))
+from django.core.cache import cache
+
+
+def _has_studio_pro_access(user) -> bool:
+    if not user or not getattr(user, "is_authenticated", False):
+        return False
+    if getattr(user, "is_staff", False) or getattr(user, "is_superuser", False):
+        return True
+    if hasattr(user, "deactivate_expired_subscription"):
+        user.deactivate_expired_subscription()
+    return bool(getattr(user, "has_active_subscription", False))
 
 import json
 import logging
@@ -142,6 +151,42 @@ NURSING_MIDWIFERY_INSTITUTIONS: dict[str, dict[str, str]] = {
         "affiliation": "Sunyani / Fiapre, Bono Region • GTEC Accredited",
         "citation": "APA 7th Edition",
         "rubric_note": "Follow Catholic University of Ghana academic scholarship, ethical analysis, and strict APA 7th author-date citations.",
+    },
+    "tamale_nmtc": {
+        "name": "Nursing and Midwifery Training College, Tamale",
+        "affiliation": "Ministry of Health, Ghana • UDS / N&MC Accredited",
+        "citation": "APA 7th Edition",
+        "rubric_note": "Follow N&MC Ghana academic standards and GHS STGs with strict APA 7th citations.",
+    },
+    "cape_coast_nmtc": {
+        "name": "Nursing and Midwifery Training College, Cape Coast",
+        "affiliation": "Ministry of Health, Ghana • UCC Affiliated",
+        "citation": "APA 7th Edition",
+        "rubric_note": "Follow N&MC Ghana and UCC affiliate academic standards with strict APA 7th citations.",
+    },
+    "koforidua_nmtc": {
+        "name": "Nursing and Midwifery Training College, Koforidua",
+        "affiliation": "Ministry of Health, Ghana • N&MC Accredited",
+        "citation": "APA 7th Edition",
+        "rubric_note": "Follow N&MC Ghana clinical and academic standards with strict APA 7th citations.",
+    },
+    "ho_nmtc": {
+        "name": "Nursing and Midwifery Training College, Ho",
+        "affiliation": "Ministry of Health, Ghana • UHAS / N&MC Accredited",
+        "citation": "APA 7th Edition",
+        "rubric_note": "Follow N&MC Ghana nursing/midwifery standards and GHS STGs with strict APA 7th citations.",
+    },
+    "sunyani_nmtc": {
+        "name": "Nursing and Midwifery Training College, Sunyani",
+        "affiliation": "Ministry of Health, Ghana • N&MC Accredited",
+        "citation": "APA 7th Edition",
+        "rubric_note": "Follow N&MC Ghana academic standards and GHS STGs with strict APA 7th citations.",
+    },
+    "coh_twifo_praso": {
+        "name": "College of Health, Twifo Praso",
+        "affiliation": "Ministry of Health, Ghana • University of Cape Coast (UCC) Affiliated",
+        "citation": "APA 7th Edition",
+        "rubric_note": "Use formal health sciences and clinical academic prose aligned with UCC/AHPC standards and APA 7th citations.",
     },
     "chag_private": {
         "name": "Christian Health / Private University Department of Nursing & Midwifery",
@@ -421,20 +466,23 @@ ACADEMIC_RESEARCH_SYSTEM_PROMPT = (
 class AssignmentGenerateView(APIView):
     """Generates full-length, deep-researched academic assignments, care plans, case studies, and practicum reports."""
 
-    permission_classes = [permissions.IsAuthenticated, IsSubscribed]
+    permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
         user = request.user
-        is_staff = bool(getattr(user, "is_staff", False) or getattr(user, "is_superuser", False))
-        if not (getattr(user, "is_staff", False) or getattr(user, "is_superuser", False)):
-            return Response({"detail": "Admin access required."}, status=status.HTTP_403_FORBIDDEN)
-            return Response(
-                {
-                    "detail": "Active Semester Pass or manual payment approval is required to generate print-ready assignments.",
-                    "requires_payment": True,
-                },
-                status=status.HTTP_403_FORBIDDEN,
-            )
+        has_pro = _has_studio_pro_access(user)
+        if not has_pro:
+            preview_key = f"assignment_free_preview_v1:{user.id}"
+            used_today = int(cache.get(preview_key) or 0)
+            if used_today >= 2:
+                return Response(
+                    {
+                        "detail": "You have used your 2 free Assignment Studio previews for today. Unlock unlimited full papers and .DOCX/.PPTX/.PDF exports from GHS 12.",
+                        "requires_payment": True,
+                    },
+                    status=status.HTTP_403_FORBIDDEN,
+                )
+            cache.set(preview_key, used_today + 1, timeout=86400)
 
         data = request.data or {}
         preset_key = str(data.get("preset_id") or "nmtc_moh").strip().lower()
@@ -471,6 +519,8 @@ class AssignmentGenerateView(APIView):
             )
 
         min_words, max_words = _parse_word_target_bounds(word_target)
+        if not has_pro:
+            min_words, max_words = 280, 420
         formatted_title = _format_academic_title(topic)
 
         inst_grounding = ""
@@ -553,6 +603,20 @@ class AssignmentGenerateView(APIView):
                 "## 4. Identified Evidence Gaps & Implications for Practice\n"
                 f"## 5. References ({citation_style})"
             )
+        elif assignment_type == "SOP_AUDIT":
+            structure_instruction = (
+                f"Write a rigorous Technical Standard Operating Procedure (SOP) / Health System & Quality Audit aligned with {council_code} Ghana, Act 857, and GHS standards:\n"
+                "## 1. Purpose, Scope & Institutional Mandate\n"
+                "Define the operational objective, target facility/unit (e.g., Health Information/Records Unit, Clinical Laboratory, Outpatient/Diagnostic Unit), and regulatory mandate under Ghana Health Service and Act 857.\n"
+                "## 2. Regulatory Standards, Definitions & Quality Benchmarks\n"
+                "Detail applicable national/international benchmarks (e.g., LHIMS/DHIMS2 data quality dimensions, ICD-10/11 coding rules, ISO 15189 lab quality control, or GHS Patient Safety standards).\n"
+                "## 3. Step-by-Step Standard Procedure / Audit Protocol Matrix\n"
+                "Present a clear 4-column markdown operational table: | Step / Audit Domain | Responsible Officer | Standard Procedure & Control Criteria | Verification & Record Evidence |\n"
+                "## 4. Risk Assessment, Compliance Gaps & Corrective Action Plan (CAPA)\n"
+                "Analyze common operational vulnerabilities in Ghanaian health facilities and provide concrete corrective/preventive actions.\n"
+                "## 5. Conclusion, Monitoring Indicators & Recommendations\n"
+                f"## 6. References ({citation_style})"
+            )
         elif assignment_type == "PRACTICUM":
             structure_instruction = (
                 "Write an authentic, formal Clinical / Health Facility Practicum Report following Ghanaian tertiary health training guidelines:\n"
@@ -608,7 +672,11 @@ class AssignmentGenerateView(APIView):
         if inst_grounding:
             prompt_parts.append(f"INSTITUTIONAL CONTEXT:\n{inst_grounding}")
         if extra_instructions:
-            prompt_parts.append(f"LECTURER RUBRIC / SPECIFIC INSTRUCTIONS:\n{extra_instructions}")
+            prompt_parts.append(
+                "LECTURER MARKING RUBRIC / MANDATORY SUB-QUESTIONS (CRITICAL — ADDRESS EVERY SINGLE POINT EXPLICITLY):\n"
+                f"{extra_instructions}\n"
+                "Map clear '##' or '###' subheadings directly to every sub-question, mark allocation, or formatting rule requested by the lecturer above so nothing is missed."
+            )
         if reference_notes:
             prompt_parts.append(f"STUDENT LECTURE NOTES / SOURCE HANDOUT TO INTEGRATE:\n{reference_notes}")
 
@@ -630,7 +698,7 @@ class AssignmentGenerateView(APIView):
         content = _humanize_academic_prose(raw_content)
         word_count = len(content.split())
 
-        if word_count < int(min_words * 0.72) and "## " in content:
+        if has_pro and word_count < int(min_words * 0.72) and "## " in content:
             ref_match = re.search(r"(^##\s*(?:\d+\.\s*)?References.*$)", content, flags=re.IGNORECASE | re.MULTILINE | re.DOTALL)
             refs_block = ref_match.group(1).strip() if ref_match else ""
             body_without_refs = content[: ref_match.start()].strip() if ref_match else content
@@ -678,16 +746,14 @@ class AssignmentGenerateView(APIView):
 class CitationBuildView(APIView):
     """Formats pasted notes, articles, books, or guidelines into verified APA 7th, Vancouver, or Harvard citations."""
 
-    permission_classes = [permissions.IsAuthenticated, IsSubscribed]
+    permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
         user = request.user
-        is_staff = bool(getattr(user, "is_staff", False) or getattr(user, "is_superuser", False))
-        if not (getattr(user, "is_staff", False) or getattr(user, "is_superuser", False)):
-            return Response({"detail": "Admin access required."}, status=status.HTTP_403_FORBIDDEN)
+        if not _has_studio_pro_access(user):
             return Response(
                 {
-                    "detail": "Active Semester Pass or manual payment approval is required to use the Reference & Citation Builder.",
+                    "detail": "Active Semester Pass or 7-Day Sprint is required to use the Reference & Citation Builder.",
                     "requires_payment": True,
                 },
                 status=status.HTTP_403_FORBIDDEN,
@@ -764,16 +830,14 @@ class CitationBuildView(APIView):
 class AssignmentIntegrityCoachView(APIView):
     """Audits a student's assignment for citation accuracy, rubric alignment, humanization, and oral defense readiness."""
 
-    permission_classes = [permissions.IsAuthenticated, IsSubscribed]
+    permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
         user = request.user
-        is_staff = bool(getattr(user, "is_staff", False) or getattr(user, "is_superuser", False))
-        if not (getattr(user, "is_staff", False) or getattr(user, "is_superuser", False)):
-            return Response({"detail": "Admin access required."}, status=status.HTTP_403_FORBIDDEN)
+        if not _has_studio_pro_access(user):
             return Response(
                 {
-                    "detail": "Active Semester Pass or manual payment approval is required to run the Academic Integrity & Defense Coach.",
+                    "detail": "Active Semester Pass or 7-Day Sprint is required to run the Academic Integrity & Defense Coach.",
                     "requires_payment": True,
                 },
                 status=status.HTTP_403_FORBIDDEN,
@@ -868,16 +932,14 @@ class AssignmentIntegrityCoachView(APIView):
 class AssignmentHumanizeView(APIView):
     """Rewrites or refines an assignment draft into natural, human-sounding Ghanaian tertiary academic prose."""
 
-    permission_classes = [permissions.IsAuthenticated, IsSubscribed]
+    permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
         user = request.user
-        is_staff = bool(getattr(user, "is_staff", False) or getattr(user, "is_superuser", False))
-        if not (getattr(user, "is_staff", False) or getattr(user, "is_superuser", False)):
-            return Response({"detail": "Admin access required."}, status=status.HTTP_403_FORBIDDEN)
+        if not _has_studio_pro_access(user):
             return Response(
                 {
-                    "detail": "Active Semester Pass or manual payment approval is required to refine assignment prose.",
+                    "detail": "Active Semester Pass or 7-Day Sprint is required to refine assignment prose.",
                     "requires_payment": True,
                 },
                 status=status.HTTP_403_FORBIDDEN,
@@ -938,3 +1000,116 @@ class AssignmentHumanizeView(APIView):
             },
             status=status.HTTP_200_OK,
         )
+
+
+class AssignmentSectionExpandView(APIView):
+    """Expands and deepens a single target '##' section inside an existing assignment while preserving all other sections and citations."""
+
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        user = request.user
+        if not _has_studio_pro_access(user):
+            return Response(
+                {
+                    "detail": "Active Semester Pass or 7-Day Sprint is required to expand individual sections.",
+                    "requires_payment": True,
+                },
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        data = request.data or {}
+        content = str(data.get("content") or "").strip()[:32000]
+        section_heading = str(data.get("section_heading") or "").strip()[:240]
+        focus_note = str(data.get("focus_note") or "").strip()[:800]
+        citation_style = str(data.get("citation_style") or "APA 7th Edition").strip()[:60]
+        programme = str(data.get("programme") or getattr(user, "program", "") or "Health Sciences").strip()[:120]
+        level = str(data.get("level") or f"Level {getattr(user, 'level', 200)}").strip()[:40]
+        topic = str(data.get("topic") or "").strip()[:400]
+
+        if not content or not section_heading:
+            return Response(
+                {"detail": "Provide the current draft and the target section heading to expand."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        lines = content.splitlines()
+        start_idx = None
+        end_idx = len(lines)
+        target_norm = section_heading.lstrip("#").strip().lower()
+
+        for idx, line in enumerate(lines):
+            stripped = line.strip()
+            if stripped.startswith("## ") and not stripped.startswith("### "):
+                heading_text = stripped[3:].strip().lower()
+                if start_idx is None:
+                    if heading_text == target_norm or target_norm in heading_text:
+                        start_idx = idx
+                else:
+                    end_idx = idx
+                    break
+
+        if start_idx is None:
+            return Response(
+                {"detail": f"Could not locate section '{section_heading}' in the current draft."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        exact_header_line = lines[start_idx].strip()
+        existing_section_body = "\n".join(lines[start_idx + 1 : end_idx]).strip()
+
+        track_prof = resolve_program_profile(user=user, program=programme, level=level, institution="")
+        council_code = track_prof["council_code"]
+
+        focus_directive = (
+            f"SPECIFIC STUDENT EXPANSION REQUEST: {focus_note}"
+            if focus_note
+            else "SPECIFIC EXPANSION GOAL: Add 180–280 words of deeper scholarly analysis, physiological/operational mechanisms, concrete Ghanaian hospital/LHIMS/GHS STG examples, and properly formatted in-text citations."
+        )
+
+        prompt = "\n\n".join([
+            f"ASSIGNMENT TOPIC: {topic or 'Health Sciences Academic Assignment'}",
+            f"STUDENT PROGRAMME & LEVEL: {programme} ({level}) — {council_code} Ghana Standard",
+            f"TARGET SECTION HEADING TO EXPAND: {exact_header_line}",
+            focus_directive,
+            "STRICT SECTION EXPANSION RULES:",
+            f"1. Output ONLY the expanded body for '{exact_header_line}' (do NOT repeat '{exact_header_line}' itself, do NOT output other sections, and do NOT output a separate References list at the end).",
+            f"2. Use valid {citation_style} in-text citations matching authoritative textbooks, WHO reports, and Ghana MoH/GHS guidelines.",
+            "3. Preserve any existing markdown tables or '### ' subheadings in this section and enrich them rather than deleting facts.",
+            "4. Write in natural, authoritative Ghanaian tertiary academic prose (no robotic filler or buzzwords).",
+            f"CURRENT SECTION CONTENT TO EXPAND:\n{existing_section_body or '(Empty section — write a thorough 220–300 word academic section.)'}",
+        ])
+
+        expanded_body, _ = _call_deep_research_llm(
+            system_prompt=(
+                "You are a senior Ghanaian tertiary health sciences lecturer expanding a single assignment section "
+                "to full distinction-grade depth while preserving exact structure and citations."
+            ),
+            user_prompt=prompt,
+            max_tokens=4096,
+            temperature=0.28,
+        )
+
+        if not expanded_body:
+            return Response(
+                {"detail": "Section expander timed out. Please retry."},
+                status=status.HTTP_502_BAD_GATEWAY,
+            )
+
+        cleaned_body = _humanize_academic_prose(expanded_body).strip()
+        body_lines = cleaned_body.splitlines()
+        if body_lines and body_lines[0].strip().lstrip("#").strip().lower() == target_norm:
+            cleaned_body = "\n".join(body_lines[1:]).strip()
+
+        updated_lines = lines[: start_idx + 1] + ["", cleaned_body, ""] + lines[end_idx:]
+        updated_content = "\n".join(updated_lines).strip()
+
+        return Response(
+            {
+                "content": updated_content,
+                "word_count": len(updated_content.split()),
+                "expanded_section": exact_header_line,
+            },
+            status=status.HTTP_200_OK,
+        )
+

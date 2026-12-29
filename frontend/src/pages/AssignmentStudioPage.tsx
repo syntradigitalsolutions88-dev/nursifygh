@@ -36,6 +36,15 @@ const SCHOOL_PRESETS: SchoolPreset[] = [
         lineSpacing: "1.5",
     },
     {
+        id: "cohy_nursing",
+        label: "College of Health, Yamfo — Nursing & Midwifery",
+        institution: "College of Health, Yamfo",
+        defaultDepartment: "Department of Nursing and Midwifery",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        lineSpacing: "1.5",
+    },
+    {
         id: "nmtc_moh",
         label: "MoH Nursing & Midwifery Training College (N&MC Standard)",
         institution: "Nursing and Midwifery Training College",
@@ -72,9 +81,63 @@ const SCHOOL_PRESETS: SchoolPreset[] = [
         lineSpacing: "1.5",
     },
     {
+        id: "tamale_nmtc",
+        label: "NMTC Tamale (UDS / N&MC Affiliated)",
+        institution: "Nursing and Midwifery Training College, Tamale",
+        defaultDepartment: "Department of Nursing and Midwifery",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        lineSpacing: "1.5",
+    },
+    {
+        id: "cape_coast_nmtc",
+        label: "NMTC Cape Coast (UCC Affiliated)",
+        institution: "Nursing and Midwifery Training College, Cape Coast",
+        defaultDepartment: "Department of Nursing and Midwifery",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        lineSpacing: "1.5",
+    },
+    {
+        id: "koforidua_nmtc",
+        label: "NMTC Koforidua (N&MC Accredited)",
+        institution: "Nursing and Midwifery Training College, Koforidua",
+        defaultDepartment: "Department of Nursing and Midwifery",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        lineSpacing: "1.5",
+    },
+    {
+        id: "ho_nmtc",
+        label: "NMTC Ho (UHAS / N&MC Accredited)",
+        institution: "Nursing and Midwifery Training College, Ho",
+        defaultDepartment: "Department of Nursing and Midwifery",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        lineSpacing: "1.5",
+    },
+    {
+        id: "sunyani_nmtc",
+        label: "NMTC Sunyani (N&MC Accredited)",
+        institution: "Nursing and Midwifery Training College, Sunyani",
+        defaultDepartment: "Department of Nursing and Midwifery",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        lineSpacing: "1.5",
+    },
+    {
         id: "cohk",
         label: "College of Health and Well-Being, Kintampo (CoHK)",
         institution: "College of Health and Well-Being, Kintampo",
+        defaultDepartment: "Department of Health Sciences",
+        citationStyle: "APA 7th Edition",
+        fontFamily: "Times New Roman",
+        lineSpacing: "1.5",
+    },
+    {
+        id: "coh_twifo_praso",
+        label: "College of Health, Twifo Praso (UCC Affiliated)",
+        institution: "College of Health, Twifo Praso",
         defaultDepartment: "Department of Health Sciences",
         citationStyle: "APA 7th Edition",
         fontFamily: "Times New Roman",
@@ -145,7 +208,7 @@ const SCHOOL_PRESETS: SchoolPreset[] = [
     },
     {
         id: "chag_private",
-        label: "Valley View / Central / Pentecost / Christian Service Univ.",
+        label: "Valley View / Central / Pentecost / Garden City / CSUC",
         institution: "Department of Nursing and Midwifery",
         defaultDepartment: "Faculty of Health and Medical Sciences",
         citationStyle: "APA 7th Edition",
@@ -162,6 +225,217 @@ const SCHOOL_PRESETS: SchoolPreset[] = [
         lineSpacing: "1.5",
     },
 ]
+
+function inferSchoolPresetFromProfile(instRaw?: string, isAllied?: boolean): SchoolPreset | null {
+    const s = (instRaw || "").toLowerCase()
+    if (!s) return null
+    if (s.includes("yamfo") || s.includes("cohy")) {
+        return SCHOOL_PRESETS.find((p) => p.id === (isAllied ? "cohy" : "cohy_nursing")) || null
+    }
+    if (s.includes("kintampo") || s.includes("cohk")) {
+        return SCHOOL_PRESETS.find((p) => p.id === "cohk") || null
+    }
+    if (s.includes("twifo")) {
+        return SCHOOL_PRESETS.find((p) => p.id === "coh_twifo_praso") || null
+    }
+    if (s.includes("berekum")) {
+        return SCHOOL_PRESETS.find((p) => p.id === "holy_family_berekum") || null
+    }
+    if (s.includes("korle")) {
+        return SCHOOL_PRESETS.find((p) => p.id === "korle_bu_nmtc") || null
+    }
+    if (s.includes("37") || s.includes("armed forces") || s.includes("military")) {
+        return SCHOOL_PRESETS.find((p) => p.id === "military_37_nmtc") || null
+    }
+    if (s.includes("uhas") || s.includes("allied sciences")) {
+        return SCHOOL_PRESETS.find((p) => p.id === "uhas") || null
+    }
+    if (s.includes("knust") || s.includes("kwame nkrumah")) {
+        return SCHOOL_PRESETS.find((p) => p.id === "knust") || null
+    }
+    if (s.includes("university of ghana") || s.includes("legon")) {
+        return SCHOOL_PRESETS.find((p) => p.id === "ug") || null
+    }
+    if (s.includes("cape coast") && !s.includes("nmtc") && !s.includes("training")) {
+        return SCHOOL_PRESETS.find((p) => p.id === "ucc") || null
+    }
+    if (s.includes("development studies") || s.includes("uds")) {
+        return SCHOOL_PRESETS.find((p) => p.id === "uds_sonam") || null
+    }
+    if (s.includes("uenr") || s.includes("energy")) {
+        return SCHOOL_PRESETS.find((p) => p.id === "uenr_health") || null
+    }
+    if (s.includes("catholic") || s.includes("fiapre") || s.includes("cug")) {
+        return SCHOOL_PRESETS.find((p) => p.id === "cug_fiapre") || null
+    }
+    if (s.includes("tamale") && (s.includes("nmtc") || s.includes("nursing"))) {
+        return SCHOOL_PRESETS.find((p) => p.id === "tamale_nmtc") || null
+    }
+    if (s.includes("cape coast") && (s.includes("nmtc") || s.includes("nursing"))) {
+        return SCHOOL_PRESETS.find((p) => p.id === "cape_coast_nmtc") || null
+    }
+    if (s.includes("koforidua")) {
+        return SCHOOL_PRESETS.find((p) => p.id === "koforidua_nmtc") || null
+    }
+    if (s.includes("sunyani") && (s.includes("nmtc") || s.includes("nursing"))) {
+        return SCHOOL_PRESETS.find((p) => p.id === "sunyani_nmtc") || null
+    }
+    if (s.includes("ho") && (s.includes("nmtc") || s.includes("nursing"))) {
+        return SCHOOL_PRESETS.find((p) => p.id === "ho_nmtc") || null
+    }
+    return null
+}
+
+interface RequirementProofMetrics {
+    wordCount: number
+    targetMin: number
+    targetMax: number
+    wordTargetMet: boolean
+    sectionCount: number
+    hasTable: boolean
+    needsTable: boolean
+    inTextCount: number
+    matchedCitations: number
+    unmatchedCitations: string[]
+    referenceItemsCount: number
+    hasGhanaOrWhoEvidence: boolean
+    rubricKeywordsTotal: number
+    rubricKeywordsCovered: number
+    overallScore: number
+}
+
+function computeRequirementProof(params: {
+    content: string
+    wordTarget: string
+    assignmentType: string
+    citationStyle: string
+    extraInstructions: string
+    hasInstitution: boolean
+    includeDeclaration: boolean
+}): RequirementProofMetrics {
+    const text = params.content.trim()
+    const words = text ? text.split(/\s+/).filter(Boolean) : []
+    const wordCount = words.length
+
+    const nums = (params.wordTarget.match(/\d+/g) || []).map(Number)
+    const targetMin = nums[0] || 1000
+    const targetMax = nums[1] || Math.round(targetMin * 1.35)
+    const wordTargetMet = wordCount >= Math.round(targetMin * 0.85)
+
+    const refSplit = text.split(/^##\s*(?:\d+\.\s*)?References\b.*$/im)
+    const bodyText = refSplit[0] || text
+    const refsText = refSplit[1] || ""
+
+    const sectionCount = (bodyText.match(/^##\s+.+$/gm) || []).length
+    const hasTable = /\|.+\|\s*\n\s*\|[\s:-]+\|/m.test(bodyText)
+    const needsTable = ["CARE_PLAN", "CASE_STUDY", "LIT_REVIEW", "SOP_AUDIT"].includes(params.assignmentType)
+
+    const referenceLines = refsText
+        .split(/\n+/)
+        .map((l) => l.trim())
+        .filter((l) => l.length > 18 && !l.startsWith("#"))
+    const referenceItemsCount = referenceLines.length
+
+    const isVancouver = params.citationStyle.toLowerCase().includes("vancouver")
+    let inTextCount = 0
+    let matchedCitations = 0
+    const unmatchedCitations: string[] = []
+
+    if (isVancouver) {
+        const bracketMatches = Array.from(new Set(bodyText.match(/\[(\d+(?:\s*[-–,]\s*\d+)*)\]/g) || []))
+        inTextCount = bracketMatches.length
+        bracketMatches.forEach((tok) => {
+            const firstNum = (tok.match(/\d+/) || [""])[0]
+            if (firstNum && new RegExp(`(^|\\n)\\s*(?:\\[?${firstNum}\\]?[.)])`).test(refsText)) {
+                matchedCitations += 1
+            } else if (firstNum) {
+                unmatchedCitations.push(tok)
+            }
+        })
+    } else {
+        const authorYearRegex = /\(([A-Z][A-Za-z&.,\s-]+?),\s*(20\d{2}|19\d{2})[a-z]?\)/g
+        const found = new Map<string, string>()
+        let m: RegExpExecArray | null
+        while ((m = authorYearRegex.exec(bodyText)) !== null) {
+            const authorPart = m[1].trim()
+            const yearPart = m[2]
+            const key = `${authorPart} (${yearPart})`
+            if (!found.has(key)) {
+                const surname = authorPart.split(/[\s,&]+/)[0].toLowerCase()
+                found.set(key, `${surname}|${yearPart}`)
+            }
+        }
+        inTextCount = found.size
+        found.forEach((sig, displayKey) => {
+            const [surname, yr] = sig.split("|")
+            const refsLower = refsText.toLowerCase()
+            if (surname && yr && refsLower.includes(surname) && refsLower.includes(yr)) {
+                matchedCitations += 1
+            } else {
+                unmatchedCitations.push(displayKey)
+            }
+        })
+    }
+
+    const hasGhanaOrWhoEvidence = /\b(ghana health service|ghs|ministry of health|moh|who|world health organization|n&mc|ahpc|lhims|dhims2|nhis|act 857)\b/i.test(
+        text
+    )
+
+    const rubricWords = Array.from(
+        new Set(
+            (params.extraInstructions.toLowerCase().match(/\b[a-z]{5,}\b/g) || []).filter(
+                (w) =>
+                    ![
+                        "include",
+                        "using",
+                        "write",
+                        "should",
+                        "must",
+                        "least",
+                        "words",
+                        "references",
+                        "citation",
+                        "citations",
+                        "paper",
+                        "assignment",
+                        "section",
+                        "sections",
+                        "please",
+                    ].includes(w)
+            )
+        )
+    ).slice(0, 8)
+    const bodyLower = bodyText.toLowerCase()
+    const rubricKeywordsCovered = rubricWords.filter((w) => bodyLower.includes(w)).length
+
+    let score = 55
+    if (wordTargetMet) score += 12
+    else if (wordCount >= Math.round(targetMin * 0.65)) score += 6
+    if (sectionCount >= 4) score += 8
+    if (!needsTable || hasTable) score += 7
+    if (referenceItemsCount >= 5 && unmatchedCitations.length === 0) score += 10
+    else if (referenceItemsCount >= 3) score += 5
+    if (hasGhanaOrWhoEvidence) score += 4
+    if (params.hasInstitution && params.includeDeclaration) score += 4
+
+    return {
+        wordCount,
+        targetMin,
+        targetMax,
+        wordTargetMet,
+        sectionCount,
+        hasTable,
+        needsTable,
+        inTextCount,
+        matchedCitations,
+        unmatchedCitations,
+        referenceItemsCount,
+        hasGhanaOrWhoEvidence,
+        rubricKeywordsTotal: rubricWords.length,
+        rubricKeywordsCovered,
+        overallScore: Math.min(100, score),
+    }
+}
 
 const SAVED_SCHOOL_TEMPLATE_KEY = "nursifygh_school_cover_template_v1"
 
@@ -252,11 +526,13 @@ interface SavedAssignmentRecord {
     indexNumber: string
     groupName: string
     groupMembers: GroupMember[]
-    assignmentType: "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SEMINAR" | "PRACTICUM" | "PROPOSAL" | "LIT_REVIEW"
+    assignmentType: "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SOP_AUDIT" | "SEMINAR" | "PRACTICUM" | "PROPOSAL" | "LIT_REVIEW"
     citationStyle: string
     fontFamily: "Times New Roman" | "Arial"
     lineSpacing: "1.5" | "2.0"
     wordTarget: string
+    paperApproach?: string
+    formattedPaperTitle?: string
     topic: string
     content: string
 }
@@ -352,30 +628,7 @@ function getQuickSourcePresets(council: "N&MC" | "AHPC" | "MDC"): Array<{ label:
 export default function AssignmentStudioPage() {
     const { user } = useAuth()
     const isAdminUser = Boolean(user?.is_staff || user?.is_superuser)
-    if (!isAdminUser) {
-        return (
-            <div className="max-w-2xl mx-auto my-12 rounded-2xl border border-teal-200 bg-white p-8 text-center shadow-sm space-y-4">
-                <span className="inline-block rounded-full bg-teal-50 border border-teal-200 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-teal-800">
-                    Coming Soon
-                </span>
-                <h2 className="text-2xl font-black text-slate-900">
-                    Assignment &amp; Academic Studio Is Soon to Be Done
-                </h2>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                    We are finalizing institution cover templates, citation audits, and human-grade academic formatting before opening this hub to all students.
-                </p>
-                <div className="pt-2">
-                    <a
-                        href="/dashboard"
-                        className="inline-flex items-center justify-center rounded-xl bg-teal-800 hover:bg-teal-900 px-5 py-2.5 text-sm font-extrabold text-white transition"
-                    >
-                        Back to Student Dashboard
-                    </a>
-                </div>
-            </div>
-        )
-    }
-    const isPro = Boolean(isAdminUser || user?.has_active_subscription || user?.is_staff || user?.is_superuser)
+    const isPro = Boolean(isAdminUser || user?.has_active_subscription)
 
     function requireProForExport(actionLabel: string): boolean {
         if (isPro) return true
@@ -417,7 +670,7 @@ export default function AssignmentStudioPage() {
         { name: "", indexNumber: "" },
     ])
 
-    const [assignmentType, setAssignmentType] = useState<"ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SEMINAR" | "PRACTICUM" | "PROPOSAL" | "LIT_REVIEW">("ESSAY")
+    const [assignmentType, setAssignmentType] = useState<"ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SOP_AUDIT" | "SEMINAR" | "PRACTICUM" | "PROPOSAL" | "LIT_REVIEW">("ESSAY")
     const [schoolTemplateSaved, setSchoolTemplateSaved] = useState<boolean>(false)
     const [isEditingDraft, setIsEditingDraft] = useState<boolean>(false)
     const [reviewLoading, setReviewLoading] = useState<boolean>(false)
@@ -447,6 +700,16 @@ export default function AssignmentStudioPage() {
                     ? user.institution
                     : prev
             )
+            if (!localStorage.getItem(SAVED_SCHOOL_TEMPLATE_KEY)) {
+                const matched = inferSchoolPresetFromProfile(user.institution, isAlliedHealthProgram(user.program))
+                if (matched) {
+                    setPresetId(matched.id)
+                    setCitationStyle(matched.citationStyle)
+                    setCitationStyleInput(matched.citationStyle)
+                    setFontFamily(matched.fontFamily)
+                    setLineSpacing(matched.lineSpacing)
+                }
+            }
         }
         if (user.program) {
             const label = getProgramLabel(user.program)
@@ -556,6 +819,43 @@ export default function AssignmentStudioPage() {
             )
         } finally {
             setReviewLoading(false)
+        }
+    }
+
+    const [caseScenarioNotes, setCaseScenarioNotes] = useState<string>("")
+    const [expandingSection, setExpandingSection] = useState<string>("")
+    const [sectionFocusNote, setSectionFocusNote] = useState<string>("")
+
+    const handleExpandSingleSection = async (headingLine: string) => {
+        if (!generatedContent.trim() || expandingSection) return
+        if (!requireProForExport("section-by-section academic expansion")) return
+        setErrorMsg("")
+        setExpandingSection(headingLine)
+        try {
+            const res = await api.post("/academics/assignment-section-expand/", {
+                content: generatedContent.trim(),
+                section_heading: headingLine,
+                focus_note: sectionFocusNote.trim(),
+                citation_style: citationStyle,
+                programme,
+                level,
+                topic: topic.trim(),
+            })
+            const updated = String(res.data?.content || "").trim()
+            if (updated) {
+                setGeneratedContent(updated)
+                saveCurrentAssignmentToHistory(updated)
+                setSectionFocusNote("")
+            }
+        } catch (err: unknown) {
+            const axiosErr = err as { response?: { data?: { detail?: string } }; message?: string }
+            setErrorMsg(
+                axiosErr?.response?.data?.detail ||
+                axiosErr?.message ||
+                "Could not expand that section right now."
+            )
+        } finally {
+            setExpandingSection("")
         }
     }
 
@@ -708,7 +1008,7 @@ ${formattedCitations.trim()}`
         loadSavedAssignments()
     )
 
-    const saveCurrentAssignmentToHistory = (contentText: string) => {
+    const saveCurrentAssignmentToHistory = (contentText: string, resolvedTitle?: string) => {
         const cleanTopic = topic.trim()
         if (!cleanTopic || !contentText.trim()) return
         const newRecord: SavedAssignmentRecord = {
@@ -738,6 +1038,8 @@ ${formattedCitations.trim()}`
             fontFamily,
             lineSpacing,
             wordTarget,
+            paperApproach,
+            formattedPaperTitle: (resolvedTitle || formattedPaperTitle || cleanTopic).trim(),
             topic: cleanTopic,
             content: contentText.trim(),
         }
@@ -770,9 +1072,12 @@ ${formattedCitations.trim()}`
         )
         setAssignmentType(rec.assignmentType)
         setCitationStyle(rec.citationStyle)
+        setCitationStyleInput(rec.citationStyle)
         setFontFamily(rec.fontFamily)
         setLineSpacing(rec.lineSpacing)
         setWordTarget(rec.wordTarget)
+        if (rec.paperApproach) setPaperApproach(rec.paperApproach)
+        setFormattedPaperTitle(rec.formattedPaperTitle || rec.topic)
         setTopic(rec.topic)
         setGeneratedContent(rec.content)
         setErrorMsg("")
@@ -823,6 +1128,7 @@ ${formattedCitations.trim()}`
             if (found.institution) setInstitution(found.institution)
             setDepartment(isAllied ? defaultDeptName : found.defaultDepartment)
             setCitationStyle(found.citationStyle)
+            setCitationStyleInput(found.citationStyle)
             setFontFamily(found.fontFamily)
             setLineSpacing(found.lineSpacing)
         }
@@ -868,7 +1174,12 @@ ${formattedCitations.trim()}`
                     extraInstructions.trim(),
                 ].filter(Boolean).join(" "),
                 topic: topic.trim(),
-                reference_notes: referenceNotes.trim(),
+                reference_notes: [
+                    caseScenarioNotes.trim() ? `PATIENT CASE SCENARIO / VITALS / DATA:\n${caseScenarioNotes.trim()}` : "",
+                    referenceNotes.trim() ? `LECTURE HANDOUT / SOURCE NOTES:\n${referenceNotes.trim()}` : "",
+                ]
+                    .filter(Boolean)
+                    .join("\n\n"),
             })
             const text = String(res.data?.content || "").trim()
             if (!text) {
@@ -877,7 +1188,7 @@ ${formattedCitations.trim()}`
             const cleanTitle = String(res.data?.title || "").trim()
             if (cleanTitle) setFormattedPaperTitle(cleanTitle)
             setGeneratedContent(text)
-            saveCurrentAssignmentToHistory(text)
+            saveCurrentAssignmentToHistory(text, cleanTitle)
         } catch (err: unknown) {
             const axiosErr = err as { response?: { data?: { detail?: string; reply?: string } }; message?: string }
             const msg =
@@ -985,7 +1296,137 @@ ${formattedCitations.trim()}`
         },
         extraCoverFields,
         crestDataUrl: crestDataUrl || undefined,
+        affiliateCrestDataUrl: affiliateCrestDataUrl || undefined,
+        coverLayout,
+        logoPlacement,
+        metaAlign,
+        showPageBorder: showPageBorder || coverLayout === "bordered_frame",
+        allCapsHeadings,
     })
+
+    const renderCoverPagePreview = (modalSize = false) => {
+        const useBorder = showPageBorder || coverLayout === "bordered_frame"
+        const headingCaseClass = allCapsHeadings ? "uppercase" : ""
+        const alignClass = metaAlign === "center" ? "text-center" : "text-left"
+        const displayTitle =
+            formattedPaperTitle.trim() ||
+            topic.trim() ||
+            (modalSize ? "Assignment Title" : "Your Assignment Question / Title Appears Here")
+
+        const logosNode =
+            crestDataUrl || affiliateCrestDataUrl ? (
+                <div className="flex items-center justify-center gap-3 py-1.5">
+                    {crestDataUrl && (
+                        <img
+                            src={crestDataUrl}
+                            alt="Primary institution crest preview"
+                            className={
+                                modalSize
+                                    ? "h-20 w-20 object-contain rounded border border-slate-200 bg-white p-1"
+                                    : "h-16 w-16 object-contain rounded border border-slate-200 bg-white p-1"
+                            }
+                        />
+                    )}
+                    {affiliateCrestDataUrl && (
+                        <img
+                            src={affiliateCrestDataUrl}
+                            alt="Affiliate institution crest preview"
+                            className={
+                                modalSize
+                                    ? "h-20 w-20 object-contain rounded border border-slate-200 bg-white p-1"
+                                    : "h-16 w-16 object-contain rounded border border-slate-200 bg-white p-1"
+                            }
+                        />
+                    )}
+                </div>
+            ) : null
+
+        return (
+            <div
+                className={
+                    modalSize
+                        ? `border-b-2 border-dashed border-slate-300 pb-6 text-center space-y-2.5 ${
+                              useBorder ? "rounded-lg border-2 border-solid border-teal-800 ring-2 ring-teal-700/20 p-5" : ""
+                          }`
+                        : `rounded-xl p-5 text-center space-y-2.5 ${
+                              useBorder
+                                  ? "border-2 border-teal-800 ring-2 ring-teal-700/20 bg-white"
+                                  : "border border-slate-300 bg-slate-50/70"
+                          }`
+                }
+                style={
+                    modalSize
+                        ? undefined
+                        : { fontFamily: fontFamily === "Times New Roman" ? "Georgia, serif" : "sans-serif" }
+                }
+            >
+                {logoPlacement === "top" && logosNode}
+                <p className={`${modalSize ? "text-sm sm:text-base" : "text-xs sm:text-sm"} font-bold tracking-wide text-slate-900 ${headingCaseClass}`}>
+                    {institution || "INSTITUTION NAME"}
+                </p>
+                <p className={`${modalSize ? "text-xs sm:text-sm" : "text-[11px] sm:text-xs"} font-semibold text-slate-700 ${headingCaseClass}`}>
+                    {department || "FACULTY / DEPARTMENT"}
+                </p>
+                {showProgrammeLevel && (programme.trim() || level.trim()) && (
+                    <p className={`${modalSize ? "text-xs" : "text-[11px]"} text-slate-600`}>
+                        {[programme.trim(), level.trim() ? `(${level.trim()})` : ""].filter(Boolean).join(" ")}
+                    </p>
+                )}
+                {logoPlacement === "middle" && logosNode}
+                <div className={`${modalSize ? "my-4 py-3 space-y-1" : "my-3 py-3 space-y-1.5"} border-y border-slate-300`}>
+                    <p className={`${modalSize ? "text-xs sm:text-sm" : "text-xs"} font-bold text-slate-900 ${headingCaseClass}`}>
+                        {[courseCode, courseTitle].filter(Boolean).join(": ") || "COURSE CODE & TITLE"}
+                    </p>
+                    {logoPlacement === "above_title" && logosNode}
+                    <p className={`${modalSize ? "text-sm sm:text-base" : "text-xs sm:text-sm"} font-bold text-slate-800`}>
+                        {displayTitle}
+                    </p>
+                </div>
+                <div className={`${alignClass} ${modalSize ? "text-xs max-w-lg mx-auto" : "text-[11px]"} text-slate-700 space-y-1 pt-1`}>
+                    {submissionMode === "GROUP" ? (
+                        <>
+                            {groupName.trim() && <p><strong>Group:</strong> {groupName.trim()}</p>}
+                            {(groupMembers.some((m) => m.name.trim()) || studentName.trim()) && (
+                                <p>
+                                    <strong>Members:</strong>{" "}
+                                    {groupMembers
+                                        .filter((m) => m.name.trim())
+                                        .map((m) => `${m.name}${showIndexNumber && m.indexNumber ? ` (${m.indexNumber})` : ""}`)
+                                        .join(", ") || studentName.trim()}
+                                </p>
+                            )}
+                        </>
+                    ) : (
+                        <>
+                            {(studentName.trim() || showBlankLinesWhenEmpty) && (
+                                <p><strong>Student:</strong> {studentName.trim() || "________________________"}</p>
+                            )}
+                            {showIndexNumber && (indexNumber.trim() || showBlankLinesWhenEmpty) && (
+                                <p><strong>Index No:</strong> {indexNumber.trim() || "________________________"}</p>
+                            )}
+                        </>
+                    )}
+                    {showLecturer && (lecturerName.trim() || showBlankLinesWhenEmpty) && (
+                        <p><strong>Lecturer:</strong> {lecturerName.trim() || "________________________"}</p>
+                    )}
+                    {extraCoverFields.map((ef, idx) => (
+                        <p key={`${ef.label}-${idx}`}><strong>{ef.label}:</strong> {ef.value}</p>
+                    ))}
+                    {showCitationStyle && (
+                        <p><strong>Format:</strong> {citationStyle} • {lineSpacing} spacing</p>
+                    )}
+                    {showSubmissionDate && (submissionDate.trim() || showBlankLinesWhenEmpty) && (
+                        <p><strong>Date:</strong> {submissionDate.trim() || "________________________"}</p>
+                    )}
+                    {includeDeclaration && (
+                        <p className="pt-1.5 mt-1.5 border-t border-slate-200 text-[10px] italic text-slate-600">
+                            {declarationText}
+                        </p>
+                    )}
+                </div>
+            </div>
+        )
+    }
 
     const handleCopy = async () => {
         if (!generatedContent) return
@@ -1578,8 +2019,10 @@ ${formattedCitations.trim()}`
                             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                                 {[
                                     { id: "ESSAY", label: "Term Paper / Essay" },
-                                    ...(isAllied ? [] : [{ id: "CARE_PLAN", label: "NANDA Care Plan" }]),
-                                    { id: "CASE_STUDY", label: isAllied && !hasClinicalPractice(user?.program) ? "Case Study" : "Clinical Case Study" },
+                                    ...(isAllied
+                                        ? [{ id: "SOP_AUDIT", label: "SOP & Quality Audit" }]
+                                        : [{ id: "CARE_PLAN", label: "NANDA Care Plan" }]),
+                                    { id: "CASE_STUDY", label: isAllied && !hasClinicalPractice(user?.program) ? "Health System Case" : "Clinical Case Study" },
                                     { id: "SEMINAR", label: "Seminar Brief" },
                                     { id: "PRACTICUM", label: "Practicum Report" },
                                     { id: "PROPOSAL", label: "Research Proposal" },
@@ -1589,7 +2032,7 @@ ${formattedCitations.trim()}`
                                         key={t.id}
                                         type="button"
                                         onClick={() =>
-                                            setAssignmentType(t.id as "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SEMINAR" | "PRACTICUM" | "PROPOSAL" | "LIT_REVIEW")
+                                            setAssignmentType(t.id as "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SOP_AUDIT" | "SEMINAR" | "PRACTICUM" | "PROPOSAL" | "LIT_REVIEW")
                                         }
                                         className={`rounded-xl border px-2.5 py-2.5 text-xs font-bold text-center transition ${
                                             assignmentType === t.id
@@ -1648,29 +2091,52 @@ ${formattedCitations.trim()}`
                                 </div>
                                 <div>
                                     <label className="block text-xs font-bold text-slate-700 mb-1">
-                                        Lecturer Rubric / Specific Instructions (Optional)
+                                        Required Citation Style Check
                                     </label>
-                                    <input
-                                        type="text"
-                                        value={extraInstructions}
-                                        onChange={(e) => setExtraInstructions(e.target.value)}
-                                        placeholder="e.g. Include at least 5 references from 2020–2026"
-                                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
-                                    />
+                                    <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800">
+                                        {citationStyle} • {lineSpacing} spacing • 1&quot; margins
+                                    </div>
                                 </div>
                             </div>
 
                             <div>
                                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                                    Paste Lecture Notes / Patient Vitals / Source Handout (Optional)
+                                    Lecturer Marking Rubric / Sub-Questions &amp; Mark Allocations (Recommended)
                                 </label>
                                 <textarea
-                                    rows={3}
-                                    value={referenceNotes}
-                                    onChange={(e) => setReferenceNotes(e.target.value)}
-                                    placeholder="Optional: paste any class handout points, case vitals, or specific readings you want woven into the paper..."
+                                    rows={2}
+                                    value={extraInstructions}
+                                    onChange={(e) => setExtraInstructions(e.target.value)}
+                                    placeholder="Paste every sub-question or mark breakdown (e.g. Intro 5 mks, Pathophysiology 10 mks, 3 Nursing Diagnoses 15 mks, Ghana MoH protocol 5 mks, 6 APA references 2020–2026)..."
                                     className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
                                 />
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                                        Case Scenario / Patient Vitals / Facility Data (Optional)
+                                    </label>
+                                    <textarea
+                                        rows={2}
+                                        value={caseScenarioNotes}
+                                        onChange={(e) => setCaseScenarioNotes(e.target.value)}
+                                        placeholder="Paste patient vitals, lab results, or facility/LHIMS scenario details..."
+                                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-teal-600 focus:outline-none"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                                        Lecture Notes / Class Handout Excerpt (Optional)
+                                    </label>
+                                    <textarea
+                                        rows={2}
+                                        value={referenceNotes}
+                                        onChange={(e) => setReferenceNotes(e.target.value)}
+                                        placeholder="Paste key points or definitions from your lecturer's slides/handout..."
+                                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-teal-600 focus:outline-none"
+                                    />
+                                </div>
                             </div>
 
                             {errorMsg && (
@@ -1718,100 +2184,7 @@ ${formattedCitations.trim()}`
                                 </span>
                             </div>
 
-                            <div
-                                className="rounded-xl border border-slate-300 bg-slate-50/70 p-5 text-center space-y-2.5"
-                                style={{ fontFamily: fontFamily === "Times New Roman" ? "Georgia, serif" : "sans-serif" }}
-                            >
-                                <p className="text-xs sm:text-sm font-bold uppercase tracking-wide text-slate-900">
-                                    {institution || "INSTITUTION NAME"}
-                                </p>
-                                <p className="text-[11px] sm:text-xs font-semibold uppercase text-slate-700">
-                                    {department || "FACULTY / DEPARTMENT"}
-                                </p>
-                                {showProgrammeLevel && (programme.trim() || level.trim()) && (
-                                    <p className="text-[11px] text-slate-600">
-                                        {[programme.trim(), level.trim() ? `(${level.trim()})` : ""].filter(Boolean).join(" ")}
-                                    </p>
-                                )}
-
-                                {crestDataUrl && (
-                                    <div className="flex justify-center py-1">
-                                        <img
-                                            src={crestDataUrl}
-                                            alt="Cover page school logo preview"
-                                            className="h-16 w-16 object-contain rounded border border-slate-200 bg-white p-1"
-                                        />
-                                    </div>
-                                )}
-
-                                <div className="my-3 border-y border-slate-300 py-3 space-y-1.5">
-                                    <p className="text-xs font-bold uppercase text-slate-900">
-                                        {[courseCode, courseTitle].filter(Boolean).join(": ") || "COURSE CODE & TITLE"}
-                                    </p>
-                                    <p className="text-xs sm:text-sm font-bold text-slate-800">
-                                        {topic.trim() || "Your Assignment Question / Title Appears Here"}
-                                    </p>
-                                </div>
-
-                                <div className="text-left text-[11px] text-slate-700 space-y-1 pt-1">
-                                    {submissionMode === "GROUP" ? (
-                                        <>
-                                            {groupName.trim() && (
-                                                <p>
-                                                    <strong>Group:</strong> {groupName.trim()}
-                                                </p>
-                                            )}
-                                            {(groupMembers.some((m) => m.name.trim()) || studentName.trim()) && (
-                                                <p>
-                                                    <strong>Members:</strong>{" "}
-                                                    {groupMembers
-                                                        .filter((m) => m.name.trim())
-                                                        .map((m) => `${m.name}${showIndexNumber && m.indexNumber ? ` (${m.indexNumber})` : ""}`)
-                                                        .join(", ") || studentName.trim()}
-                                                </p>
-                                            )}
-                                        </>
-                                    ) : (
-                                        <>
-                                            {(studentName.trim() || showBlankLinesWhenEmpty) && (
-                                                <p>
-                                                    <strong>Student:</strong> {studentName.trim() || "________________________"}
-                                                </p>
-                                            )}
-                                            {showIndexNumber && (indexNumber.trim() || showBlankLinesWhenEmpty) && (
-                                                <p>
-                                                    <strong>Index No:</strong> {indexNumber.trim() || "________________________"}
-                                                </p>
-                                            )}
-                                        </>
-                                    )}
-                                    {showLecturer && (lecturerName.trim() || showBlankLinesWhenEmpty) && (
-                                        <p>
-                                            <strong>Lecturer:</strong> {lecturerName.trim() || "________________________"}
-                                        </p>
-                                    )}
-                                    {extraCoverFields.map((ef, idx) => (
-                                        <p key={`${ef.label}-${idx}`}>
-                                            <strong>{ef.label}:</strong> {ef.value}
-                                        </p>
-                                    ))}
-                                    {showCitationStyle && (
-                                        <p>
-                                            <strong>Format:</strong> {citationStyle} • {lineSpacing} spacing
-                                        </p>
-                                    )}
-                                    {showSubmissionDate && (submissionDate.trim() || showBlankLinesWhenEmpty) && (
-                                        <p>
-                                            <strong>Date:</strong> {submissionDate.trim() || "________________________"}
-                                        </p>
-                                    )}
-                                    {includeDeclaration && (
-                                        <p className="pt-1 border-t border-slate-200 text-[10px] italic text-slate-600">
-                                            {declarationText}
-                                        </p>
-                                    )}
-                                </div>
-                            </div>
+                            {renderCoverPagePreview(false)}
                         </div>
 
                         {/* Reference & Citation Builder */}
@@ -2045,8 +2418,84 @@ ${formattedCitations.trim()}`
                         )}
 
                         {/* Generated Document & Print Export Actions */}
-                        {generatedContent && (
+                        {generatedContent && (() => {
+                            const proof = computeRequirementProof({
+                                content: generatedContent,
+                                wordTarget,
+                                assignmentType,
+                                citationStyle,
+                                extraInstructions,
+                                hasInstitution: Boolean(institution.trim()),
+                                includeDeclaration,
+                            })
+                            const bodySections = (generatedContent.split(/^##\s*(?:\d+\.\s*)?References\b.*$/im)[0] || generatedContent)
+                                .split("\n")
+                                .map((l) => l.trim())
+                                .filter((l) => l.startsWith("## ") && !l.startsWith("### "))
+                            return (
                             <div className="rounded-2xl border border-emerald-200 bg-white p-4 sm:p-5 shadow-xs space-y-3">
+                                {/* Live Requirement Proof Scorecard */}
+                                <div className="rounded-xl border border-teal-200 bg-gradient-to-r from-teal-50/90 via-emerald-50/70 to-white p-3.5 space-y-2.5">
+                                    <div className="flex flex-wrap items-center justify-between gap-2">
+                                        <div>
+                                            <span className="text-[10px] font-extrabold uppercase tracking-wider text-teal-800">
+                                                Live Requirement Proof Scorecard
+                                            </span>
+                                            <h4 className="text-xs sm:text-sm font-black text-slate-900">
+                                                Verified Compliance Before Submission
+                                            </h4>
+                                        </div>
+                                        <span className="rounded-full bg-teal-800 px-3 py-1 text-xs font-black text-white">
+                                            Compliance Proof: {proof.overallScore}%
+                                        </span>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+                                        <div className="rounded-lg border border-slate-200/80 bg-white px-2.5 py-1.5">
+                                            <span className="font-bold text-slate-800">
+                                                {proof.wordTargetMet ? "✓" : "•"} Length:{" "}
+                                            </span>
+                                            <span className={proof.wordTargetMet ? "text-emerald-700 font-bold" : "text-amber-700 font-semibold"}>
+                                                {proof.wordCount.toLocaleString()} / {proof.targetMin.toLocaleString()}–{proof.targetMax.toLocaleString()}w
+                                            </span>
+                                        </div>
+                                        <div className="rounded-lg border border-slate-200/80 bg-white px-2.5 py-1.5">
+                                            <span className="font-bold text-slate-800">
+                                                {proof.referenceItemsCount >= 4 ? "✓" : "•"} Citations:{" "}
+                                            </span>
+                                            <span className={proof.unmatchedCitations.length === 0 && proof.referenceItemsCount >= 4 ? "text-emerald-700 font-bold" : "text-slate-700 font-semibold"}>
+                                                {proof.inTextCount > 0
+                                                    ? `${proof.matchedCitations}/${proof.inTextCount} matched (${proof.referenceItemsCount} refs)`
+                                                    : `${proof.referenceItemsCount} ${citationStyle.split(" ")[0]} refs`}
+                                            </span>
+                                        </div>
+                                        <div className="rounded-lg border border-slate-200/80 bg-white px-2.5 py-1.5">
+                                            <span className="font-bold text-slate-800">
+                                                {proof.hasGhanaOrWhoEvidence ? "✓" : "•"} Guidelines:{" "}
+                                            </span>
+                                            <span className="text-slate-700 font-semibold">
+                                                {proof.hasGhanaOrWhoEvidence ? "Ghana MoH / GHS / WHO Cited" : "Academic Textbooks"}
+                                            </span>
+                                        </div>
+                                        <div className="rounded-lg border border-slate-200/80 bg-white px-2.5 py-1.5">
+                                            <span className="font-bold text-slate-800">
+                                                {!proof.needsTable || proof.hasTable ? "✓" : "•"} Structure:{" "}
+                                            </span>
+                                            <span className="text-slate-700 font-semibold">
+                                                {proof.sectionCount} sections{proof.hasTable ? " + Matrix Table" : ""}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    {proof.rubricKeywordsTotal > 0 && (
+                                        <p className="text-[11px] font-semibold text-teal-900">
+                                            ✓ Lecturer Rubric Alignment: {proof.rubricKeywordsCovered}/{proof.rubricKeywordsTotal} rubric key terms verified in body text.
+                                        </p>
+                                    )}
+                                    {proof.unmatchedCitations.length > 0 && (
+                                        <p className="text-[11px] font-semibold text-amber-800">
+                                            Note: Verify reference entries for {proof.unmatchedCitations.slice(0, 3).join(", ")} using the Integrity Coach below.
+                                        </p>
+                                    )}
+                                </div>
                                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                                     <div>
                                         <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
@@ -2293,6 +2742,41 @@ ${formattedCitations.trim()}`
                                     </div>
                                 )}
 
+                                {isPro && bodySections.length > 0 && (
+                                    <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-3 space-y-2">
+                                        <div className="flex flex-wrap items-center justify-between gap-1">
+                                            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-700">
+                                                Section-by-Section Deepener (Expand Any Weak Section)
+                                            </span>
+                                            {expandingSection && (
+                                                <span className="text-[11px] font-bold text-teal-700">
+                                                    Expanding {expandingSection.replace(/^##\s*/, "")}...
+                                                </span>
+                                            )}
+                                        </div>
+                                        <input
+                                            type="text"
+                                            value={sectionFocusNote}
+                                            onChange={(e) => setSectionFocusNote(e.target.value)}
+                                            placeholder="Optional focus before clicking + Expand (e.g. add Ghana MoH STG dosages or comparison table)"
+                                            className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-teal-600 focus:outline-none"
+                                        />
+                                        <div className="flex flex-wrap gap-1.5">
+                                            {bodySections.map((sec) => (
+                                                <button
+                                                    key={sec}
+                                                    type="button"
+                                                    disabled={Boolean(expandingSection)}
+                                                    onClick={() => handleExpandSingleSection(sec)}
+                                                    className="rounded-lg border border-teal-300 bg-white hover:bg-teal-50 disabled:opacity-50 px-2.5 py-1 text-[11px] font-bold text-teal-900 transition cursor-pointer"
+                                                >
+                                                    + Expand: {sec.replace(/^##\s*/, "").slice(0, 34)}
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
+
                                 {isPro && isEditingDraft ? (
                                     <textarea
                                         rows={18}
@@ -2308,7 +2792,8 @@ ${formattedCitations.trim()}`
                                     </div>
                                 )}
                             </div>
-                        )}
+                            )
+                        })()}
                     </div>
                 </div>
                 {/* Print-Ready Document Preview Modal with Submission Checklist */}
@@ -2336,6 +2821,7 @@ ${formattedCitations.trim()}`
                                     <button
                                         type="button"
                                         onClick={() => {
+                                            if (!requireProForExport("Print PDF downloads")) return
                                             exportAssignmentPdf(buildCoverMeta(), generatedContent)
                                             setChecklist((prev) => ({ ...prev, exported_file: true }))
                                         }}
@@ -2346,6 +2832,7 @@ ${formattedCitations.trim()}`
                                     <button
                                         type="button"
                                         onClick={() => {
+                                            if (!requireProForExport("Word (.docx) downloads")) return
                                             exportAssignmentDocx(buildCoverMeta(), generatedContent)
                                             setChecklist((prev) => ({ ...prev, exported_file: true }))
                                         }}
@@ -2374,72 +2861,7 @@ ${formattedCitations.trim()}`
                                     }}
                                 >
                                     {/* Cover Page Block */}
-                                    <div className="border-b-2 border-dashed border-slate-300 pb-6 text-center space-y-2.5">
-                                        <p className="text-sm sm:text-base font-bold uppercase tracking-wide">
-                                            {institution || "INSTITUTION NAME"}
-                                        </p>
-                                        <p className="text-xs sm:text-sm font-semibold uppercase text-slate-700">
-                                            {department || "FACULTY / DEPARTMENT"}
-                                        </p>
-                                        <p className="text-xs text-slate-600">
-                                            {programme} ({level})
-                                        </p>
-
-                                        {crestDataUrl && (
-                                            <div className="flex justify-center py-2">
-                                                <img
-                                                    src={crestDataUrl}
-                                                    alt="School crest on print preview"
-                                                    className="h-20 w-20 object-contain rounded border border-slate-200 bg-white p-1"
-                                                />
-                                            </div>
-                                        )}
-
-                                        <div className="my-4 border-y border-slate-300 py-3 space-y-1">
-                                            <p className="text-xs sm:text-sm font-bold uppercase">
-                                                {[courseCode, courseTitle].filter(Boolean).join(": ") || "COURSE CODE & TITLE"}
-                                            </p>
-                                            <p className="text-sm sm:text-base font-bold">
-                                                {topic.trim() || "Assignment Title"}
-                                            </p>
-                                        </div>
-
-                                        <div className="text-left text-xs text-slate-800 space-y-1 max-w-lg mx-auto">
-                                            {submissionMode === "GROUP" ? (
-                                                <>
-                                                    <p>
-                                                        <strong>Group:</strong> {groupName || "Group 1"}
-                                                    </p>
-                                                    {groupMembers
-                                                        .filter((m) => m.name.trim() || m.indexNumber.trim())
-                                                        .map((m, idx) => (
-                                                            <p key={idx}>
-                                                                <strong>Member {idx + 1}:</strong> {m.name || "Member"}{" "}
-                                                                {m.indexNumber ? `— Index No: ${m.indexNumber}` : ""}
-                                                            </p>
-                                                        ))}
-                                                </>
-                                            ) : (
-                                                <>
-                                                    <p>
-                                                        <strong>Student Name:</strong> {studentName || "________________________"}
-                                                    </p>
-                                                    <p>
-                                                        <strong>Index Number:</strong> {indexNumber || "________________________"}
-                                                    </p>
-                                                </>
-                                            )}
-                                            <p>
-                                                <strong>Lecturer / Preceptor:</strong> {lecturerName || "________________________"}
-                                            </p>
-                                            <p>
-                                                <strong>Citation &amp; Layout:</strong> {citationStyle} • {fontFamily} • {lineSpacing} spacing
-                                            </p>
-                                            <p>
-                                                <strong>Submission Date:</strong> {submissionDate}
-                                            </p>
-                                        </div>
-                                    </div>
+                                    {renderCoverPagePreview(true)}
 
                                     {/* Formatted Body Preview */}
                                     <div className="space-y-3 text-xs sm:text-sm text-slate-800">
