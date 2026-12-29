@@ -7,13 +7,10 @@ from django.core.cache import cache
 
 
 def _has_studio_pro_access(user) -> bool:
+    # Open Assignment Hub access to all authenticated students (Expired, Free, Trial, and Paid) for community testing
     if not user or not getattr(user, "is_authenticated", False):
         return False
-    if getattr(user, "is_staff", False) or getattr(user, "is_superuser", False):
-        return True
-    if hasattr(user, "deactivate_expired_subscription"):
-        user.deactivate_expired_subscription()
-    return bool(getattr(user, "has_active_subscription", False))
+    return True
 
 import json
 import logging

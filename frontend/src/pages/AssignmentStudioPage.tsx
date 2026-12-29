@@ -799,8 +799,7 @@ function getQuickSourcePresets(council: "N&MC" | "AHPC" | "MDC"): Array<{ label:
 
 export default function AssignmentStudioPage() {
     const { user } = useAuth()
-    const isAdminUser = Boolean(user?.is_staff || user?.is_superuser)
-    const isPro = Boolean(isAdminUser || user?.has_active_subscription)
+    const isPro = true // Open access unlocked for all tiers (Expired, Free, Trial, Paid) for student testing
 
     function requireProForExport(actionLabel: string): boolean {
         if (isPro) return true

@@ -187,9 +187,7 @@ export default function App() {
 
         <Route path="/assignments" element={
           <ProtectedRoute>
-            <PaywallGate feature="Assignment & Academic Studio" description="Generate print-ready term papers, NANDA care plans, and clinical case studies formatted to your school's exact cover page and citation standards.">
-              <AssignmentStudioPage />
-            </PaywallGate>
+            <AssignmentStudioPage />
           </ProtectedRoute>
         } />
 
