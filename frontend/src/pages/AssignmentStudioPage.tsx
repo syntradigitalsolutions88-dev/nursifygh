@@ -621,6 +621,7 @@ interface SavedSchoolTemplate {
     showCoverRuleLines?: boolean
     underlineCoverValues?: boolean
     pptxIncludeVisuals?: boolean
+    crestSize?: "compact" | "standard" | "large"
 }
 
 interface IntegrityReviewReport {
@@ -919,6 +920,7 @@ export default function AssignmentStudioPage() {
             if (typeof tpl.numberCoverPage === "boolean") setNumberCoverPage(tpl.numberCoverPage)
             if (tpl.bodyAlign) setBodyAlign(tpl.bodyAlign)
             if (tpl.headingAlign) setHeadingAlign(tpl.headingAlign)
+            if (tpl.crestSize) setCrestSize(tpl.crestSize)
             if (typeof tpl.includeDeclaration === "boolean") setIncludeDeclaration(tpl.includeDeclaration)
             if (tpl.declarationText) setDeclarationText(tpl.declarationText)
             if (Array.isArray(tpl.extraCoverFields)) setExtraCoverFields(tpl.extraCoverFields)
@@ -1252,11 +1254,13 @@ export default function AssignmentStudioPage() {
     const [showCoverRuleLines, setShowCoverRuleLines] = useState<boolean>(false)
     const [underlineCoverValues, setUnderlineCoverValues] = useState<boolean>(true)
     const [pptxIncludeVisuals, setPptxIncludeVisuals] = useState<boolean>(true)
+    const [crestSize, setCrestSize] = useState<"compact" | "standard" | "large">("standard")
     const [showPptxPreviewModal, setShowPptxPreviewModal] = useState<boolean>(false)
     const [pptxPreviewIndex, setPptxPreviewIndex] = useState<number>(0)
     const [pptxPreviewLoading, setPptxPreviewLoading] = useState<boolean>(false)
     const [pptxPreviewMeta, setPptxPreviewMeta] = useState<AssignmentCoverMeta | null>(null)
     const [pptxPreviewTplId, setPptxPreviewTplId] = useState<PptxTemplateId>("clean_classic_white")
+
     const [academicDepth, setAcademicDepth] = useState<"UNDERGRADUATE" | "DISSERTATION" | "CLINICAL_DEFENSE">("UNDERGRADUATE")
     const [formalismCleanedNotice, setFormalismCleanedNotice] = useState<boolean>(false)
     const [wordTarget, setWordTarget] = useState<string>("1200-1500 words")
@@ -1272,6 +1276,31 @@ export default function AssignmentStudioPage() {
     const [loading, setLoading] = useState<boolean>(false)
     const [errorMsg, setErrorMsg] = useState<string>("")
     const [generatedContent, setGeneratedContent] = useState<string>("")
+
+    useEffect(() => {
+        if (!showPptxPreviewModal) return
+        const handlePptxKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") {
+                e.preventDefault()
+                setShowPptxPreviewModal(false)
+            } else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                e.preventDefault()
+                const total = buildPptxPreviewSlides(
+                    pptxPreviewMeta || buildCoverMeta(),
+                    generatedContent,
+                    pptxPreviewTplId
+                ).slides.length
+                const maxIdx = Math.max(0, total - 1)
+                setPptxPreviewIndex((prev) => {
+                    const clamped = Math.min(Math.max(0, prev), maxIdx)
+                    return e.key === "ArrowLeft" ? Math.max(0, clamped - 1) : Math.min(maxIdx, clamped + 1)
+                })
+            }
+        }
+        window.addEventListener("keydown", handlePptxKeyDown)
+        return () => window.removeEventListener("keydown", handlePptxKeyDown)
+    }, [showPptxPreviewModal, pptxPreviewMeta, generatedContent, pptxPreviewTplId])
+
     const [copied, setCopied] = useState<boolean>(false)
     const [rawSourcesInput, setRawSourcesInput] = useState<string>("")
     const [citationStyleInput, setCitationStyleInput] = useState<string>(citationStyle)
@@ -2584,6 +2613,40 @@ ${formattedCitations.trim()}`
                                                 <option value="top_right">Top Right (APA 7th)</option>
                                             </select>
                                         </div>
+                                    </div>
+                                </div>
+
+                                {/* School Crest / Logo Scale (Defaults to Standard) */}
+                                <div className="pt-2 border-t border-slate-200/80 space-y-1.5">
+                                    <div className="flex flex-wrap items-center justify-between gap-1">
+                                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                                            Cover Crest / Logo Size
+                                        </span>
+                                        <span className="text-[10px] text-slate-500">
+                                            Standard is recommended for university covers
+                                        </span>
+                                    </div>
+                                    <div className="grid grid-cols-3 gap-1.5 rounded-lg border border-slate-300 bg-white p-1">
+                                        {(
+                                            [
+                                                { id: "compact", label: "Compact (Small)" },
+                                                { id: "standard", label: "Standard (Default)" },
+                                                { id: "large", label: "Large" },
+                                            ] as const
+                                        ).map((opt) => (
+                                            <button
+                                                key={opt.id}
+                                                type="button"
+                                                onClick={() => setCrestSize(opt.id)}
+                                                className={`rounded-md py-1.5 px-2 text-[11px] font-bold transition cursor-pointer ${
+                                                    crestSize === opt.id
+                                                        ? "bg-teal-800 text-white"
+                                                        : "text-slate-700 hover:bg-slate-100"
+                                                }`}
+                                            >
+                                                {opt.label}
+                                            </button>
+                                        ))}
                                     </div>
                                 </div>
 
@@ -4167,6 +4230,9 @@ ${formattedCitations.trim()}`
                                     <span className="text-xs sm:text-sm font-bold text-slate-200">
                                         Slide {safeIdx + 1} of {previewSlides.length}
                                     </span>
+                                    <span className="hidden md:inline text-[11px] text-slate-400">
+                                        (← / → keys to navigate • Esc to close)
+                                    </span>
                                     {pptxPreviewLoading && (
                                         <span className="text-[11px] font-semibold text-teal-300 animate-pulse">
                                             Fetching topic visuals...
@@ -4246,14 +4312,26 @@ ${formattedCitations.trim()}`
                                                                 <img
                                                                     src={activeMeta.crestDataUrl}
                                                                     alt="Institution Crest"
-                                                                    className="h-14 w-14 sm:h-20 sm:w-20 object-contain rounded-lg bg-white/95 p-1 shadow-xs"
+                                                                    className={`${
+                                                                        activeMeta.crestSize === "compact"
+                                                                            ? "h-10 w-10 sm:h-14 sm:w-14"
+                                                                            : activeMeta.crestSize === "large"
+                                                                              ? "h-18 w-18 sm:h-26 sm:w-26"
+                                                                              : "h-14 w-14 sm:h-20 sm:w-20"
+                                                                    } object-contain rounded-lg bg-white/95 p-1 shadow-xs`}
                                                                 />
                                                             )}
                                                             {activeMeta.affiliateCrestDataUrl && (
                                                                 <img
                                                                     src={activeMeta.affiliateCrestDataUrl}
                                                                     alt="Affiliate Crest"
-                                                                    className="h-14 w-14 sm:h-20 sm:w-20 object-contain rounded-lg bg-white/95 p-1 shadow-xs"
+                                                                    className={`${
+                                                                        activeMeta.crestSize === "compact"
+                                                                            ? "h-10 w-10 sm:h-14 sm:w-14"
+                                                                            : activeMeta.crestSize === "large"
+                                                                              ? "h-18 w-18 sm:h-26 sm:w-26"
+                                                                              : "h-14 w-14 sm:h-20 sm:w-20"
+                                                                    } object-contain rounded-lg bg-white/95 p-1 shadow-xs`}
                                                                 />
                                                             )}
                                                         </div>

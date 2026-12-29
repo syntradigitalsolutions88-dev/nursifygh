@@ -49,6 +49,7 @@ export interface AssignmentCoverMeta {
     underlineCoverValues?: boolean
     pptxIncludeVisuals?: boolean
     pptxSlideImages?: Record<number, string>
+    crestSize?: "compact" | "standard" | "large"
     headingAlign?: "left" | "center" | "right"
     includeDeclaration?: boolean
     declarationText?: string
@@ -626,8 +627,9 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         coverOps.push(`${bold ? "/F2" : "/F1"} ${size} Tf 1 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)} Tm (${escapePdf(safe)}) Tj`)
     }
     const drawCrests = (yTop: number) => {
+        const pdfCrestScale = meta.crestSize === "compact" ? 0.78 : meta.crestSize === "large" ? 1.32 : 1.0
         coverOps.push("ET")
-        const maxSide = 74
+        const maxSide = Math.round((74) * pdfCrestScale)
         const placeOne = (img: NonNullable<typeof jpeg>, xCenter: number, tag: string) => {
             const aspect = img.width / img.height
             const imgW = aspect >= 1 ? maxSide : maxSide * aspect
@@ -1120,7 +1122,8 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
     }
 
     const buildPicXml = (img: NonNullable<typeof jpeg>, rId: string, docId: number, name: string) => {
-        const maxSideEmu = affJpeg ? 780000 : 980000
+        const docxCrestScale = meta.crestSize === "compact" ? 0.78 : meta.crestSize === "large" ? 1.32 : 1.0
+        const maxSideEmu = Math.round((affJpeg ? 780000 : 980000) * docxCrestScale)
         const aspect = img.width / img.height
         const cx = aspect >= 1 ? maxSideEmu : Math.round(maxSideEmu * aspect)
         const cy = aspect >= 1 ? Math.round(maxSideEmu / aspect) : maxSideEmu
@@ -2266,19 +2269,21 @@ export function exportAssignmentPptx(
             const metaColor = isIllustrated ? "E2E8F0" : "334155"
             const badgeText = [meta.courseCode, meta.courseTitle].filter(Boolean).join(" • ") || meta.programme
 
+            const pptxCrestScale = meta.crestSize === "compact" ? 0.78 : meta.crestSize === "large" ? 1.32 : 1.0
+            const pptxCrestExt = Math.round(1450000 * pptxCrestScale)
             const crestXml = [
                 hasSlideImg
                     ? `<p:pic>
                         <p:nvPicPr><p:cNvPr id="10" name="Crest"/><p:cNvPicPr/><p:nvPr/></p:nvPicPr>
                         <p:blipFill><a:blip r:embed="rId2"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>
-                        <p:spPr><a:xfrm><a:off x="9850000" y="760000"/><a:ext cx="1450000" cy="1450000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
+                        <p:spPr><a:xfrm><a:off x="9850000" y="760000"/><a:ext cx="${pptxCrestExt}" cy="${pptxCrestExt}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
                       </p:pic>`
                     : "",
                 hasAffCoverImg
                     ? `<p:pic>
                         <p:nvPicPr><p:cNvPr id="12" name="AffiliateCrest"/><p:cNvPicPr/><p:nvPr/></p:nvPicPr>
                         <p:blipFill><a:blip r:embed="rId3"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>
-                        <p:spPr><a:xfrm><a:off x="9850000" y="2320000"/><a:ext cx="1450000" cy="1450000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
+                        <p:spPr><a:xfrm><a:off x="9850000" y="2320000"/><a:ext cx="${pptxCrestExt}" cy="${pptxCrestExt}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
                       </p:pic>`
                     : "",
             ].join("")
