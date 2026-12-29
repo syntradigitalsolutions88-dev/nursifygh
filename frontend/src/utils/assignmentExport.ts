@@ -45,6 +45,10 @@ export interface AssignmentCoverMeta {
     pageNumberPosition?: "bottom_center" | "bottom_right" | "top_right"
     numberCoverPage?: boolean
     bodyAlign?: "justify" | "left" | "center" | "right"
+    showCoverRuleLines?: boolean
+    underlineCoverValues?: boolean
+    pptxIncludeVisuals?: boolean
+    pptxSlideImages?: Record<number, string>
     headingAlign?: "left" | "center" | "right"
     includeDeclaration?: boolean
     declarationText?: string
@@ -81,15 +85,15 @@ function buildCoverMetaLines(meta: AssignmentCoverMeta): string[] {
                 lines.push(`  ${idx + 1}. ${m.name.trim() || "Member"}${idxPart}`)
             })
         } else if (meta.studentName.trim() || allowBlanks) {
-            const idxPart = showIdx ? ` - Index No: ${meta.indexNumber.trim() || (allowBlanks ? "________________________" : "")}` : ""
-            lines.push(`  1. ${meta.studentName.trim() || "________________________"}${idxPart.replace(/ - Index No: $/, "")}`)
+            const idxPart = showIdx ? ` - Index No: ${meta.indexNumber.trim() || (meta.showCoverRuleLines && allowBlanks ? "____________________" : "")}` : ""
+            lines.push(`  1. ${meta.studentName.trim()}${idxPart.replace(/ - Index No: $/, "")}`)
         }
     } else {
         if (meta.studentName.trim() || allowBlanks) {
-            lines.push(`STUDENT NAME: ${meta.studentName.trim() || "________________________"}`)
+            lines.push(`STUDENT NAME: ${meta.studentName.trim()}`)
         }
         if (showIdx && (meta.indexNumber.trim() || allowBlanks)) {
-            lines.push(`INDEX NUMBER: ${meta.indexNumber.trim() || "________________________"}`)
+            lines.push(`INDEX NUMBER: ${meta.indexNumber.trim()}`)
         }
     }
 
@@ -99,7 +103,7 @@ function buildCoverMetaLines(meta: AssignmentCoverMeta): string[] {
     }
 
     if (showLec) {
-        const lecVal = meta.lecturerName.trim() || (allowBlanks ? "________________________" : "")
+        const lecVal = meta.lecturerName.trim() || (meta.showCoverRuleLines && allowBlanks ? "____________________" : "")
         if (lecVal) lines.push(`LECTURER / PRECEPTOR: ${lecVal}`)
     }
 
@@ -108,13 +112,13 @@ function buildCoverMetaLines(meta: AssignmentCoverMeta): string[] {
     }
 
     if (showDate) {
-        const dateVal = meta.submissionDate.trim() || (allowBlanks ? "________________________" : "")
+        const dateVal = meta.submissionDate.trim() || (meta.showCoverRuleLines && allowBlanks ? "____________________" : "")
         if (dateVal) lines.push(`DATE OF SUBMISSION: ${dateVal}`)
     }
 
     for (const extra of meta.extraCoverFields || []) {
         const lbl = extra.label.trim()
-        const val = extra.value.trim() || (allowBlanks ? "________________________" : "")
+        const val = extra.value.trim() || (meta.showCoverRuleLines && allowBlanks ? "____________________" : "")
         if (lbl && val) {
             lines.push(`${lbl.toUpperCase()}: ${val}`)
         }
@@ -387,6 +391,8 @@ function parseMarkdownBlocks(markdown: string): DocBlock[] {
 
     return blocks
 }
+
+
 
 function triggerDownload(blob: Blob, filename: string) {
     const url = URL.createObjectURL(blob)
@@ -671,8 +677,18 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         cy -= 18
     }
 
-    centerLine("--------------------------------------------------------", cy, false, 10)
-    cy -= 20
+    const drawPdfRule = (yRule: number, x1 = 96, x2 = 499, width = 0.9) => {
+        coverOps.push("ET")
+        coverOps.push(`0.20 0.25 0.33 RG ${width.toFixed(2)} w ${x1.toFixed(1)} ${yRule.toFixed(1)} m ${x2.toFixed(1)} ${yRule.toFixed(1)} l S`)
+        coverOps.push("BT")
+    }
+
+    if (meta.showCoverRuleLines) {
+        drawPdfRule(cy + 4, 88, 507, 1.0)
+        cy -= 18
+    } else {
+        cy -= 10
+    }
     const courseBanner = [meta.courseCode, meta.courseTitle].filter(Boolean).join(": ") || "ACADEMIC ASSIGNMENT"
     for (const line of wrapLines(useCaps ? courseBanner.toUpperCase() : courseBanner, 46)) {
         centerLine(line, cy, true, 12.5)
@@ -686,19 +702,45 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         centerLine(line, cy, true, 12)
         cy -= 17
     }
-    cy -= 4
-    centerLine("--------------------------------------------------------", cy, false, 10)
-    cy -= 24
+    if (meta.showCoverRuleLines) {
+        cy -= 4
+        drawPdfRule(cy + 2, 88, 507, 1.0)
+        cy -= 22
+    } else {
+        cy -= 20
+    }
 
     const leftMeta: string[] = buildCoverMetaLines(meta)
-    for (const row of leftMeta) {
-        for (const wrapped of wrapLines(row, metaAlign === "center" ? 56 : 68)) {
-            if (metaAlign === "center") {
-                centerLine(wrapped, cy, true, 10.5)
-            } else {
-                coverOps.push(`/F2 10.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${escapePdf(wrapped)}) Tj`)
+    const shouldUnderline = Boolean(meta.underlineCoverValues)
+    for (const rawRow of leftMeta) {
+        const cleanRow = rawRow.replace(/_{4,}/g, "").trim()
+        const colonIdx = cleanRow.indexOf(":")
+        if (colonIdx > 0 && colonIdx < 32) {
+            const lblPart = cleanRow.slice(0, colonIdx + 1)
+            const valPart = cleanRow.slice(colonIdx + 1).trim()
+            const lblW = lblPart.length * 10.5 * 0.52 + 6
+            const minFillW = meta.showCoverRuleLines && !valPart ? 185 : 0
+            const valW = Math.max(minFillW, valPart.length * 10.5 * 0.48)
+            const totalW = lblW + valW
+            const startX = metaAlign === "center" ? Math.max(72, (595 - totalW) / 2) : 72
+
+            coverOps.push(`/F2 10.5 Tf 1 0 0 1 ${startX.toFixed(1)} ${cy.toFixed(1)} Tm (${escapePdf(lblPart)}) Tj`)
+            if (valPart) {
+                coverOps.push(`/F1 10.5 Tf 1 0 0 1 ${(startX + lblW).toFixed(1)} ${cy.toFixed(1)} Tm (${escapePdf(valPart)}) Tj`)
             }
-            cy -= 17
+            if ((shouldUnderline && valPart) || (meta.showCoverRuleLines && !valPart)) {
+                drawPdfRule(cy - 3, startX + lblW, Math.min(523, startX + lblW + Math.max(valW, 130)), 0.65)
+            }
+            cy -= 18
+        } else {
+            for (const wrapped of wrapLines(cleanRow, metaAlign === "center" ? 56 : 68)) {
+                if (metaAlign === "center") {
+                    centerLine(wrapped, cy, true, 10.5)
+                } else {
+                    coverOps.push(`/F2 10.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${escapePdf(wrapped)}) Tj`)
+                }
+                cy -= 17
+            }
         }
     }
 
@@ -723,12 +765,11 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
             cy -= 14
         }
         cy -= 10
-        const sigLine = "Signature: _______________________      Date: ___________________"
-        if (metaAlign === "center") {
-            centerLine(sigLine, cy, false, 9.5)
-        } else {
-            coverOps.push(`/F1 9.5 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${sigLine}) Tj`)
-        }
+        const sigStartX = metaAlign === "center" ? 132 : 72
+        coverOps.push(`/F2 9.5 Tf 1 0 0 1 ${sigStartX.toFixed(1)} ${cy.toFixed(1)} Tm (Signature:) Tj`)
+        drawPdfRule(cy - 2.5, sigStartX + 54, sigStartX + 188, 0.65)
+        coverOps.push(`/F2 9.5 Tf 1 0 0 1 ${(sigStartX + 206).toFixed(1)} ${cy.toFixed(1)} Tm (Date:) Tj`)
+        drawPdfRule(cy - 2.5, sigStartX + 236, sigStartX + 332, 0.65)
     }
     coverOps.push("ET")
 
@@ -930,7 +971,7 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     const pageStreams: string[] = [coverStreamParts.join("\n")]
 
     bodyPageOps.forEach((bOps, pIdx) => {
-        const runningText = `${meta.courseCode || meta.institution}  |  ${meta.studentName || meta.groupName}`
+        const runningText = [meta.courseCode, meta.assignmentTitle].filter(Boolean).join(" — ") || meta.institution
         const safeRunning = pgPos === "top_right" ? runningText.slice(0, 56) : runningText
         const headerOp = [
             "BT",
@@ -1059,8 +1100,24 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
     const centerPara = (text: string, sizeHalfPts: number, bold = true, spaceAfter = 140) =>
         `<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="${spaceAfter}"/></w:pPr><w:r><w:rPr>${rFonts}${bold ? "<w:b/>" : ""}<w:sz w:val="${sizeHalfPts}"/><w:szCs w:val="${sizeHalfPts}"/></w:rPr><w:t xml:space="preserve">${escapeXml(text)}</w:t></w:r></w:p>`
 
-    const metaRow = (label: string, value: string) =>
-        `<w:p><w:pPr><w:jc w:val="${metaAlign}"/><w:spacing w:after="110" w:line="320" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(label)}: </w:t></w:r><w:r><w:rPr>${rFonts}<w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(value)}</w:t></w:r></w:p>`
+    const useCoverRules = Boolean(meta.showCoverRuleLines)
+    const useCoverUnderline = Boolean(meta.underlineCoverValues)
+    const metaRow = (label: string, value: string) => {
+        const cleanVal = value.replace(/_{4,}/g, "").trim()
+        const uXml = useCoverUnderline ? `<w:u w:val="single"/>` : ""
+        if (!cleanVal && useCoverRules) {
+            return (
+                `<w:p><w:pPr><w:jc w:val="${metaAlign}"/><w:tabs><w:tab w:val="left" w:leader="underscore" w:pos="6400"/></w:tabs><w:spacing w:after="120" w:line="320" w:lineRule="auto"/></w:pPr>` +
+                `<w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(label)}:  </w:t></w:r>` +
+                `<w:r><w:rPr>${rFonts}<w:sz w:val="24"/></w:rPr><w:tab/></w:r></w:p>`
+            )
+        }
+        return (
+            `<w:p><w:pPr><w:jc w:val="${metaAlign}"/><w:spacing w:after="120" w:line="320" w:lineRule="auto"/></w:pPr>` +
+            `<w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(label)}:  </w:t></w:r>` +
+            `<w:r><w:rPr>${rFonts}${uXml}<w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(cleanVal)}</w:t></w:r></w:p>`
+        )
+    }
 
     const buildPicXml = (img: NonNullable<typeof jpeg>, rId: string, docId: number, name: string) => {
         const maxSideEmu = affJpeg ? 780000 : 980000
@@ -1146,7 +1203,9 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         ...(logoPlacement === "middle" && crestBlock ? [crestBlock] : []),
         centerPara((useCaps ? courseHeading.toUpperCase() : courseHeading) || "ACADEMIC ASSIGNMENT", 28, true, 160),
         ...(logoPlacement === "above_title" && crestBlock ? [crestBlock] : []),
-        centerPara(meta.assignmentTitle, 26, true, 260),
+        useCoverRules
+            ? `<w:p><w:pPr><w:jc w:val="center"/><w:pBdr><w:bottom w:val="single" w:sz="8" w:space="10" w:color="334155"/></w:pBdr><w:spacing w:after="260"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr><w:t xml:space="preserve">${escapeXml(meta.assignmentTitle)}</w:t></w:r></w:p>`
+            : centerPara(meta.assignmentTitle, 26, true, 260),
     ]
 
     const vis = meta.coverVisibility || {}
@@ -1178,11 +1237,11 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
                   ]
         coverBlocks.push(buildWordTable(tableHeaders, tableRows))
     } else {
-        if (meta.studentName.trim() || allowBlanks) {
-            coverBlocks.push(metaRow("STUDENT NAME", meta.studentName.trim() || "________________________"))
+        if (meta.studentName.trim() || allowBlanks || useCoverRules) {
+            coverBlocks.push(metaRow("STUDENT NAME", meta.studentName.trim()))
         }
-        if (showIdx && (meta.indexNumber.trim() || allowBlanks)) {
-            coverBlocks.push(metaRow("INDEX NUMBER", meta.indexNumber.trim() || "________________________"))
+        if (showIdx && (meta.indexNumber.trim() || allowBlanks || useCoverRules)) {
+            coverBlocks.push(metaRow("INDEX NUMBER", meta.indexNumber.trim()))
         }
     }
 
@@ -1191,20 +1250,20 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         if (progVal) coverBlocks.push(metaRow("PROGRAMME & LEVEL", progVal))
     }
     if (showLec) {
-        const lecVal = meta.lecturerName.trim() || (allowBlanks ? "________________________" : "")
+        const lecVal = meta.lecturerName.trim() || (meta.showCoverRuleLines && allowBlanks ? "____________________" : "")
         if (lecVal) coverBlocks.push(metaRow("LECTURER / PRECEPTOR", lecVal))
     }
     if (showCit && meta.citationStyle.trim()) {
         coverBlocks.push(metaRow("CITATION STANDARD", meta.citationStyle.trim()))
     }
     if (showDate) {
-        const dateVal = meta.submissionDate.trim() || (allowBlanks ? "________________________" : "")
+        const dateVal = meta.submissionDate.trim() || (meta.showCoverRuleLines && allowBlanks ? "____________________" : "")
         if (dateVal) coverBlocks.push(metaRow("SUBMISSION DATE", dateVal))
     }
 
     for (const ef of meta.extraCoverFields || []) {
         const lbl = ef.label.trim()
-        const val = ef.value.trim() || (allowBlanks ? "________________________" : "")
+        const val = ef.value.trim() || (meta.showCoverRuleLines && allowBlanks ? "____________________" : "")
         if (lbl && val) coverBlocks.push(metaRow(lbl.toUpperCase(), val))
     }
     if (meta.includeDeclaration !== false) {
@@ -1214,7 +1273,7 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         coverBlocks.push(
             `<w:p><w:pPr><w:jc w:val="${metaAlign}"/><w:spacing w:before="200" w:after="60"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="22"/></w:rPr><w:t>DECLARATION OF ORIGINALITY</w:t></w:r></w:p>`,
             `<w:p><w:pPr><w:jc w:val="${metaAlign === "left" ? "both" : "center"}"/><w:spacing w:after="160" w:line="300" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">${escapeXml(dText)}</w:t></w:r></w:p>`,
-            `<w:p><w:pPr><w:jc w:val="${metaAlign}"/><w:spacing w:after="120"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">Signature: ___________________________          Date: _______________________</w:t></w:r></w:p>`
+            `<w:p><w:pPr><w:jc w:val="${metaAlign}"/><w:spacing w:after="120"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">Signature: </w:t></w:r><w:r><w:rPr>${rFonts}<w:u w:val="single"/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">                              </w:t></w:r><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">      Date: </w:t></w:r><w:r><w:rPr>${rFonts}<w:u w:val="single"/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">                    </w:t></w:r></w:p>`
         )
     }
 
@@ -1508,111 +1567,464 @@ function renderSlideIllustrationJpeg(
 
         const pColor = `#${tpl.primaryHex}`
         const aColor = `#${tpl.accentHex}`
+        const corpus = `${slideTitle} ${bullets.join(" ")}`.toLowerCase()
+        const isDataSlide = /\b(?:rate|prevalence|incidence|percent|%|data|statistic|mortality|morbidity|survey|trend|cohort|sample|ratio)\b/.test(corpus)
+        const isProcessSlide = /\b(?:process|protocol|step|management|care|assessment|diagnosis|intervention|evaluation|workflow|stage|phase|cycle)\b/.test(corpus)
+        const isCompareSlide = /\b(?:vs\.?|versus|comparison|difference|types|classification|acute|chronic|advantage|limitation)\b/.test(corpus)
 
-        // Crisp card background
         ctx.fillStyle = "#FFFFFF"
         ctx.fillRect(0, 0, 640, 760)
 
-        // Top gradient banner
-        const grad = ctx.createLinearGradient(0, 0, 640, 230)
-        grad.addColorStop(0, pColor)
-        grad.addColorStop(1, aColor)
-        ctx.fillStyle = grad
-        ctx.fillRect(0, 0, 640, 230)
+        // Clean academic header strip
+        ctx.fillStyle = pColor
+        ctx.fillRect(0, 0, 640, 128)
+        ctx.fillStyle = aColor
+        ctx.fillRect(0, 120, 640, 8)
 
-        // Subtle geometric rings in header
-        ctx.strokeStyle = "rgba(255,255,255,0.16)"
-        ctx.lineWidth = 3
-        ctx.beginPath()
-        ctx.arc(540, 70, 95, 0, Math.PI * 2)
-        ctx.stroke()
-        ctx.beginPath()
-        ctx.arc(540, 70, 55, 0, Math.PI * 2)
-        ctx.stroke()
-
-        // Medical / Academic Cross + Pulse Vector Badge
-        ctx.fillStyle = "rgba(255,255,255,0.18)"
-        ctx.beginPath()
-        ctx.roundRect(36, 34, 68, 68, 16)
-        ctx.fill()
-
-        ctx.fillStyle = "#FFFFFF"
-        ctx.fillRect(63, 48, 14, 40)
-        ctx.fillRect(50, 61, 40, 14)
-
-        // Section Label
-        ctx.fillStyle = "rgba(255,255,255,0.88)"
-        ctx.font = "bold 18px sans-serif"
-        ctx.fillText(`SECTION 0${slideIndex}`, 122, 62)
+        ctx.fillStyle = "rgba(255,255,255,0.85)"
+        ctx.font = "bold 15px sans-serif"
+        const modeTag = isDataSlide
+            ? "QUANTITATIVE & EPIDEMIOLOGICAL SUMMARY"
+            : isProcessSlide
+              ? "CLINICAL & PROCEDURAL PATHWAY"
+              : isCompareSlide
+                ? "COMPARATIVE ANALYTICAL MATRIX"
+                : "STRUCTURED CONCEPTUAL SYNTHESIS"
+        ctx.fillText(`${modeTag}  •  0${slideIndex}`, 34, 46)
 
         ctx.fillStyle = "#FFFFFF"
         ctx.font = "bold 22px sans-serif"
-        const shortTitle = slideTitle.length > 34 ? `${slideTitle.slice(0, 31)}...` : slideTitle
-        ctx.fillText(shortTitle, 122, 92)
+        const shortTitle = slideTitle.length > 38 ? `${slideTitle.slice(0, 35)}...` : slideTitle
+        ctx.fillText(shortTitle, 34, 86)
 
-        // ECG / Data trend line inside header
-        ctx.strokeStyle = "rgba(255,255,255,0.75)"
-        ctx.lineWidth = 3
-        ctx.beginPath()
-        ctx.moveTo(36, 175)
-        ctx.lineTo(150, 175)
-        ctx.lineTo(175, 142)
-        ctx.lineTo(202, 205)
-        ctx.lineTo(230, 132)
-        ctx.lineTo(256, 190)
-        ctx.lineTo(280, 175)
-        ctx.lineTo(604, 175)
-        ctx.stroke()
+        const items = (bullets.length > 0 ? bullets : [slideTitle]).slice(0, 4)
 
-        // Key Pillar Cards inside lower visual canvas
-        const pillars = (bullets.length > 0 ? bullets : [slideTitle]).slice(0, 3)
-        pillars.forEach((item, i) => {
-            const y = 264 + i * 152
+        if (isDataSlide) {
+            // Quantitative Bar Chart extracted from numbers or comparative indicators
             ctx.fillStyle = "#F8FAFC"
+            ctx.fillRect(32, 162, 576, 360)
             ctx.strokeStyle = "#CBD5E1"
             ctx.lineWidth = 2
+            ctx.strokeRect(32, 162, 576, 360)
+
+            // Axes
+            ctx.strokeStyle = "#64748B"
+            ctx.lineWidth = 2
             ctx.beginPath()
-            ctx.roundRect(32, y, 576, 128, 16)
-            ctx.fill()
+            ctx.moveTo(86, 200)
+            ctx.lineTo(86, 462)
+            ctx.lineTo(576, 462)
             ctx.stroke()
 
-            // Numbered badge
-            ctx.fillStyle = i % 2 === 0 ? pColor : aColor
-            ctx.beginPath()
-            ctx.arc(76, y + 64, 24, 0, Math.PI * 2)
-            ctx.fill()
+            const barColors = [pColor, aColor, "#0284C7", "#475569"]
+            items.forEach((raw, i) => {
+                const numMatch = raw.match(/(\d+(?:\.\d+)?)\s*%/)
+                const pct = numMatch ? Math.min(100, Math.max(18, parseFloat(numMatch[1]))) : [78, 64, 52, 41][i % 4]
+                const barH = Math.round((pct / 100) * 225)
+                const bx = 114 + i * 114
+                const by = 462 - barH
 
-            ctx.fillStyle = "#FFFFFF"
-            ctx.font = "bold 20px sans-serif"
-            ctx.textAlign = "center"
-            ctx.fillText(String(i + 1), 76, y + 71)
-            ctx.textAlign = "left"
+                ctx.fillStyle = barColors[i % barColors.length]
+                ctx.fillRect(bx, by, 72, barH)
 
-            // Wrapped label text
-            ctx.fillStyle = "#0F172A"
-            ctx.font = "bold 19px sans-serif"
-            const cleanItem = item.replace(/^•\s*/, "")
-            const line1 = cleanItem.slice(0, 38)
-            const line2 = cleanItem.length > 38 ? cleanItem.slice(38, 74) + (cleanItem.length > 74 ? "..." : "") : ""
-            ctx.fillText(line1, 118, y + 56)
-            if (line2) {
-                ctx.fillStyle = "#475569"
-                ctx.font = "17px sans-serif"
-                ctx.fillText(line2, 118, y + 86)
-            }
-        })
+                ctx.fillStyle = "#0F172A"
+                ctx.font = "bold 16px sans-serif"
+                ctx.textAlign = "center"
+                ctx.fillText(numMatch ? `${numMatch[1]}%` : `M${i + 1}`, bx + 36, by - 10)
 
-        // Outer border
+                const lbl = raw.replace(/^•\s*/, "").split(/[:—–-]/)[0].trim().slice(0, 13)
+                ctx.fillStyle = "#334155"
+                ctx.font = "13px sans-serif"
+                ctx.fillText(lbl, bx + 36, 488)
+                ctx.textAlign = "left"
+            })
+
+            // Key note strip
+            ctx.fillStyle = "#F1F5F9"
+            ctx.fillRect(32, 546, 576, 174)
+            ctx.fillStyle = pColor
+            ctx.font = "bold 16px sans-serif"
+            ctx.fillText("Key Analytical Indicators", 52, 580)
+            ctx.fillStyle = "#1E293B"
+            ctx.font = "15px sans-serif"
+            items.slice(0, 3).forEach((it, idx2) => {
+                ctx.fillText(`• ${it.replace(/^•\s*/, "").slice(0, 56)}`, 52, 614 + idx2 * 32)
+            })
+        } else if (isProcessSlide) {
+            // Connected Vertical Pathway Nodes with Chevron Arrows
+            items.forEach((raw, i) => {
+                const y = 160 + i * 144
+                ctx.fillStyle = "#F8FAFC"
+                ctx.strokeStyle = i === 0 ? pColor : "#CBD5E1"
+                ctx.lineWidth = i === 0 ? 3 : 2
+                ctx.beginPath()
+                ctx.roundRect(36, y, 568, 108, 14)
+                ctx.fill()
+                ctx.stroke()
+
+                ctx.fillStyle = i % 2 === 0 ? pColor : aColor
+                ctx.fillRect(36, y, 88, 108)
+                ctx.fillStyle = "#FFFFFF"
+                ctx.font = "bold 15px sans-serif"
+                ctx.textAlign = "center"
+                ctx.fillText("STEP", 80, y + 46)
+                ctx.font = "bold 24px sans-serif"
+                ctx.fillText(`0${i + 1}`, 80, y + 76)
+                ctx.textAlign = "left"
+
+                const txt = raw.replace(/^•\s*/, "")
+                ctx.fillStyle = "#0F172A"
+                ctx.font = "bold 17px sans-serif"
+                ctx.fillText(txt.slice(0, 42), 144, y + 46)
+                if (txt.length > 42) {
+                    ctx.fillStyle = "#475569"
+                    ctx.font = "15px sans-serif"
+                    ctx.fillText(txt.slice(42, 86) + (txt.length > 86 ? "..." : ""), 144, y + 76)
+                }
+
+                if (i < items.length - 1) {
+                    ctx.fillStyle = aColor
+                    ctx.font = "bold 22px sans-serif"
+                    ctx.textAlign = "center"
+                    ctx.fillText("▼", 320, y + 132)
+                    ctx.textAlign = "left"
+                }
+            })
+        } else if (isCompareSlide && items.length >= 2) {
+            // Side-by-Side Two-Column Comparative Matrix
+            const half = Math.ceil(items.length / 2)
+            const colA = items.slice(0, half)
+            const colB = items.slice(half)
+            const cols = [
+                { title: "Domain / Group A", list: colA, color: pColor, x: 32 },
+                { title: "Domain / Group B", list: colB, color: aColor, x: 332 },
+            ]
+            cols.forEach((col) => {
+                ctx.fillStyle = "#F8FAFC"
+                ctx.strokeStyle = "#CBD5E1"
+                ctx.lineWidth = 2
+                ctx.fillRect(col.x, 164, 276, 556)
+                ctx.strokeRect(col.x, 164, 276, 556)
+
+                ctx.fillStyle = col.color
+                ctx.fillRect(col.x, 164, 276, 54)
+                ctx.fillStyle = "#FFFFFF"
+                ctx.font = "bold 17px sans-serif"
+                ctx.fillText(col.title, col.x + 18, 198)
+
+                col.list.forEach((entry, rIdx) => {
+                    const ry = 246 + rIdx * 210
+                    ctx.fillStyle = "#FFFFFF"
+                    ctx.strokeStyle = "#E2E8F0"
+                    ctx.fillRect(col.x + 16, ry, 244, 180)
+                    ctx.strokeRect(col.x + 16, ry, 244, 180)
+
+                    const words = entry.replace(/^•\s*/, "").split(/\s+/)
+                    let line = ""
+                    let ly = ry + 34
+                    ctx.fillStyle = "#1E293B"
+                    ctx.font = "15px sans-serif"
+                    for (const w of words) {
+                        const test = line ? `${line} ${w}` : w
+                        if (ctx.measureText(test).width > 214) {
+                            ctx.fillText(line, col.x + 28, ly)
+                            line = w
+                            ly += 24
+                            if (ly > ry + 158) break
+                        } else {
+                            line = test
+                        }
+                    }
+                    if (line && ly <= ry + 158) ctx.fillText(line, col.x + 28, ly)
+                })
+            })
+        } else {
+            // Structured Academic Synthesis Cards
+            items.slice(0, 3).forEach((item, i) => {
+                const y = 166 + i * 184
+                ctx.fillStyle = "#F8FAFC"
+                ctx.strokeStyle = "#CBD5E1"
+                ctx.lineWidth = 2
+                ctx.beginPath()
+                ctx.roundRect(32, y, 576, 158, 16)
+                ctx.fill()
+                ctx.stroke()
+
+                ctx.fillStyle = i % 2 === 0 ? pColor : aColor
+                ctx.beginPath()
+                ctx.arc(76, y + 79, 24, 0, Math.PI * 2)
+                ctx.fill()
+
+                ctx.fillStyle = "#FFFFFF"
+                ctx.font = "bold 20px sans-serif"
+                ctx.textAlign = "center"
+                ctx.fillText(String(i + 1), 76, y + 86)
+                ctx.textAlign = "left"
+
+                const cleanItem = item.replace(/^•\s*/, "")
+                ctx.fillStyle = "#0F172A"
+                ctx.font = "bold 18px sans-serif"
+                ctx.fillText(cleanItem.slice(0, 40), 118, y + 54)
+                if (cleanItem.length > 40) {
+                    ctx.fillStyle = "#334155"
+                    ctx.font = "16px sans-serif"
+                    ctx.fillText(cleanItem.slice(40, 84), 118, y + 86)
+                }
+                if (cleanItem.length > 84) {
+                    ctx.fillStyle = "#64748B"
+                    ctx.font = "15px sans-serif"
+                    ctx.fillText(cleanItem.slice(84, 126) + (cleanItem.length > 126 ? "..." : ""), 118, y + 116)
+                }
+            })
+        }
+
         ctx.strokeStyle = "#E2E8F0"
         ctx.lineWidth = 4
         ctx.strokeRect(2, 2, 636, 756)
 
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.88)
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.9)
         const decoded = decodeJpegDataUrl(dataUrl)
         return decoded ? decoded.bytes : null
     } catch {
         return null
     }
+}
+
+export async function enrichMetaWithRealSlideImages(
+    meta: AssignmentCoverMeta,
+    bodyMarkdown: string
+): Promise<AssignmentCoverMeta> {
+    if (typeof window === "undefined" || typeof document === "undefined") return meta
+    const blocks = parseMarkdownBlocks(bodyMarkdown)
+    const headings = blocks
+        .filter((b): b is { kind: "heading"; text: string } => b.kind === "heading")
+        .map((h) => h.text.replace(/^\d+(?:\.\d+)*\.?\s*/, "").trim())
+        .filter((h) => h && !isReferencesHeading(h))
+        .slice(0, 5)
+
+    const queries = [meta.assignmentTitle, ...headings].filter(Boolean).slice(0, 5)
+    if (queries.length === 0) return meta
+
+    const toJpegDataUrl = (imgUrl: string): Promise<string | null> =>
+        new Promise((resolve) => {
+            const img = new Image()
+            img.crossOrigin = "anonymous"
+            const timer = window.setTimeout(() => resolve(null), 3500)
+            img.onload = () => {
+                window.clearTimeout(timer)
+                try {
+                    const maxDim = 960
+                    const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 800, img.naturalHeight || 600))
+                    const w = Math.max(320, Math.round((img.naturalWidth || 800) * scale))
+                    const h = Math.max(240, Math.round((img.naturalHeight || 600) * scale))
+                    const canvas = document.createElement("canvas")
+                    canvas.width = w
+                    canvas.height = h
+                    const ctx = canvas.getContext("2d")
+                    if (!ctx) return resolve(null)
+                    ctx.fillStyle = "#FFFFFF"
+                    ctx.fillRect(0, 0, w, h)
+                    ctx.drawImage(img, 0, 0, w, h)
+                    resolve(canvas.toDataURL("image/jpeg", 0.86))
+                } catch {
+                    resolve(null)
+                }
+            }
+            img.onerror = () => {
+                window.clearTimeout(timer)
+                resolve(null)
+            }
+            img.src = imgUrl
+        })
+
+    const slideImages: Record<number, string> = { ...(meta.pptxSlideImages || {}) }
+    const usedUrls = new Set<string>()
+
+    await Promise.all(
+        queries.map(async (q, qIdx) => {
+            const targetSlideIdx = qIdx + 2 // Slide 0 = cover, Slide 1 = outline, Slide 2+ = content
+            if (slideImages[targetSlideIdx]) return
+            try {
+                const cleanQ = q.replace(/[^a-zA-Z0-9\s-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 64)
+                const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(
+                    cleanQ + " filetype:bitmap"
+                )}&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=800&format=json&origin=*`
+                const ctrl = new AbortController()
+                const t = window.setTimeout(() => ctrl.abort(), 3800)
+                const res = await fetch(apiUrl, { signal: ctrl.signal })
+                window.clearTimeout(t)
+                if (!res.ok) return
+                const data = await res.json()
+                const pages = Object.values(data?.query?.pages || {}) as Array<{
+                    title?: string
+                    imageinfo?: Array<{ thumburl?: string; url?: string }>
+                }>
+                for (const p of pages) {
+                    const titleLower = (p.title || "").toLowerCase()
+                    if (/logo|icon|flag|coat_of_arms|map_of|symbol|signature/.test(titleLower)) continue
+                    const candidate = p.imageinfo?.[0]?.thumburl || p.imageinfo?.[0]?.url || ""
+                    if (!candidate || usedUrls.has(candidate)) continue
+                    usedUrls.add(candidate)
+                    const jpegUrl = await toJpegDataUrl(candidate)
+                    if (jpegUrl) {
+                        slideImages[targetSlideIdx] = jpegUrl
+                        break
+                    }
+                }
+            } catch {
+                // Fallback to topic-adaptive diagram automatically
+            }
+        })
+    )
+
+    return { ...meta, pptxSlideImages: slideImages }
+}
+
+export interface PptxPreviewSlide {
+    title: string
+    bullets: string[]
+    notes: string
+    isCover?: boolean
+    visualDataUrl?: string
+}
+
+export function buildPptxPreviewSlides(
+    meta: AssignmentCoverMeta,
+    bodyMarkdown: string,
+    templateId: PptxTemplateId = "clean_classic_white"
+): {
+    template: (typeof PPTX_TEMPLATES)[number]
+    slides: PptxPreviewSlide[]
+} {
+    const tpl = PPTX_TEMPLATES.find((t) => t.id === templateId) || PPTX_TEMPLATES[0]
+    const isIllustrated = tpl.category === "ILLUSTRATED"
+    const blocks = parseMarkdownBlocks(bodyMarkdown)
+    const slides: PptxPreviewSlide[] = []
+
+    const presenterLine =
+        meta.submissionMode === "GROUP"
+            ? `${meta.groupName || "Study Group"}: ${
+                  meta.groupMembers
+                      .filter((m) => m.name.trim())
+                      .map((m) => `${m.name}${m.indexNumber ? ` (${m.indexNumber})` : ""}`)
+                      .join(", ") || meta.studentName || "Students"
+              }`
+            : `Presented by: ${meta.studentName || "Student"}${meta.indexNumber ? ` (${meta.indexNumber})` : ""}`
+
+    const pptxCoverBullets: string[] = [
+        meta.institution,
+        [
+            meta.department,
+            meta.coverVisibility?.showProgrammeLevel !== false
+                ? [meta.programme, meta.level ? `(${meta.level})` : ""].filter(Boolean).join(" ")
+                : "",
+        ]
+            .filter(Boolean)
+            .join(" • "),
+        [meta.courseCode, meta.courseTitle].filter(Boolean).join(": "),
+        presenterLine,
+    ]
+    const lecAndDate: string[] = []
+    if (meta.coverVisibility?.showLecturer !== false && meta.lecturerName.trim()) {
+        lecAndDate.push(`Lecturer: ${meta.lecturerName.trim()}`)
+    }
+    if (meta.coverVisibility?.showSubmissionDate !== false && meta.submissionDate.trim()) {
+        lecAndDate.push(meta.submissionDate.trim())
+    }
+    if (lecAndDate.length > 0) {
+        pptxCoverBullets.push(lecAndDate.join(" • "))
+    }
+
+    slides.push({
+        isCover: true,
+        title: meta.assignmentTitle,
+        bullets: pptxCoverBullets.filter(Boolean),
+        notes: `Good day. Today we present on ${meta.assignmentTitle} for ${meta.courseCode || meta.programme}.`,
+    })
+
+    const outlineHeadings = blocks
+        .filter((b): b is { kind: "heading"; text: string } => b.kind === "heading")
+        .map((h) => h.text)
+        .slice(0, 7)
+
+    if (outlineHeadings.length >= 2) {
+        slides.push({
+            title: "Presentation Outline & Learning Objectives",
+            bullets: outlineHeadings,
+            notes: `In this seminar presentation, we will examine: ${outlineHeadings.join("; ")}.`,
+        })
+    }
+
+    let curTitle = "Overview"
+    let curBullets: string[] = []
+    let curNotes: string[] = []
+
+    const flushSlide = () => {
+        if (curBullets.length > 0) {
+            slides.push({
+                title: curTitle,
+                bullets: curBullets.slice(0, 6),
+                notes: curNotes.join(" ").slice(0, 1600) || curTitle,
+            })
+        }
+        curBullets = []
+        curNotes = []
+    }
+
+    for (const blk of blocks) {
+        if (blk.kind === "heading") {
+            flushSlide()
+            curTitle = blk.text
+        } else if (blk.kind === "table") {
+            flushSlide()
+            const tableBullets = blk.rows.slice(0, 5).map((r) => r.filter(Boolean).join(" — "))
+            slides.push({
+                title: curTitle,
+                bullets: tableBullets.length > 0 ? tableBullets : [blk.headers.join(" | ")],
+                notes: blk.rows.map((r) => r.join(": ")).join(". "),
+            })
+        } else {
+            curNotes.push(blk.text)
+            const sentences = blk.text
+                .split(/(?<=[.!?])\s+/)
+                .map((s) => s.trim())
+                .filter((s) => s.length > 18)
+            if (sentences.length >= 2 && blk.kind === "paragraph") {
+                for (const s of sentences.slice(0, 3)) {
+                    curBullets.push(s.length > 145 ? `${s.slice(0, 142)}...` : s)
+                    if (curBullets.length >= 5) flushSlide()
+                }
+            } else {
+                const shortPoint = blk.text.length > 145 ? `${blk.text.slice(0, 142)}...` : blk.text
+                curBullets.push(shortPoint)
+                if (curBullets.length >= 5) flushSlide()
+            }
+        }
+    }
+    flushSlide()
+
+    const enableVisuals = meta.pptxIncludeVisuals !== false
+    let visualCount = 0
+    slides.forEach((sl, idx) => {
+        if (sl.isCover) return
+        const realUrl = meta.pptxSlideImages?.[idx]
+        if (realUrl) {
+            sl.visualDataUrl = realUrl
+            visualCount += 1
+            return
+        }
+        if ((isIllustrated || (enableVisuals && idx >= 2)) && visualCount < 6) {
+            const bytes = renderSlideIllustrationJpeg(tpl, idx, sl.title, sl.bullets)
+            if (bytes) {
+                let bin = ""
+                for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i])
+                sl.visualDataUrl = `data:image/jpeg;base64,${btoa(bin)}`
+                visualCount += 1
+            }
+        }
+    })
+
+    return { template: tpl, slides }
 }
 
 export function exportAssignmentPptx(
@@ -1747,16 +2159,31 @@ export function exportAssignmentPptx(
         entries.push({ path: `ppt/media/${affCrestMediaName}`, content: affCrestDecoded.bytes })
     }
 
-    const slideImageMap = new Map<number, string>()
-    if (isIllustrated) {
+    const slideImageMap = new Map<number, { name: string; width: number; height: number }>()
+    const enableVisuals = meta.pptxIncludeVisuals !== false
+    if (enableVisuals || isIllustrated) {
+        let visualCount = 0
         slides.forEach((sl, idx) => {
             if (sl.isCover) return
-            const imgBytes = renderSlideIllustrationJpeg(tpl, idx, sl.title, sl.bullets)
-            if (imgBytes) {
+            const realDataUrl = meta.pptxSlideImages?.[idx]
+            const realDecoded = realDataUrl ? decodeJpegDataUrl(realDataUrl) : null
+            if (realDecoded) {
                 mediaCounter += 1
                 const mName = `image${mediaCounter}.jpg`
-                entries.push({ path: `ppt/media/${mName}`, content: imgBytes })
-                slideImageMap.set(idx, mName)
+                entries.push({ path: `ppt/media/${mName}`, content: realDecoded.bytes })
+                slideImageMap.set(idx, { name: mName, width: realDecoded.width, height: realDecoded.height })
+                visualCount += 1
+                return
+            }
+            if ((isIllustrated || (enableVisuals && idx >= 2)) && visualCount < 6) {
+                const imgBytes = renderSlideIllustrationJpeg(tpl, idx, sl.title, sl.bullets)
+                if (imgBytes) {
+                    mediaCounter += 1
+                    const mName = `image${mediaCounter}.jpg`
+                    entries.push({ path: `ppt/media/${mName}`, content: imgBytes })
+                    slideImageMap.set(idx, { name: mName, width: 640, height: 760 })
+                    visualCount += 1
+                }
             }
         })
     }
@@ -1803,7 +2230,8 @@ export function exportAssignmentPptx(
 
     slides.forEach((sl, idx) => {
         const sNum = idx + 1
-        const slideImg = sl.isCover ? crestMediaName : slideImageMap.get(idx) || ""
+        const slideImgMeta = sl.isCover ? null : slideImageMap.get(idx) || null
+        const slideImg = sl.isCover ? crestMediaName : slideImgMeta?.name || ""
         const hasSlideImg = Boolean(slideImg)
         const hasAffCoverImg = Boolean(sl.isCover && affCrestMediaName)
 
@@ -1914,7 +2342,21 @@ export function exportAssignmentPptx(
                       </p:sp>`
                     : ""
 
-            if (isIllustrated && hasSlideImg) {
+            if (hasSlideImg && slideImgMeta) {
+                const boxX = 7660000
+                const boxY = 1680000
+                const boxW = 3840000
+                const boxH = 4350000
+                const aspect = Math.max(0.4, Math.min(2.4, (slideImgMeta.width || 640) / (slideImgMeta.height || 760)))
+                let picW = boxW
+                let picH = Math.round(boxW / aspect)
+                if (picH > boxH) {
+                    picH = boxH
+                    picW = Math.round(boxH * aspect)
+                }
+                const picX = boxX + Math.round((boxW - picW) / 2)
+                const picY = boxY + Math.round((boxH - picH) / 2)
+
                 bodyShapesXml = `
                   ${topRuleXml}
                   <p:sp>
@@ -1924,13 +2366,13 @@ export function exportAssignmentPptx(
                   </p:sp>
                   <p:sp>
                     <p:nvSpPr><p:cNvPr id="3" name="ContentLeft"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr>
-                    <p:spPr><a:xfrm><a:off x="685800" y="1680000"/><a:ext cx="6700000" cy="4350000"/></a:xfrm></p:spPr>
+                    <p:spPr><a:xfrm><a:off x="685800" y="1680000"/><a:ext cx="6720000" cy="4350000"/></a:xfrm></p:spPr>
                     <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/>${buildBulletXml(sl.bullets, 1800)}</p:txBody>
                   </p:sp>
                   <p:pic>
-                    <p:nvPicPr><p:cNvPr id="11" name="SlideIllustration"/><p:cNvPicPr/><p:nvPr/></p:nvPicPr>
+                    <p:nvPicPr><p:cNvPr id="11" name="SlideVisual"/><p:cNvPicPr/><p:nvPr/></p:nvPicPr>
                     <p:blipFill><a:blip r:embed="rId2"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>
-                    <p:spPr><a:xfrm><a:off x="7680000" y="1680000"/><a:ext cx="3820000" cy="4350000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
+                    <p:spPr><a:xfrm><a:off x="${picX}" y="${picY}"/><a:ext cx="${picW}" cy="${picH}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
                   </p:pic>`
             } else if (isGrid && sl.bullets.length >= 2) {
                 const mid = Math.ceil(sl.bullets.length / 2)

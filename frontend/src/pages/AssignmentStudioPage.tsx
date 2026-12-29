@@ -6,7 +6,7 @@ import api from "../api/client"
 import {
     exportAssignmentDocx,
     auditAcademicFormalism, cleanAcademicFormalism, exportAssignmentPdf,
-    exportAssignmentPptx,
+    exportAssignmentPptx, enrichMetaWithRealSlideImages, buildPptxPreviewSlides,
     PPTX_TEMPLATES,
     type AssignmentCoverMeta,
     type ExtraCoverField,
@@ -618,6 +618,9 @@ interface SavedSchoolTemplate {
     allCapsHeadings?: boolean
     bodyAlign?: "justify" | "left" | "center" | "right"
     headingAlign?: "left" | "center" | "right"
+    showCoverRuleLines?: boolean
+    underlineCoverValues?: boolean
+    pptxIncludeVisuals?: boolean
 }
 
 interface IntegrityReviewReport {
@@ -1246,6 +1249,14 @@ export default function AssignmentStudioPage() {
     const [numberCoverPage, setNumberCoverPage] = useState<boolean>(false)
     const [bodyAlign, setBodyAlign] = useState<"justify" | "left" | "center" | "right">("justify")
     const [headingAlign, setHeadingAlign] = useState<"left" | "center" | "right">("left")
+    const [showCoverRuleLines, setShowCoverRuleLines] = useState<boolean>(false)
+    const [underlineCoverValues, setUnderlineCoverValues] = useState<boolean>(true)
+    const [pptxIncludeVisuals, setPptxIncludeVisuals] = useState<boolean>(true)
+    const [showPptxPreviewModal, setShowPptxPreviewModal] = useState<boolean>(false)
+    const [pptxPreviewIndex, setPptxPreviewIndex] = useState<number>(0)
+    const [pptxPreviewLoading, setPptxPreviewLoading] = useState<boolean>(false)
+    const [pptxPreviewMeta, setPptxPreviewMeta] = useState<AssignmentCoverMeta | null>(null)
+    const [pptxPreviewTplId, setPptxPreviewTplId] = useState<PptxTemplateId>("clean_classic_white")
     const [academicDepth, setAcademicDepth] = useState<"UNDERGRADUATE" | "DISSERTATION" | "CLINICAL_DEFENSE">("UNDERGRADUATE")
     const [formalismCleanedNotice, setFormalismCleanedNotice] = useState<boolean>(false)
     const [wordTarget, setWordTarget] = useState<string>("1200-1500 words")
@@ -2645,6 +2656,22 @@ ${formattedCitations.trim()}`
                                     </div>
                                 </div>
 
+                                
+                                <div className="flex flex-wrap gap-4 pt-2 border-t border-slate-200/70 text-xs text-slate-700">
+                                    <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" checked={showCoverRuleLines} onChange={(e) => setShowCoverRuleLines(e.target.checked)} className="rounded border-slate-300" />
+                                        <span>Optional cover rule lines</span>
+                                    </label>
+                                    <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" checked={underlineCoverValues} onChange={(e) => setUnderlineCoverValues(e.target.checked)} className="rounded border-slate-300" />
+                                        <span>Underline cover fields</span>
+                                    </label>
+                                    <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="checkbox" checked={pptxIncludeVisuals} onChange={(e) => setPptxIncludeVisuals(e.target.checked)} className="rounded border-slate-300" />
+                                        <span>PPTX synthesis diagrams</span>
+                                    </label>
+                                </div>
+
                                 {/* Save My School Rules Lock-In Bar */}
                                 <div className="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
                                     <span className="text-[11px] text-slate-600">
@@ -3572,14 +3599,32 @@ ${formattedCitations.trim()}`
                                     </div>
 
                                     <button
+                                            type="button"
+                                            onClick={async () => {
+                                                const baseM = buildCoverMeta()
+                                                setPptxPreviewTplId((selectedPptxTemplate) as PptxTemplateId)
+                                                setPptxPreviewMeta(baseM)
+                                                setPptxPreviewIndex(0)
+                                                setShowPptxPreviewModal(true)
+                                                if (pptxIncludeVisuals) {
+                                                    setPptxPreviewLoading(true)
+                                                    try {
+                                                        const enriched = await enrichMetaWithRealSlideImages(baseM, generatedContent)
+                                                        setPptxPreviewMeta(enriched)
+                                                    } finally {
+                                                        setPptxPreviewLoading(false)
+                                                    }
+                                                }
+                                            }}
+                                            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 px-3.5 py-2 text-xs font-extrabold text-amber-950 transition cursor-pointer"
+                                        >
+                                            Preview Slides (16:9)
+                                        </button>
+                                        <button
                                         type="button"
                                         onClick={() => {
                                             if (!requireProForExport("PowerPoint (.pptx) presentation downloads")) return
-                                            exportAssignmentPptx(
-                                                buildCoverMeta(),
-                                                generatedContent,
-                                                selectedPptxTemplate
-                                            )
+                                            (async () => { const baseM = buildCoverMeta(); const finalM = pptxIncludeVisuals ? await enrichMetaWithRealSlideImages(baseM, generatedContent) : baseM; exportAssignmentPptx(finalM, generatedContent, selectedPptxTemplate) })()
                                         }}
                                         className="w-full rounded-xl bg-amber-600 hover:bg-amber-700 px-3.5 py-2.5 text-xs font-extrabold text-white shadow-2xs cursor-pointer"
                                     >
@@ -4096,7 +4141,253 @@ ${formattedCitations.trim()}`
                     </div>
                 )}
 
-            </div>
+    
+            {/* 16:9 Widescreen PowerPoint Slide Deck Preview Modal */}
+            {showPptxPreviewModal && (() => {
+                const activeMeta = pptxPreviewMeta || buildCoverMeta()
+                const { template: activeTpl, slides: previewSlides } = buildPptxPreviewSlides(
+                    activeMeta,
+                    generatedContent,
+                    pptxPreviewTplId
+                )
+                const safeIdx = Math.min(Math.max(0, pptxPreviewIndex), Math.max(0, previewSlides.length - 1))
+                const curSlide = previewSlides[safeIdx]
+                const isIllus = activeTpl.category === "ILLUSTRATED"
+                const isGridLayout = activeTpl.id === "clean_seminar_grid"
+
+                return (
+                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto">
+                        <div className="w-full max-w-5xl rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden my-auto">
+                            {/* Modal Header */}
+                            <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3.5 bg-slate-900 text-white">
+                                <div className="flex items-center gap-2.5">
+                                    <span className="rounded-lg bg-amber-500/20 border border-amber-400/40 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-amber-300">
+                                        16:9 Slide Deck Preview
+                                    </span>
+                                    <span className="text-xs sm:text-sm font-bold text-slate-200">
+                                        Slide {safeIdx + 1} of {previewSlides.length}
+                                    </span>
+                                    {pptxPreviewLoading && (
+                                        <span className="text-[11px] font-semibold text-teal-300 animate-pulse">
+                                            Fetching topic visuals...
+                                        </span>
+                                    )}
+                                </div>
+
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <select
+                                        value={pptxPreviewTplId}
+                                        onChange={(e) => setPptxPreviewTplId(e.target.value as PptxTemplateId)}
+                                        aria-label="PowerPoint Theme"
+                                        className="rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1.5 text-xs font-bold text-white"
+                                    >
+                                        {PPTX_TEMPLATES.map((t) => (
+                                            <option key={t.id} value={t.id}>
+                                                {t.name}
+                                            </option>
+                                        ))}
+                                    </select>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => exportAssignmentPptx(activeMeta, generatedContent, pptxPreviewTplId)}
+                                        className="rounded-lg bg-amber-500 hover:bg-amber-400 px-3 py-1.5 text-xs font-black text-slate-950 transition cursor-pointer"
+                                    >
+                                        Download .pptx
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowPptxPreviewModal(false)}
+                                        className="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-1.5 text-xs font-bold text-slate-200 transition cursor-pointer"
+                                    >
+                                        Close
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* 16:9 Widescreen Slide Stage */}
+                            {curSlide && (
+                                <div className="p-4 sm:p-6 bg-slate-100 space-y-4">
+                                    <div
+                                        className="relative mx-auto w-full aspect-video rounded-xl shadow-lg border border-slate-300 overflow-hidden flex flex-col justify-between"
+                                        style={{
+                                            backgroundColor: curSlide.isCover && isIllus ? `#${activeTpl.primaryHex}` : "#FFFFFF",
+                                            fontFamily: activeTpl.id === "clean_editorial_serif" ? "Georgia, serif" : "Calibri, sans-serif",
+                                        }}
+                                    >
+                                        {/* Top Accent Bar */}
+                                        <div
+                                            className="h-2 w-full shrink-0"
+                                            style={{ backgroundColor: `#${activeTpl.accentHex}` }}
+                                        />
+
+                                        {curSlide.isCover ? (
+                                            <div className="flex-1 p-6 sm:p-10 flex flex-col justify-between">
+                                                <div className="flex items-start justify-between gap-4">
+                                                    <div className="space-y-2 max-w-2xl">
+                                                        <div
+                                                            className="text-xs sm:text-sm font-black uppercase tracking-wider"
+                                                            style={{ color: isIllus ? "#99F6E4" : `#${activeTpl.accentHex}` }}
+                                                        >
+                                                            {[activeMeta.courseCode, activeMeta.courseTitle].filter(Boolean).join(" • ") || activeMeta.programme}
+                                                        </div>
+                                                        <h2
+                                                            className="text-xl sm:text-3xl font-black leading-tight"
+                                                            style={{ color: isIllus ? "#FFFFFF" : `#${activeTpl.primaryHex}` }}
+                                                        >
+                                                            {curSlide.title}
+                                                        </h2>
+                                                    </div>
+
+                                                    {(activeMeta.crestDataUrl || activeMeta.affiliateCrestDataUrl) && (
+                                                        <div className="flex items-center gap-2 shrink-0">
+                                                            {activeMeta.crestDataUrl && (
+                                                                <img
+                                                                    src={activeMeta.crestDataUrl}
+                                                                    alt="Institution Crest"
+                                                                    className="h-14 w-14 sm:h-20 sm:w-20 object-contain rounded-lg bg-white/95 p-1 shadow-xs"
+                                                                />
+                                                            )}
+                                                            {activeMeta.affiliateCrestDataUrl && (
+                                                                <img
+                                                                    src={activeMeta.affiliateCrestDataUrl}
+                                                                    alt="Affiliate Crest"
+                                                                    className="h-14 w-14 sm:h-20 sm:w-20 object-contain rounded-lg bg-white/95 p-1 shadow-xs"
+                                                                />
+                                                            )}
+                                                        </div>
+                                                    )}
+                                                </div>
+
+                                                <div className="space-y-1.5 pt-4 border-t border-slate-300/40">
+                                                    {curSlide.bullets.map((line, bIdx) => (
+                                                        <p
+                                                            key={bIdx}
+                                                            className="text-xs sm:text-base font-medium"
+                                                            style={{ color: isIllus ? "#E2E8F0" : "#334155" }}
+                                                        >
+                                                            {line}
+                                                        </p>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        ) : (
+                                            <div className="flex-1 p-5 sm:p-8 flex flex-col gap-4 overflow-hidden">
+                                                <div className="pb-2 border-b-2" style={{ borderColor: `#${activeTpl.accentHex}` }}>
+                                                    <h3
+                                                        className="text-lg sm:text-2xl font-black"
+                                                        style={{ color: `#${activeTpl.primaryHex}` }}
+                                                    >
+                                                        {curSlide.title}
+                                                    </h3>
+                                                </div>
+
+                                                <div className="flex-1 grid grid-cols-1 md:grid-cols-12 gap-4 items-center overflow-hidden">
+                                                    {curSlide.visualDataUrl ? (
+                                                        <>
+                                                            <ul className="md:col-span-7 space-y-2.5 text-xs sm:text-base text-slate-800 list-disc pl-5">
+                                                                {curSlide.bullets.map((b, bIdx) => (
+                                                                    <li key={bIdx} className="leading-snug">
+                                                                        {b}
+                                                                    </li>
+                                                                ))}
+                                                            </ul>
+                                                            <div className="md:col-span-5 flex items-center justify-center h-full max-h-64 sm:max-h-72 rounded-xl border border-slate-200 bg-slate-50 p-2 overflow-hidden">
+                                                                <img
+                                                                    src={curSlide.visualDataUrl}
+                                                                    alt={curSlide.title}
+                                                                    className="max-h-full max-w-full object-contain rounded-lg"
+                                                                />
+                                                            </div>
+                                                        </>
+                                                    ) : isGridLayout && curSlide.bullets.length >= 2 ? (
+                                                        <>
+                                                            <ul className="md:col-span-6 space-y-2.5 text-xs sm:text-base text-slate-800 list-disc pl-5">
+                                                                {curSlide.bullets.slice(0, Math.ceil(curSlide.bullets.length / 2)).map((b, bIdx) => (
+                                                                    <li key={bIdx} className="leading-snug">{b}</li>
+                                                                ))}
+                                                            </ul>
+                                                            <ul className="md:col-span-6 space-y-2.5 text-xs sm:text-base text-slate-800 list-disc pl-5 border-l border-slate-200">
+                                                                {curSlide.bullets.slice(Math.ceil(curSlide.bullets.length / 2)).map((b, bIdx) => (
+                                                                    <li key={bIdx} className="leading-snug">{b}</li>
+                                                                ))}
+                                                            </ul>
+                                                        </>
+                                                    ) : (
+                                                        <ul className="md:col-span-12 space-y-2.5 text-xs sm:text-base text-slate-800 list-disc pl-5">
+                                                            {curSlide.bullets.map((b, bIdx) => (
+                                                                <li key={bIdx} className="leading-snug">
+                                                                    {b}
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+                                                    )}
+                                                </div>
+
+                                                <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 pt-1 border-t border-slate-200">
+                                                    <span>{activeMeta.courseCode || activeMeta.programme}</span>
+                                                    <span>Slide {safeIdx + 1}</span>
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    {/* Navigation & Slide Strip */}
+                                    <div className="flex flex-wrap items-center justify-between gap-2">
+                                        <button
+                                            type="button"
+                                            disabled={safeIdx === 0}
+                                            onClick={() => setPptxPreviewIndex((i) => Math.max(0, i - 1))}
+                                            className="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 px-3.5 py-2 text-xs font-extrabold text-slate-800 cursor-pointer"
+                                        >
+                                            ← Previous Slide
+                                        </button>
+
+                                        <div className="flex items-center gap-1.5 overflow-x-auto py-1">
+                                            {previewSlides.map((_, idx) => (
+                                                <button
+                                                    key={idx}
+                                                    type="button"
+                                                    onClick={() => setPptxPreviewIndex(idx)}
+                                                    className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition cursor-pointer shrink-0 ${
+                                                        idx === safeIdx
+                                                            ? "bg-teal-800 text-white"
+                                                            : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"
+                                                    }`}
+                                                >
+                                                    {idx === 0 ? "Cover" : `S${idx + 1}`}
+                                                </button>
+                                            ))}
+                                        </div>
+
+                                        <button
+                                            type="button"
+                                            disabled={safeIdx >= previewSlides.length - 1}
+                                            onClick={() => setPptxPreviewIndex((i) => Math.min(previewSlides.length - 1, i + 1))}
+                                            className="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 px-3.5 py-2 text-xs font-extrabold text-slate-800 cursor-pointer"
+                                        >
+                                            Next Slide →
+                                        </button>
+                                    </div>
+
+                                    {/* Speaker Notes Box */}
+                                    <div className="rounded-xl border border-slate-200 bg-white p-3.5">
+                                        <div className="text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">
+                                            Presenter Speaker Notes (Included in .pptx)
+                                        </div>
+                                        <p className="text-xs text-slate-700 leading-relaxed">
+                                            {curSlide.notes}
+                                        </p>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                )
+            })()}
+
+        </div>
         </AppShell>
     )
 }
