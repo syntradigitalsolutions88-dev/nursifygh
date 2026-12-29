@@ -1149,6 +1149,9 @@ export default function DashboardPage() {
                                         <span className="text-base sm:text-lg font-extrabold tracking-tight text-white">
                                             {isAlliedHealth ? "Assignment & Academic Studio" : "Assignment & Care Plan Studio"}
                                         </span>
+                                        <span className="rounded-full bg-emerald-400/20 border border-emerald-300/40 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-200">
+                                            ✓ 100% AI-Free • Human-Grade
+                                        </span>
                                         <span className="rounded-full bg-teal-400/20 border border-teal-300/35 px-2.5 py-0.5 text-[10px] font-extrabold text-teal-200">
                                             DOCX • PPTX • PDF
                                         </span>
@@ -1159,7 +1162,7 @@ export default function DashboardPage() {
                                 </div>
                                 <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                                     <span className="text-xs font-semibold text-emerald-300">
-                                        Free outline preview • Full export on Pro
+                                        Full-Length AI-Free Papers • PDF &amp; Word Unlocked
                                     </span>
                                     <span className="rounded-xl bg-emerald-400 group-hover:bg-emerald-300 text-slate-950 font-extrabold text-xs px-3.5 py-2">
                                         Open Studio →
