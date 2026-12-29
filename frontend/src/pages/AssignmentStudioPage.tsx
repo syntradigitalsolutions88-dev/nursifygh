@@ -855,6 +855,43 @@ export default function AssignmentStudioPage({ defaultFormatMode = "document" }:
     ])
 
     const [assignmentType, setAssignmentType] = useState<"ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SOP_AUDIT" | "SEMINAR" | "PRACTICUM" | "PROPOSAL" | "LIT_REVIEW">("ESSAY")
+    const [autoDetectFormat, setAutoDetectFormat] = useState<boolean>(defaultFormatMode !== "slides")
+    const [showAdvancedOptions, setShowAdvancedOptions] = useState<boolean>(false)
+
+    type AssignmentFormatId = "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SOP_AUDIT" | "SEMINAR" | "PRACTICUM" | "PROPOSAL" | "LIT_REVIEW"
+
+    const resolveBestAssignmentFormat = (): { id: AssignmentFormatId; label: string; reason: string } => {
+        const hay = `${topic} ${courseCode} ${courseTitle} ${extraInstructions} ${caseScenarioNotes}`.toLowerCase()
+        if (defaultFormatMode === "slides" || /\b(seminar|presentation|slide|slides|ppt|powerpoint|ward talk|health talk)\b/.test(hay)) {
+            return { id: "SEMINAR", label: "Seminar Brief", reason: "Detected seminar / presentation cues" }
+        }
+        if (/\b(nanda|nursing care plan|care plan|nursing diagnosis|nursing diagnoses|intervention|rationale|evaluation)\b/.test(hay) && !isAllied) {
+            return { id: "CARE_PLAN", label: "NANDA Care Plan", reason: "Detected nursing care plan & diagnosis cues" }
+        }
+        if (/\b(sop|standard operating procedure|audit|quality assurance|data completeness|lhims|turnaround time|error rate|qc|calibration|biosafety)\b/.test(hay) && isAllied) {
+            return { id: "SOP_AUDIT", label: "SOP & Quality Audit", reason: "Detected departmental SOP / quality audit cues" }
+        }
+        if (/\b(proposal|research proposal|problem statement|specific objectives|study design|sample size|methodology|chapter 1|chapter one)\b/.test(hay)) {
+            return { id: "PROPOSAL", label: "Research Proposal", reason: "Detected research proposal & methodology cues" }
+        }
+        if (/\b(practicum|attachment|clinical rotation|industrial attachment|logbook|facility profile|ward experience)\b/.test(hay)) {
+            return { id: "PRACTICUM", label: "Practicum Report", reason: "Detected practicum / attachment report cues" }
+        }
+        if (/\b(literature review|systematic review|scoping review|synthesize studies|empirical studies)\b/.test(hay)) {
+            return { id: "LIT_REVIEW", label: "Literature Review", reason: "Detected literature synthesis cues" }
+        }
+        if (/\b(case study|case scenario|patient presents|year-old|yo |bp |vitals|history of presenting|chief complaint|clinical case)\b/.test(hay)) {
+            return {
+                id: "CASE_STUDY",
+                label: isAllied && !hasClinicalPractice(user?.program) ? "Health System Case" : "Clinical Case Study",
+                reason: "Detected patient / facility case scenario cues",
+            }
+        }
+        if (isAllied && /\b(record|registry|coding|icd-10|laboratory|specimen|pharmacy|dispensing|biostatistics|surveillance)\b/.test(hay)) {
+            return { id: "SOP_AUDIT", label: "SOP & Quality Audit", reason: "Matched Allied Health departmental workflow" }
+        }
+        return { id: "ESSAY", label: "Term Paper / Essay", reason: "Standard structured academic paper" }
+    }
     const [schoolTemplateSaved, setSchoolTemplateSaved] = useState<boolean>(false)
     const [isEditingDraft, setIsEditingDraft] = useState<boolean>(false)
     const [reviewLoading, setReviewLoading] = useState<boolean>(false)
@@ -1325,6 +1362,7 @@ export default function AssignmentStudioPage({ defaultFormatMode = "document" }:
                       ? "CASE_STUDY"
                       : df.assignment_type
             setAssignmentType(safeType)
+            setAutoDetectFormat(false)
             appliedLabels.push("Format")
         }
         if (df.clean_topic) {
@@ -1860,6 +1898,11 @@ ${formattedCitations.trim()}`
         setReviewError("")
         setIsEditingDraft(false)
         setLoading(true)
+        const autoResolved = resolveBestAssignmentFormat()
+        const effectiveAssignmentType = autoDetectFormat ? autoResolved.id : assignmentType
+        if (autoDetectFormat) {
+            setAssignmentType(effectiveAssignmentType)
+        }
         try {
             const res = await api.post("/academics/assignment-generate/", {
                 preset_id: presetId,
@@ -1869,7 +1912,7 @@ ${formattedCitations.trim()}`
                 level,
                 course_code: courseCode,
                 course_title: courseTitle,
-                assignment_type: assignmentType,
+                assignment_type: effectiveAssignmentType,
                 paper_approach: paperApproach,
                 citation_style: citationStyle,
                 word_target: wordTarget,
@@ -1892,6 +1935,7 @@ ${formattedCitations.trim()}`
                     customSchoolRules.trim() ? `Standing Departmental / Lecturer Rules: ${customSchoolRules.trim()}` : "",
                 ].filter(Boolean).join("\n"),
                 extra_instructions: [
+                    autoDetectFormat ? `Auto-Detected Format: ${autoResolved.label} (${autoResolved.reason}). Structure all headings, clinical/departmental reasoning, and academic conventions strictly to fit ${autoResolved.label}.` : "",
                     `Paper approach: ${paperApproach}.`,
                     extraInstructions.trim(),
                 ].filter(Boolean).join(" "),
@@ -3552,43 +3596,96 @@ ${formattedCitations.trim()}`
                                 </div>
                             </div>
 
-                            <div>
-                                <span className="block text-xs font-bold text-slate-700 mb-1.5">
-                                    Document / Presentation Format
-                                </span>
+                            <div className="space-y-2">
+                                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                                    <span className="text-xs font-bold text-slate-700">
+                                        {studioFormatMode === "slides" ? "Presentation Format" : "Assignment Format"}
+                                    </span>
+                                    {studioFormatMode !== "slides" && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setAutoDetectFormat(true)}
+                                            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-extrabold transition cursor-pointer ${
+                                                autoDetectFormat
+                                                    ? "bg-emerald-700 text-white shadow-2xs"
+                                                    : "border border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100"
+                                            }`}
+                                        >
+                                            ✨ Auto-Detect Format (Not Sure?)
+                                        </button>
+                                    )}
+                                </div>
 
-                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                                {[
-                                    { id: "ESSAY", label: "Term Paper / Essay" },
-                                    ...(isAllied
-                                        ? [{ id: "SOP_AUDIT", label: "SOP & Quality Audit" }]
-                                        : [{ id: "CARE_PLAN", label: "NANDA Care Plan" }]),
-                                    { id: "CASE_STUDY", label: isAllied && !hasClinicalPractice(user?.program) ? "Health System Case" : "Clinical Case Study" },
-                                    { id: "SEMINAR", label: "Seminar Brief" },
-                                    { id: "PRACTICUM", label: "Practicum Report" },
-                                    { id: "PROPOSAL", label: "Research Proposal" },
-                                    { id: "LIT_REVIEW", label: "Literature Review" },
-                                ].map((t) => (
-                                    <button
-                                        key={t.id}
-                                        type="button"
-                                        onClick={() =>
-                                            setAssignmentType(t.id as "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SOP_AUDIT" | "SEMINAR" | "PRACTICUM" | "PROPOSAL" | "LIT_REVIEW")
-                                        }
-                                        className={`rounded-xl border px-2.5 py-2.5 text-xs font-bold text-center transition ${
-                                            assignmentType === t.id
-                                                ? "border-teal-700 bg-teal-50 text-teal-900 shadow-2xs"
-                                                : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-white"
-                                        }`}
-                                    >
-                                        {t.label}
-                                    </button>
-                                ))}
+                                {autoDetectFormat && studioFormatMode !== "slides" && (() => {
+                                    const previewFmt = resolveBestAssignmentFormat()
+                                    return (
+                                        <div className="rounded-xl border border-emerald-200 bg-emerald-50/80 px-3 py-2 text-xs text-emerald-950 flex flex-wrap items-center justify-between gap-1.5">
+                                            <span>
+                                                <strong>✨ Auto-Format Active:</strong>{" "}
+                                                {topic.trim()
+                                                    ? <>Will structure as <strong>{previewFmt.label}</strong> ({previewFmt.reason}).</>
+                                                    : <>Not sure which format your lecturer wants? Just type your question above — AI will pick the best structure automatically.</>}
+                                            </span>
+                                        </div>
+                                    )
+                                })()}
+
+                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                    {[
+                                        { id: "ESSAY", label: "Term Paper / Essay" },
+                                        ...(isAllied
+                                            ? [{ id: "SOP_AUDIT", label: "SOP & Quality Audit" }]
+                                            : [{ id: "CARE_PLAN", label: "NANDA Care Plan" }]),
+                                        { id: "CASE_STUDY", label: isAllied && !hasClinicalPractice(user?.program) ? "Health System Case" : "Clinical Case Study" },
+                                        { id: "SEMINAR", label: "Seminar Brief" },
+                                        { id: "PRACTICUM", label: "Practicum Report" },
+                                        { id: "PROPOSAL", label: "Research Proposal" },
+                                        { id: "LIT_REVIEW", label: "Literature Review" },
+                                    ].map((t) => {
+                                        const isSelected = !autoDetectFormat && assignmentType === t.id
+                                        return (
+                                            <button
+                                                key={t.id}
+                                                type="button"
+                                                onClick={() => {
+                                                    setAutoDetectFormat(false)
+                                                    setAssignmentType(t.id as AssignmentFormatId)
+                                                }}
+                                                className={`rounded-xl border px-2.5 py-2.5 text-xs font-bold text-center transition cursor-pointer ${
+                                                    isSelected
+                                                        ? "border-teal-700 bg-teal-50 text-teal-900 shadow-2xs"
+                                                        : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-white"
+                                                }`}
+                                            >
+                                                {t.label}
+                                            </button>
+                                        )
+                                    })}
+                                </div>
                             </div>
 
-                            </div>
+                            {/* Clean Collapsible Advanced Options Drawer (Length, Depth, Rubric & Case Data) */}
+                            <div className="rounded-xl border border-slate-200 bg-slate-50/70 overflow-hidden">
+                                <button
+                                    type="button"
+                                    onClick={() => setShowAdvancedOptions((prev) => !prev)}
+                                    className="w-full flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 text-left hover:bg-slate-100/70 transition cursor-pointer"
+                                >
+                                    <div className="min-w-0">
+                                        <span className="text-xs font-extrabold text-slate-800">
+                                            Word Count, Rubric &amp; Case Data (Optional)
+                                        </span>
+                                        <span className="block text-xs text-slate-600 truncate">
+                                            {wordTarget} • {academicDepth === "DISSERTATION" ? "Final-Year / Dissertation" : academicDepth === "CLINICAL_DEFENSE" ? "Clinical Defense" : "Undergraduate"}{extraInstructions.trim() || caseScenarioNotes.trim() || referenceNotes.trim() ? " • Custom notes attached" : ""}
+                                        </span>
+                                    </div>
+                                    <span className="shrink-0 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-extrabold text-slate-700">
+                                        {showAdvancedOptions ? "Hide ▲" : "Customize ▾"}
+                                    </span>
+                                </button>
 
-
+                                {showAdvancedOptions && (
+                                <div className="border-t border-slate-200 bg-white p-3.5 space-y-3.5">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label className="block text-xs font-bold text-slate-700 mb-1">
@@ -3717,12 +3814,6 @@ ${formattedCitations.trim()}`
                                 </div>
                             </div>
 
-                            {errorMsg && (
-                                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-800">
-                                    {errorMsg}
-                                </div>
-                            )}
-
                             <label className="flex items-start gap-2.5 rounded-xl border border-teal-200 bg-teal-50/70 p-3 text-xs text-slate-800 cursor-pointer">
                                 <input
                                     type="checkbox"
@@ -3735,16 +3826,29 @@ ${formattedCitations.trim()}`
                                     Expands all sections to full university depth with verified Ghana MoH/GHS, WHO, and textbook citations.
                                 </span>
                             </label>
+                                </div>
+                                )}
+                            </div>
+
+                            {errorMsg && (
+                                <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-800">
+                                    {errorMsg}
+                                </div>
+                            )}
 
                             <button
                                 type="button"
                                 onClick={handleGenerate}
                                 disabled={loading}
-                                className="w-full rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-60 px-4 py-3 text-sm font-extrabold text-white shadow-sm transition cursor-pointer"
+                                className="w-full rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-60 px-4 py-3.5 text-sm font-extrabold text-white shadow-sm transition cursor-pointer"
                             >
                                 {loading
-                                    ? "Formatting & Writing Academic Paper..."
-                                    : "Generate Print-Ready Assignment →"}
+                                    ? studioFormatMode === "slides"
+                                        ? "Building 16:9 Presentation Deck..."
+                                        : "Formatting & Writing Academic Paper..."
+                                    : studioFormatMode === "slides"
+                                      ? "Generate 16:9 PowerPoint Slides →"
+                                      : "Generate Print-Ready Assignment →"}
                             </button>
                         </div>
 
