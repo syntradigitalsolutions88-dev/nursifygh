@@ -1138,12 +1138,14 @@ class AssignmentHumanizeView(APIView):
 
         revised, _ = _call_deep_research_llm(
             system_prompt=(
-                "You are an expert Ghanaian academic editor who transforms stiff AI-generated drafts into natural, "
-                "publication-grade human student scholarship while preserving citations and tables."
+                "You are an expert Ghanaian academic editor who rewrites stiff AI-generated drafts into authentic, "
+                "natural human university student prose. Mix short 8–12 word sentences with longer 20–28 word analytical "
+                "sentences, replace passive template transitions with direct scholarly verbs, and preserve all headings, "
+                "tables, and citations."
             ),
             user_prompt=prompt,
             max_tokens=8192,
-            temperature=0.35,
+            temperature=0.62,
         )
 
         if not revised:

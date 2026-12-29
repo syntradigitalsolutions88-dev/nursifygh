@@ -9,9 +9,11 @@ import {
     buildPptxPreviewSlides,
     enrichMetaWithRealSlideImages,
     exportAssignmentPptx,
+    parseUploadedPptxTemplate,
     type AssignmentCoverMeta,
     type PptxPreviewSlide,
     type PptxTemplateId,
+    type PptxTemplateOption,
 } from "../utils/assignmentExport"
 
 interface SavedAssignmentLite {
@@ -102,8 +104,13 @@ export default function PowerPointStudioPage() {
     const [showSourceDrawer, setShowSourceDrawer] = useState<boolean>(false)
 
     const [selectedTemplate, setSelectedTemplate] = useState<PptxTemplateId>("visual_clinical_rounds")
+    const [customUploadedTemplate, setCustomUploadedTemplate] = useState<PptxTemplateOption | null>(null)
+    const [customPrimaryHex, setCustomPrimaryHex] = useState<string>("")
+    const [customAccentHex, setCustomAccentHex] = useState<string>("")
+    const [polishingNotes, setPolishingNotes] = useState<boolean>(false)
     const [includeVisuals, setIncludeVisuals] = useState<boolean>(true)
     const [includeSpeakerNotes, setIncludeSpeakerNotes] = useState<boolean>(true)
+    const pptxTemplateInputRef = useRef<HTMLInputElement | null>(null)
 
     const [slides, setSlides] = useState<PptxPreviewSlide[]>([])
     const [activeSlideIndex, setActiveSlideIndex] = useState<number>(0)
@@ -211,13 +218,80 @@ export default function PowerPointStudioPage() {
         return () => window.clearInterval(id)
     }, [rehearsalOpen, rehearsalRunning])
 
-    const activeTpl = useMemo(
-        () => PPTX_TEMPLATES.find((t) => t.id === selectedTemplate) || PPTX_TEMPLATES[0],
-        [selectedTemplate]
+    const allTemplates = useMemo(
+        () => (customUploadedTemplate ? [customUploadedTemplate, ...PPTX_TEMPLATES] : PPTX_TEMPLATES),
+        [customUploadedTemplate]
     )
+
+    const baseActiveTpl = useMemo(
+        () => allTemplates.find((t) => t.id === selectedTemplate) || allTemplates[0],
+        [allTemplates, selectedTemplate]
+    )
+
+    const activeTpl = useMemo<PptxTemplateOption>(() => {
+        const cleanP = customPrimaryHex.replace(/[^0-9A-Fa-f]/g, "").toUpperCase()
+        const cleanA = customAccentHex.replace(/[^0-9A-Fa-f]/g, "").toUpperCase()
+        return {
+            ...baseActiveTpl,
+            primaryHex: cleanP.length === 6 ? cleanP : baseActiveTpl.primaryHex,
+            accentHex: cleanA.length === 6 ? cleanA : baseActiveTpl.accentHex,
+        }
+    }, [baseActiveTpl, customPrimaryHex, customAccentHex])
+
+    const handleUploadPptxTemplateFile = async (file: File | undefined) => {
+        if (!file) return
+        setErrorMsg("")
+        try {
+            const parsedTpl = await parseUploadedPptxTemplate(file)
+            setCustomUploadedTemplate(parsedTpl)
+            setSelectedTemplate("custom_uploaded_pptx")
+            setCustomPrimaryHex("")
+            setCustomAccentHex("")
+            setStatusBanner(`Loaded PowerPoint template "${parsedTpl.name}" (#${parsedTpl.primaryHex} / #${parsedTpl.accentHex}).`)
+        } catch (err: unknown) {
+            setErrorMsg((err as Error)?.message || "Could not read that .pptx template file.")
+        }
+    }
+
+    const handlePolishSpeakerNotes = async () => {
+        if (slides.length === 0) return
+        setPolishingNotes(true)
+        setErrorMsg("")
+        try {
+            const compiled = slides
+                .map((sl, idx) => `## Slide ${idx + 1}: ${sl.title}\n${sl.notes || sl.bullets.join(". ")}`)
+                .join("\n\n")
+            const res = await api.post("/academics/assignment-humanize/", {
+                content: compiled,
+                programme,
+                level,
+                refinement_goal:
+                    "Rewrite these presentation speaker notes into natural, confident spoken English for a Ghanaian nursing/health-science student presenting to lecturers. Keep every '## Slide N:' heading intact.",
+            })
+            const rewritten = String(res.data?.content || "").trim()
+            if (rewritten) {
+                const sections = rewritten.split(/^##\s+Slide\s+\d+:[^\n]*\n+/im).filter(Boolean)
+                if (sections.length > 0) {
+                    setSlides((prev) =>
+                        prev.map((sl, idx) => ({
+                            ...sl,
+                            notes: sections[idx] ? sections[idx].trim() : sl.notes,
+                        }))
+                    )
+                    setStatusBanner("Polished all speaker notes into natural spoken delivery.")
+                }
+            }
+        } catch {
+            setErrorMsg("Could not polish speaker notes right now. Please retry.")
+        } finally {
+            setPolishingNotes(false)
+        }
+    }
 
     const handleSwitchTemplate = (tplId: PptxTemplateId) => {
         setSelectedTemplate(tplId)
+        setCustomPrimaryHex("")
+        setCustomAccentHex("")
         if (rawDeckMarkdown.trim()) {
             const rebuilt = buildPptxPreviewSlides(
                 { ...buildMeta(), pptxIncludeVisuals: includeVisuals, pptxIncludeSpeakerNotes: includeSpeakerNotes },
@@ -496,7 +570,7 @@ export default function PowerPointStudioPage() {
                 .filter((s) => !s.isCover)
                 .map((s) => `## ${s.title}\n${s.bullets.map((b) => `- ${b}`).join("\n")}`)
                 .join("\n\n")
-        exportAssignmentPptx(buildMeta(), mdFallback, selectedTemplate, slides)
+        exportAssignmentPptx(buildMeta(), mdFallback, selectedTemplate, slides, activeTpl)
     }
 
     const handleCopyAllSpeakerNotes = () => {
@@ -753,17 +827,33 @@ export default function PowerPointStudioPage() {
 
                         {/* Visual 8-Template Color-Swatch Gallery */}
                         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3">
-                            <div className="flex items-center justify-between">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
                                 <div>
                                     <span className="text-xs font-black uppercase tracking-wider text-slate-700">
-                                        Step 2 • Slide Theme (8 Templates)
+                                        Step 2 • PowerPoint Themes ({allTemplates.length})
                                     </span>
-                                    <h3 className="text-sm font-black text-slate-900">Visual &amp; Clean White Designs</h3>
+                                    <h3 className="text-sm font-black text-slate-900">MS PowerPoint, Visual &amp; Clean Designs</h3>
+                                </div>
+                                <div>
+                                    <input
+                                        ref={pptxTemplateInputRef}
+                                        type="file"
+                                        accept=".pptx"
+                                        className="hidden"
+                                        onChange={(e) => handleUploadPptxTemplateFile(e.target.files?.[0])}
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={() => pptxTemplateInputRef.current?.click()}
+                                        className="rounded-lg border border-amber-400 bg-amber-50 hover:bg-amber-100 px-2.5 py-1 text-xs font-extrabold text-amber-950 transition cursor-pointer"
+                                    >
+                                        + Import .PPTX Theme
+                                    </button>
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-1 gap-2 max-h-72 overflow-y-auto pr-1">
-                                {PPTX_TEMPLATES.map((tpl) => {
+                                {allTemplates.map((tpl) => {
                                     const isSelected = selectedTemplate === tpl.id
                                     return (
                                         <button
@@ -796,16 +886,62 @@ export default function PowerPointStudioPage() {
                                                     className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
                                                         tpl.category === "ILLUSTRATED"
                                                             ? "bg-teal-100 text-teal-900"
-                                                            : "bg-slate-100 text-slate-700"
+                                                            : tpl.category === "POWERPOINT_CLASSIC"
+                                                              ? "bg-amber-100 text-amber-950"
+                                                              : "bg-slate-100 text-slate-700"
                                                     }`}
                                                 >
-                                                    {tpl.category === "ILLUSTRATED" ? "Illustrated" : "No Images"}
+                                                    {tpl.category === "ILLUSTRATED"
+                                                        ? "Illustrated"
+                                                        : tpl.category === "POWERPOINT_CLASSIC"
+                                                          ? "PowerPoint"
+                                                          : "No Images"}
                                                 </span>
                                             </div>
                                             <p className="mt-1 text-[11px] text-slate-600 line-clamp-2">{tpl.description}</p>
                                         </button>
                                     )
                                 })}
+                            </div>
+
+                            <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-2.5 space-y-2">
+                                <div className="flex items-center justify-between">
+                                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                                        Customize Theme Colors
+                                    </span>
+                                    {(customPrimaryHex || customAccentHex) && (
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setCustomPrimaryHex("")
+                                                setCustomAccentHex("")
+                                            }}
+                                            className="text-[11px] font-extrabold text-amber-800 hover:text-amber-950 cursor-pointer"
+                                        >
+                                            Reset Colors
+                                        </button>
+                                    )}
+                                </div>
+                                <div className="grid grid-cols-2 gap-2">
+                                    <label className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 cursor-pointer">
+                                        <span>Primary</span>
+                                        <input
+                                            type="color"
+                                            value={`#${activeTpl.primaryHex}`}
+                                            onChange={(e) => setCustomPrimaryHex(e.target.value.replace("#", "").toUpperCase())}
+                                            className="h-6 w-8 cursor-pointer rounded border-0 bg-transparent p-0"
+                                        />
+                                    </label>
+                                    <label className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 cursor-pointer">
+                                        <span>Accent</span>
+                                        <input
+                                            type="color"
+                                            value={`#${activeTpl.accentHex}`}
+                                            onChange={(e) => setCustomAccentHex(e.target.value.replace("#", "").toUpperCase())}
+                                            className="h-6 w-8 cursor-pointer rounded border-0 bg-transparent p-0"
+                                        />
+                                    </label>
+                                </div>
                             </div>
 
                             <div className="space-y-2 pt-2 border-t border-slate-100 text-xs">
@@ -957,15 +1093,21 @@ export default function PowerPointStudioPage() {
                                 {/* Live 16:9 Widescreen Slide Preview Canvas */}
                                 {currentSlide && (
                                     <div
-                                        className="rounded-2xl border border-slate-300 shadow-md overflow-hidden aspect-video flex flex-col justify-between p-5 sm:p-8 transition-colors"
+                                        className="relative rounded-2xl border border-slate-300 shadow-md overflow-hidden aspect-video flex flex-col justify-between p-5 sm:p-8 transition-colors"
                                         style={{
                                             backgroundColor: currentSlide.isCover ? `#${activeTpl.primaryHex}` : `#${activeTpl.bgHex}`,
+                                            backgroundImage:
+                                                currentSlide.isCover && activeTpl.coverBgDataUrl
+                                                    ? `linear-gradient(rgba(15, 23, 42, 0.62), rgba(15, 23, 42, 0.68)), url(${activeTpl.coverBgDataUrl})`
+                                                    : undefined,
+                                            backgroundSize: "cover",
+                                            backgroundPosition: "center",
                                             color: currentSlide.isCover ? "#FFFFFF" : "#0F172A",
-                                            fontFamily: activeTpl.id === "clean_editorial_serif" ? "Georgia, serif" : "inherit",
+                                            fontFamily: activeTpl.fontFamily || (activeTpl.id === "clean_editorial_serif" ? "Georgia, serif" : "inherit"),
                                         }}
                                     >
                                         {currentSlide.isCover ? (
-                                            <div className="my-auto space-y-4 text-center max-w-2xl mx-auto">
+                                            <div className="relative z-10 my-auto space-y-4 text-center max-w-2xl mx-auto">
                                                 {crestDataUrl && (
                                                     <img
                                                         src={crestDataUrl}
@@ -1167,17 +1309,27 @@ export default function PowerPointStudioPage() {
                                         </div>
 
                                         <div>
-                                            <div className="flex items-center justify-between mb-1">
+                                            <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                                                 <label className="text-xs font-extrabold text-slate-800">
                                                     Presenter Speaker Notes (For Seminar / Viva Defense)
                                                 </label>
-                                                <button
-                                                    type="button"
-                                                    onClick={handleCopyAllSpeakerNotes}
-                                                    className="text-xs font-extrabold text-slate-700 hover:text-slate-950 cursor-pointer"
-                                                >
-                                                    {notesCopied ? "✓ Copied All Notes!" : "Copy All Deck Notes"}
-                                                </button>
+                                                <div className="flex items-center gap-3">
+                                                    <button
+                                                        type="button"
+                                                        disabled={polishingNotes}
+                                                        onClick={handlePolishSpeakerNotes}
+                                                        className="text-xs font-extrabold text-emerald-800 hover:text-emerald-950 disabled:opacity-50 cursor-pointer"
+                                                    >
+                                                        {polishingNotes ? "Polishing Speech..." : "✨ Polish Speaker Notes"}
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={handleCopyAllSpeakerNotes}
+                                                        className="text-xs font-extrabold text-slate-700 hover:text-slate-950 cursor-pointer"
+                                                    >
+                                                        {notesCopied ? "✓ Copied All Notes!" : "Copy All Deck Notes"}
+                                                    </button>
+                                                </div>
                                             </div>
                                             <textarea
                                                 rows={3}

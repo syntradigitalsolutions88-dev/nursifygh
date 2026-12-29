@@ -1744,20 +1744,28 @@ export type PptxTemplateId =
     | "visual_public_health"
     | "visual_maternal_ward"
     | "visual_research_data"
+    | "ms_ppt_facet"
+    | "ms_ppt_ion_boardroom"
+    | "ms_ppt_integral"
+    | "ms_ppt_berlin"
+    | "ms_ppt_gallery_dark"
     | "clean_classic_white"
     | "clean_moh_executive"
     | "clean_seminar_grid"
     | "clean_editorial_serif"
+    | "custom_uploaded_pptx"
 
 export interface PptxTemplateOption {
     id: PptxTemplateId
     name: string
-    category: "ILLUSTRATED" | "MINIMALIST"
+    category: "ILLUSTRATED" | "MINIMALIST" | "POWERPOINT_CLASSIC"
     badge: string
     description: string
     primaryHex: string
     accentHex: string
     bgHex: string
+    fontFamily?: string
+    coverBgDataUrl?: string
 }
 
 export const PPTX_TEMPLATES: PptxTemplateOption[] = [
@@ -1841,7 +1849,199 @@ export const PPTX_TEMPLATES: PptxTemplateOption[] = [
         accentHex: "78350F",
         bgHex: "FFFFFF",
     },
+    {
+        id: "ms_ppt_facet",
+        name: "MS PowerPoint: Facet Green",
+        category: "POWERPOINT_CLASSIC",
+        badge: "PowerPoint Theme • Facet",
+        description: "Classic Microsoft PowerPoint Facet emerald & mint geometric styling for clean academic seminars.",
+        primaryHex: "1B5E20",
+        accentHex: "2E7D32",
+        bgHex: "FFFFFF",
+        fontFamily: "Calibri",
+    },
+    {
+        id: "ms_ppt_ion_boardroom",
+        name: "MS PowerPoint: Ion Boardroom",
+        category: "POWERPOINT_CLASSIC",
+        badge: "PowerPoint Theme • Ion",
+        description: "Executive plum-violet and warm coral accents modelled on Microsoft PowerPoint Ion Boardroom.",
+        primaryHex: "4A1D4B",
+        accentHex: "C2410C",
+        bgHex: "FAF8FA",
+        fontFamily: "Calibri",
+    },
+    {
+        id: "ms_ppt_integral",
+        name: "MS PowerPoint: Integral Academic",
+        category: "POWERPOINT_CLASSIC",
+        badge: "PowerPoint Theme • Integral",
+        description: "Balanced slate-teal header rules and structured layout inspired by PowerPoint Integral.",
+        primaryHex: "134E4A",
+        accentHex: "0284C7",
+        bgHex: "FFFFFF",
+        fontFamily: "Calibri",
+    },
+    {
+        id: "ms_ppt_berlin",
+        name: "MS PowerPoint: Berlin Terracotta",
+        category: "POWERPOINT_CLASSIC",
+        badge: "PowerPoint Theme • Berlin",
+        description: "Warm terracotta-crimson and charcoal palette inspired by Microsoft PowerPoint Berlin.",
+        primaryHex: "7F1D1D",
+        accentHex: "D97706",
+        bgHex: "FFFDFB",
+        fontFamily: "Calibri",
+    },
+    {
+        id: "ms_ppt_gallery_dark",
+        name: "MS PowerPoint: Gallery Executive",
+        category: "POWERPOINT_CLASSIC",
+        badge: "PowerPoint Theme • Gallery",
+        description: "Deep obsidian cover with crisp gold accents and clean ivory content slides for thesis defenses.",
+        primaryHex: "18181B",
+        accentHex: "B45309",
+        bgHex: "FAFAF9",
+        fontFamily: "Georgia",
+    },
 ]
+
+export async function parseUploadedPptxTemplate(file: File): Promise<PptxTemplateOption> {
+    const buf = await file.arrayBuffer()
+    const bytes = new Uint8Array(buf)
+    const view = new DataView(buf)
+
+    // Locate End of Central Directory (EOCD) signature 0x06054b50
+    let eocdOffset = -1
+    for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+        if (view.getUint32(i, true) === 0x06054b50) {
+            eocdOffset = i
+            break
+        }
+    }
+    if (eocdOffset === -1) {
+        throw new Error("Invalid .pptx archive. Please upload a standard PowerPoint (.pptx) file.")
+    }
+
+    const totalEntries = view.getUint16(eocdOffset + 10, true)
+    const cdOffset = view.getUint32(eocdOffset + 16, true)
+
+    const rawEntries = new Map<string, { method: number; compSize: number; localOffset: number }>()
+    let ptr = cdOffset
+    const decoder = new TextDecoder("utf-8")
+
+    for (let i = 0; i < totalEntries && ptr + 46 <= bytes.length; i++) {
+        if (view.getUint32(ptr, true) !== 0x02014b50) break
+        const method = view.getUint16(ptr + 10, true)
+        const compSize = view.getUint32(ptr + 20, true)
+        const nameLen = view.getUint16(ptr + 28, true)
+        const extraLen = view.getUint16(ptr + 30, true)
+        const commentLen = view.getUint16(ptr + 32, true)
+        const localOffset = view.getUint32(ptr + 42, true)
+        const entryName = decoder.decode(bytes.slice(ptr + 46, ptr + 46 + nameLen))
+        rawEntries.set(entryName, { method, compSize, localOffset })
+        ptr += 46 + nameLen + extraLen + commentLen
+    }
+
+    const extractBytes = async (entryName: string): Promise<Uint8Array | null> => {
+        const info = rawEntries.get(entryName)
+        if (!info) return null
+        const lh = info.localOffset
+        if (lh + 30 > bytes.length || view.getUint32(lh, true) !== 0x04034b50) return null
+        const fNameLen = view.getUint16(lh + 26, true)
+        const fExtraLen = view.getUint16(lh + 28, true)
+        const dataStart = lh + 30 + fNameLen + fExtraLen
+        const compressed = bytes.slice(dataStart, dataStart + info.compSize)
+        if (info.method === 0) return compressed
+        if (info.method === 8 && typeof DecompressionStream !== "undefined") {
+            const ds = new DecompressionStream("deflate-raw")
+            const stream = new Blob([compressed]).stream().pipeThrough(ds)
+            const outBuf = await new Response(stream).arrayBuffer()
+            return new Uint8Array(outBuf)
+        }
+        return null
+    }
+
+    let primaryHex = "1E3A8A"
+    let accentHex = "0D9488"
+    let bgHex = "FFFFFF"
+    let fontFamily = "Calibri"
+
+    const themeBytes = await extractBytes("ppt/theme/theme1.xml")
+    if (themeBytes) {
+        const themeXml = decoder.decode(themeBytes)
+        const acc1 = themeXml.match(/<a:accent1>[\s\S]*?<a:srgbClr val="([0-9A-Fa-f]{6})"/i)
+        const acc2 = themeXml.match(/<a:accent2>[\s\S]*?<a:srgbClr val="([0-9A-Fa-f]{6})"/i)
+        const dk2 = themeXml.match(/<a:dk2>[\s\S]*?<a:srgbClr val="([0-9A-Fa-f]{6})"/i)
+        const lt1 = themeXml.match(/<a:lt1>[\s\S]*?<a:srgbClr val="([0-9A-Fa-f]{6})"/i)
+        const fontMatch = themeXml.match(/<a:majorFont>[\s\S]*?<a:latin typeface="([^"]+)"/i)
+
+        if (dk2?.[1]) primaryHex = dk2[1].toUpperCase()
+        else if (acc1?.[1]) primaryHex = acc1[1].toUpperCase()
+
+        if (acc2?.[1]) accentHex = acc2[1].toUpperCase()
+        else if (acc1?.[1]) accentHex = acc1[1].toUpperCase()
+
+        if (lt1?.[1]) bgHex = lt1[1].toUpperCase()
+        if (fontMatch?.[1] && !fontMatch[1].startsWith("+")) {
+            fontFamily = fontMatch[1]
+        }
+    }
+
+    // Look for an embedded background/master image inside ppt/media/
+    let coverBgDataUrl: string | undefined
+    const mediaCandidates = Array.from(rawEntries.keys()).filter((k) =>
+        /^ppt\/media\/image\d+\.(?:png|jpe?g)$/i.test(k)
+    )
+    if (mediaCandidates.length > 0) {
+        const mediaBytes = await extractBytes(mediaCandidates[0])
+        if (mediaBytes && mediaBytes.length > 800 && mediaBytes.length < 3_500_000) {
+            const ext = mediaCandidates[0].toLowerCase().endsWith(".png") ? "image/png" : "image/jpeg"
+            const blobUrl = URL.createObjectURL(new Blob([mediaBytes as BlobPart], { type: ext }))
+            try {
+                coverBgDataUrl = await new Promise<string>((resolve) => {
+                    const img = new Image()
+                    img.onload = () => {
+                        const canvas = document.createElement("canvas")
+                        const maxW = 1280
+                        const scale = img.width > maxW ? maxW / img.width : 1
+                        canvas.width = Math.round(img.width * scale)
+                        canvas.height = Math.round(img.height * scale)
+                        const ctx = canvas.getContext("2d")
+                        if (ctx) {
+                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+                            resolve(canvas.toDataURL("image/jpeg", 0.85))
+                        } else {
+                            resolve("")
+                        }
+                        URL.revokeObjectURL(blobUrl)
+                    }
+                    img.onerror = () => {
+                        URL.revokeObjectURL(blobUrl)
+                        resolve("")
+                    }
+                    img.src = blobUrl
+                })
+            } catch {
+                coverBgDataUrl = undefined
+            }
+        }
+    }
+
+    const cleanName = file.name.replace(/\.pptx$/i, "").replace(/[_-]+/g, " ").trim() || "Imported PowerPoint Theme"
+    return {
+        id: "custom_uploaded_pptx",
+        name: `${cleanName} (.PPTX)`,
+        category: "POWERPOINT_CLASSIC",
+        badge: "Imported .PPTX Theme",
+        description: `Imported from ${file.name} • Theme colors #${primaryHex} / #${accentHex} (${fontFamily}).`,
+        primaryHex,
+        accentHex,
+        bgHex,
+        fontFamily,
+        coverBgDataUrl: coverBgDataUrl || undefined,
+    }
+}
 
 function renderSlideIllustrationJpeg(
     tpl: PptxTemplateOption,
@@ -2324,13 +2524,15 @@ export function exportAssignmentPptx(
     meta: AssignmentCoverMeta,
     bodyMarkdown: string,
     templateId: PptxTemplateId = "clean_classic_white",
-    overrideSlides?: PptxPreviewSlide[]
+    overrideSlides?: PptxPreviewSlide[],
+    customTemplate?: PptxTemplateOption | null
 ) {
-    const tpl = PPTX_TEMPLATES.find((t) => t.id === templateId) || PPTX_TEMPLATES[4]
-    const isIllustrated = tpl.category === "ILLUSTRATED"
-    const isSerif = tpl.id === "clean_editorial_serif"
+    const baseTpl = PPTX_TEMPLATES.find((t) => t.id === templateId) || PPTX_TEMPLATES[4]
+    const tpl = customTemplate ? { ...baseTpl, ...customTemplate } : baseTpl
+    const isIllustrated = tpl.category === "ILLUSTRATED" || tpl.category === "POWERPOINT_CLASSIC"
+    const isSerif = tpl.id === "clean_editorial_serif" || tpl.fontFamily === "Georgia"
     const isGrid = tpl.id === "clean_seminar_grid"
-    const fontName = isSerif ? "Georgia" : "Calibri"
+    const fontName = tpl.fontFamily || (isSerif ? "Georgia" : "Calibri")
 
     const blocks = applyTableModeToBlocks(parseMarkdownBlocks(bodyMarkdown), meta.tableMode)
     const slides: Array<{ title: string; bullets: string[]; notes: string; isCover?: boolean }> = []
@@ -2469,6 +2671,13 @@ export function exportAssignmentPptx(
         affCrestMediaName = `image${mediaCounter}.jpg`
         entries.push({ path: `ppt/media/${affCrestMediaName}`, content: affCrestDecoded.bytes })
     }
+    const tplCoverBgDecoded = decodeJpegDataUrl(tpl.coverBgDataUrl)
+    let tplCoverBgMediaName = ""
+    if (tplCoverBgDecoded) {
+        mediaCounter += 1
+        tplCoverBgMediaName = `image${mediaCounter}.jpg`
+        entries.push({ path: `ppt/media/${tplCoverBgMediaName}`, content: tplCoverBgDecoded.bytes })
+    }
 
     const slideImageMap = new Map<number, { name: string; width: number; height: number; side?: "right" | "left" | "top" | "bottom"; caption?: string }>()
     const customPptxList = (meta.customPlacedImages || []).filter((im) => im.targetKind === "pptx")
@@ -2564,6 +2773,7 @@ export function exportAssignmentPptx(
         const slideImg = sl.isCover ? crestMediaName : slideImgMeta?.name || ""
         const hasSlideImg = Boolean(slideImg)
         const hasAffCoverImg = Boolean(sl.isCover && affCrestMediaName)
+        const hasTplCoverBg = Boolean(sl.isCover && tplCoverBgMediaName)
 
         const relsList = [
             `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesSlide" Target="../notesSlides/notesSlide${sNum}.xml"/>`,
@@ -2576,6 +2786,11 @@ export function exportAssignmentPptx(
         if (hasAffCoverImg) {
             relsList.push(
                 `<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/${affCrestMediaName}"/>`
+            )
+        }
+        if (hasTplCoverBg) {
+            relsList.push(
+                `<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/${tplCoverBgMediaName}"/>`
             )
         }
 
@@ -2656,6 +2871,19 @@ export function exportAssignmentPptx(
     <p:spTree>
       <p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
       <p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>
+      ${hasTplCoverBg ? `<p:pic>
+        <p:nvPicPr><p:cNvPr id="15" name="TemplateCoverBg"/><p:cNvPicPr/><p:nvPr/></p:nvPicPr>
+        <p:blipFill><a:blip r:embed="rId4"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>
+        <p:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="12192000" cy="6858000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
+      </p:pic>
+      <p:sp>
+        <p:nvSpPr><p:cNvPr id="16" name="CoverBgScrim"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
+        <p:spPr>
+          <a:xfrm><a:off x="0" y="0"/><a:ext cx="12192000" cy="6858000"/></a:xfrm>
+          <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+          <a:solidFill><a:srgbClr val="0F172A"><a:alpha val="62000"/></a:srgbClr></a:solidFill>
+        </p:spPr>
+      </p:sp>` : ""}
       ${bodyShapesXml}
     </p:spTree>
   </p:cSld>
