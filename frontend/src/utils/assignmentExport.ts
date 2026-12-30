@@ -149,12 +149,12 @@ type DocBlock =
     | { kind: "table"; headers: string[]; rows: string[][] }
 
 function sanitizeFile(raw: string): string {
-    const clean = (raw || "NursifyGH_Assignment")
+    const clean = (raw || "Academic_Assignment")
         .replace(/[^a-zA-Z0-9\s_-]/g, "")
         .trim()
         .replace(/\s+/g, "_")
         .slice(0, 52)
-    return clean || "NursifyGH_Assignment"
+    return clean || "Academic_Assignment"
 }
 
 function escapeXml(str: string): string {
@@ -242,6 +242,11 @@ const TS_AI_CLICHE_MAP: Array<[RegExp, string]> = [
     [/\bit is worth noting that\b/gi, "Notably,"],
     [/\bdue to the fact that\b/gi, "because"],
     [/\bin light of the fact that\b/gi, "because"],
+    [/,\s+(?:thereby|thus)\s+ensuring\b/gi, " to ensure"],
+    [/,\s+(?:thereby|thus)\s+allowing\b/gi, " to allow"],
+    [/,\s+(?:thereby|thus)\s+improving\b/gi, " to improve"],
+    [/,\s+(?:highlighting|underscoring)\s+the\s+(?:importance|need)\s+(?:of|for)\b/gi, " and demonstrating the need for"],
+    [/,\s+paving\s+the\s+way\s+for\b/gi, " and supporting"],
 ]
 
 export function formatInstitutionTitleCase(raw: string): string {
@@ -300,6 +305,11 @@ export function cleanAcademicFormalism(raw: string): string {
     for (const [rx, repl] of TS_AI_CLICHE_MAP) {
         text = text.replace(rx, (m) => (m[0] === m[0].toUpperCase() ? repl[0].toUpperCase() + repl.slice(1) : repl))
     }
+
+    text = text.replace(
+        /(^|[.!?]\s+|\n+)(?:Furthermore,|Moreover,|Additionally,|It is important to note that|It is worth noting that|It is worth mentioning that|In conclusion,|To conclude,|To sum up,|To summarize,|Ultimately,|Fundamentally,|Essentially,|In today's fast-paced world,)\s+([a-zA-Z])/gi,
+        (_, lead: string, firstChar: string) => `${lead}${firstChar.toUpperCase()}`,
+    )
 
     text = text.replace(/<\/?(?:br|p|div|span|b|i|strong|em|u)\s*\/?>/gi, " ")
     text = text.replace(/`/g, "")
@@ -776,6 +786,7 @@ export function applyTableModeToBlocks(
 }
 
 export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: string) {
+    bodyMarkdown = cleanAcademicFormalism(bodyMarkdown)
     const serifFonts = new Set(["Times New Roman", "Georgia", "Cambria", "Garamond"])
     const isSerif = serifFonts.has(meta.fontFamily)
     const regFont = isSerif ? "Times-Roman" : "Helvetica"
@@ -1365,6 +1376,7 @@ function buildDocxInlineRuns(rawText: string, rFonts: string, sizeHalfPts: numbe
 }
 
 export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: string) {
+    bodyMarkdown = cleanAcademicFormalism(bodyMarkdown)
     const fontName = meta.fontFamily || "Times New Roman"
     const basePt = Number.parseInt(String(meta.fontSize || "12pt").replace(/[^0-9]/g, ""), 10) || 12
     const bodyHalfPts = basePt * 2
@@ -2777,6 +2789,7 @@ export function exportAssignmentPptx(
     overrideSlides?: PptxPreviewSlide[],
     customTemplate?: PptxTemplateOption | null
 ) {
+    bodyMarkdown = cleanAcademicFormalism(bodyMarkdown)
     const baseTpl = PPTX_TEMPLATES.find((t) => t.id === templateId) || PPTX_TEMPLATES[4]
     const tpl = customTemplate ? { ...baseTpl, ...customTemplate } : baseTpl
     const isIllustrated = tpl.category === "ILLUSTRATED" || tpl.category === "POWERPOINT_CLASSIC"

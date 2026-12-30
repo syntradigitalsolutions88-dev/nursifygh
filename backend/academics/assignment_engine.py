@@ -424,13 +424,24 @@ def _humanize_academic_prose(text: str) -> str:
             return repl[:1].upper() + repl[1:] if s[:1].isupper() else repl
         cleaned = re.sub(pattern, _preserve_case, cleaned, flags=re.IGNORECASE)
 
-    # Strip robotic AI sentence-starting crutches that make paragraphs read like templates
+    # Strip robotic AI sentence-starting crutches and capitalize the following word cleanly
+    def _strip_opener_and_cap(m: re.Match) -> str:
+        nxt = m.group(1)
+        return nxt.upper() if nxt else ""
+
     cleaned = re.sub(
-        r"(?:(?<=^)|(?<=[.!?]\s)|(?<=\n))(?:It is important to note that|It is worth noting that|It is worth mentioning that|In conclusion,|To conclude,|To sum up,|To summarize,|Ultimately,|Fundamentally,|Essentially,)\s+",
-        "",
+        r"(?:(?<=^)|(?<=[.!?]\s)|(?<=\n))(?:Furthermore,|Moreover,|Additionally,|It is important to note that|It is worth noting that|It is worth mentioning that|In conclusion,|To conclude,|To sum up,|To summarize,|Ultimately,|Fundamentally,|Essentially,|In today's fast-paced world,)\s+([a-zA-Z])",
+        _strip_opener_and_cap,
         cleaned,
         flags=re.IGNORECASE,
     )
+
+    # Replace formulaic AI participial tail crutches with direct scholarly phrasing
+    cleaned = re.sub(r",\s+(?:thereby|thus)\s+ensuring\b", " to ensure", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r",\s+(?:thereby|thus)\s+allowing\b", " to allow", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r",\s+(?:thereby|thus)\s+improving\b", " to improve", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r",\s+(?:highlighting|underscoring)\s+the\s+(?:importance|need)\s+(?:of|for)\b", " and demonstrating the need for", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r",\s+paving\s+the\s+way\s+for\b", " and supporting", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(
         r"(?:(?<=^)|(?<=[.!?]\s))Additionally,\s+",
         "Also, ",
