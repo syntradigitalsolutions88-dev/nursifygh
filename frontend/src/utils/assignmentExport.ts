@@ -218,7 +218,10 @@ const TS_CONTRACTION_MAP: Array<[RegExp, string]> = [
 ]
 
 const TS_AI_CLICHE_MAP: Array<[RegExp, string]> = [
-    [/\bdelv(?:e|es|ed|ing) into\b/gi, "examining"],
+    [/\bdelve into\b/gi, "examine"],
+    [/\bdelves into\b/gi, "examines"],
+    [/\bdelved into\b/gi, "examined"],
+    [/\bdelving into\b/gi, "examining"],
     [/\brich tapestry of\b/gi, "range of"],
     [/\btapestry of\b/gi, "network of"],
     [/\ba testament to\b/gi, "evidence of"],
@@ -245,7 +248,7 @@ const TS_AI_CLICHE_MAP: Array<[RegExp, string]> = [
     [/,\s+(?:thereby|thus)\s+ensuring\b/gi, " to ensure"],
     [/,\s+(?:thereby|thus)\s+allowing\b/gi, " to allow"],
     [/,\s+(?:thereby|thus)\s+improving\b/gi, " to improve"],
-    [/,\s+(?:highlighting|underscoring)\s+the\s+(?:importance|need)\s+(?:of|for)\b/gi, " and demonstrating the need for"],
+    [/,\s+(?:highlighting|underscoring)\s+the\s+(?:importance|need)\s+(?:of|for)\b/gi, ", which demonstrates the need for"],
     [/,\s+paving\s+the\s+way\s+for\b/gi, " and supporting"],
 ]
 
@@ -281,8 +284,8 @@ export function formatInstitutionTitleCase(raw: string): string {
 export function cleanAcademicFormalism(raw: string): string {
     let text = (raw || "").trim()
     text = text.replace(/^```[a-zA-Z]*\s*/g, "").replace(/\s*```$/g, "")
-    text = text.replace(/^(?:certainly||sure||of course||here is||here are||as an ai)[^\n]*\n+/i, "")
-    text = text.replace(/\n+(?:hope this helps||feel free to||let me know if)[^\n]*$/i, "")
+    text = text.replace(/^(?:certainly|sure|of course|here is|here are|as an ai)[^\n]*\n+/i, "")
+    text = text.replace(/\n+(?:hope this helps|feel free to|let me know if)[^\n]*$/i, "")
 
     text = text.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2705\u274C\u2B50\u26A0\uFE0F]/gu, "")
 
@@ -349,12 +352,12 @@ export function auditAcademicFormalism(raw: string): AcademicFormalismAuditResul
         flagged.push(`AI stock phrases (${Array.from(new Set(foundCliches)).slice(0, 4).join(", ")})`)
     }
 
-    const voiceMatches = text.match(/\b(?:you||your||yours||let's||as an ai||here is your||hope this helps)\b/gi) || []
+    const voiceMatches = text.match(/\b(?:you|your|yours|let's|as an ai|here is your|hope this helps)\b/gi) || []
     if (voiceMatches.length > 0) {
         flagged.push(`Conversational second-person/chat tone (${Array.from(new Set(voiceMatches)).slice(0, 4).join(", ")})`)
     }
 
-    const mdMatches = text.match(/(?:```||<br\s*\/?>||\*\*\*||___)/gi) || []
+    const mdMatches = text.match(/(?:```|<br\s*\/?>|\*\*\*|___)/gi) || []
     if (mdMatches.length > 0) {
         flagged.push(`Unrendered markup artifact (${Array.from(new Set(mdMatches)).slice(0, 3).join(", ")})`)
     }

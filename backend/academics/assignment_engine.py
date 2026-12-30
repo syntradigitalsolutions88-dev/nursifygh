@@ -440,7 +440,7 @@ def _humanize_academic_prose(text: str) -> str:
     cleaned = re.sub(r",\s+(?:thereby|thus)\s+ensuring\b", " to ensure", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r",\s+(?:thereby|thus)\s+allowing\b", " to allow", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r",\s+(?:thereby|thus)\s+improving\b", " to improve", cleaned, flags=re.IGNORECASE)
-    cleaned = re.sub(r",\s+(?:highlighting|underscoring)\s+the\s+(?:importance|need)\s+(?:of|for)\b", " and demonstrating the need for", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r",\s+(?:highlighting|underscoring)\s+the\s+(?:importance|need)\s+(?:of|for)\b", ", which demonstrates the need for", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r",\s+paving\s+the\s+way\s+for\b", " and supporting", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(
         r"(?:(?<=^)|(?<=[.!?]\s))Additionally,\s+",
