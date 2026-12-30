@@ -598,7 +598,7 @@ export function cleanAcademicPunctuation(text: string): string {
     if (!text) return ""
     return text
         .replace(/&amp;/gi, " and ")
-        .replace(/\s*&\s*/g, " and ")
+        .replace(/\s+&\s+/g, " and ")
         .replace(/(\d)\s+%/g, "$1%")
         .replace(/[ \t]{2,}/g, " ")
         .trim()
@@ -675,7 +675,7 @@ interface StyledSegment {
 function parseInlineSegments(raw: string): StyledSegment[] {
     const cleaned = cleanAcademicPunctuation(raw)
     if (!cleaned) return []
-    const pattern = /(\*\*[^*]+?\*\*||\*[^*]+?\*||_[^_]+?_)/g
+    const pattern = /(\*\*[^*]+?\*\*|\*[^*]+?\*|_[^_]+?_)/g
     const out: StyledSegment[] = []
     let lastIdx = 0
     let match: RegExpExecArray | null
@@ -702,7 +702,7 @@ function stripInlineMarkers(raw: string): string {
         raw
             .replace(/\*\*([^*]+?)\*\*/g, "$1")
             .replace(/\*([^*]+?)\*/g, "$1")
-            .replace(/(^||\s)_([^_]+?)_(?=\s||[.,;:!?]||$)/g, "$1$2")
+            .replace(/(^|\s)_([^_]+?)_(?=\s|[.,;:!?]|$)/g, "$1$2")
             .replace(/\*/g, "")
     )
 }
@@ -1504,7 +1504,7 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         centerPara(instHeading, 32, true, 110),
         centerPara(deptHeading, 26, true, 90),
         ...(meta.coverVisibility?.showProgrammeLevel !== false
-            ? [centerPara(`${meta.programme} — ${meta.level}`, 24, false, 180)]
+            ? [centerPara(meta.level.trim() ? `${meta.programme} (${meta.level})` : meta.programme, 24, false, 180)]
             : []),
         ...(logoPlacement === "middle" && crestBlock ? [crestBlock] : []),
         centerPara((useCaps ? courseHeading.toUpperCase() : courseHeading) || "ACADEMIC ASSIGNMENT", 28, true, 160),
@@ -2090,7 +2090,7 @@ export async function parseUploadedPptxTemplate(file: File): Promise<PptxTemplat
     // Look for an embedded background/master image inside ppt/media/
     let coverBgDataUrl: string | undefined
     const mediaCandidates = Array.from(rawEntries.keys()).filter((k) =>
-        /^ppt\/media\/image\d+\.(?:png||jpe?g)$/i.test(k)
+        /^ppt\/media\/image\d+\.(?:png|jpe?g)$/i.test(k)
     )
     if (mediaCandidates.length > 0) {
         const mediaBytes = await extractBytes(mediaCandidates[0])
@@ -2533,7 +2533,7 @@ function condenseFormalSlideBullet(rawText: string, maxChars = 128): string {
     let s = stripInlineMarkers(rawText || "").trim()
     // Strip stray markdown pipes or separator lines
     if (/^[|\-:\s]+$/.test(s)) return ""
-    s = s.replace(/^\|+\s*|\s*\|+$/g, "").replace(/\s*\|\s*/g, " — ").trim()
+    s = s.replace(/^\|+\s*|\s*\|+$/g, "").replace(/\s*\|\s*/g, " - ").trim()
     // Strip conversational or essay-style lead-ins
     s = s
         .replace(/^(?:in summary|to summarize|furthermore|moreover|additionally|consequently|it is worth noting that|notably|in conclusion),?\s+/i, "")
@@ -2546,7 +2546,7 @@ function condenseFormalSlideBullet(rawText: string, maxChars = 128): string {
 
     // Trim cleanly at punctuation or whole-word boundary (never mid-word)
     const slice = s.slice(0, maxChars)
-    const punctIdx = Math.max(slice.lastIndexOf("; "), slice.lastIndexOf(", "), slice.lastIndexOf(" — "))
+    const punctIdx = Math.max(slice.lastIndexOf("; "), slice.lastIndexOf(", "), slice.lastIndexOf(" - "))
     if (punctIdx >= Math.floor(maxChars * 0.58)) {
         return slice.slice(0, punctIdx).replace(/[,;:\-—\s]+$/, "") + "."
     }
@@ -2569,7 +2569,7 @@ function formatTableAsFormalSlideBullets(headers: string[], rows: string[][]): s
                 return hdr ? `${hdr}: ${val}` : val
             })
             .filter(Boolean)
-        const combined = lead && details.length > 0 ? `${lead} — ${details.join("; ")}` : cleanCells.filter(Boolean).join(" — ")
+        const combined = lead && details.length > 0 ? `${lead}: ${details.join("; ")}` : cleanCells.filter(Boolean).join(" - ")
         const formatted = condenseFormalSlideBullet(combined, 132)
         if (formatted) out.push(formatted)
     }
