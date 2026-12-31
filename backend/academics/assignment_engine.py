@@ -308,6 +308,7 @@ def _format_academic_title(raw_topic: str) -> str:
         (r"\band\s+its\s+important\b", "and Its Importance"),
         (r"\bit\s+important\b", "Its Importance"),
         (r"\bimportance\s+of\s+it\b", "Its Importance"),
+        (r"\band\s+it\s+(public|clinical|role|significance|implications|impact|applications|benefits|challenges)\b", r"and Its \1"),
     ]
     for pat, repl in grammar_fixes:
         cleaned = re.sub(pat, repl, cleaned, flags=re.IGNORECASE)
@@ -435,6 +436,16 @@ def _humanize_academic_prose(text: str) -> str:
     cleaned = cleaned.replace("`", "")
     cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
     cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
+    natural_swaps = [
+        (r"\bThe present paper analyses\b", "This paper examines"),
+        (r"\bThe present paper analyzes\b", "This paper examines"),
+        (r"\bThe thesis argues that\b", "This paper demonstrates that"),
+        (r"\bis the linguistic backbone of\b", "serves as a foundational clinical language for"),
+        (r"\bforms the linguistic backbone of\b", "serves as a foundational clinical language for"),
+        (r",\s*§\s*\d+[a-z0-9\-]*", ""),
+    ]
+    for pat, repl in natural_swaps:
+        cleaned = re.sub(pat, repl, cleaned, flags=re.IGNORECASE)
     return cleaned.strip()
 
 
@@ -550,6 +561,37 @@ def _sanitize_references_and_citations(text: str, citation_style: str = "APA 7th
         kept_entries.append(line_no_num)
         if len(kept_entries) >= 8:
             break
+
+    # Ensure every statutory/institutional source cited in the body appears in References
+    existing_blob = " ".join(kept_entries).lower()
+    is_chicago = "chicago" in (citation_style or "").lower()
+    canonical_body_sources = [
+        (
+            ("act 857" in body_lower or "republic of ghana 2013" in body_lower or "health professions regulatory bodies act" in body_lower),
+            "857",
+            "Republic of Ghana. 2013. Health Professions Regulatory Bodies Act, 2013 (Act 857). Ghana Publishing Corporation."
+            if is_chicago
+            else "Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857). Ghana Publishing Corporation.",
+        ),
+        (
+            ("act 843" in body_lower or "republic of ghana 2012" in body_lower or "data protection act" in body_lower),
+            "843",
+            "Republic of Ghana. 2012. Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation."
+            if is_chicago
+            else "Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation.",
+        ),
+        (
+            ("ghana health service 2022" in body_lower or "(ghs 2022" in body_lower or "(ghs, 2022" in body_lower or "national guidelines for clinical governance" in body_lower),
+            "clinical governance",
+            "Ghana Health Service. 2022. National Guidelines for Clinical Governance and Patient Safety in Health Facilities. Ghana Health Service Institutional Care Division."
+            if is_chicago
+            else "Ghana Health Service. (2022). National Guidelines for Clinical Governance and Patient Safety in Health Facilities. Ghana Health Service Institutional Care Division.",
+        ),
+    ]
+    for cited_flag, marker, full_ref in canonical_body_sources:
+        if cited_flag and marker not in existing_blob and len(kept_entries) < 8:
+            kept_entries.append(full_ref)
+            existing_blob += " " + full_ref.lower()
 
     if not kept_entries:
         return cleaned
