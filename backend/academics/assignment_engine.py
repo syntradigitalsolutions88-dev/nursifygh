@@ -398,6 +398,25 @@ def _sanitize_references_and_citations_base(text: str, citation_style: str = "AP
     if not cleaned:
         return cleaned
     cleaned = _normalize_section_numbering(cleaned)
+    if "apa" in (citation_style or "apa").lower():
+        ref_split = re.search(
+            r"(^##\s*(?:\d+\.\s*)?(?:(?:Key|Selected|Academic|Core)\s+)?(?:References|Bibliography|Works Cited)[^\n]*\n)(.*)$",
+            cleaned,
+            flags=re.IGNORECASE | re.MULTILINE | re.DOTALL,
+        )
+        if ref_split:
+            b_txt = cleaned[: ref_split.start()]
+            r_txt = ref_split.group(1) + ref_split.group(2)
+            corp_map = [
+                (r"\(GHS,\s*(\d{4}[a-z]?)\)", r"(Ghana Health Service, \1)", "Ghana Health Service."),
+                (r"\(WHO,\s*(\d{4}[a-z]?)\)", r"(World Health Organization, \1)", "World Health Organization."),
+                (r"\(MoH,\s*(\d{4}[a-z]?)\)", r"(Ministry of Health, \1)", "Ministry of Health."),
+                (r"\(NHIA,\s*(\d{4}[a-z]?)\)", r"(National Health Insurance Authority, \1)", "National Health Insurance Authority."),
+            ]
+            for pat, repl, ref_prefix in corp_map:
+                if ref_prefix in r_txt:
+                    b_txt = re.sub(pat, repl, b_txt)
+            cleaned = b_txt + r_txt
     ref_match = re.search(
         r"(^##\s*(?:\d+\.\s*)?(?:(?:Key|Selected|Academic|Core)\s+)?(?:References|Bibliography|Works Cited)[^\n]*\n)(.*)$",
         cleaned,
@@ -1626,6 +1645,7 @@ class AssignmentIntegrityCoachView(APIView):
                 "STRICT EVALUATION RULES:",
                 "- PLAIN-TEXT EXPORT RULE (CRITICAL): You are auditing a plain-text Markdown draft BEFORE PDF/Word layout rendering. NEVER deduct marks on Presentation & Formatting or flag weaknesses for missing visual hanging indents, double line spacing, or page margins (the PDF/DOCX exporter applies 0.5-inch hanging indents and proper spacing automatically). Only evaluate heading hierarchy, clean table formatting, and APA 7th bibliographic metadata (author, year, italicized *Title*, publisher/journal, and verified DOIs).",
                 "- SUBJECT RELEVANCE & DISCIPLINE DEPTH CHECK: Distinguish between generic health-management padding and genuine discipline-specific depth (e.g., for Medical Nursing, require bedside medical-surgical nursing science, ADPIE, physiological reasoning, and MoH STGs—penalise Relevance & Subject Knowledge if the essay drifts into generic Labour Act/HR management).\n"
+                "- NO INVENTED EXAMPLE CITATIONS IN REQUIRED_FIX (CRITICAL): NEVER write fabricated 'e.g., Author (2020)...' example citations or demand specific statistical studies that do not exist in the student's draft. When an unsupported statistical claim appears, instruct the student to replace the unverified statistic with qualitative analysis grounded in verified statutory/institutional frameworks.",
                 "- APA 7TH PUBLISHER LOCATION RULE: Under APA 7th Edition (2020+), publisher city/country locations were ELIMINATED—NEVER deduct marks or ask the student to add publisher locations.",
                 "- APA 7TH PUBLISHER LOCATION RULE: Under APA 7th Edition (2020+), publisher city/country locations were ELIMINATED—NEVER deduct marks or ask the student to add publisher locations.",
                 "- APA 7TH STATUTE, TEXTBOOK & INSTITUTIONAL REPORT DOI/URL RULE (CRITICAL): Under APA 7th Edition, enacted Ghanaian Acts of Parliament (Act 843, Act 857, Act 851, Act 651), standard print textbooks (e.g., Johns, Potter & Perry, Brunner & Suddarth, Myles, Cheesbrough, Harrison's), and institutional reports or clinical guidelines from WHO, Ghana Health Service (GHS), Ministry of Health (MoH), N&MC, AHPC, or MDC do NOT carry Crossref DOIs and do NOT require URLs—NEVER flag missing DOIs or missing URLs on WHO reports, GHS/MoH guidelines, government Acts, or print textbooks, and NEVER ask the student to add unverified DOIs/URLs.",
@@ -1821,7 +1841,7 @@ class AssignmentHumanizeView(APIView):
                     "STRICT DOCUMENT CORRECTION RULES (CONSERVATIVE, COMPLETE & ACCURATE):",
                     "1. MANDATORY COMPLETE REFERENCES SECTION (CRITICAL): You MUST end the paper with the complete '## 6. References' section containing 6 to 8 formatted APA 7th references matching EVERY in-text citation in the body. NEVER stop early or omit the References section.",
                     "2. Correct factual, clinical, medical terminology (e.g., cardi/o, hepat/o), statutory (Act 857, Act 843), and grammatical errors.",
-                    "3. Remove any fabricated percentages, invented pilot studies, or guessed statutory section numbers (§ 12, § 15) rather than replacing them with new guesses.",
+                    "3. Remove any fabricated percentages, invented pilot studies, or guessed statutory section numbers (§ 12, § 15)—and NEVER invent a new citation or fake study to satisfy an auditor suggestion; replace unsupported quantitative claims with accurate qualitative analysis grounded in the verified references.",
                     f"4. Ensure 100% two-way citation parity in {citation_style}: every source cited in the text MUST appear as a complete bibliographic entry in References, and every entry in References MUST be cited in the text.",
                     f"5. Calibrate writing to an articulate {programme} ({level}) student—clear, accurate, and defensible without unnecessarily convoluted vocabulary.",
                     "6. Format every entry in Section 6 References strictly in APA 7th Edition with italicized book/journal titles using single asterisks (*Title*), alphabetical order, and real DOIs from the verified list above where applicable—never invent URLs or DOIs.",
