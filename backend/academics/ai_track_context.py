@@ -570,14 +570,13 @@ def build_assignment_system_prompt(
     )
 
 
-def get_track_reference_bank(
-    programme_or_council: str = "",
-    programme_scope: str = "",
-    course_title: str = "",
-    **kwargs,
-) -> str:
+def get_track_reference_bank(*args, **kwargs) -> str:
     """Returns a strictly curated, real bibliographic reference bank tailored to every N&MC, AHPC, and MDC programme."""
-    if (programme_scope or "").strip().lower() == "general_course":
+    programme_or_council = str(args[0]) if len(args) >= 1 and args[0] else str(kwargs.get("programme_or_council") or kwargs.get("programme") or "")
+    extra_pos = " ".join(str(a) for a in args[1:] if a)
+    programme_scope = str(kwargs.get("programme_scope") or "").strip().lower()
+    course_title = str(kwargs.get("course_title") or "").strip()
+    if programme_scope == "general_course":
         return (
             "VERIFIED REFERENCE BANK — GENERAL & MANAGEMENT COURSES (SELECT ONLY 5 TO 7 SOURCES RELEVANT TO THE COURSE — NEVER INVENT URLS):\n"
             "1. Robbins, S. P., & Judge, T. A. (2022). Organizational behavior (19th ed.). Pearson.\n"
@@ -587,7 +586,7 @@ def get_track_reference_bank(
             "5. Republic of Ghana. (2003). Labour Act, 2003 (Act 651). Ghana Publishing Corporation.\n"
             "6. Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation."
         )
-    raw = f"{programme_or_council or ''} {course_title or ''}".strip().lower()
+    raw = f"{programme_or_council} {extra_pos} {course_title}".strip().lower()
 
     # 1. Health Information Management (HIM - AHPC)
     if any(k in raw for k in ["health information", "him", "medical records", "biostatistics", "coding"]):
