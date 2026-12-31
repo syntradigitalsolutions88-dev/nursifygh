@@ -136,6 +136,7 @@ export default function PowerPointStudioPage() {
     const [customAccentHex, setCustomAccentHex] = useState<string>("")
     const [polishingNotes, setPolishingNotes] = useState<boolean>(false)
     const [includeVisuals, setIncludeVisuals] = useState<boolean>(true)
+    const [programmeFocusMode, setProgrammeFocusMode] = useState<"auto" | "programme_specific" | "general_course">("auto")
     const [includeSpeakerNotes, setIncludeSpeakerNotes] = useState<boolean>(true)
     const pptxTemplateInputRef = useRef<HTMLInputElement | null>(null)
 
@@ -499,14 +500,23 @@ export default function PowerPointStudioPage() {
         setGenerating(true)
         try {
             const contentSlideGoal = Math.max(2, Number(slideCountTarget || 8) - 2)
+            const contextRule =
+                programmeFocusMode === "general_course"
+                    ? "4. Answer directly on the course subject matter (e.g. Human Resources, Management, Ethics, Communication, Research) with Ghanaian organizational/health-sector context where relevant — DO NOT force unrelated programme jargon (no ICD-10, DHIMS2, LHIMS, or nursing care plans unless explicitly asked)."
+                    : programmeFocusMode === "programme_specific"
+                      ? `4. Frame clinical, operational, and regulatory examples specifically for ${programme.trim() || "the student's programme"} under Ghanaian standards (MoH, GHS, Act 857, WHO).`
+                      : "4. Auto-detect course scope: if the topic is a general management, HRM, ethics, or communication course, keep slides strictly on that subject without unrelated programme jargon; if it is a clinical/technical topic, apply accurate Ghanaian regulatory/clinical context."
+
             const slideGuide = [
                 `Create an executive, lecturer-ready academic seminar presentation of ${contentSlideGoal} content slides (plus cover and outline).`,
                 "STRICT SLIDE FORMAT RULES:",
                 "1. Use clean formal titles in Title Case with '## Slide Title' — DO NOT put section numbers like '1.1', '3.2', or '4.' in slide titles.",
-                "2. Under each slide heading, write exactly 4 or 5 concise, complete academic bullet points ('- Bullet text'), 12 to 18 words each, using formal third-person tertiary health/academic English.",
+                "2. Under each slide heading, write exactly 4 or 5 direct, non-repetitive academic bullet points ('- Bullet text'), 12 to 18 words each, going straight to the point without filler.",
                 "3. DO NOT include any Markdown tables, pipe characters ('|'), or divider lines ('|---|'). Convert any comparative data into clear, parallel bullet points.",
-                "4. Include evidence-based Ghanaian clinical/institutional context (MOH, GHS, NMC, LHIMS, DHIMS2, or relevant academic frameworks) where appropriate, ending with a '## Key References (APA 7th)' slide.",
-                "5. After the bullets on each slide, add 'Speaker Notes: ' followed by 2-3 natural spoken sentences for oral delivery.",
+                contextRule,
+                "5. ZERO FABRICATED FIGURES: Never invent percentages, sample sizes, headcounts, or fake hospital audit scores unless supplied in the notes.",
+                "6. End with a '## Key References (APA 7th)' slide containing 5 to 6 distinct, real, verified sources cited in the slides — NEVER repeat sequential Act numbers or years.",
+                "7. After the bullets on each slide, add 'Speaker Notes: ' followed by 2-3 natural spoken sentences for oral delivery.",
                 sourceNotes.trim() ? `Incorporate these lecture/case notes:\n${sourceNotes.trim()}` : "",
             ]
                 .filter(Boolean)
@@ -523,8 +533,9 @@ export default function PowerPointStudioPage() {
                 citation_style: "APA 7th Edition",
                 word_target: "900-1200 words",
                 deep_research: true,
+                programme_focus_mode: programmeFocusMode,
                 table_mode: "none",
-                school_rules: `Institution: ${institution}; Programme: ${programme} (${level}); Formal Academic Seminar Slide Deck (${slideCountTarget} total slides, zero Markdown tables).`,
+                school_rules: `Institution: ${institution}; Programme: ${programme} (${level}); Formal Academic Seminar Slide Deck (${slideCountTarget} total slides, zero Markdown tables, zero fabricated statistics).`,
                 topic: topic.trim(),
                 extra_instructions: slideGuide,
             }
@@ -1073,6 +1084,40 @@ export default function PowerPointStudioPage() {
                                         </div>
                                     </div>
                                 )}
+                            </div>
+
+                            <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-2.5 space-y-1.5">
+                                <div className="flex items-center justify-between gap-1">
+                                    <span className="text-[11px] font-extrabold text-slate-900">
+                                        Programme Context Framing
+                                    </span>
+                                    <span className="text-[10px] text-slate-500">
+                                        Smart scope filter
+                                    </span>
+                                </div>
+                                <div className="grid grid-cols-3 gap-1">
+                                    {(
+                                        [
+                                            { id: "auto", title: "Auto-Detect", sub: "Smart scope" },
+                                            { id: "programme_specific", title: "My Programme", sub: "Track depth" },
+                                            { id: "general_course", title: "Subject-Only", sub: "General course" },
+                                        ] as const
+                                    ).map((opt) => (
+                                        <button
+                                            key={opt.id}
+                                            type="button"
+                                            onClick={() => setProgrammeFocusMode(opt.id)}
+                                            className={`text-left rounded-lg border px-2 py-1.5 transition cursor-pointer ${
+                                                programmeFocusMode === opt.id
+                                                    ? "border-amber-600 bg-amber-50 ring-1 ring-amber-600"
+                                                    : "border-slate-200 bg-white hover:bg-slate-50"
+                                            }`}
+                                        >
+                                            <div className="text-[11px] font-extrabold text-slate-900 leading-tight">{opt.title}</div>
+                                            <div className="text-[10px] text-slate-500 leading-tight">{opt.sub}</div>
+                                        </button>
+                                    ))}
+                                </div>
                             </div>
 
                             <button

@@ -502,7 +502,7 @@ def _sanitize_references_and_citations(text: str, citation_style: str = "APA 7th
     """
     cleaned = _fix_ghana_statutory_accuracy(text)
     ref_match = re.search(
-        r"(^##\s*(?:\d+\.\s*)?(?:References|Bibliography|Works Cited)[^\n]*\n)(.*)$",
+        r"(^##\s*(?:\d+\.\s*)?(?:(?:Key|Selected|Academic|Core)\s+)?(?:References|Bibliography|Works Cited)[^\n]*\n)(.*)$",
         cleaned,
         flags=re.IGNORECASE | re.MULTILINE | re.DOTALL,
     )

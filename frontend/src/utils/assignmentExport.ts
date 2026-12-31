@@ -594,7 +594,7 @@ function sanitizeExportReferences(markdown: string): string {
         .replace(/Ghana Data Protection Authority/gi, "Data Protection Commission, Ghana")
         .replace(/\(GDPA\s+(20\d{2})\)/g, "(DPC $1)")
 
-    const refHeaderRegex = /(^##\s*(?:\d+\.\s*)?(?:References|Bibliography|Works Cited)[^\n]*\n)([\s\S]*)$/im
+    const refHeaderRegex = /(^##\s*(?:\d+\.\s*)?(?:(?:Key|Selected|Academic|Core)\s+)?(?:References|Bibliography|Works Cited)[^\n]*\n)([\s\S]*)$/im
     const match = text.match(refHeaderRegex)
     if (!match || match.index === undefined) return text
 
@@ -636,7 +636,7 @@ function sanitizeExportReferences(markdown: string): string {
         seenExact.add(exactKey)
         seenStems.add(stemKey)
         kept.push(cleanLine)
-        if (kept.length >= 10) break
+        if (kept.length >= 8) break
     }
 
     if (kept.length === 0) return text

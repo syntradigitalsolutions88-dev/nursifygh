@@ -222,12 +222,38 @@ export function exportAsDocx(title: string, subtitle: string, markdownText: stri
     triggerBlobDownload(buildZipBlob([{ path: "[Content_Types].xml", content: contentTypes }, { path: "_rels/.rels", content: rels }, { path: "word/document.xml", content: docXml }], "application/vnd.openxmlformats-officedocument.wordprocessingml.document"), `${sanitizeFilename(cleanTitle)}.docx`)
 }
 
+function sanitizeStudyPackPptxMarkdown(raw: string): string {
+    const text = raw
+        .replace(/Data Protection Act,\s*2012\s*\(Act\s*842\)/gi, "Data Protection Act, 2012 (Act 843)")
+        .replace(/Data Protection Act\s*\(Act\s*842\)/gi, "Data Protection Act, 2012 (Act 843)")
+        .replace(/Ghana Data Protection Authority\s*\(GDPA\)/gi, "Data Protection Commission (DPC)")
+        .replace(/Ghana Data Protection Authority/gi, "Data Protection Commission, Ghana")
+    const refMatch = text.match(/(^##\s*(?:\d+\.\s*)?(?:(?:Key|Selected|Academic|Core)\s+)?(?:References|Bibliography|Works Cited)[^\n]*\n)([\s\S]*)$/im)
+    if (!refMatch || refMatch.index === undefined) return text
+    const body = text.slice(0, refMatch.index).trimEnd()
+    const head = refMatch[1].trim()
+    const seen = new Set<string>()
+    const kept: string[] = []
+    for (const ln of refMatch[2].split(/\r?\n/).map((l) => l.trim()).filter(Boolean)) {
+        if (ln.startsWith("## ")) break
+        const stem = ln.toLowerCase().replace(/\b\d+\b/g, "#").replace(/[^a-z#]+/g, " ").trim().split(/\s+/).slice(0, 10).join(" ")
+        if (seen.has(stem)) continue
+        const years = ln.match(/\b(20\d{2}|21\d{2})\b/g) || []
+        if (years.some((y) => Number(y) > 2026)) continue
+        seen.add(stem)
+        kept.push(ln)
+        if (kept.length >= 8) break
+    }
+    return kept.length ? `${body}\n\n${head}\n\n${kept.join("\n")}` : text
+}
+
 export function exportAsPptx(title: string, subtitle: string, markdownText: string) {
+    markdownText = sanitizeStudyPackPptxMarkdown(markdownText)
     const cleanTitle = stripMarkdownTokens(title) || "NursifyGH Lecture Slides"
     const cleanSub = stripMarkdownTokens(subtitle) || "NursifyGH | Study. Practise. Excel."
     interface SlideData { heading: string; bullets: string[] }
     const slides: SlideData[] = []
-    let cur: SlideData = { heading: "Key Clinical Concepts", bullets: [] }
+    let cur: SlideData = { heading: "Key Academic & Clinical Concepts", bullets: [] }
     for (const raw of markdownText.split(/\r?\n/)) {
         const t = raw.trim()
         if (!t) continue
