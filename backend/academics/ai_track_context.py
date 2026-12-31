@@ -571,46 +571,94 @@ def build_assignment_system_prompt(
 
 
 def get_track_reference_bank(programme_or_council: str) -> str:
-    """Returns a strictly curated, real bibliographic reference bank tailored to the student's academic council/field."""
-    _, council_code = resolve_programme_and_council(programme_or_council)
+    """Returns a strictly curated, real bibliographic reference bank tailored to every N&MC, AHPC, and MDC programme."""
+    raw = (programme_or_council or "").strip().lower()
 
-    if council_code == "NMC":
+    # 1. Health Information Management (HIM - AHPC)
+    if any(k in raw for k in ["health information", "him", "medical records", "biostatistics", "coding"]):
         return (
-            "VERIFIED REFERENCE BANK (SELECT ONLY 5 TO 7 SOURCES DIRECTLY RELEVANT TO THE COURSE & TOPIC — NEVER INVENT WHO TITLES OR ISBN URLS):\n"
-            "1. Potter, P. A., Perry, A. G., Stockert, P. A., & Hall, A. M. (2021). Fundamentals of nursing (10th ed.). Elsevier.\n"
-            "2. Hinkle, J. L., & Cheever, K. H. (2022). Brunner & Suddarth's textbook of medical-surgical nursing (15th ed.). Wolters Kluwer.\n"
-            "3. World Health Organization. (2021). Global patient safety action plan 2021–2030: Towards eliminating avoidable harm in health care. World Health Organization.\n"
-            "4. World Health Organization. (2010). Framework for action on interprofessional education and collaborative practice. World Health Organization.\n"
-            "5. Herdman, T. H., Kamitsuru, S., & Lopes, C. T. (Eds.). (2024). NANDA International nursing diagnoses: Definitions and classification 2024–2026 (13th ed.). Thieme.\n"
-            "6. Ministry of Health, Ghana. (2017). Standard treatment guidelines (7th ed.). Ghana National Drugs Programme (GNDP), Ministry of Health.\n"
-            "7. Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.\n"
-            "8. Nursing and Midwifery Council of Ghana. (2017). Code of professional conduct and ethics for nurses and midwives in Ghana. N&MC Ghana.\n"
-            "9. Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857). Ghana Publishing Corporation.\n"
-            "10. Republic of Ghana. (2012). Public Health Act, 2012 (Act 851). Ghana Publishing Corporation.\n"
-            "11. Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation.\n"
-            "12. Marshall, J. E., & Raynor, M. D. (Eds.). (2020). Myles textbook for midwives (17th ed.). Elsevier."
-        )
-
-    if council_code in {"AHPC", "MDC"}:
-        return (
-            "VERIFIED REFERENCE BANK (SELECT ONLY 5 TO 7 SOURCES DIRECTLY RELEVANT TO THE COURSE & TOPIC — NEVER INVENT WHO TITLES OR ISBN URLS):\n"
-            "1. World Health Organization. (2019). International statistical classification of diseases and related health problems (10th rev., 5th ed.). World Health Organization.\n"
-            "2. World Health Organization. (2021). Global strategy on digital health 2020–2025. World Health Organization.\n"
-            "3. Chabner, D. E. (2021). The language of medicine (12th ed.). Elsevier.\n"
-            "4. Gylys, B. A., & Wedding, M. E. (2021). Medical terminology systems: A body systems approach (9th ed.). F. A. Davis Company.\n"
-            "5. Johns, M. L. (2020). Health information management technology: An applied approach (6th ed.). American Health Information Management Association (AHIMA).\n"
-            "6. Ministry of Health, Ghana. (2017). Standard treatment guidelines (7th ed.). Ghana National Drugs Programme (GNDP), Ministry of Health.\n"
-            "7. Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.\n"
+            "VERIFIED REFERENCE BANK — HEALTH INFORMATION MANAGEMENT (SELECT ONLY 5 TO 7 SOURCES RELEVANT TO THE TOPIC — NEVER INVENT URLS):\n"
+            "1. Johns, M. L. (2020). Health information management technology: An applied approach (6th ed.). American Health Information Management Association (AHIMA).\n"
+            "2. World Health Organization. (2019). International statistical classification of diseases and related health problems (10th rev., 5th ed.). World Health Organization.\n"
+            "3. World Health Organization. (2021). Global strategy on digital health 2020–2025. World Health Organization.\n"
+            "4. Chabner, D. E. (2021). The language of medicine (12th ed.). Elsevier.\n"
+            "5. Gylys, B. A., & Wedding, M. E. (2021). Medical terminology systems: A body systems approach (9th ed.). F. A. Davis Company.\n"
+            "6. Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.\n"
+            "7. Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation.\n"
             "8. Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857). Ghana Publishing Corporation.\n"
-            "9. Republic of Ghana. (2012). Public Health Act, 2012 (Act 851). Ghana Publishing Corporation.\n"
-            "10. Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation."
+            "9. Republic of Ghana. (2012). Public Health Act, 2012 (Act 851). Ghana Publishing Corporation."
         )
 
+    # 2. Medical Laboratory Science (MLS - AHPC)
+    if any(k in raw for k in ["medical laboratory", "mls", "lab science", "haematology", "microbiology", "clinical chemistry"]):
+        return (
+            "VERIFIED REFERENCE BANK — MEDICAL LABORATORY SCIENCE (SELECT ONLY 5 TO 7 SOURCES RELEVANT TO THE TOPIC — NEVER INVENT URLS):\n"
+            "1. Cheesbrough, M. (2006). District laboratory practice in tropical countries (2nd ed., Parts 1 & 2). Cambridge University Press.\n"
+            "2. Rifai, N., Horvath, A. R., & Wittwer, C. T. (Eds.). (2018). Tietz fundamentals of clinical chemistry and molecular diagnostics (8th ed.). Elsevier.\n"
+            "3. Hoffbrand, A. V., & Steensma, D. P. (2020). Hoffbrand's essential haematology (8th ed.). Wiley-Blackwell.\n"
+            "4. World Health Organization. (2011). Laboratory quality management system: Handbook. World Health Organization.\n"
+            "5. Ministry of Health, Ghana. (2017). Standard treatment guidelines (7th ed.). Ghana National Drugs Programme (GNDP), Ministry of Health.\n"
+            "6. Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857). Ghana Publishing Corporation.\n"
+            "7. Republic of Ghana. (2012). Public Health Act, 2012 (Act 851). Ghana Publishing Corporation.\n"
+            "8. Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation."
+        )
+
+    # 3. Physician Assistantship / Clinical Medicine / Medical Doctor (PA / CMH / MDC)
+    if any(k in raw for k in ["physician assistant", "clinical medicine", "medical doctor", "mbchb", "mdc", "cmh"]):
+        return (
+            "VERIFIED REFERENCE BANK — PHYSICIAN ASSISTANTSHIP & CLINICAL MEDICINE (SELECT ONLY 5 TO 7 SOURCES RELEVANT TO THE TOPIC — NEVER INVENT URLS):\n"
+            "1. Loscalzo, J., Fauci, A. S., Kasper, D. L., Hauser, S. L., Longo, D. L., & Jameson, J. L. (Eds.). (2022). Harrison's principles of internal medicine (21st ed.). McGraw-Hill.\n"
+            "2. Bickley, L. S., Szilagyi, P. G., & Hoffman, R. M. (2021). Bates' guide to physical examination and history taking (13th ed.). Wolters Kluwer.\n"
+            "3. Katzung, B. G., & Vanderah, T. W. (Eds.). (2021). Basic and clinical pharmacology (15th ed.). McGraw-Hill.\n"
+            "4. Ministry of Health, Ghana. (2017). Standard treatment guidelines (7th ed.). Ghana National Drugs Programme (GNDP), Ministry of Health.\n"
+            "5. Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.\n"
+            "6. World Health Organization. (2021). Global patient safety action plan 2021–2030: Towards eliminating avoidable harm in health care. World Health Organization.\n"
+            "7. Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857). Ghana Publishing Corporation.\n"
+            "8. Republic of Ghana. (2012). Public Health Act, 2012 (Act 851). Ghana Publishing Corporation."
+        )
+
+    # 4. Health Education & Promotion / Public Health / Disease Control / Nutrition (AHPC)
+    if any(k in raw for k in ["health education", "health promotion", "hep", "disease control", "public health", "nutrition", "dietetics", "environmental health"]):
+        return (
+            "VERIFIED REFERENCE BANK — PUBLIC HEALTH, HEALTH PROMOTION & ALLIED HEALTH (SELECT ONLY 5 TO 7 SOURCES RELEVANT TO THE TOPIC — NEVER INVENT URLS):\n"
+            "1. Bonita, R., Beaglehole, R., & Kjellström, T. (2006). Basic epidemiology (2nd ed.). World Health Organization.\n"
+            "2. Glanz, K., Rimer, B. K., & Viswanath, K. (Eds.). (2015). Health behavior: Theory, research, and practice (5th ed.). Jossey-Bass.\n"
+            "3. World Health Organization. (2021). Health promotion glossary of terms 2021. World Health Organization.\n"
+            "4. Ministry of Health, Ghana. (2020). National health policy: Ensuring healthy lives for all (Rev. ed.). Ministry of Health, Ghana.\n"
+            "5. Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.\n"
+            "6. Republic of Ghana. (2012). Public Health Act, 2012 (Act 851). Ghana Publishing Corporation.\n"
+            "7. Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857). Ghana Publishing Corporation.\n"
+            "8. Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation."
+        )
+
+    # 5. Other Allied Health & Pharmacy Programmes (Physiotherapy, Radiography, Optometry, Pharmacy, Dental)
+    if any(k in raw for k in ["physiotherapy", "radiography", "medical imaging", "optometry", "pharmacy", "dental", "allied", "ahpc"]):
+        return (
+            "VERIFIED REFERENCE BANK — ALLIED HEALTH & PHARMACEUTICAL SCIENCES (SELECT ONLY 5 TO 7 SOURCES RELEVANT TO THE TOPIC — NEVER INVENT URLS):\n"
+            "1. World Health Organization. (2021). Global patient safety action plan 2021–2030: Towards eliminating avoidable harm in health care. World Health Organization.\n"
+            "2. World Health Organization. (2010). Framework for action on interprofessional education and collaborative practice. World Health Organization.\n"
+            "3. Ministry of Health, Ghana. (2017). Standard treatment guidelines (7th ed.). Ghana National Drugs Programme (GNDP), Ministry of Health.\n"
+            "4. Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.\n"
+            "5. Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857). Ghana Publishing Corporation.\n"
+            "6. Republic of Ghana. (2012). Public Health Act, 2012 (Act 851). Ghana Publishing Corporation.\n"
+            "7. Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation."
+        )
+
+    # 6. Nursing & Midwifery Programmes (N&MC — RGN, RM, RCN, RPN / Mental Health)
     return (
-        "VERIFIED REFERENCE BANK (USE ONLY VERIFIABLE PEER-REVIEWED TEXTBOOKS, STATUTES, AND AUTHORITATIVE REPORTS — NEVER INVENT URLS OR ISBN NUMBERS):\n"
-        "1. Creswell, J. W., & Creswell, J. D. (2023). Research design: Qualitative, quantitative, and mixed methods approaches (6th ed.). SAGE Publications.\n"
-        "2. World Health Organization. (2021). Global patient safety action plan 2021–2030: Towards eliminating avoidable harm in health care. World Health Organization.\n"
-        "3. Republic of Ghana. (1992). Constitution of the Republic of Ghana, 1992. Ghana Publishing Corporation.\n"
-        "4. Republic of Ghana. (2003). Labour Act, 2003 (Act 651). Ghana Publishing Corporation.\n"
-        "5. Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation."
+        "VERIFIED REFERENCE BANK — NURSING & MIDWIFERY (SELECT ONLY 5 TO 7 SOURCES DIRECTLY RELEVANT TO THE COURSE & TOPIC — NEVER INVENT WHO TITLES OR ISBN URLS):\n"
+        "1. Potter, P. A., Perry, A. G., Stockert, P. A., & Hall, A. M. (2021). Fundamentals of nursing (10th ed.). Elsevier.\n"
+        "2. Hinkle, J. L., & Cheever, K. H. (2022). Brunner & Suddarth's textbook of medical-surgical nursing (15th ed.). Wolters Kluwer.\n"
+        "3. Marshall, J. E., & Raynor, M. D. (Eds.). (2020). Myles textbook for midwives (17th ed.). Elsevier.\n"
+        "4. Morgan, K. I., & Townsend, M. C. (2021). Townsend's psychiatric mental health nursing: Concepts of care in evidence-based practice (10th ed.). F. A. Davis Company.\n"
+        "5. Herdman, T. H., Kamitsuru, S., & Lopes, C. T. (Eds.). (2024). NANDA International nursing diagnoses: Definitions and classification 2024–2026 (13th ed.). Thieme.\n"
+        "6. World Health Organization. (2021). Global patient safety action plan 2021–2030: Towards eliminating avoidable harm in health care. World Health Organization.\n"
+        "7. World Health Organization. (2010). Framework for action on interprofessional education and collaborative practice. World Health Organization.\n"
+        "8. Ministry of Health, Ghana. (2017). Standard treatment guidelines (7th ed.). Ghana National Drugs Programme (GNDP), Ministry of Health.\n"
+        "9. Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.\n"
+        "10. Nursing and Midwifery Council of Ghana. (2017). Code of professional conduct and ethics for nurses and midwives in Ghana. N&MC Ghana.\n"
+        "11. Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857). Ghana Publishing Corporation.\n"
+        "12. Republic of Ghana. (2012). Public Health Act, 2012 (Act 851). Ghana Publishing Corporation.\n"
+        "13. Republic of Ghana. (2012). Mental Health Act, 2012 (Act 846). Ghana Publishing Corporation.\n"
+        "14. Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation."
     )
