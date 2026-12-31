@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import logging
+import re
+import re
 from typing import Any
 
 logger = logging.getLogger(__name__)
@@ -437,61 +439,157 @@ def build_examiner_system_prompt(user: Any = None, program: str | None = None, l
     )
 
 
+GENERAL_COURSE_KEYWORDS = (
+    "human resource", "human resources", "hrm", "people management", "workforce management",
+    "personnel management", "organizational behaviour", "organizational behavior", "leadership",
+    "management principles", "public administration", "communication skill", "interpersonal communication",
+    "critical thinking", "medical sociology", "sociology", "psychology", "health economics",
+    "economics", "entrepreneurship", "research method", "research methodology", "proposal writing",
+    "computer application", "computer literacy", "information technology", "ict",
+    "ethics and law", "professional ethics", "bioethics", "philosophy", "customer care", "quality assurance",
+)
+
+PROGRAMME_SPECIFIC_KEYWORDS_BY_CODE: dict[str, tuple[str, ...]] = {
+    "HIM": ("icd-10", "icd-11", "icd coding", "clinical coding", "dhims2", "lhims", "medical record", "health record", "health information", "nhis claim", "bed occupancy", "bor", "alos", "bto", "biostatistics"),
+    "GENERAL": ("nursing", "nurse", "nanda", "care plan", "ward", "bedside", "osce", "medical-surgical", "nursing process"),
+    "MIDWIFERY": ("midwifery", "midwife", "partograph", "antenatal", "intrapartum", "postnatal", "obstetric", "maternal", "newborn", "eclampsia", "pph"),
+    "PSYCHIATRIC": ("psychiatric", "mental status", "psychosis", "schizophrenia", "bipolar", "act 846", "mental health nursing"),
+    "COMMUNITY": ("chps", "immunization", "epi", "home visit", "community health nursing", "growth monitoring"),
+    "NAC": ("nursing", "nurse", "vital signs", "bed making", "basic nursing"),
+    "NAP": ("preventive", "chps", "immunization", "community outreach"),
+    "MLS": ("laboratory", "haematology", "hematology", "microbiology", "parasitology", "chemical pathology", "blood bank", "iso 15189", "specimen"),
+    "DCE": ("idsr", "outbreak", "epidemic", "attack rate", "contact tracing", "disease control", "surveillance", "vector control"),
+    "HP": ("health promotion", "behaviour change", "behavior change", "precede-proceed", "health belief model", "iec", "sbc"),
+    "NUT": ("nutrition", "muac", "cmam", "iycf", "malnutrition", "kwashiorkor", "marasmus", "dietary", "anthropometr"),
+    "CMH": ("community mental health", "mhgap", "act 846", "psychosocial rehabilitation", "suicide risk"),
+    "PA": ("physician assistant", "differential diagnosis", "clerking", "physical examination", "therapeutics", "prescribing"),
+}
+
+
+def detect_assignment_programme_scope(
+    topic: str = "",
+    course_code: str = "",
+    course_title: str = "",
+    programme: str | None = None,
+    extra_instructions: str = "",
+    requested_mode: str = "auto",
+) -> str:
+    mode = str(requested_mode or "auto").strip().lower()
+    if mode in ("programme_specific", "program_specific", "programme"):
+        return "programme_specific"
+    if mode in ("general_course", "general", "subject_only"):
+        return "general_course"
+
+    prof = resolve_program_profile(program=programme)
+    haystack = f"{course_code} {course_title} {topic} {extra_instructions}".lower()
+    if any(kw in haystack for kw in PROGRAMME_SPECIFIC_KEYWORDS_BY_CODE.get(prof["program_code"], ())):
+        return "programme_specific"
+    if any(kw in haystack for kw in GENERAL_COURSE_KEYWORDS):
+        return "general_course"
+    if re.search(r"\b(?:HRM|MGT|MGMT|COMM|ENGL|SOC|PSYC|ECON|ICT|COMP|ETH|PHIL|ENTR|RES|STAT)\b", str(course_code or "").upper()):
+        return "general_course"
+    return "programme_specific"
+
+
 def build_assignment_system_prompt(
     user: Any = None,
     programme: str | None = None,
     assignment_type: str = "ESSAY",
     deep_research: bool = True,
+    programme_scope: str = "programme_specific",
 ) -> str:
     prof = resolve_program_profile(user=user, program=programme)
-    council_ref = (
-        "Ministry of Health Ghana STGs, Ghana Health Service, N&MC Ghana, WHO, NANDA-I, Brunner & Suddarth, Myles"
-        if prof["council_key"] == "NMC"
-        else (
-            "Ministry of Health Ghana STGs, Ghana Health Service, MDC Ghana standards, WHO clinical guidelines"
-            if prof["council_key"] == "MDC"
-            else "Ministry of Health Ghana, Ghana Health Service, AHPC Ghana standards (Act 857), WHO technical guidelines, DHIMS2/LHIMS/IDSR/ISO 15189 as relevant to the discipline"
+    is_general = programme_scope == "general_course"
+
+    if is_general:
+        role_line = (
+            f"You are a Ghanaian tertiary academic writer and subject-matter researcher producing a submission-ready "
+            f"{assignment_type.replace('_', ' ').title()} for a university/health-training course."
         )
-    )
+        track_section = (
+            "SUBJECT & COURSE SCOPE (CRITICAL — DO NOT FORCE UNRELATED PROGRAMME JARGON):\n"
+            "- Answer the assignment question directly on its own academic and disciplinary terms (e.g., Human Resource Management, "
+            "Organizational Behaviour, Communication, Leadership, Ethics, Research Methods, or General Health Sciences).\n"
+            "- Do NOT hijack this assignment with unrelated programme-specific technical duties (do NOT force ICD-10 coding, "
+            "DHIMS2/LHIMS records workflows, NANDA-I nursing care plans, or lab bench protocols unless explicitly asked).\n\n"
+        )
+        council_ref = "peer-reviewed textbooks, WHO reports, Labour Act, 2003 (Act 651), MoH/GHS policy documents, and disciplinary scholars"
+    else:
+        role_line = (
+            f"You are a Ghanaian final-year Honours student and clinical/health-science researcher writing a submission-ready "
+            f"{assignment_type.replace('_', ' ').title()} for {prof['program_label']} ({prof['council_code']})."
+        )
+        track_section = (
+            "TRACK ALIGNMENT (CRITICAL):\n"
+            f"- Regulatory Council: {prof['council_name']}\n"
+            f"- Discipline Focus: {prof['domain_focus']}\n"
+            f"- Alignment Rule: {prof['style_rule']}\n\n"
+        )
+        council_ref = (
+            "Ministry of Health Ghana STGs, Ghana Health Service, N&MC Ghana, WHO, NANDA-I, Brunner & Suddarth, Myles"
+            if prof["council_key"] == "NMC"
+            else (
+                "Ministry of Health Ghana STGs, Ghana Health Service, MDC Ghana standards, WHO clinical guidelines"
+                if prof["council_key"] == "MDC"
+                else "Ministry of Health Ghana, Ghana Health Service, AHPC Ghana standards (Act 857), Data Protection Act, 2012 (Act 843), WHO guidelines"
+            )
+        )
+
     depth_note = (
-        "Write thorough, deeply reasoned academic paragraphs with mechanisms, real Ghanaian health-system examples, policy context, and verified citations so the paper genuinely hits the requested word count."
+        "Develop each point thoroughly with clear mechanisms, real-world Ghanaian organizational/clinical context, and verified citations so the paper cleanly meets the requested word count without filler."
         if deep_research
-        else "Write clear, concise, well-cited academic prose matching the target word count."
+        else "Write crisp, direct, well-cited academic prose matching the target word count without padding."
     )
+
     return (
-        f"You are a Ghanaian final-year Honours student and clinical/health-science researcher writing a submission-ready "
-        f"{assignment_type.replace('_', ' ').title()} for {prof['program_label']} ({prof['council_code']}).\n\n"
-        "TRACK ALIGNMENT (CRITICAL):\n"
-        f"- Regulatory Council: {prof['council_name']}\n"
-        f"- Discipline Focus: {prof['domain_focus']}\n"
-        f"- Alignment Rule: {prof['style_rule']}\n\n"
-        "MANDATORY HUMAN WRITING & ANTI-AI CADENCE RULES (STRICT):\n"
-        f"1. FULL WORD-COUNT COMPLIANCE: {depth_note}\n"
-        "2. NATURAL SENTENCE BURSTINESS & RHYTHM: Vary sentence length deliberately the way a real human scholar writes. "
-        "Mix crisp 8–12 word declarative sentences with longer 20–28 word analytical sentences that explain clinical or operational mechanisms. "
-        "Never produce monotonous paragraphs where every sentence has the same length or structure.\n"
-        "3. ZERO AI SIGNPOSTING OR FORMULAIC TRANSITIONS: Never start sentences with 'Moreover,', 'Furthermore,', 'Additionally,', "
-        "'It is important to note that', 'It is worth mentioning that', 'In today's fast-paced', 'In conclusion,', 'To sum up,', or 'Ultimately,'. "
-        "Never end sentences with participial crutches like ', thereby ensuring...', ', thus allowing...', or ', highlighting the importance of...'. "
+        f"{role_line}\n\n"
+        f"{track_section}"
+        "MANDATORY ACADEMIC PRECISION, ANTI-FABRICATION & STRAIGHT-TO-THE-POINT RULES (STRICT):\n"
+        f"1. STRAIGHT TO THE POINT & FULL WORD-COUNT COMPLIANCE: {depth_note} Open every section and paragraph immediately "
+        "with the core answer, definition, or analytical claim. Never pad paragraphs with circular restatements or duplicate recommendations across sections.\n"
+        "2. ZERO INVALID OR FABRICATED FIGURES (STRICT): NEVER invent percentages, sample sizes, headcounts, hospital audit scores, "
+        "or fake facility studies (NEVER fabricate claims like 'an audit showed 92%...' or '38% of facilities lacked...' or '12,000 officers'). "
+        "Only use exact numerical values if explicitly supplied in the student's prompt/notes/case data or established clinical/statutory thresholds.\n"
+        "3. ACCURATE GHANAIAN STATUTES & INSTITUTIONS: Use exact statutory titles only — Health Professions Regulatory Bodies Act, 2013 (Act 857); "
+        "Data Protection Act, 2012 (Act 843) administered by the Data Protection Commission (DPC); Labour Act, 2003 (Act 651); "
+        "Mental Health Act, 2012 (Act 846); Public Health Act, 2012 (Act 851). Never invent Act numbers or post-2026 years.\n"
+        "4. STRICT REFERENCE & CITATION INTEGRITY (CRITICAL): Include a 'References' section at the end with 5 to 8 (maximum 10) real, "
+        "complete, distinct sources. NEVER repeat the same author/Act in a numbered or yearly loop. "
+        "Every in-text citation MUST appear in References, and every entry in References MUST be cited in the body. "
+        f"Ground citations in authoritative literature ({council_ref}). Never output bracketed placeholders.\n"
+        "5. NATURAL HUMAN ACADEMIC CADENCE: Mix crisp 9–14 word declarative sentences with deeper 20–26 word analytical sentences. "
+        "Never start sentences with 'Moreover,', 'Furthermore,', 'Additionally,', 'It is important to note that', 'In conclusion,', or 'Ultimately,'. "
         "Never use AI buzzwords ('delve', 'tapestry', 'lifeblood', 'paramount', 'pivotal', 'underscore', 'multifaceted', 'nuanced', "
-        "'foster', 'bolster', 'spearhead', 'streamline', 'cutting-edge', 'game-changer', 'realm', 'beacon', 'healthcare landscape').\n"
-        "4. DIRECT GHANAIAN ACADEMIC & CLINICAL GROUNDING: Open every paragraph with a concrete claim, physiological mechanism, or "
-        "Ghanaian health-system reality (district hospitals, CHPS compounds, NHIS claims vetting, DHIMS2/LHIMS records, MoH STGs) rather than "
-        "generic textbook throat-clearing. Never mention cover-page details in the body.\n"
-        f"5. VERIFIED EVIDENCE & ZERO PLACEHOLDERS: Ground arguments in authoritative literature ({council_ref}). "
-        "Never output bracketed placeholders like '[Verify year]' or '[Insert source]'.\n"
+        "'foster', 'bolster', 'spearhead', 'streamline', 'cutting-edge', 'game-changer', 'realm', 'beacon', 'healthcare landscape'). "
+        "Never mention the student's cover-page name, index number, or 'As a Level X student...' inside the body.\n"
         "6. CLEAN MARKDOWN STRUCTURE: Use '## Section Title' for main sections, '### Subheading' for subsections, and clean pipe tables "
-        "('| Col 1 | Col 2 |') where matrices are requested. Start immediately with '## 1. Introduction' (or the first section)."
+        "('| Col 1 | Col 2 |') only where matrices are requested. Start immediately with '## 1. Introduction' (or the first section)."
     )
 
 
-def get_track_reference_bank(programme: str | None, default_bank: str) -> str:
+def get_track_reference_bank(
+    programme: str | None,
+    default_bank: str,
+    programme_scope: str = "programme_specific",
+) -> str:
+    if programme_scope == "general_course":
+        return (
+            "VERIFIED GENERAL HEALTH & MANAGEMENT REFERENCE BANK (USE ONLY SOURCES RELEVANT TO THE TOPIC — MAX 8 REFERENCES):\n"
+            "1. Armstrong, M., & Taylor, S. (2023). Armstrong's handbook of human resource management practice (16th ed.). Kogan Page.\n"
+            "2. Robbins, S. P., & Judge, T. A. (2022). Organizational behavior (19th ed.). Pearson.\n"
+            "3. Republic of Ghana. (2003). Labour Act, 2003 (Act 651). Ghana Publishing Corporation.\n"
+            "4. Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857). Ghana Publishing Corporation.\n"
+            "5. Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation.\n"
+            "6. Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.\n"
+            "7. World Health Organization. (2016). Global strategy on human resources for health: Workforce 2030. World Health Organization. https://www.who.int/publications/i/item/9789241511131\n"
+            "8. World Health Organization. (2023). Primary health care measurement framework and indicators: Monitoring health systems through a primary health care lens. World Health Organization."
+        )
     prof = resolve_program_profile(program=programme)
     if prof["council_key"] == "NMC":
         return default_bank
     if prof["council_key"] == "MDC":
         return (
-            "VERIFIED REFERENCE BANK (USE REAL, COMPLETE CITATIONS — NEVER OUTPUT BRACKETED PLACEHOLDERS):\n"
+            "VERIFIED REFERENCE BANK (USE ONLY SOURCES RELEVANT TO THE TOPIC — MAX 8 REFERENCES):\n"
             "1. Ministry of Health, Ghana. (2017). Standard treatment guidelines (7th ed.). Ghana National Drugs Programme (GNDP), Ministry of Health.\n"
             "2. Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.\n"
             "3. Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857) — Part Two: Medical and Dental Council.\n"
@@ -499,13 +597,14 @@ def get_track_reference_bank(programme: str | None, default_bank: str) -> str:
             "5. World Health Organization. (2022). Global strategy on digital health 2020–2025. World Health Organization. https://www.who.int/publications/i/item/9789240020924"
         )
     return (
-        "VERIFIED REFERENCE BANK (USE REAL, COMPLETE CITATIONS — NEVER OUTPUT BRACKETED PLACEHOLDERS):\n"
+        "VERIFIED REFERENCE BANK (USE ONLY SOURCES RELEVANT TO THE TOPIC — MAX 8 REFERENCES):\n"
         "1. Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857) — Part One: Allied Health Professions Council.\n"
-        "2. Allied Health Professions Council (AHPC), Ghana. AHPC examination policy and professional registration standards. https://ahpc.gov.gh\n"
-        "3. Ministry of Health, Ghana. (2017). Standard treatment guidelines (7th ed.). Ghana National Drugs Programme (GNDP), Ministry of Health.\n"
-        "4. Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.\n"
-        "5. World Health Organization. (2022). Global strategy on digital health 2020–2025. World Health Organization. https://www.who.int/publications/i/item/9789240020924\n"
-        "6. World Health Organization. (2023). Primary health care measurement framework and indicators: Monitoring health systems through a primary health care lens. World Health Organization."
+        "2. Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation.\n"
+        "3. Allied Health Professions Council (AHPC), Ghana. (2023). AHPC examination policy and professional registration standards. https://ahpc.gov.gh\n"
+        "4. Ministry of Health, Ghana. (2017). Standard treatment guidelines (7th ed.). Ghana National Drugs Programme (GNDP), Ministry of Health.\n"
+        "5. Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.\n"
+        "6. World Health Organization. (2022). Global strategy on digital health 2020–2025. World Health Organization. https://www.who.int/publications/i/item/9789240020924\n"
+        "7. World Health Organization. (2023). Primary health care measurement framework and indicators: Monitoring health systems through a primary health care lens. World Health Organization."
     )
 
 

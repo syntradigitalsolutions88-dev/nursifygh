@@ -1711,6 +1711,7 @@ export default function AssignmentStudioPage({ defaultFormatMode = "document" }:
     const [referenceNotes, setReferenceNotes] = useState<string>("")
 
     const [deepResearch, setDeepResearch] = useState<boolean>(true)
+    const [programmeFocusMode, setProgrammeFocusMode] = useState<"auto" | "programme_specific" | "general_course">("auto")
     const [selectedPptxTemplate, setSelectedPptxTemplate] = useState<PptxTemplateId>("visual_clinical_rounds")
     const [formattedPaperTitle, setFormattedPaperTitle] = useState<string>("")
     const [loading, setLoading] = useState<boolean>(false)
@@ -2074,6 +2075,7 @@ ${formattedCitations.trim()}`
                 citation_style: citationStyle,
                 word_target: wordTarget,
                 deep_research: deepResearch,
+                programme_focus_mode: programmeFocusMode,
                 table_mode: tableMode,
                 school_rules: [
                     `Institution: ${institution}; Department: ${department}; Programme: ${programme} (${level}).`,
@@ -4632,6 +4634,52 @@ ${formattedCitations.trim()}`
                                 </div>
                             </div>
 
+                            <div className="rounded-xl border border-slate-200 bg-slate-50/85 p-3 space-y-2">
+                                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                                    <span className="text-xs font-extrabold text-slate-900">
+                                        Programme Context Framing
+                                    </span>
+                                    <span className="text-[11px] text-slate-600">
+                                        Controls whether your programme ({programme || "enrolled track"}) is woven into general courses
+                                    </span>
+                                </div>
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+                                    {(
+                                        [
+                                            {
+                                                id: "auto",
+                                                title: "Auto-Detect (Smart)",
+                                                sub: "Subject-only on general courses (HRM, Ethics, Comm); programme depth on clinical topics",
+                                            },
+                                            {
+                                                id: "programme_specific",
+                                                title: "Include My Programme",
+                                                sub: `Apply ${programme || "your programme"} examples & council framing`,
+                                            },
+                                            {
+                                                id: "general_course",
+                                                title: "Subject-Only (General)",
+                                                sub: "Answer strictly on the course topic without programme bias",
+                                            },
+                                        ] as const
+                                    ).map((opt) => (
+                                        <button
+                                            key={opt.id}
+                                            type="button"
+                                            onClick={() => setProgrammeFocusMode(opt.id)}
+                                            className={`text-left rounded-xl border px-2.5 py-2 transition cursor-pointer ${
+                                                programmeFocusMode === opt.id
+                                                    ? "border-teal-700 bg-teal-50/95 ring-1 ring-teal-700"
+                                                    : "border-slate-200 bg-white hover:bg-slate-50"
+                                            }`}
+                                        >
+                                            <div className="text-xs font-extrabold text-slate-900">{opt.title}</div>
+                                            <div className="text-[11px] text-slate-600 leading-snug mt-0.5">{opt.sub}</div>
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+
                             <label className="flex items-start gap-2.5 rounded-xl border border-teal-200 bg-teal-50/70 p-3 text-xs text-slate-800 cursor-pointer">
                                 <input
                                     type="checkbox"
@@ -4640,8 +4688,8 @@ ${formattedCitations.trim()}`
                                     className="mt-0.5 h-4 w-4 accent-teal-700 rounded cursor-pointer"
                                 />
                                 <span>
-                                    <strong className="text-teal-950">Active Deep Research &amp; Full Word-Count Engine:</strong>{" "}
-                                    Expands all sections to full university depth with verified Ghana MoH/GHS, WHO, and textbook citations.
+                                    <strong className="text-teal-950">Direct Deep Research &amp; Verified Citation Engine:</strong>{" "}
+                                    Goes straight to the point with verified literature, exact statutory titles, and zero fabricated statistics.
                                 </span>
                             </label>
                                 </div>

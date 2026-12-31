@@ -26,6 +26,7 @@ from rest_framework.views import APIView
 from academics.ghana_health_institutions import get_institution_grounding
 from academics.ai_track_context import (
     build_assignment_system_prompt,
+    detect_assignment_programme_scope,
     get_track_reference_bank,
     resolve_program_profile,
 )
@@ -463,6 +464,138 @@ def _humanize_academic_prose(text: str) -> str:
     return cleaned.strip()
 
 
+def _fix_ghana_statutory_accuracy(text: str) -> str:
+    """Correct common statutory naming errors in Ghanaian health and data law."""
+    out = re.sub(
+        r"Data Protection Act,\s*2012\s*\(Act\s*842\)",
+        "Data Protection Act, 2012 (Act 843)",
+        text,
+        flags=re.IGNORECASE,
+    )
+    out = re.sub(
+        r"Data Protection Act\s*\(Act\s*842\)",
+        "Data Protection Act, 2012 (Act 843)",
+        out,
+        flags=re.IGNORECASE,
+    )
+    out = re.sub(
+        r"Ghana Data Protection Authority\s*\(GDPA\)",
+        "Data Protection Commission (DPC)",
+        out,
+        flags=re.IGNORECASE,
+    )
+    out = re.sub(
+        r"Ghana Data Protection Authority",
+        "Data Protection Commission, Ghana",
+        out,
+        flags=re.IGNORECASE,
+    )
+    out = re.sub(r"\(GDPA\s+(20\d{2})\)", r"(DPC \1)", out)
+    return out
+
+
+def _sanitize_references_and_citations(text: str, citation_style: str = "APA 7th Edition") -> str:
+    """
+    Eliminate runaway repetitive reference loops (e.g., Data Protection Act 2023..2148),
+    strip hallucinated future years or truncated trailing fragments, cap reference count
+    to <= 10 unique verified items, and reconcile in-text citations with the reference list.
+    """
+    cleaned = _fix_ghana_statutory_accuracy(text)
+    ref_match = re.search(
+        r"(^##\s*(?:\d+\.\s*)?(?:References|Bibliography|Works Cited)[^\n]*\n)(.*)$",
+        cleaned,
+        flags=re.IGNORECASE | re.MULTILINE | re.DOTALL,
+    )
+    if not ref_match:
+        return cleaned
+
+    body = cleaned[: ref_match.start()].rstrip()
+    ref_heading = ref_match.group(1).strip()
+    ref_raw = ref_match.group(2).strip()
+
+    raw_lines = [ln.strip() for ln in ref_raw.splitlines() if ln.strip()]
+    entries: list[str] = []
+    for ln in raw_lines:
+        if ln.startswith("## "):
+            break
+        is_new_vancouver = bool(re.match(r"^\[?\d+\]?[.)]\s+", ln))
+        is_new_bullet = bool(re.match(r"^[-*•]\s+", ln))
+        is_new_author = bool(
+            re.match(
+                r"^(?:[A-Z][A-Za-z'’-]+(?:,\s*(?:[A-Z]\.|[A-Z][a-z]+)|\s+(?:Health|Data|Ministry|World|Allied|Nursing|Medical|Republic|Office|National|Institute|University|Department|Centre|Center|Commission|Council|Service|Organization|Organisation))|[A-Z]{2,}\b)",
+                ln,
+            )
+        )
+        if not entries or is_new_vancouver or is_new_bullet or (is_new_author and len(entries[-1]) > 35):
+            entries.append(re.sub(r"^[-*•]\s+", "", ln))
+        else:
+            entries[-1] = f"{entries[-1]} {ln}".strip()
+
+    seen_exact: set[str] = set()
+    stem_counts: dict[str, int] = {}
+    filtered: list[str] = []
+
+    for entry in entries:
+        item = re.sub(r"\s{2,}", " ", entry).strip()
+        item_no_num = re.sub(r"^\[?\d+\]?[.)]\s*", "", item).strip()
+
+        if len(item_no_num) < 22 or (
+            not item_no_num.endswith((".", ")"))
+            and "http" not in item_no_num.lower()
+            and not re.search(r"\b(19|20)\d{2}\b", item_no_num)
+        ):
+            continue
+
+        years = [int(y) for y in re.findall(r"\b(20\d{2}|21\d{2})\b", item_no_num)]
+        if any(y > 2026 for y in years):
+            continue
+
+        norm_exact = re.sub(r"[^a-z0-9]+", " ", item_no_num.lower()).strip()
+        if norm_exact in seen_exact:
+            continue
+
+        stem = re.sub(r"\b\d+\b", "#", item_no_num.lower())
+        stem = re.sub(r"[^a-z#]+", " ", stem).strip()
+        stem_prefix = " ".join(stem.split()[:10])
+        if stem_counts.get(stem_prefix, 0) >= 1:
+            continue
+
+        seen_exact.add(norm_exact)
+        stem_counts[stem_prefix] = stem_counts.get(stem_prefix, 0) + 1
+        filtered.append(item)
+
+        if len(filtered) >= 10:
+            break
+
+    is_vancouver = "vancouver" in (citation_style or "").lower()
+    if not is_vancouver and len(filtered) > 5:
+        body_lower = body.lower()
+        cited_matched: list[str] = []
+        for item in filtered:
+            lead = re.split(r"[.(]", re.sub(r"^\[?\d+\]?[.)]\s*", "", item), maxsplit=1)[0].strip().lower()
+            tokens = [
+                t
+                for t in re.findall(r"[a-z]{3,}", lead)
+                if t not in {"the", "and", "for", "of", "ghana", "act", "national", "ministry"}
+            ]
+            acronyms = re.findall(r"\b[A-Z]{2,6}\b", item[:70])
+            matched = any(tok in body_lower for tok in tokens[:2]) or any(ac.lower() in body_lower for ac in acronyms)
+            if matched:
+                cited_matched.append(item)
+        if len(cited_matched) >= 4:
+            filtered = cited_matched[:10]
+
+    if is_vancouver:
+        renumbered: list[str] = []
+        for idx, item in enumerate(filtered, 1):
+            stripped = re.sub(r"^\[?\d+\]?[.)]\s*", "", item).strip()
+            renumbered.append(f"{idx}. {stripped}")
+        filtered = renumbered
+
+    final_refs = "\n\n".join(filtered)
+    return f"{body}\n\n{ref_heading}\n\n{final_refs}".strip()
+
+
 def _is_valid_tertiary_context(institution: str, department: str, programme: str) -> bool:
     combined = f"{institution} {department} {programme}".lower()
     if any(term in combined for term in DISALLOWED_NON_HEALTH_TERMS):
@@ -606,20 +739,17 @@ def _call_deep_research_llm(
     return None, None
 
 ACADEMIC_RESEARCH_SYSTEM_PROMPT = (
-    "You are an elite Tertiary Health Sciences, Nursing, Midwifery, and Allied Health Research Fellow "
-    "producing complete, submission-ready university assignments, case studies, care plans (when requested for Nursing/Midwifery), and seminar decks.\n\n"
-    "MANDATORY QUALITY & LENGTH STANDARDS:\n"
-    "1. FULL WORD-COUNT COMPLIANCE: Never summarize or cut corners. Write thorough, deeply reasoned academic paragraphs "
-    "with mechanisms, real-world clinical examples, policy context, and evidence citations so the paper genuinely achieves "
-    "the requested target word count (e.g., 1,200–1,500 or 1,800–2,500 words).\n"
-    "2. AUTHENTIC HUMAN ACADEMIC VOICE: Write naturally like an Honours-level Ghanaian university or health training student. "
-    "Never refer to yourself or the student's cover-page identity inside the essay body (do NOT write 'For a Level 200 student at...'). "
-    "Never use cliché AI filler words ('lifeblood', 'delve', 'tapestry', 'paramount', 'pivotal', 'underscore', 'healthcare landscape').\n"
-    "3. VERIFIED EVIDENCE & ZERO PLACEHOLDERS: Cite real, published guidelines, textbooks, and peer-reviewed literature "
-    "(Ministry of Health Ghana STGs, Ghana Health Service, N&MC Ghana / AHPC Ghana / MDC Ghana as appropriate to the student's programme, WHO, NANDA-I for nursing/midwifery, Brunner & Suddarth, Myles, Abdelhak & Hanken). "
-    "Never output bracketed placeholders like '[Verify year]' or '[Insert source]'.\n"
-    "4. CLEAN MARKDOWN STRUCTURE: Use '## Section Title' for main sections, '### Subheading' for subsections, and clean pipe tables "
-    "('| Col 1 | Col 2 |') where structured matrices are required. Start immediately with '## 1. Introduction' (or the first section)."
+    "You are a Ghanaian tertiary academic writer and health-sciences researcher producing complete, submission-ready "
+    "university assignments, case studies, care plans, and seminar papers.\n\n"
+    "MANDATORY QUALITY, ACCURACY & DIRECTNESS STANDARDS:\n"
+    "1. STRAIGHT TO THE POINT & FULL WORD-COUNT COMPLIANCE: Open every section and paragraph directly with the substantive answer, "
+    "definition, or mechanism. Never pad paragraphs with repetitive filler or duplicate recommendations across sections.\n"
+    "2. ZERO INVALID OR FABRICATED FIGURES: Never invent percentages, sample sizes, headcounts, facility audit scores, or fake empirical studies. "
+    "Use exact numerical values only when supplied by the student or established by clinical/statutory standards.\n"
+    "3. VERIFIED REFERENCES & EXACT CITATION PARITY: Include 5 to 8 (maximum 10) real, distinct sources in References. "
+    "Never repeat sequential Act numbers or years. Every in-text citation must match an entry in References and vice versa.\n"
+    "4. CLEAN MARKDOWN STRUCTURE: Use '## Section Title' for main sections and '### Subheading' for subsections. "
+    "Start immediately with '## 1. Introduction' (or the first section)."
 )
 
 
@@ -691,18 +821,44 @@ class AssignmentGenerateView(APIView):
         except Exception:
             inst_grounding = ""
 
+        programme_focus_mode = str(data.get("programme_focus_mode") or "auto").strip().lower()
+        programme_scope = detect_assignment_programme_scope(
+            topic=topic,
+            course_code=course_code,
+            course_title=course_title,
+            programme=programme,
+            extra_instructions=extra_instructions,
+            requested_mode=programme_focus_mode,
+        )
+        is_general_scope = programme_scope == "general_course"
         track_prof = resolve_program_profile(user=user, program=programme, level=level, institution=institution)
         council_code = track_prof["council_code"]
-        case_impl_col = "Nursing Implications" if track_prof["council_key"] == "NMC" else "Clinical & Monitoring Implications"
+        case_impl_col = (
+            "Clinical & Monitoring Implications"
+            if is_general_scope or track_prof["council_key"] != "NMC"
+            else "Nursing Implications"
+        )
         case_mgmt_heading = (
-            "## 4. Medical, Obstetric/Clinical & Nursing Management (GHS STGs & Care Priorities)"
-            if track_prof["council_key"] == "NMC"
-            else f"## 4. Clinical, Technical & {council_code}-Aligned Management (GHS STGs & Standards)"
+            "## 4. Clinical & Organizational Management (GHS STGs & Best Practice)"
+            if is_general_scope
+            else (
+                "## 4. Medical, Obstetric/Clinical & Nursing Management (GHS STGs & Care Priorities)"
+                if track_prof["council_key"] == "NMC"
+                else f"## 4. Clinical, Technical & {council_code}-Aligned Management (GHS STGs & Standards)"
+            )
         )
         track_system_prompt = build_assignment_system_prompt(
-            user=user, programme=programme, assignment_type=assignment_type, deep_research=deep_research
+            user=user,
+            programme=programme,
+            assignment_type=assignment_type,
+            deep_research=deep_research,
+            programme_scope=programme_scope,
         )
-        track_ref_bank = get_track_reference_bank(programme, VERIFIED_GHANA_CLINICAL_SOURCES)
+        track_ref_bank = get_track_reference_bank(
+            programme,
+            VERIFIED_GHANA_CLINICAL_SOURCES,
+            programme_scope=programme_scope,
+        )
 
         if assignment_type == "CARE_PLAN":
             structure_instruction = (
@@ -736,14 +892,14 @@ class AssignmentGenerateView(APIView):
             )
         elif assignment_type == "SEMINAR":
             structure_instruction = (
-                "Write a comprehensive, presentation-ready Academic Seminar & Defense Paper:\n"
-                "## 1. Seminar Objectives & Clinical/Academic Significance\n"
-                "## 2. Core Conceptual & Evidence-Based Analysis (5 to 6 detailed '## Heading' sections with clear subpoints, real statistics/mechanisms, and Ghanaian health system applications)\n"
+                "Write a direct, presentation-ready Academic Seminar & Defense Paper:\n"
+                "## 1. Seminar Objectives & Academic/Clinical Significance\n"
+                "## 2. Core Conceptual & Evidence-Based Analysis (4 to 5 focused '## Heading' sections explaining key concepts, mechanisms, and Ghanaian institutional/health-sector applications without fabricated statistics)\n"
                 "## 3. Comparative Summary Matrix\n"
                 "Include a clean 3-to-4-column markdown comparison table summarizing core dimensions, mechanisms, and practical implications.\n"
                 "## 4. Evidence-Based Recommendations for Practice & Policy\n"
                 "## 5. Key Takeaways for Seminar Defense\n"
-                f"## 6. References ({citation_style})"
+                f"## 6. References ({citation_style}) — list 5 to 8 verified, distinct sources cited in the text."
             )
         elif assignment_type == "PROPOSAL":
             structure_instruction = (
@@ -790,34 +946,49 @@ class AssignmentGenerateView(APIView):
                 f"## 6. References ({citation_style})"
             )
         else:
+            domain_ctx = (
+                "healthcare organizations, management practice, and policy in Ghana"
+                if is_general_scope
+                else f"healthcare delivery, policy, and {council_code}-aligned practice in Ghana"
+            )
             structure_instruction = (
-                "Write a full-length, deeply researched university essay / term paper:\n"
+                "Write a direct, authoritative, well-structured university essay / term paper:\n"
                 "## 1. Introduction\n"
-                "Write 2 comprehensive paragraphs (200–250 words) establishing conceptual definitions, relevance to health care delivery in Ghana, and a clear thesis statement outlining the paper's scope.\n"
+                "Go straight to the point in 2 focused paragraphs: define the core topic immediately, establish its significance in "
+                f"{domain_ctx}, and state a clear thesis outlining the paper's scope.\n"
                 "## 2. Conceptual Definition & Scope\n"
-                "Write 2 to 3 thorough paragraphs (250–350 words) defining core constructs with scholarly precision, distinguishing related terms, and citing authoritative health authorities.\n"
-                "## 3. Detailed Thematic Analysis\n"
-                "Create 4 to 5 distinct '### Subheading' subsections (180–250 words EACH) answering every component of the assignment prompt thoroughly. Each subsection must explain the underlying mechanism, illustrate with concrete Ghanaian hospital/district/NHIS/clinical examples, and integrate in-text citations.\n"
-                "## 4. Implementation Challenges & Quality Assurance in Ghana\n"
-                "Write 2 analytical paragraphs (200–250 words) evaluating practical barriers (infrastructure, interoperability, staffing, confidentiality) and evidence-based remedies.\n"
+                "Define the core constructs with scholarly precision, distinguish closely related concepts, and ground the conceptual boundaries in authoritative literature.\n"
+                "## 3. Core Thematic & Applied Analysis\n"
+                "Create 3 to 4 focused '### Subheading' subsections answering every part of the assignment question directly. "
+                "Explain mechanisms, organizational/clinical significance, and applied Ghanaian context clearly—without fabricating percentages or repeating points.\n"
+                "## 4. Practical Challenges & Governance in Ghana\n"
+                "Analyze the real operational, institutional, or policy challenges in Ghana and how governance or management frameworks address them (do NOT repeat recommendations here).\n"
                 "## 5. Conclusion & Recommendations\n"
-                "Write 1 to 2 strong concluding paragraphs (150–200 words) synthesizing key insights and actionable recommendations.\n"
+                "Synthesize the main argument concisely and present 4 to 5 concrete, non-repetitive recommendations.\n"
                 f"## 6. References ({citation_style})\n"
-                f"Provide 6 to 8 complete, accurately formatted {citation_style} references from real textbooks, WHO reports, and Ghana MoH/GHS/{council_code} documents."
+                f"List 5 to 8 (maximum 10) real, complete, accurately formatted {citation_style} references that are cited in the body above."
             )
 
         research_directive = (
-            "DEEP RESEARCH & EVIDENCE DEPTH MODE (ACTIVE): Synthesize multi-source clinical, epidemiological, and policy evidence. "
-            "Include concrete operational examples (such as LHIMS electronic health records, NHIS claims validation, DHIMS2 reporting, "
-            f"GHS Standard Treatment Guidelines, and {council_code} Ghana standards where relevant) and cite at least 6 to 8 verified academic/institutional references."
+            (
+                "DEEP RESEARCH & SUBJECT-FOCUSED DEPTH (ACTIVE): Synthesize authoritative disciplinary theory, statutory rules, and Ghanaian organizational/health-sector context directly relevant to the topic. "
+                "Do NOT inject unrelated programme jargon and NEVER fabricate statistics or audit percentages. Cite 5 to 8 verified sources."
+                if is_general_scope
+                else f"DEEP RESEARCH & EVIDENCE DEPTH (ACTIVE): Synthesize authoritative clinical, policy, and {council_code} Ghana evidence directly relevant to the question. "
+                "Explain real operational mechanisms without inventing fake hospital percentages or statistics. Cite 5 to 8 verified sources."
+            )
             if deep_research
-            else "STANDARD ACADEMIC MODE: Provide clear, well-cited academic analysis grounded in verified textbooks and GHS/WHO standards."
+            else "STANDARD ACADEMIC MODE: Provide crisp, straight-to-the-point, well-cited academic analysis without filler or fabricated figures."
         )
 
         prompt_parts = [
             f"ASSIGNMENT QUESTION / PROMPT: {topic}",
             f"FORMAL PAPER TITLE: {formatted_title}",
-            f"ACADEMIC LEVEL & COURSE: {programme} ({level}) — {course_code} {course_title}".strip(),
+            (
+                f"COURSE & ACADEMIC LEVEL: {course_code} {course_title} ({level}) — Answer strictly on the course subject matter without forcing {programme} technical jargon.".strip()
+                if is_general_scope
+                else f"ACADEMIC LEVEL & COURSE: {programme} ({level}) — {course_code} {course_title}".strip()
+            ),
             f"CITATION & RUBRIC STANDARD: {citation_style} — {standard['rubric_note']}",
             f"ANALYTICAL APPROACH: {paper_approach}",
             f"STRICT LENGTH REQUIREMENT: Write between {min_words} and {max_words} words to match the student's exact word/page expectation. Do NOT write a generic short summary; calibrate every section's depth to hit {min_words}–{max_words} words cleanly.",
@@ -828,8 +999,10 @@ class AssignmentGenerateView(APIView):
             "- Begin directly with '## 1. Introduction' (or the first section heading). Output zero conversational intro or outro.",
             "- Do NOT mention the student's name, index number, or 'As a Level X student at...' inside the essay body; those belong strictly on the cover page.",
             "- Use '## ' for main sections and '### ' for subsections.",
-            "- Every in-text citation MUST appear in the References section at the end, and vice versa.",
-            "- NATURAL STUDENT SENTENCE RHYTHM: Vary sentence length naturally (combine crisp 10–14 word clinical observations with deeper 20–26 word analytical sentences). Write predominantly in cohesive academic paragraphs rather than mechanical bullet dumps, except where structured tables or protocols are genuinely required.",
+            "- ZERO FABRICATED FIGURES: Never invent percentages, sample sizes, headcounts, or fake hospital audit results unless provided in the prompt/notes.",
+            "- STRAIGHT TO THE POINT: Open every section directly with the substantive answer; never pad paragraphs or repeat recommendations across multiple sections.",
+            "- STRICT REFERENCE INTEGRITY: Every in-text citation MUST appear in the References section at the end, and every reference entry MUST be cited in the text. List 5 to 8 (maximum 10) distinct verified sources—never repeat sequential Act numbers or years.",
+            "- NATURAL STUDENT SENTENCE RHYTHM: Vary sentence length naturally (combine crisp 10–14 word statements with deeper 20–26 word analytical sentences). Write predominantly in cohesive academic paragraphs rather than mechanical bullet dumps.",
         ]
         if inst_grounding:
             prompt_parts.append(f"INSTITUTIONAL CONTEXT:\n{inst_grounding}")
@@ -870,30 +1043,30 @@ class AssignmentGenerateView(APIView):
                 status=status.HTTP_502_BAD_GATEWAY,
             )
 
-        content = _humanize_academic_prose(raw_content)
+        content = _sanitize_references_and_citations(_humanize_academic_prose(raw_content), citation_style)
         word_count = len(content.split())
 
-        if has_pro and word_count < int(min_words * 0.72) and "## " in content:
+        if has_pro and word_count < int(min_words * 0.58) and "## " in content:
             ref_match = re.search(r"(^##\s*(?:\d+\.\s*)?References.*$)", content, flags=re.IGNORECASE | re.MULTILINE | re.DOTALL)
             refs_block = ref_match.group(1).strip() if ref_match else ""
             body_without_refs = content[: ref_match.start()].strip() if ref_match else content
 
             expansion_prompt = (
-                f"The academic draft below for '{formatted_title}' is currently {word_count} words, which is below the required "
+                f"The academic draft below for '{formatted_title}' is currently {word_count} words, which is shorter than the requested "
                 f"{min_words}–{max_words} words.\n\n"
-                "Expand the analytical depth, add concrete Ghanaian clinical/health-system examples, mechanisms, and scholarly citations "
-                f"across the body sections so the complete paper reaches {min_words}–{max_words} words. Preserve all '## ' and '### ' headings "
-                f"and end with a complete '{citation_style}' References section.\n\n"
+                "Deepen the analysis by adding distinct, substantive points, theoretical/policy mechanisms, and applied Ghanaian context "
+                "across the body sections—going straight to the point without repeating existing sentences or fabricating statistics/percentages. "
+                f"Preserve all '## ' and '### ' headings and keep the '{citation_style}' References section to 5–8 verified sources.\n\n"
                 f"CURRENT DRAFT:\n{body_without_refs}\n\n{refs_block}"
             )
             expanded_raw, _ = _call_deep_research_llm(
                 system_prompt=track_system_prompt,
                 user_prompt=expansion_prompt,
                 max_tokens=8192,
-                temperature=0.52,
+                temperature=0.48,
             )
             if expanded_raw and len(expanded_raw.split()) > word_count:
-                content = _humanize_academic_prose(expanded_raw)
+                content = _sanitize_references_and_citations(_humanize_academic_prose(expanded_raw), citation_style)
                 word_count = len(content.split())
 
         return Response(

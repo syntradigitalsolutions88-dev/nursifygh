@@ -586,6 +586,63 @@ function toPdfSafe(text: string): string {
         .replace(/[^\x20-\x7E]/g, " ")
 }
 
+function sanitizeExportReferences(markdown: string): string {
+    let text = markdown
+        .replace(/Data Protection Act,\s*2012\s*\(Act\s*842\)/gi, "Data Protection Act, 2012 (Act 843)")
+        .replace(/Data Protection Act\s*\(Act\s*842\)/gi, "Data Protection Act, 2012 (Act 843)")
+        .replace(/Ghana Data Protection Authority\s*\(GDPA\)/gi, "Data Protection Commission (DPC)")
+        .replace(/Ghana Data Protection Authority/gi, "Data Protection Commission, Ghana")
+        .replace(/\(GDPA\s+(20\d{2})\)/g, "(DPC $1)")
+
+    const refHeaderRegex = /(^##\s*(?:\d+\.\s*)?(?:References|Bibliography|Works Cited)[^\n]*\n)([\s\S]*)$/im
+    const match = text.match(refHeaderRegex)
+    if (!match || match.index === undefined) return text
+
+    const bodyPart = text.slice(0, match.index).trimEnd()
+    const headingLine = match[1].trim()
+    const rawRefLines = match[2]
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter(Boolean)
+
+    const seenExact = new Set<string>()
+    const seenStems = new Set<string>()
+    const kept: string[] = []
+
+    for (const line of rawRefLines) {
+        if (line.startsWith("## ")) break
+        const cleanLine = line.replace(/^[-*•]\s+/, "").trim()
+        const withoutNum = cleanLine.replace(/^\[?\d+\]?[.)]\s*/, "").trim()
+        if (withoutNum.length < 20) continue
+        if (!/[.)]$/.test(withoutNum) && !/https?:\/\//i.test(withoutNum) && !/\b(19|20)\d{2}\b/.test(withoutNum)) {
+            continue
+        }
+        const years = withoutNum.match(/\b(20\d{2}|21\d{2})\b/g) || []
+        if (years.some((y) => Number(y) > 2026)) continue
+
+        const exactKey = withoutNum.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()
+        if (seenExact.has(exactKey)) continue
+
+        const stemKey = withoutNum
+            .toLowerCase()
+            .replace(/\b\d+\b/g, "#")
+            .replace(/[^a-z#]+/g, " ")
+            .trim()
+            .split(/\s+/)
+            .slice(0, 10)
+            .join(" ")
+        if (seenStems.has(stemKey)) continue
+
+        seenExact.add(exactKey)
+        seenStems.add(stemKey)
+        kept.push(cleanLine)
+        if (kept.length >= 10) break
+    }
+
+    if (kept.length === 0) return text
+    return `${bodyPart}\n\n${headingLine}\n\n${kept.join("\n\n")}`
+}
+
 export function cleanAcademicPunctuation(text: string): string {
     if (!text) return ""
     return text
@@ -1118,7 +1175,7 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     coverOps.push("ET")
 
     // Build body pages (1-inch margins = 72pt; Arabic page numbering starts at 1 on Body Page 1)
-    const blocks = applyTableModeToBlocks(parseMarkdownBlocks(bodyMarkdown), meta.tableMode)
+    const blocks = applyTableModeToBlocks(parseMarkdownBlocks(sanitizeExportReferences(bodyMarkdown)), meta.tableMode)
     const bodyPageOps: string[][] = []
     const tocEntries: Array<{ title: string; page: number }> = []
     let curOps: string[] = []
@@ -1761,7 +1818,7 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         centerPara(meta.assignmentTitle.toUpperCase(), 26, true, 240)
     )
 
-    const blocks = applyTableModeToBlocks(parseMarkdownBlocks(bodyMarkdown), meta.tableMode)
+    const blocks = applyTableModeToBlocks(parseMarkdownBlocks(sanitizeExportReferences(bodyMarkdown)), meta.tableMode)
     const tocDocxBlocks: string[] = []
     if (meta.includeTableOfContents) {
         const estEntries: Array<{ title: string; page: number }> = []
@@ -2564,7 +2621,7 @@ export async function enrichMetaWithRealSlideImages(
     bodyMarkdown: string
 ): Promise<AssignmentCoverMeta> {
     if (typeof window === "undefined" || typeof document === "undefined") return meta
-    const blocks = applyTableModeToBlocks(parseMarkdownBlocks(bodyMarkdown), meta.tableMode)
+    const blocks = applyTableModeToBlocks(parseMarkdownBlocks(sanitizeExportReferences(bodyMarkdown)), meta.tableMode)
     const topicAnchor = (meta.assignmentTitle || meta.courseTitle || "")
         .replace(/[^a-zA-Z0-9\s-]/g, " ")
         .replace(/\s+/g, " ")
@@ -2822,7 +2879,7 @@ export function buildPptxPreviewSlides(
     slides: PptxPreviewSlide[]
 } {
     const tpl = PPTX_TEMPLATES.find((t) => t.id === templateId) || PPTX_TEMPLATES[0]
-    const blocks = applyTableModeToBlocks(parseMarkdownBlocks(bodyMarkdown), meta.tableMode)
+    const blocks = applyTableModeToBlocks(parseMarkdownBlocks(sanitizeExportReferences(bodyMarkdown)), meta.tableMode)
     const slides: PptxPreviewSlide[] = []
 
     const presenterLine =
@@ -2969,7 +3026,7 @@ export function exportAssignmentPptx(
     const isGrid = tpl.id === "clean_seminar_grid"
     const fontName = tpl.fontFamily || (isSerif ? "Georgia" : "Calibri")
 
-    const blocks = applyTableModeToBlocks(parseMarkdownBlocks(bodyMarkdown), meta.tableMode)
+    const blocks = applyTableModeToBlocks(parseMarkdownBlocks(sanitizeExportReferences(bodyMarkdown)), meta.tableMode)
     const slides: Array<{ title: string; bullets: string[]; notes: string; isCover?: boolean }> = []
 
     const presenterLine =
