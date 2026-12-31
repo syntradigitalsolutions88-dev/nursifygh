@@ -2265,6 +2265,7 @@ ${formattedCitations.trim()}`
             if (revised) {
                 setGeneratedContent(revised)
                 setIsEditingDraft(false)
+                await new Promise((resolve) => setTimeout(resolve, 900))
                 await handleRunIntegrityCoach(revised)
             }
         } catch (err: unknown) {

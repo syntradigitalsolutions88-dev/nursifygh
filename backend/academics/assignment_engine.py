@@ -1118,7 +1118,7 @@ class AssignmentGenerateView(APIView):
             raw_content, engine_tag = _call_deep_research_llm(
                 system_prompt=track_system_prompt,
                 user_prompt=combined_prompt,
-                max_tokens=8192,
+                max_tokens=12000,
                 temperature=0.58,
             )
 
@@ -1481,6 +1481,7 @@ class AssignmentIntegrityCoachView(APIView):
                 "7. Originality & Academic Integrity (max 5 — note observable repetitive/AI-like patterns without claiming AI detection certainty)",
                 "8. Presentation & Formatting (max 10)",
                 "STRICT EVALUATION RULES:",
+                "- PLAIN-TEXT EXPORT RULE (CRITICAL): You are auditing a plain-text Markdown draft BEFORE PDF/Word layout rendering. NEVER deduct marks on Presentation & Formatting or flag weaknesses for missing visual hanging indents, double line spacing, or page margins (the PDF/DOCX exporter applies 0.5-inch hanging indents and proper spacing automatically). Only evaluate heading hierarchy, clean table formatting, and APA 7th bibliographic metadata (author, year, italicized *Title*, publisher/journal, and verified DOIs).",
                 "- SUBJECT RELEVANCE & DISCIPLINE DEPTH CHECK: Distinguish between generic health-management padding and genuine discipline-specific depth (e.g., for Medical Nursing, require bedside medical-surgical nursing science, ADPIE, physiological reasoning, and MoH STGs—penalise Relevance & Subject Knowledge if the essay drifts into generic Labour Act/HR management).\n"
                 "- LIVE SOURCE VERIFICATION CHECK: Flag any hallucinated WHO publication titles, guessed ISBN URLs (e.g., 978924...), or citations missing from References.",
                 "- Never invent fake citations or fake statistics in your feedback.",
@@ -1519,15 +1520,22 @@ class AssignmentIntegrityCoachView(APIView):
                 f"STUDENT ASSIGNMENT DRAFT:\n{content}",
             ]).strip()
 
-            raw_json, _ = _call_deep_research_llm(
-                system_prompt=(
-                    "You are the NursifyGH Master Academic Assessment & Grading Engine for Ghanaian nursing, midwifery, and allied health institutions. "
-                    "Output strictly valid JSON matching the requested schema."
-                ),
-                user_prompt=audit_prompt,
-                max_tokens=3600,
-                temperature=0.18,
-            )
+            import time as _time
+            raw_json = ""
+            for _attempt in range(2):
+                raw_json, _ = _call_deep_research_llm(
+                    system_prompt=(
+                        "You are the NursifyGH Master Academic Assessment & Grading Engine for Ghanaian nursing, midwifery, and allied health institutions. "
+                        "Output strictly valid JSON matching the requested schema."
+                    ),
+                    user_prompt=audit_prompt,
+                    max_tokens=3800,
+                    temperature=0.18,
+                )
+                if raw_json and "{" in raw_json and "}" in raw_json:
+                    break
+                if _attempt == 0:
+                    _time.sleep(1.5)
 
             if not raw_json:
                 return Response(
@@ -1641,22 +1649,33 @@ class AssignmentHumanizeView(APIView):
                 )
 
             if mode == "lecturer_fix":
+                live_works = _fetch_live_verified_references(f"{programme} {refinement_goal[:160]}", max_results=4)
+                live_doi_note = ""
+                if live_works:
+                    doi_lines = []
+                    for w in live_works:
+                        auth_str = ", ".join(w["authors"][:3]) + (" et al." if len(w["authors"]) > 3 else "")
+                        j_str = f" *{w['journal']}*." if w.get("journal") else ""
+                        doi_str = f" https://doi.org/{w['doi']}" if w.get("doi") else ""
+                        doi_lines.append(f"- {auth_str} ({w['year']}). {w['title']}.{j_str}{doi_str}")
+                    live_doi_note = "\nVERIFIED PEER-REVIEWED LITERATURE WITH REAL DOIs (USE IF ADDING EMPIRICAL STUDIES):\n" + "\n".join(doi_lines)
                 goal_line = (
                     "MODE: MASTER LECTURER DOCUMENT CORRECTION MODE.\n"
                     f"SPECIFIC AUDITOR CORRECTIONS TO APPLY:\n{refinement_goal or 'Fix all clinical/technical inaccuracies, remove unsupported statistics or invented policy deadlines, ensure every in-text citation has a matching complete reference in the bibliography, and calibrate prose clearly to the student academic level.'}"
+                    f"{live_doi_note}"
                 )
                 rules_block = "\n".join([
-                    "STRICT DOCUMENT CORRECTION RULES (CONSERVATIVE & ACCURATE):",
-                    "1. Preserve the student's original structure, ALL '##' and '###' section headings, markdown tables, and approximate word length.",
+                    "STRICT DOCUMENT CORRECTION RULES (CONSERVATIVE, COMPLETE & ACCURATE):",
+                    "1. FULL-LENGTH PRESERVATION (CRITICAL): Preserve ALL '##' and '###' section headings, markdown tables, full body paragraphs, and the complete Section 6 References list—NEVER shorten, summarize, or truncate any section.",
                     "2. Correct factual, clinical, medical terminology (e.g., cardi/o, hepat/o), statutory (Act 857, Act 843), and grammatical errors.",
                     "3. Remove any fabricated percentages, invented pilot studies, or guessed statutory section numbers (§ 12, § 15) rather than replacing them with new guesses.",
                     f"4. Ensure 100% two-way citation parity in {citation_style}: every source cited in the text MUST appear as a complete bibliographic entry in References, and every entry in References MUST be cited in the text.",
                     f"5. Calibrate writing to an articulate {programme} ({level}) student—clear, accurate, and defensible without unnecessarily convoluted vocabulary.",
-                    "6. Format every entry in Section 6 References strictly in APA 7th Edition with italicized book/journal titles using single asterisks (*Title*), alphabetical order, and verified DOIs where available—never invent URLs or DOIs.",
-                    "7. Strengthen critical appraisal in Section 3 by explicitly evaluating Ghanaian clinical/system limitations, interoperability or resource bottlenecks, and counter-arguments alongside benefits.",
-                    "8. Output ONLY the corrected assignment markdown—no conversational intro or outro.",
+                    "6. Format every entry in Section 6 References strictly in APA 7th Edition with italicized book/journal titles using single asterisks (*Title*), alphabetical order, and real DOIs from the verified list above where applicable—never invent URLs or DOIs.",
+                    "7. Strengthen critical appraisal in Section 3 by explicitly evaluating Ghanaian clinical/system limitations, interoperability or resource bottlenecks, empirical evidence, and counter-arguments alongside benefits.",
+                    "8. Output ONLY the complete corrected assignment markdown—no conversational intro or outro.",
                 ])
-                temp = 0.35
+                temp = 0.25
             else:
                 goal_line = (
                     f"SPECIFIC STUDENT REVISION REQUEST: {refinement_goal}"
