@@ -1387,14 +1387,15 @@ export default function AssignmentStudioPage({ defaultFormatMode = "document" }:
         }
     }
 
-    const handleRunIntegrityCoach = async () => {
-        if (!generatedContent.trim()) return
+    const handleRunIntegrityCoach = async (overrideContent?: unknown) => {
+        const contentToAudit = (typeof overrideContent === "string" ? overrideContent : generatedContent).trim()
+        if (!contentToAudit) return
         setReviewError("")
         setReviewLoading(true)
         try {
             const res = await api.post("/academics/assignment-review/", {
                 topic: topic.trim(),
-                content: generatedContent.trim(),
+                content: contentToAudit,
                 citation_style: citationStyle,
                 programme,
                 level,
@@ -2264,6 +2265,7 @@ ${formattedCitations.trim()}`
             if (revised) {
                 setGeneratedContent(revised)
                 setIsEditingDraft(false)
+                await handleRunIntegrityCoach(revised)
             }
         } catch (err: unknown) {
             const axiosErr = err as { response?: { data?: { detail?: string } }; message?: string }

@@ -1652,7 +1652,9 @@ class AssignmentHumanizeView(APIView):
                     "3. Remove any fabricated percentages, invented pilot studies, or guessed statutory section numbers (§ 12, § 15) rather than replacing them with new guesses.",
                     f"4. Ensure 100% two-way citation parity in {citation_style}: every source cited in the text MUST appear as a complete bibliographic entry in References, and every entry in References MUST be cited in the text.",
                     f"5. Calibrate writing to an articulate {programme} ({level}) student—clear, accurate, and defensible without unnecessarily convoluted vocabulary.",
-                    "6. Output ONLY the corrected assignment markdown—no conversational intro or outro.",
+                    "6. Format every entry in Section 6 References strictly in APA 7th Edition with italicized book/journal titles using single asterisks (*Title*), alphabetical order, and verified DOIs where available—never invent URLs or DOIs.",
+                    "7. Strengthen critical appraisal in Section 3 by explicitly evaluating Ghanaian clinical/system limitations, interoperability or resource bottlenecks, and counter-arguments alongside benefits.",
+                    "8. Output ONLY the corrected assignment markdown—no conversational intro or outro.",
                 ])
                 temp = 0.35
             else:
