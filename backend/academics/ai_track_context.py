@@ -662,3 +662,42 @@ def get_track_reference_bank(programme_or_council: str) -> str:
         "13. Republic of Ghana. (2012). Mental Health Act, 2012 (Act 846). Ghana Publishing Corporation.\n"
         "14. Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation."
     )
+
+
+def build_arena_quiz_prompt(program: str | None, level: str, topic: str) -> tuple[str, str, str]:
+    """Return (examiner_system_prompt, user_prompt, fallback_rationale) for LiveAiQuizGenerateView."""
+    prof = resolve_program_profile(program=program, level=level)
+    prog_code = prof["short_code"]
+    sys_prompt = build_examiner_system_prompt(program=program, level=level)
+
+    if prof["council_key"] == "AHPC":
+        framing = (
+            f"Generate 5 brand-new, challenging AHPC Ghana Computer-Based Examination (CBE) style single-best-answer "
+            f"multiple-choice questions for {prog_code} Level {level} students on the topic: '{topic}'. "
+            "Each item must test applied allied-health reasoning, data/lab/field/ethics accuracy, or Ghana MoH/GHS/AHPC standards — "
+            "NOT bedside nursing diagnoses or N&MC nursing care plans."
+        )
+        fallback_rat = "Follow standard Ghanaian MoH/GHS and AHPC Ghana technical and safety standards."
+    elif prof["council_key"] == "MDC":
+        framing = (
+            f"Generate 5 brand-new, challenging MDC Ghana Physician Assistant licentiate-style single-best-answer "
+            f"clinical vignette MCQs for PA Level {level} students on the topic: '{topic}'. "
+            "Each item must test history/exam interpretation, differential diagnosis, targeted investigation, GHS STG therapeutics, "
+            "or acute red-flag referral — NOT nursing care plans."
+        )
+        fallback_rat = "Follow standard Ghanaian MoH/GHS Standard Treatment Guidelines and MDC Ghana clinical standards."
+    else:
+        framing = (
+            f"Generate 5 brand-new, challenging Ghanaian N&MC clinical scenario multiple-choice questions for "
+            f"{prog_code} Level {level} students on the topic: '{topic}'. "
+            "Each question must test clinical application, priority nursing/midwifery action, or patient safety — not trivial recall."
+        )
+        fallback_rat = "Follow standard Ghanaian MoH/GHS/N&MC clinical safety protocols."
+
+    user_prompt = (
+        f"{framing} "
+        "Return ONLY valid JSON with key 'questions' containing 5 objects, each with: "
+        "'id' (string), 'stem' (string), 'options' (array of 4 distinct strings), "
+        "'correct_index' (integer 0-3), and 'rationale' (concise 1-2 sentence explanation)."
+    )
+    return sys_prompt, user_prompt, fallback_rat
