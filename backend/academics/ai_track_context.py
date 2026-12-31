@@ -570,9 +570,24 @@ def build_assignment_system_prompt(
     )
 
 
-def get_track_reference_bank(programme_or_council: str) -> str:
+def get_track_reference_bank(
+    programme_or_council: str = "",
+    programme_scope: str = "",
+    course_title: str = "",
+    **kwargs,
+) -> str:
     """Returns a strictly curated, real bibliographic reference bank tailored to every N&MC, AHPC, and MDC programme."""
-    raw = (programme_or_council or "").strip().lower()
+    if (programme_scope or "").strip().lower() == "general_course":
+        return (
+            "VERIFIED REFERENCE BANK — GENERAL & MANAGEMENT COURSES (SELECT ONLY 5 TO 7 SOURCES RELEVANT TO THE COURSE — NEVER INVENT URLS):\n"
+            "1. Robbins, S. P., & Judge, T. A. (2022). Organizational behavior (19th ed.). Pearson.\n"
+            "2. Armstrong, M., & Taylor, S. (2023). Armstrong's handbook of human resource management practice (16th ed.). Kogan Page.\n"
+            "3. Creswell, J. W., & Creswell, J. D. (2023). Research design: Qualitative, quantitative, and mixed methods approaches (6th ed.). SAGE Publications.\n"
+            "4. World Health Organization. (2021). Global patient safety action plan 2021–2030: Towards eliminating avoidable harm in health care. World Health Organization.\n"
+            "5. Republic of Ghana. (2003). Labour Act, 2003 (Act 651). Ghana Publishing Corporation.\n"
+            "6. Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation."
+        )
+    raw = f"{programme_or_council or ''} {course_title or ''}".strip().lower()
 
     # 1. Health Information Management (HIM - AHPC)
     if any(k in raw for k in ["health information", "him", "medical records", "biostatistics", "coding"]):
