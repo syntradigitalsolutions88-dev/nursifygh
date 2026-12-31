@@ -6,6 +6,7 @@ import AuthLayout from "../components/shell/AuthLayout"
 import Alert from "../components/ui/Alert"
 import Button from "../components/ui/Button"
 import Input from "../components/ui/Input"
+import GhanaInstitutionAutocomplete from "../components/ui/GhanaInstitutionAutocomplete"
 import { useAuth } from "../contexts/AuthContext"
 import { isAlliedHealthProgram, type NursingProgram, type StudentLevel } from "../types/api"
 
@@ -292,117 +293,21 @@ export default function RegisterPage() {
                             {fieldError("level") && <p className="mt-1.5 text-sm text-danger-700">{fieldError("level")}</p>}
                         </div>
                     </div>
-                    <Input
-                        label="Institution"
-                        type="text"
-                        list="ghana-institutions-list"
+                    <GhanaInstitutionAutocomplete
+                        label="School / Institution"
+                        required
+                        preferredTrack={track}
                         value={form.institution}
-                        onChange={(e) => set("institution", e.target.value)}
-                        placeholder={track === "allied" ? "e.g. College of Health, Yamfo" : "e.g. Holy Family NMTC, Berekum"}
+                        onChange={(val) => set("institution", val)}
+                        placeholder={
+                            track === "allied"
+                                ? "Start typing (e.g. College of Health, Yamfo, Kintampo, UHAS)..."
+                                : "Start typing (e.g. Holy Family NMTC, Berekum, Korle Bu)..."
+                        }
+                        helper="Start typing your school or town and tap to select from the pop-out list"
                         error={fieldError("institution")}
                         disabled={submitting}
                     />
-                    <datalist id="ghana-institutions-list">
-                        <option value="37 Military Hospital NMTC" />
-                        <option value="Agogo Presbyterian NMTC" />
-                        <option value="Akosombo VRA NMTC" />
-                        <option value="All Nations University, Koforidua" />
-                        <option value="Anglican University College of Technology (ANGUTECH), Nkoranza" />
-                        <option value="Ankaful Psychiatric Nurses Training College" />
-                        <option value="Apam Catholic NMTC" />
-                        <option value="Asankrangwa Catholic NMTC" />
-                        <option value="Assin Foso St. Francis Xavier NMTC" />
-                        <option value="Atebubu NMTC" />
-                        <option value="Atibie NMTC (Kwahu)" />
-                        <option value="Battor Catholic NMTC" />
-                        <option value="Bawku Presbyterian NMTC" />
-                        <option value="Bekwai SDA NMTC" />
-                        <option value="Bibiani NMTC" />
-                        <option value="Bole NMTC" />
-                        <option value="Catholic University of Ghana (CUG), Fiapre-Sunyani" />
-                        <option value="Central University, Miotso" />
-                        <option value="Christian Service University (CSU), Kumasi" />
-                        <option value="CK Tedam University of Technology and Applied Sciences (CKT-UTAS), Navrongo" />
-                        <option value="Dadiesoaba NMTC" />
-                        <option value="Damongo NMTC" />
-                        <option value="Dormaa Presbyterian NMTC" />
-                        <option value="Dunkwa-on-Offin NMTC" />
-                        <option value="Ensign Global College, Kpong" />
-                        <option value="Esiama Community Health Nursing Training School" />
-                        <option value="Family Health University College, Teshie-Accra" />
-                        <option value="Fomena Community Health Nursing Training School" />
-                        <option value="Garden City University College (GCUC), Kenyase-Kumasi" />
-                        <option value="Ghana Christian University College, Amrahia" />
-                        <option value="Goaso NMTC" />
-                        <option value="Gushegu NMTC" />
-                        <option value="Hohoe Midwifery Training School" />
-                        <option value="Holy Family NMTC, Berekum" />
-                        <option value="Holy Family NMTC, Nkawkaw" />
-                        <option value="Holy Family NMTC, Techiman" />
-                        <option value="Islamic University College, Ghana (IUCG)" />
-                        <option value="Jirapa NMTC" />
-                        <option value="Keta NMTC" />
-                        <option value="Kibi NMTC" />
-                        <option value="Kokofu NMTC" />
-                        <option value="Korle Bu NMTC" />
-                        <option value="Krachi NMTC" />
-                        <option value="Kumasi NMTC (KATH)" />
-                        <option value="Kwadaso SDA NMTC" />
-                        <option value="Kwame Nkrumah University of Science and Technology (KNUST), Kumasi" />
-                        <option value="Lawra NMTC" />
-                        <option value="Maamobi General Hospital NMTC" />
-                        <option value="Methodist University Ghana, Dansoman" />
-                        <option value="Midwifery Training School, Kumasi" />
-                        <option value="Nalerigu College of Nursing & Midwifery" />
-                        <option value="Nandom NMTC" />
-                        <option value="Narh-Bita College of Nursing, Tema" />
-                        <option value="Navrongo Community Health Nursing Training School" />
-                        <option value="Nightingale School of Nursing, Accra" />
-                        <option value="Nkawie-Toase NMTC" />
-                        <option value="Nkwanta NMTC" />
-                        <option value="NMTC Bolgatanga" />
-                        <option value="NMTC Cape Coast" />
-                        <option value="NMTC Ho" />
-                        <option value="NMTC Koforidua" />
-                        <option value="NMTC Mampong-Ashanti" />
-                        <option value="NMTC Tamale" />
-                        <option value="NMTC Wa" />
-                        <option value="Oda Community Health Nursing Training School" />
-                        <option value="Offinso St. Patrick's NMTC" />
-                        <option value="Pantang Nurses Training College" />
-                        <option value="Pentecost University, Sowutuom" />
-                        <option value="Presbyterian University, Ghana (Asante Akyem)" />
-                        <option value="Ridge (Greater Accra Regional) NMTC" />
-                        <option value="Sampa NMTC" />
-                        <option value="SD Dombo University of Business and Integrated Development Studies (UBIDS), Wa" />
-                        <option value="Sefwi Wiawso NMTC" />
-                        <option value="Sekondi NMTC" />
-                        <option value="St. John of God NMTC, Duayaw Nkwanta" />
-                        <option value="St. Karol School of Nursing, Weija-Accra" />
-                        <option value="St. Martin's NMTC, Agormanya" />
-                        <option value="Sunyani NMTC" />
-                        <option value="Tamale Community Health Nursing Training School" />
-                        <option value="Tarkwa Midwifery Training School" />
-                        <option value="Tema General Hospital NMTC" />
-                        <option value="Tepa NMTC" />
-                        <option value="Teshie NMTC" />
-                        <option value="Tumu NMTC" />
-                        <option value="Twifo Praso NMTC" />
-                        <option value="University for Development Studies (UDS), Tamale" />
-                        <option value="University of Cape Coast (UCC), Cape Coast" />
-                        <option value="University of Energy and Natural Resources (UENR), Sunyani" />
-                        <option value="University of Ghana (UG), Legon" />
-                        <option value="Valley View University (VVU), Oyibi" />
-                        <option value="Walewale NMTC" />
-                        <option value="Wenchi Methodist NMTC" />
-                        <option value="West End University College, Weija-Accra" />
-                        <option value="Western Hills School of Nursing, Accra" />
-                        <option value="Winneba Community Health Nursing Training School" />
-                        <option value="Wisconsin International University College, Accra" />
-                        <option value="Yeji Matthias NMTC" />
-                        <option value="Yendi College of Health Sciences" />
-                        <option value="Zuarungu NMTC" />
-                    </datalist>
                     {referralSource ? (
                         <div className="flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5">
                             <span className="text-xs font-medium text-emerald-900">✓ Invite code applied</span>

@@ -9,6 +9,7 @@ import Avatar from "../components/ui/Avatar"
 import Badge from "../components/ui/Badge"
 import Button from "../components/ui/Button"
 import Input from "../components/ui/Input"
+import GhanaInstitutionAutocomplete from "../components/ui/GhanaInstitutionAutocomplete"
 import api from "../api/client"
 
 function formatDateGB(value?: string | null): string {
@@ -93,107 +94,6 @@ function ProfileInstallCard() {
     )
 }
 
-const GHANA_INSTITUTIONS = [
-    "37 Military Hospital NMTC",
-    "Agogo Presbyterian NMTC",
-    "Akosombo VRA NMTC",
-    "All Nations University, Koforidua",
-    "Anglican University College of Technology (ANGUTECH), Nkoranza",
-    "Ankaful Psychiatric Nurses Training College",
-    "Apam Catholic NMTC",
-    "Asankrangwa Catholic NMTC",
-    "Assin Foso St. Francis Xavier NMTC",
-    "Atebubu NMTC",
-    "Atibie NMTC (Kwahu)",
-    "Battor Catholic NMTC",
-    "Bawku Presbyterian NMTC",
-    "Bekwai SDA NMTC",
-    "Bibiani NMTC",
-    "Bole NMTC",
-    "Catholic University of Ghana (CUG), Fiapre-Sunyani",
-    "Central University, Miotso",
-    "Christian Service University (CSU), Kumasi",
-    "CK Tedam University of Technology and Applied Sciences (CKT-UTAS), Navrongo",
-    "Dadiesoaba NMTC",
-    "Damongo NMTC",
-    "Dormaa Presbyterian NMTC",
-    "Dunkwa-on-Offin NMTC",
-    "Ensign Global College, Kpong",
-    "Esiama Community Health Nursing Training School",
-    "Family Health University College, Teshie-Accra",
-    "Fomena Community Health Nursing Training School",
-    "Garden City University College (GCUC), Kenyase-Kumasi",
-    "Ghana Christian University College, Amrahia",
-    "Goaso NMTC",
-    "Gushegu NMTC",
-    "Hohoe Midwifery Training School",
-    "Holy Family NMTC, Berekum",
-    "Holy Family NMTC, Nkawkaw",
-    "Holy Family NMTC, Techiman",
-    "Islamic University College, Ghana (IUCG)",
-    "Jirapa NMTC",
-    "Keta NMTC",
-    "Kibi NMTC",
-    "Kokofu NMTC",
-    "Korle Bu NMTC",
-    "Krachi NMTC",
-    "Kumasi NMTC (KATH)",
-    "Kwadaso SDA NMTC",
-    "Kwame Nkrumah University of Science and Technology (KNUST), Kumasi",
-    "Lawra NMTC",
-    "Maamobi General Hospital NMTC",
-    "Methodist University Ghana, Dansoman",
-    "Midwifery Training School, Kumasi",
-    "Nalerigu College of Nursing & Midwifery",
-    "Nandom NMTC",
-    "Narh-Bita College of Nursing, Tema",
-    "Navrongo Community Health Nursing Training School",
-    "Nightingale School of Nursing, Accra",
-    "Nkawie-Toase NMTC",
-    "Nkwanta NMTC",
-    "NMTC Bolgatanga",
-    "NMTC Cape Coast",
-    "NMTC Ho",
-    "NMTC Koforidua",
-    "NMTC Mampong-Ashanti",
-    "NMTC Tamale",
-    "NMTC Wa",
-    "Oda Community Health Nursing Training School",
-    "Offinso St. Patrick's NMTC",
-    "Pantang Nurses Training College",
-    "Pentecost University, Sowutuom",
-    "Presbyterian University, Ghana (Asante Akyem)",
-    "Ridge (Greater Accra Regional) NMTC",
-    "Sampa NMTC",
-    "SD Dombo University of Business and Integrated Development Studies (UBIDS), Wa",
-    "Sefwi Wiawso NMTC",
-    "Sekondi NMTC",
-    "St. John of God NMTC, Duayaw Nkwanta",
-    "St. Karol School of Nursing, Weija-Accra",
-    "St. Martin's NMTC, Agormanya",
-    "Sunyani NMTC",
-    "Tamale Community Health Nursing Training School",
-    "Tarkwa Midwifery Training School",
-    "Tema General Hospital NMTC",
-    "Tepa NMTC",
-    "Teshie NMTC",
-    "Tumu NMTC",
-    "Twifo Praso NMTC",
-    "University for Development Studies (UDS), Tamale",
-    "University of Cape Coast (UCC), Cape Coast",
-    "University of Energy and Natural Resources (UENR), Sunyani",
-    "University of Ghana (UG), Legon",
-    "Valley View University (VVU), Oyibi",
-    "Walewale NMTC",
-    "Wenchi Methodist NMTC",
-    "West End University College, Weija-Accra",
-    "Western Hills School of Nursing, Accra",
-    "Winneba Community Health Nursing Training School",
-    "Wisconsin International University College, Accra",
-    "Yeji Matthias NMTC",
-    "Yendi College of Health Sciences",
-    "Zuarungu NMTC",
-]
 
 export default function ProfilePage() {
     const { user, setUser } = useAuth()
@@ -360,20 +260,14 @@ export default function ProfilePage() {
                             </div>
 
                             <div className="grid gap-4 sm:grid-cols-2">
-                                <Input
+                                <GhanaInstitutionAutocomplete
                                     label="School / Institution"
-                                    type="text"
-                                    list="profile-ghana-institutions"
                                     value={institution}
-                                    onChange={(e) => setInstitution(e.target.value)}
-                                    placeholder="e.g. College of Health, Yamfo"
+                                    onChange={setInstitution}
+                                    placeholder="Start typing (e.g. Yamfo, Kintampo, Berekum, UHAS)..."
+                                    helper="Start typing and tap your institution from the pop-out list"
                                     disabled={saving}
                                 />
-                                <datalist id="profile-ghana-institutions">
-                                    {GHANA_INSTITUTIONS.map((inst) => (
-                                        <option key={inst} value={inst} />
-                                    ))}
-                                </datalist>
 
                                 <Input
                                     label="Phone / WhatsApp number"

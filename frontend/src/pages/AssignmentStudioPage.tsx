@@ -2016,6 +2016,11 @@ ${formattedCitations.trim()}`
                         : tableMode === "include"
                           ? "Table Rule: Include a formal academic comparative/synthesis table."
                           : "Table Rule: Smart course-appropriate tables only when genuinely needed.",
+                    wordTarget === "800-1000 words (Concise)"
+                        ? "Response Depth Mode: STANDARD (Individual Work, 800-1000 words) — keep explanations direct, concise, and well-structured without unnecessary padding."
+                        : wordTarget === "1800-2500 words (Comprehensive)"
+                          ? "Response Depth Mode: MORE DETAILED (Comprehensive / Group Work, 1800-2500 words) — provide exhaustive multi-section scholarly analysis, comparative synthesis, and deep clinical/departmental evidence."
+                          : "Response Depth Mode: DETAILED (Full Academic Paper, 1200-1500 words) — provide thorough, well-developed arguments, applied Ghanaian examples, and complete references.",
                     academicDepth === "DISSERTATION"
                         ? "Academic Depth: Final-Year / Dissertation Rigor."
                         : academicDepth === "CLINICAL_DEFENSE"
@@ -3832,6 +3837,115 @@ ${formattedCitations.trim()}`
                                         className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
                                     />
                                 </div>
+
+                                {topic.trim().length > 0 && studioFormatMode !== "slides" && (() => {
+                                    const activeTier =
+                                        wordTarget === "800-1000 words (Concise)"
+                                            ? "STANDARD"
+                                            : wordTarget === "1800-2500 words (Comprehensive)"
+                                              ? "MORE_DETAILED"
+                                              : "DETAILED"
+
+                                    const depthOptions = [
+                                        {
+                                            id: "STANDARD" as const,
+                                            title: "Standard",
+                                            tag: "Individual Work",
+                                            words: "800–1,000 words",
+                                            desc: "Focused & direct — ideal for personal assignments",
+                                            wordTargetVal: "800-1000 words (Concise)",
+                                            depthVal: "UNDERGRADUATE" as const,
+                                        },
+                                        {
+                                            id: "DETAILED" as const,
+                                            title: "Detailed",
+                                            tag: "Full Paper",
+                                            words: "1,200–1,500 words",
+                                            desc: "Expanded explanations, examples & full citations",
+                                            wordTargetVal: "1200-1500 words",
+                                            depthVal: "UNDERGRADUATE" as const,
+                                        },
+                                        {
+                                            id: "MORE_DETAILED" as const,
+                                            title: "More Detailed",
+                                            tag: "Group / Major Work",
+                                            words: "1,800–2,500 words",
+                                            desc: "Deep synthesis, tables & comprehensive analysis",
+                                            wordTargetVal: "1800-2500 words (Comprehensive)",
+                                            depthVal: "DISSERTATION" as const,
+                                        },
+                                    ]
+
+                                    return (
+                                        <div className="rounded-xl border border-teal-200 bg-gradient-to-br from-teal-50/90 via-white to-emerald-50/70 p-3 space-y-2.5 shadow-2xs transition-all">
+                                            <div className="flex flex-wrap items-center justify-between gap-1.5">
+                                                <div>
+                                                    <p className="text-xs font-extrabold text-teal-950">
+                                                        How detailed do you need this assignment?
+                                                    </p>
+                                                    <p className="text-[11px] text-slate-600">
+                                                        {submissionMode === "GROUP"
+                                                            ? "Group work selected — Detailed or More Detailed is recommended."
+                                                            : "Personal assignments usually only need Standard depth unless your lecturer asked for an extended paper."}
+                                                    </p>
+                                                </div>
+                                                <span className="rounded-full bg-teal-100 px-2 py-0.5 text-[11px] font-bold text-teal-900">
+                                                    {submissionMode === "GROUP" ? "Group Mode" : "Individual Mode"}
+                                                </span>
+                                            </div>
+
+                                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                                {depthOptions.map((opt) => {
+                                                    const selected = activeTier === opt.id
+                                                    return (
+                                                        <button
+                                                            key={opt.id}
+                                                            type="button"
+                                                            onClick={() => {
+                                                                setWordTarget(opt.wordTargetVal)
+                                                                if (academicDepth !== "CLINICAL_DEFENSE") {
+                                                                    setAcademicDepth(opt.depthVal)
+                                                                }
+                                                            }}
+                                                            className={`text-left rounded-xl border p-2.5 transition cursor-pointer ${
+                                                                selected
+                                                                    ? "border-teal-700 bg-teal-700 text-white shadow-xs"
+                                                                    : "border-slate-200 bg-white text-slate-800 hover:border-teal-400 hover:bg-teal-50/40"
+                                                            }`}
+                                                        >
+                                                            <div className="flex items-center justify-between gap-1">
+                                                                <span className="text-xs font-extrabold">{opt.title}</span>
+                                                                <span
+                                                                    className={`rounded px-1.5 py-0.2 text-[10px] font-bold ${
+                                                                        selected
+                                                                            ? "bg-white/20 text-white"
+                                                                            : "bg-slate-100 text-slate-600"
+                                                                    }`}
+                                                                >
+                                                                    {opt.tag}
+                                                                </span>
+                                                            </div>
+                                                            <div
+                                                                className={`mt-1 text-[11px] font-bold ${
+                                                                    selected ? "text-teal-100" : "text-teal-700"
+                                                                }`}
+                                                            >
+                                                                {opt.words}
+                                                            </div>
+                                                            <p
+                                                                className={`mt-0.5 text-[11px] leading-snug ${
+                                                                    selected ? "text-white/90" : "text-slate-600"
+                                                                }`}
+                                                            >
+                                                                {opt.desc}
+                                                            </p>
+                                                        </button>
+                                                    )
+                                                })}
+                                            </div>
+                                        </div>
+                                    )
+                                })()}
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                     <div>
