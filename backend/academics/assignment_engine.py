@@ -911,6 +911,19 @@ class AssignmentGenerateView(APIView):
                     else f"## 4. Clinical, Technical & {council_code}-Aligned Management (GHS STGs & Standards)"
                 )
             )
+            live_works = _fetch_live_verified_references(f"{data.get('course_title', '')} {topic}", limit=5) if data.get("deep_research", True) else []
+            live_verified_block = ""
+            if live_works:
+                formatted_live = []
+                for idx, w in enumerate(live_works, 1):
+                    auth_str = ", ".join(w["authors"])
+                    doi_str = f" https://doi.org/{w['doi']}" if w.get("doi") else ""
+                    j_str = f" {w['journal']}." if w.get("journal") else ""
+                    formatted_live.append(f"{idx}. {auth_str} ({w['year']}). {w['title']}.{j_str}{doi_str}")
+                live_verified_block = (
+                    "LIVE VERIFIED PEER-REVIEWED LITERATURE (CROSSREF / OPENALEX — CITE ONLY IF RELEVANT TO THE TOPIC):\n"
+                    + "\n".join(formatted_live)
+                )
             track_system_prompt = build_assignment_system_prompt(
                 user=user,
                 programme=programme,
@@ -921,7 +934,7 @@ class AssignmentGenerateView(APIView):
             track_ref_bank = get_track_reference_bank(
                 programme,
                 VERIFIED_GHANA_CLINICAL_SOURCES,
-            live_verified_block,
+                live_verified_block,
                 programme_scope=programme_scope,
             )
 
@@ -1365,6 +1378,7 @@ class CitationBuildView(APIView):
             f"FORMATTING RULE: {rule_detail}",
             f"COURSE / CONTEXT: {course_context}" if course_context else "",
             VERIFIED_GHANA_CLINICAL_SOURCES,
+            live_verified_block,
             "STRICT RULES:",
             "- If the student referenced a known guideline or textbook (such as GHS Standard Treatment Guidelines, WHO Guidelines, NANDA-I, Myles, or Brunner & Suddarth), supply the real, complete bibliographic entry from the Verified Reference Bank—NEVER output bracketed placeholders like '[Verify edition/year]'.",
             "- If the student pasted a topic or raw study notes without explicit author names, provide 4 to 5 real, authoritative references relevant to that topic and course.",
