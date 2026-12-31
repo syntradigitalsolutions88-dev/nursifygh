@@ -637,12 +637,36 @@ interface SavedSchoolTemplate {
 
 const SAVED_SCHOOL_PROFILES_KEY = "nursifygh_school_rule_profiles_v1"
 
+interface RubricCriterionScore {
+    criterion: string
+    max_marks: number
+    awarded: number
+    comment: string
+}
+
+interface AuditWeaknessItem {
+    severity: "Critical" | "Major" | "Moderate" | "Minor"
+    location: string
+    issue: string
+    fix: string
+}
+
 interface IntegrityReviewReport {
     readiness_score: number
+    lecturer_verdict?: string
+    submission_readiness?: string
     verdict_summary: string
+    rubric_breakdown?: RubricCriterionScore[]
+    strengths?: string[]
+    weaknesses?: AuditWeaknessItem[]
+    clinical_safety_notes?: string[]
     citation_audit: string[]
     personalization_prompts: string[]
-    viva_questions: Array<{ question: string; model_answer: string }>
+    improvement_plan?: string[]
+    viva_questions: Array<{
+        question: string
+        model_answer: string
+    }>
 }
 
 async function normalizeCrestFileToJpegDataUrl(file: File, maxDim = 420): Promise<string> {
@@ -1373,6 +1397,9 @@ export default function AssignmentStudioPage({ defaultFormatMode = "document" }:
                 content: generatedContent.trim(),
                 citation_style: citationStyle,
                 programme,
+                level,
+                course_code: courseCode.trim(),
+                course_title: courseTitle.trim(),
                 institution,
                 extra_instructions: [
                     customSchoolRules.trim() ? `Saved School Rules: ${customSchoolRules.trim()}` : "",
@@ -2193,6 +2220,60 @@ ${formattedCitations.trim()}`
             )
         } finally {
             setHumanizeLoading(false)
+        }
+    }
+
+    const [fixingDraftLoading, setFixingDraftLoading] = useState<boolean>(false)
+
+    const handleApplyLecturerCorrections = async () => {
+        if (!generatedContent.trim() || !reviewReport) return
+        if (!requireProForExport("applying lecturer audit corrections to the draft")) return
+        setReviewError("")
+        setFixingDraftLoading(true)
+        try {
+            const correctionLines: string[] = []
+            if (reviewReport.weaknesses && reviewReport.weaknesses.length > 0) {
+                for (const w of reviewReport.weaknesses) {
+                    correctionLines.push(`- [${w.severity} | ${w.location}] ${w.issue} -> FIX: ${w.fix}`)
+                }
+            }
+            if (reviewReport.clinical_safety_notes && reviewReport.clinical_safety_notes.length > 0) {
+                for (const note of reviewReport.clinical_safety_notes) {
+                    correctionLines.push(`- [Clinical/Technical Check] ${note}`)
+                }
+            }
+            if (reviewReport.citation_audit && reviewReport.citation_audit.length > 0) {
+                for (const cit of reviewReport.citation_audit) {
+                    correctionLines.push(`- [Referencing Check] ${cit}`)
+                }
+            }
+            if (reviewReport.improvement_plan && reviewReport.improvement_plan.length > 0) {
+                for (const step of reviewReport.improvement_plan) {
+                    correctionLines.push(`- [Priority Improvement] ${step}`)
+                }
+            }
+            const res = await api.post("/academics/assignment-humanize/", {
+                content: generatedContent.trim(),
+                citation_style: citationStyle,
+                programme,
+                level,
+                mode: "lecturer_fix",
+                refinement_goal: correctionLines.join("\n"),
+            })
+            const revised = String(res.data?.content || "").trim()
+            if (revised) {
+                setGeneratedContent(revised)
+                setIsEditingDraft(false)
+            }
+        } catch (err: unknown) {
+            const axiosErr = err as { response?: { data?: { detail?: string } }; message?: string }
+            setReviewError(
+                axiosErr?.response?.data?.detail ||
+                axiosErr?.message ||
+                "Could not apply the lecturer corrections right now."
+            )
+        } finally {
+            setFixingDraftLoading(false)
         }
     }
 
@@ -5341,25 +5422,132 @@ ${formattedCitations.trim()}`
                                         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-teal-100 pb-2.5">
                                             <div>
                                                 <span className="text-xs font-extrabold uppercase tracking-wider text-teal-800">
-                                                    Academic Integrity &amp; Oral Defense Readiness
+                                                    Master Lecturer Assessment, Quality Assurance &amp; Grading Engine
                                                 </span>
                                                 <h4 className="text-sm sm:text-base font-black text-slate-900">
-                                                    Rubric &amp; Citation Audit Report
+                                                    {reviewReport.lecturer_verdict || "Rubric, Clinical Accuracy & Citation Audit"}
                                                 </h4>
                                             </div>
-                                            <span className="rounded-full bg-teal-800 px-3 py-1 text-xs font-black text-white">
-                                                Readiness: {reviewReport.readiness_score}/100
-                                            </span>
+                                            <div className="flex flex-wrap items-center gap-2">
+                                                <span className="rounded-full bg-teal-800 px-3 py-1 text-xs font-black text-white">
+                                                    Lecturer Score: {reviewReport.readiness_score}/100
+                                                </span>
+                                                <button
+                                                    type="button"
+                                                    onClick={handleApplyLecturerCorrections}
+                                                    disabled={fixingDraftLoading}
+                                                    className="rounded-full bg-amber-600 hover:bg-amber-700 disabled:opacity-60 px-3 py-1 text-xs font-black text-white shadow-xs transition cursor-pointer"
+                                                >
+                                                    {fixingDraftLoading ? "Applying Fixes..." : "✨ Apply All Lecturer Fixes"}
+                                                </button>
+                                            </div>
                                         </div>
+
+                                        {reviewReport.submission_readiness && (
+                                            <div className="rounded-xl border border-teal-200 bg-teal-50/90 px-3 py-2 text-xs font-bold text-teal-950">
+                                                Submission Readiness: {reviewReport.submission_readiness}
+                                            </div>
+                                        )}
 
                                         <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">
                                             {reviewReport.verdict_summary}
                                         </p>
 
+                                        {reviewReport.rubric_breakdown && reviewReport.rubric_breakdown.length > 0 && (
+                                            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                                                <table className="w-full text-left border-collapse text-xs">
+                                                    <thead>
+                                                        <tr className="bg-slate-100 text-slate-800 border-b border-slate-200">
+                                                            <th className="py-2 px-2.5 font-extrabold">Assessment Criterion</th>
+                                                            <th className="py-2 px-2 font-extrabold text-center whitespace-nowrap">Score</th>
+                                                            <th className="py-2 px-2.5 font-extrabold">Examiner Remark</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody className="divide-y divide-slate-100">
+                                                        {reviewReport.rubric_breakdown.map((row, idx) => (
+                                                            <tr key={idx} className="align-top">
+                                                                <td className="py-2 px-2.5 font-bold text-slate-900">{row.criterion}</td>
+                                                                <td className="py-2 px-2 font-black text-center text-teal-800 whitespace-nowrap">
+                                                                    {row.awarded}/{row.max_marks}
+                                                                </td>
+                                                                <td className="py-2 px-2.5 text-slate-700">{row.comment}</td>
+                                                            </tr>
+                                                        ))}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        )}
+
+                                        {reviewReport.strengths && reviewReport.strengths.length > 0 && (
+                                            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 space-y-1">
+                                                <p className="text-xs font-extrabold uppercase tracking-wide text-emerald-950">
+                                                    Key Academic Strengths
+                                                </p>
+                                                <ul className="space-y-1 text-xs sm:text-sm text-emerald-950 list-disc pl-4">
+                                                    {reviewReport.strengths.map((s, i) => (
+                                                        <li key={i}>{s}</li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        )}
+
+                                        {reviewReport.weaknesses && reviewReport.weaknesses.length > 0 && (
+                                            <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-3 space-y-2">
+                                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                                    <p className="text-xs font-extrabold uppercase tracking-wide text-rose-950">
+                                                        Mark-Losing Weaknesses &amp; Required Fixes
+                                                    </p>
+                                                    <button
+                                                        type="button"
+                                                        onClick={handleApplyLecturerCorrections}
+                                                        disabled={fixingDraftLoading}
+                                                        className="rounded-lg bg-rose-700 hover:bg-rose-800 disabled:opacity-60 px-2.5 py-1 text-[11px] font-extrabold text-white cursor-pointer"
+                                                    >
+                                                        {fixingDraftLoading ? "Correcting Draft..." : "Fix All Weaknesses in Draft"}
+                                                    </button>
+                                                </div>
+                                                <div className="space-y-1.5">
+                                                    {reviewReport.weaknesses.map((w, i) => (
+                                                        <div key={i} className="rounded-lg border border-rose-200/80 bg-white p-2.5 text-xs space-y-1">
+                                                            <div className="flex flex-wrap items-center gap-1.5">
+                                                                <span className={`rounded px-1.5 py-0.5 text-[10px] font-black uppercase ${
+                                                                    w.severity === "Critical"
+                                                                        ? "bg-rose-700 text-white"
+                                                                        : w.severity === "Major"
+                                                                          ? "bg-amber-600 text-white"
+                                                                          : "bg-slate-200 text-slate-800"
+                                                                }`}>
+                                                                    {w.severity}
+                                                                </span>
+                                                                <span className="font-extrabold text-slate-900">{w.location}</span>
+                                                            </div>
+                                                            <p className="text-slate-800">{w.issue}</p>
+                                                            {w.fix && (
+                                                                <p className="text-teal-900 font-semibold">Required Fix: {w.fix}</p>
+                                                            )}
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        )}
+
+                                        {reviewReport.clinical_safety_notes && reviewReport.clinical_safety_notes.length > 0 && (
+                                            <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3 space-y-1.5">
+                                                <p className="text-xs font-extrabold uppercase tracking-wide text-indigo-950">
+                                                    Clinical, Terminology &amp; Statutory Safety Check
+                                                </p>
+                                                <ul className="space-y-1 text-xs sm:text-sm text-indigo-950 list-disc pl-4">
+                                                    {reviewReport.clinical_safety_notes.map((item, i) => (
+                                                        <li key={i}>{item}</li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        )}
+
                                         {reviewReport.citation_audit.length > 0 && (
                                             <div className="rounded-xl border border-slate-200 bg-white p-3 space-y-1.5">
                                                 <p className="text-xs font-extrabold uppercase tracking-wide text-slate-800">
-                                                    Citation &amp; Reference Hygiene Check
+                                                    Referencing &amp; Source Audit
                                                 </p>
                                                 <ul className="space-y-1 text-xs sm:text-sm text-slate-700 list-disc pl-4">
                                                     {reviewReport.citation_audit.map((item, i) => (

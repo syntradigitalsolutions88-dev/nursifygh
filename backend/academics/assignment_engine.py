@@ -1159,6 +1159,10 @@ class CitationBuildView(APIView):
                 "Format every reference strictly according to Harvard referencing rules (Surname, Initial(s). (Year) Title. Place: Publisher.) "
                 "and provide matching author-date in-text citations (Surname, Year)."
             ),
+            "Chicago Style": (
+                "Format every reference strictly according to Chicago Manual of Style (17th ed., Author-Date) rules "
+                "(Surname, Given Name. Year. Title of Book or Report. Publisher.) and provide matching author-date in-text citations (Surname Year)."
+            ),
         }
         rule_detail = style_rules.get(citation_style, style_rules["APA 7th Edition"])
 
@@ -1204,181 +1208,297 @@ class CitationBuildView(APIView):
 
 
 class AssignmentIntegrityCoachView(APIView):
-    """Audits a student's assignment for citation accuracy, rubric alignment, humanization, and oral defense readiness."""
+    """Master Academic Assessment, Quality Assurance & Grading Engine for Ghanaian Nursing, Midwifery & Allied Health assignments."""
 
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
-        user = request.user
-        if not _has_studio_pro_access(user):
-            return Response(
-                {
-                    "detail": "Active Semester Pass or 7-Day Sprint is required to run the Academic Integrity & Defense Coach.",
-                    "requires_payment": True,
-                },
-                status=status.HTTP_403_FORBIDDEN,
-            )
-
-        data = request.data or {}
-        topic = str(data.get("topic") or "").strip()[:500]
-        content = str(data.get("content") or "").strip()[:24000]
-        citation_style = str(data.get("citation_style") or "APA 7th Edition").strip()[:60]
-        programme = str(data.get("programme") or getattr(user, "program", "") or "Health Sciences").strip()[:120]
-        institution = str(data.get("institution") or "").strip()[:180]
-        extra_instructions = str(data.get("extra_instructions") or "").strip()[:1500]
-
-        if len(content.split()) < 60:
-            return Response(
-                {"detail": "Generate or paste at least 60 words of your assignment draft before running the integrity audit."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-
-        audit_prompt = "\n\n".join([
-            "You are a Senior Ghanaian Tertiary Academic Advisor, External Examiner, and Research Integrity Mentor.",
-            "Evaluate the student's assignment draft below to protect their academic reputation, verify citations, and prepare them to defend every point orally before their lecturer.",
-            f"INSTITUTION: {institution or 'Ghanaian Tertiary Health Institution'}",
-            f"PROGRAMME: {programme}",
-            f"ASSIGNMENT TOPIC / QUESTION: {topic}",
-            f"REQUIRED CITATION STYLE: {citation_style}",
-            f"LECTURER RUBRIC / INSTRUCTIONS: {extra_instructions}" if extra_instructions else "",
-            "Return ONLY a valid JSON object (no markdown fences) with these exact keys:",
-            "{",
-            '  "readiness_score": <integer 65-98>,',
-            '  "verdict_summary": "<2-sentence candid academic assessment of rubric coverage, evidence depth, and citation hygiene>",',
-            '  "citation_audit": ["<check 1: in-text vs reference list match>", "<check 2: style compliance>", "<check 3: any source to verify>"],',
-            '  "personalization_prompts": ["<specific suggestion 1 on where the student should insert their own Ghanaian facility/ward/lecture insight>", "<suggestion 2>", "<suggestion 3>"],',
-            '  "viva_questions": [',
-            '    {"question": "<likely lecturer oral defense question 1>", "model_answer": "<concise, authoritative 2-3 sentence student defense answer>"},',
-            '    {"question": "<question 2>", "model_answer": "<answer 2>"},',
-            '    {"question": "<question 3>", "model_answer": "<answer 3>"},',
-            '    {"question": "<question 4>", "model_answer": "<answer 4>"},',
-            '    {"question": "<question 5>", "model_answer": "<answer 5>"}',
-            "  ]",
-            "}",
-            f"STUDENT ASSIGNMENT DRAFT:\n{content}",
-        ]).strip()
-
-        raw_json, _ = _call_deep_research_llm(
-            system_prompt=(
-                "You are an academic integrity mentor for Ghanaian tertiary health students. "
-                "Output strictly valid JSON matching the requested schema."
-            ),
-            user_prompt=audit_prompt,
-            max_tokens=2600,
-            temperature=0.2,
-        )
-
-        if not raw_json:
-            return Response(
-                {"detail": "Academic Integrity Coach could not complete the audit right now. Please retry."},
-                status=status.HTTP_502_BAD_GATEWAY,
-            )
-
-        cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_json.strip(), flags=re.IGNORECASE)
         try:
-            parsed = json.loads(cleaned)
-        except Exception:
-            m = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
-            if not m:
+            user = request.user
+            if not _has_studio_pro_access(user):
                 return Response(
-                    {"detail": "Audit response format was incomplete. Please retry."},
+                    {
+                        "detail": "Active Semester Pass or 7-Day Sprint is required to run the Master Lecturer Quality Audit.",
+                        "requires_payment": True,
+                    },
+                    status=status.HTTP_403_FORBIDDEN,
+                )
+
+            data = request.data or {}
+            topic = str(data.get("topic") or "").strip()[:500]
+            content = str(data.get("content") or "").strip()[:26000]
+            citation_style = str(data.get("citation_style") or "APA 7th Edition").strip()[:60]
+            programme = str(data.get("programme") or getattr(user, "program", "") or "Health Sciences").strip()[:120]
+            level = str(data.get("level") or f"Level {getattr(user, 'level', 200)}").strip()[:40]
+            course_code = str(data.get("course_code") or "").strip()[:40]
+            course_title = str(data.get("course_title") or "").strip()[:140]
+            institution = str(data.get("institution") or "").strip()[:180]
+            extra_instructions = str(data.get("extra_instructions") or "").strip()[:1800]
+
+            if len(content.split()) < 60:
+                return Response(
+                    {"detail": "Generate or paste at least 60 words of your assignment draft before running the Lecturer Quality Audit."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+            scope_mode = detect_assignment_programme_scope(
+                topic=topic,
+                course_code=course_code,
+                course_title=course_title,
+                programme=programme,
+            )
+            scope_note = (
+                "COURSE SCOPE: General / non-clinical university course — evaluate strictly on the course subject matter without penalising for omitting unrelated clinical/HIM jargon."
+                if scope_mode == "general_course"
+                else f"PROGRAMME CRITERIA: Apply discipline-specific tertiary standards for {programme} ({level}) under Ghanaian (N&MC / AHPC / MDC / GHS / MoH) and international clinical/academic benchmarks where relevant."
+            )
+
+            audit_prompt = "\n\n".join([
+                "You are the NursifyGH Master Academic Assessment, Quality Assurance & Grading Engine: simultaneously a strict Ghanaian university lecturer, clinical/allied health subject-matter specialist, referencing auditor, and submission-quality examiner.",
+                "Evaluate the student's assignment objectively, rigorously, and constructively—do NOT inflate marks or praise weak work.",
+                f"INSTITUTION: {institution or 'Ghanaian Tertiary Health Training Institution'}",
+                f"PROGRAMME & LEVEL: {programme} ({level})",
+                f"COURSE: {course_code} {course_title}".strip(),
+                f"ASSIGNMENT TOPIC / QUESTION: {topic}",
+                f"REQUIRED REFERENCING STYLE: {citation_style}",
+                scope_note,
+                f"LECTURER RUBRIC / INSTRUCTIONS:\n{extra_instructions}" if extra_instructions else "",
+                "ASSESSMENT WEIGHTS (MUST SUM TO 100):",
+                "1. Relevance to the Assignment (max 15)",
+                "2. Subject Knowledge & Technical Accuracy (max 20)",
+                "3. Depth of Discussion & Critical Thinking (max 15)",
+                "4. Organisation & Structure (max 10)",
+                "5. Research Quality & Referencing (max 15)",
+                "6. Language & Academic Writing (max 10 — calibrated to academic level; Level 100 needs clear foundational prose, not over-complicated jargon)",
+                "7. Originality & Academic Integrity (max 5 — note observable repetitive/AI-like patterns without claiming AI detection certainty)",
+                "8. Presentation & Formatting (max 10)",
+                "STRICT EVALUATION RULES:",
+                "- Flag any incorrect clinical facts, wrong medical terminology morphology, misattributed Ghanaian laws/policies (e.g., Act 857 vs Act 843), fabricated statistics, or missing/uncited references.",
+                "- Never invent fake citations or fake statistics in your feedback.",
+                "Return ONLY a valid JSON object (no markdown fences) matching this exact schema:",
+                "{",
+                '  "readiness_score": <integer 0-100 equal to sum of the 8 awarded scores>,',
+                '  "lecturer_verdict": "<one of: Excellent: Ready for submission | Very Good: Minor corrections required | Good: Moderate corrections required | Needs Improvement: Major revision required | Unsatisfactory: Substantial rewriting required>",',
+                '  "submission_readiness": "<1-sentence clear statement on whether the paper is ready to submit or what must be fixed first>",',
+                '  "verdict_summary": "<2-3 sentence objective lecturer evaluation covering subject accuracy, level appropriateness, and referencing>",',
+                '  "rubric_breakdown": [',
+                '    {"criterion": "Relevance to the Assignment", "max_marks": 15, "awarded": <int>, "comment": "<specific reason>"},',
+                '    {"criterion": "Subject Knowledge & Technical Accuracy", "max_marks": 20, "awarded": <int>, "comment": "<specific reason>"},',
+                '    {"criterion": "Depth of Discussion & Critical Thinking", "max_marks": 15, "awarded": <int>, "comment": "<specific reason>"},',
+                '    {"criterion": "Organisation & Structure", "max_marks": 10, "awarded": <int>, "comment": "<specific reason>"},',
+                '    {"criterion": "Research Quality & Referencing", "max_marks": 15, "awarded": <int>, "comment": "<specific reason>"},',
+                '    {"criterion": "Language & Academic Writing", "max_marks": 10, "awarded": <int>, "comment": "<specific reason>"},',
+                '    {"criterion": "Originality & Academic Integrity", "max_marks": 5, "awarded": <int>, "comment": "<specific reason>"},',
+                '    {"criterion": "Presentation & Formatting", "max_marks": 10, "awarded": <int>, "comment": "<specific reason>"}',
+                "  ],",
+                '  "strengths": ["<strength 1>", "<strength 2>", "<strength 3>"],',
+                '  "weaknesses": [',
+                '    {"severity": "<Critical|Major|Moderate|Minor>", "location": "<section heading>", "issue": "<exact academic/clinical/referencing flaw>", "fix": "<concrete correction required>"}',
+                "  ],",
+                '  "clinical_safety_notes": ["<clinical/technical/legal accuracy check 1>", "<check 2>"],',
+                '  "citation_audit": ["<in-text vs reference list parity check>", "<style compliance check>", "<any unverified/missing source>"],',
+                '  "personalization_prompts": ["<specific suggestion 1 for student insight/example>", "<suggestion 2>"],',
+                '  "improvement_plan": ["<step 1 in order of priority>", "<step 2>", "<step 3>"],',
+                '  "viva_questions": [',
+                '    {"question": "<likely lecturer oral defense question 1>", "model_answer": "<concise 2-3 sentence authoritative student defense answer>"},',
+                '    {"question": "<question 2>", "model_answer": "<answer 2>"},',
+                '    {"question": "<question 3>", "model_answer": "<answer 3>"},',
+                '    {"question": "<question 4>", "model_answer": "<answer 4>"},',
+                '    {"question": "<question 5>", "model_answer": "<answer 5>"}',
+                "  ]",
+                "}",
+                f"STUDENT ASSIGNMENT DRAFT:\n{content}",
+            ]).strip()
+
+            raw_json, _ = _call_deep_research_llm(
+                system_prompt=(
+                    "You are the NursifyGH Master Academic Assessment & Grading Engine for Ghanaian nursing, midwifery, and allied health institutions. "
+                    "Output strictly valid JSON matching the requested schema."
+                ),
+                user_prompt=audit_prompt,
+                max_tokens=3600,
+                temperature=0.18,
+            )
+
+            if not raw_json:
+                return Response(
+                    {"detail": "Master Lecturer Quality Engine could not complete the audit right now. Please retry."},
                     status=status.HTTP_502_BAD_GATEWAY,
                 )
-            parsed = json.loads(m.group(0))
 
-        return Response(
-            {
-                "readiness_score": int(parsed.get("readiness_score") or 85),
-                "verdict_summary": str(parsed.get("verdict_summary") or "").strip(),
-                "citation_audit": [str(x) for x in (parsed.get("citation_audit") or [])[:5]],
-                "personalization_prompts": [str(x) for x in (parsed.get("personalization_prompts") or [])[:4]],
-                "viva_questions": [
-                    {
-                        "question": str(item.get("question") or "").strip(),
-                        "model_answer": str(item.get("model_answer") or "").strip(),
-                    }
-                    for item in (parsed.get("viva_questions") or [])[:5]
-                    if isinstance(item, dict) and item.get("question")
-                ],
-            },
-            status=status.HTTP_200_OK,
-        )
+            cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_json.strip(), flags=re.IGNORECASE)
+            try:
+                parsed = json.loads(cleaned)
+            except Exception:
+                m = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
+                if not m:
+                    return Response(
+                        {"detail": "Audit response format was incomplete. Please retry."},
+                        status=status.HTTP_502_BAD_GATEWAY,
+                    )
+                parsed = json.loads(m.group(0))
+
+            rubric_rows = []
+            total_awarded = 0
+            for row in (parsed.get("rubric_breakdown") or [])[:8]:
+                if not isinstance(row, dict):
+                    continue
+                max_m = int(row.get("max_marks") or 10)
+                aw = max(0, min(max_m, int(row.get("awarded") or 0)))
+                total_awarded += aw
+                rubric_rows.append({
+                    "criterion": str(row.get("criterion") or "").strip(),
+                    "max_marks": max_m,
+                    "awarded": aw,
+                    "comment": str(row.get("comment") or "").strip(),
+                })
+
+            final_score = total_awarded if len(rubric_rows) == 8 else max(0, min(100, int(parsed.get("readiness_score") or 82)))
+
+            weaknesses_clean = []
+            for w in (parsed.get("weaknesses") or [])[:8]:
+                if isinstance(w, dict) and w.get("issue"):
+                    sev = str(w.get("severity") or "Moderate").strip().title()
+                    if sev not in {"Critical", "Major", "Moderate", "Minor"}:
+                        sev = "Moderate"
+                    weaknesses_clean.append({
+                        "severity": sev,
+                        "location": str(w.get("location") or "General").strip(),
+                        "issue": str(w.get("issue") or "").strip(),
+                        "fix": str(w.get("fix") or "").strip(),
+                    })
+
+            return Response(
+                {
+                    "readiness_score": final_score,
+                    "lecturer_verdict": str(parsed.get("lecturer_verdict") or "Good: Moderate corrections required").strip(),
+                    "submission_readiness": str(parsed.get("submission_readiness") or "").strip(),
+                    "verdict_summary": str(parsed.get("verdict_summary") or "").strip(),
+                    "rubric_breakdown": rubric_rows,
+                    "strengths": [str(x) for x in (parsed.get("strengths") or [])[:5] if str(x).strip()],
+                    "weaknesses": weaknesses_clean,
+                    "clinical_safety_notes": [str(x) for x in (parsed.get("clinical_safety_notes") or [])[:5] if str(x).strip()],
+                    "citation_audit": [str(x) for x in (parsed.get("citation_audit") or [])[:6] if str(x).strip()],
+                    "personalization_prompts": [str(x) for x in (parsed.get("personalization_prompts") or [])[:4] if str(x).strip()],
+                    "improvement_plan": [str(x) for x in (parsed.get("improvement_plan") or [])[:6] if str(x).strip()],
+                    "viva_questions": [
+                        {
+                            "question": str(item.get("question") or "").strip(),
+                            "model_answer": str(item.get("model_answer") or "").strip(),
+                        }
+                        for item in (parsed.get("viva_questions") or [])[:5]
+                        if isinstance(item, dict) and item.get("question")
+                    ],
+                },
+                status=status.HTTP_200_OK,
+            )
+        except Exception as exc:
+            logger.exception("AssignmentIntegrityCoachView error: %s", exc)
+            return Response(
+                {"detail": f"Quality audit error ({type(exc).__name__}): {str(exc)[:220]}"},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
 
 
 class AssignmentHumanizeView(APIView):
-    """Rewrites or refines an assignment draft into natural, human-sounding Ghanaian tertiary academic prose."""
+    """Refines prose or runs Document Correction Mode to fix lecturer-audited weaknesses, missing citations, and clinical accuracy."""
 
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
-        user = request.user
-        if not _has_studio_pro_access(user):
+        try:
+            user = request.user
+            if not _has_studio_pro_access(user):
+                return Response(
+                    {
+                        "detail": "Active Semester Pass or 7-Day Sprint is required to refine or correct assignment drafts.",
+                        "requires_payment": True,
+                    },
+                    status=status.HTTP_403_FORBIDDEN,
+                )
+
+            data = request.data or {}
+            content = str(data.get("content") or "").strip()[:28000]
+            citation_style = str(data.get("citation_style") or "APA 7th Edition").strip()[:60]
+            programme = str(data.get("programme") or getattr(user, "program", "") or "Health Sciences").strip()[:120]
+            level = str(data.get("level") or f"Level {getattr(user, 'level', 200)}").strip()[:40]
+            mode = str(data.get("mode") or "humanize").strip().lower()
+            refinement_goal = str(data.get("refinement_goal") or "").strip()[:2500]
+
+            if len(content.split()) < 50:
+                return Response(
+                    {"detail": "Generate or paste at least 50 words before running refinement or document correction."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+            if mode == "lecturer_fix":
+                goal_line = (
+                    "MODE: MASTER LECTURER DOCUMENT CORRECTION MODE.\n"
+                    f"SPECIFIC AUDITOR CORRECTIONS TO APPLY:\n{refinement_goal or 'Fix all clinical/technical inaccuracies, remove unsupported statistics or invented policy deadlines, ensure every in-text citation has a matching complete reference in the bibliography, and calibrate prose clearly to the student academic level.'}"
+                )
+                rules_block = "\n".join([
+                    "STRICT DOCUMENT CORRECTION RULES (CONSERVATIVE & ACCURATE):",
+                    "1. Preserve the student's original structure, ALL '##' and '###' section headings, markdown tables, and approximate word length.",
+                    "2. Correct factual, clinical, medical terminology (e.g., cardi/o, hepat/o), statutory (Act 857, Act 843), and grammatical errors.",
+                    "3. Remove any fabricated percentages, invented pilot studies, or guessed statutory section numbers (§ 12, § 15) rather than replacing them with new guesses.",
+                    f"4. Ensure 100% two-way citation parity in {citation_style}: every source cited in the text MUST appear as a complete bibliographic entry in References, and every entry in References MUST be cited in the text.",
+                    f"5. Calibrate writing to an articulate {programme} ({level}) student—clear, accurate, and defensible without unnecessarily convoluted vocabulary.",
+                    "6. Output ONLY the corrected assignment markdown—no conversational intro or outro.",
+                ])
+                temp = 0.35
+            else:
+                goal_line = (
+                    f"SPECIFIC STUDENT REVISION REQUEST: {refinement_goal}"
+                    if refinement_goal
+                    else f"SPECIFIC REVISION GOAL: Eliminate stiff AI cadence, vary sentence structure naturally, convert mechanical bullet dumps into flowing academic paragraphs where appropriate, and make the voice sound like an authentic, knowledgeable {programme} ({level}) student."
+                )
+                rules_block = "\n".join([
+                    "STRICT PRESERVATION & HUMANIZATION RULES:",
+                    "1. Keep ALL '##' and '###' section headings, markdown tables, factual/clinical accuracy, and approximate word length intact.",
+                    f"2. Preserve every in-text citation and ensure the complete {citation_style} References section at the end matches every in-text citation.",
+                    "3. Vary sentence openings and lengths naturally so no three consecutive sentences follow the same template.",
+                    "4. Never use AI buzzwords ('delve', 'tapestry', 'paramount', 'pivotal', 'underscore', 'lifeblood', 'myriad', 'plethora', 'healthcare landscape').",
+                    "5. Output ONLY the revised assignment markdown—no conversational intro or outro.",
+                ])
+                temp = 0.52
+
+            prompt = "\n\n".join([
+                f"You are an experienced Ghanaian Tertiary Academic Writing Editor mentoring a {programme} ({level}) student.",
+                goal_line,
+                rules_block,
+                f"DRAFT TO REVISE:\n{content}",
+            ])
+
+            revised, _ = _call_deep_research_llm(
+                system_prompt=(
+                    "You are an expert Ghanaian tertiary academic editor and subject-matter reviewer. "
+                    "Produce clean, accurate, level-appropriate university student prose while preserving all headings, tables, and verified citations."
+                ),
+                user_prompt=prompt,
+                max_tokens=8192,
+                temperature=temp,
+            )
+
+            if not revised:
+                return Response(
+                    {"detail": "Document refinement could not complete right now. Please retry."},
+                    status=status.HTTP_502_BAD_GATEWAY,
+                )
+
+            cleaned = _sanitize_references_and_citations(_humanize_academic_prose(revised), citation_style)
             return Response(
                 {
-                    "detail": "Active Semester Pass or 7-Day Sprint is required to refine assignment prose.",
-                    "requires_payment": True,
+                    "content": cleaned,
+                    "word_count": len(cleaned.split()),
                 },
-                status=status.HTTP_403_FORBIDDEN,
+                status=status.HTTP_200_OK,
             )
-
-        data = request.data or {}
-        content = str(data.get("content") or "").strip()[:26000]
-        citation_style = str(data.get("citation_style") or "APA 7th Edition").strip()[:60]
-        programme = str(data.get("programme") or getattr(user, "program", "") or "Health Sciences").strip()[:120]
-        level = str(data.get("level") or f"Level {getattr(user, 'level', 200)}").strip()[:40]
-        refinement_goal = str(data.get("refinement_goal") or "").strip()[:1000]
-
-        if len(content.split()) < 50:
+        except Exception as exc:
+            logger.exception("AssignmentHumanizeView error: %s", exc)
             return Response(
-                {"detail": "Generate or paste at least 50 words before running the Humanize & Polish pass."},
-                status=status.HTTP_400_BAD_REQUEST,
+                {"detail": f"Document correction error ({type(exc).__name__}): {str(exc)[:220]}"},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
             )
-
-        goal_line = (
-            f"SPECIFIC STUDENT REVISION REQUEST: {refinement_goal}"
-            if refinement_goal
-            else "SPECIFIC REVISION GOAL: Eliminate robotic AI cadence, vary sentence structure naturally, convert overly mechanical bullet lists into flowing scholarly paragraphs where appropriate, and make the voice sound like an authentic, articulate Ghanaian tertiary student."
-        )
-
-        prompt = "\n\n".join([
-            f"You are an experienced Ghanaian Tertiary Academic Writing Editor mentoring a {programme} ({level}) student.",
-            goal_line,
-            "STRICT PRESERVATION & HUMANIZATION RULES:",
-            "1. Keep ALL '##' and '###' section headings, markdown tables, factual/clinical accuracy, and approximate word length intact.",
-            f"2. Preserve every in-text citation and the complete {citation_style} References section at the end.",
-            "3. Vary sentence openings and lengths naturally so no three consecutive sentences follow the same template.",
-            "4. Never use AI buzzwords ('delve', 'tapestry', 'paramount', 'pivotal', 'underscore', 'lifeblood', 'myriad', 'plethora', 'healthcare landscape').",
-            "5. Output ONLY the revised assignment markdown—no conversational intro or outro.",
-            f"DRAFT TO REFINE:\n{content}",
-        ])
-
-        revised, _ = _call_deep_research_llm(
-            system_prompt=(
-                "You are an expert Ghanaian academic editor who rewrites stiff AI-generated drafts into authentic, "
-                "natural human university student prose. Mix short 8–12 word sentences with longer 20–28 word analytical "
-                "sentences, replace passive template transitions with direct scholarly verbs, and preserve all headings, "
-                "tables, and citations."
-            ),
-            user_prompt=prompt,
-            max_tokens=8192,
-            temperature=0.62,
-        )
-
-        if not revised:
-            return Response(
-                {"detail": "Humanizer could not complete right now. Please retry."},
-                status=status.HTTP_502_BAD_GATEWAY,
-            )
-
-        cleaned = _humanize_academic_prose(revised)
-        return Response(
-            {
-                "content": cleaned,
-                "word_count": len(cleaned.split()),
-            },
-            status=status.HTTP_200_OK,
-        )
-
 
 class AssignmentSectionExpandView(APIView):
     """Expands and deepens a single target '##' section inside an existing assignment while preserving all other sections and citations."""
