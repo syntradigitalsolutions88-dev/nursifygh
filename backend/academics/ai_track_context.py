@@ -570,87 +570,47 @@ def build_assignment_system_prompt(
     )
 
 
-def get_track_reference_bank(
-    programme: str | None,
-    default_bank: str,
-    programme_scope: str = "programme_specific",
-) -> str:
-    if programme_scope == "general_course":
+def get_track_reference_bank(programme_or_council: str) -> str:
+    """Returns a strictly curated, real bibliographic reference bank tailored to the student's academic council/field."""
+    _, council_code = resolve_programme_and_council(programme_or_council)
+
+    if council_code == "NMC":
         return (
-            "VERIFIED GENERAL HEALTH & MANAGEMENT REFERENCE BANK (USE ONLY SOURCES RELEVANT TO THE TOPIC — MAX 8 REFERENCES):\n"
-            "1. Armstrong, M., & Taylor, S. (2023). Armstrong's handbook of human resource management practice (16th ed.). Kogan Page.\n"
-            "2. Robbins, S. P., & Judge, T. A. (2022). Organizational behavior (19th ed.). Pearson.\n"
-            "3. Republic of Ghana. (2003). Labour Act, 2003 (Act 651). Ghana Publishing Corporation.\n"
-            "4. Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857). Ghana Publishing Corporation.\n"
-            "5. Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation.\n"
-            "6. Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.\n"
-            "7. World Health Organization. (2016). Global strategy on human resources for health: Workforce 2030. World Health Organization. https://www.who.int/publications/i/item/9789241511131\n"
-            "8. World Health Organization. (2023). Primary health care measurement framework and indicators: Monitoring health systems through a primary health care lens. World Health Organization."
+            "VERIFIED REFERENCE BANK (SELECT ONLY 5 TO 7 SOURCES DIRECTLY RELEVANT TO THE COURSE & TOPIC — NEVER INVENT WHO TITLES OR ISBN URLS):\n"
+            "1. Potter, P. A., Perry, A. G., Stockert, P. A., & Hall, A. M. (2021). Fundamentals of nursing (10th ed.). Elsevier.\n"
+            "2. Hinkle, J. L., & Cheever, K. H. (2022). Brunner & Suddarth's textbook of medical-surgical nursing (15th ed.). Wolters Kluwer.\n"
+            "3. World Health Organization. (2021). Global patient safety action plan 2021–2030: Towards eliminating avoidable harm in health care. World Health Organization.\n"
+            "4. World Health Organization. (2010). Framework for action on interprofessional education and collaborative practice. World Health Organization.\n"
+            "5. Herdman, T. H., Kamitsuru, S., & Lopes, C. T. (Eds.). (2024). NANDA International nursing diagnoses: Definitions and classification 2024–2026 (13th ed.). Thieme.\n"
+            "6. Ministry of Health, Ghana. (2017). Standard treatment guidelines (7th ed.). Ghana National Drugs Programme (GNDP), Ministry of Health.\n"
+            "7. Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.\n"
+            "8. Nursing and Midwifery Council of Ghana. (2017). Code of professional conduct and ethics for nurses and midwives in Ghana. N&MC Ghana.\n"
+            "9. Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857). Ghana Publishing Corporation.\n"
+            "10. Republic of Ghana. (2012). Public Health Act, 2012 (Act 851). Ghana Publishing Corporation.\n"
+            "11. Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation.\n"
+            "12. Marshall, J. E., & Raynor, M. D. (Eds.). (2020). Myles textbook for midwives (17th ed.). Elsevier."
         )
-    prof = resolve_program_profile(program=programme)
-    if prof["council_key"] == "NMC":
-        return default_bank
-    if prof["council_key"] == "MDC":
+
+    if council_code in {"AHPC", "MDC"}:
         return (
-            "VERIFIED REFERENCE BANK (USE ONLY SOURCES RELEVANT TO THE TOPIC — MAX 8 REFERENCES):\n"
-            "1. Ministry of Health, Ghana. (2017). Standard treatment guidelines (7th ed.). Ghana National Drugs Programme (GNDP), Ministry of Health.\n"
-            "2. Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.\n"
-            "3. Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857) — Part Two: Medical and Dental Council.\n"
-            "4. World Health Organization. (2023). Primary health care measurement framework and indicators: Monitoring health systems through a primary health care lens. World Health Organization.\n"
-            "5. World Health Organization. (2022). Global strategy on digital health 2020–2025. World Health Organization. https://www.who.int/publications/i/item/9789240020924"
+            "VERIFIED REFERENCE BANK (SELECT ONLY 5 TO 7 SOURCES DIRECTLY RELEVANT TO THE COURSE & TOPIC — NEVER INVENT WHO TITLES OR ISBN URLS):\n"
+            "1. World Health Organization. (2019). International statistical classification of diseases and related health problems (10th rev., 5th ed.). World Health Organization.\n"
+            "2. World Health Organization. (2021). Global strategy on digital health 2020–2025. World Health Organization.\n"
+            "3. Chabner, D. E. (2021). The language of medicine (12th ed.). Elsevier.\n"
+            "4. Gylys, B. A., & Wedding, M. E. (2021). Medical terminology systems: A body systems approach (9th ed.). F. A. Davis Company.\n"
+            "5. Johns, M. L. (2020). Health information management technology: An applied approach (6th ed.). American Health Information Management Association (AHIMA).\n"
+            "6. Ministry of Health, Ghana. (2017). Standard treatment guidelines (7th ed.). Ghana National Drugs Programme (GNDP), Ministry of Health.\n"
+            "7. Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.\n"
+            "8. Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857). Ghana Publishing Corporation.\n"
+            "9. Republic of Ghana. (2012). Public Health Act, 2012 (Act 851). Ghana Publishing Corporation.\n"
+            "10. Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation."
         )
+
     return (
-        "VERIFIED REFERENCE BANK (SELECT ONLY 5 TO 7 SOURCES THAT MATCH THE EXACT TOPIC — NEVER CITE A MEDICAL TERMINOLOGY TEXTBOOK FOR COMPUTER HARDWARE/IT, AND NEVER CITE AN IT BOOK FOR MORPHOLOGY):\n"
-        "A. FOR MEDICAL TERMINOLOGY & CLINICAL CODING TOPICS:\n"
-        "   - Chabner, D.-E. (2021). The language of medicine (12th ed.). Elsevier.\n"
-        "   - Gylys, B. A., & Wedding, M. E. (2021). Medical terminology systems: A body systems approach (8th ed.). F. A. Davis Company.\n"
-        "   - World Health Organization. (2019). International statistical classification of diseases and related health problems (10th rev., 5th ed.). World Health Organization. https://icd.who.int/browse10\n"
-        "B. FOR HEALTH INFORMATION TECHNOLOGY, COMPUTERS, EHR, LHIMS & DHIMS2 TOPICS:\n"
-        "   - Hoyt, R. E., & Yoshihashi, A. K. (Eds.). (2018). Health informatics: Practical guide (7th ed.). Informatics Education.\n"
-        "   - Shortliffe, E. H., & Cimino, J. J. (Eds.). (2021). Biomedical informatics: Computer applications in health care and biomedicine (5th ed.). Springer.\n"
-        "   - World Health Organization. (2021). Global strategy on digital health 2020–2025. World Health Organization. https://www.who.int/publications/i/item/9789240020924\n"
-        "C. SHARED GHANAIAN STATUTORY & CLINICAL GOVERNANCE SOURCES:\n"
-        "   - Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857). Ghana Publishing Corporation.\n"
-        "   - Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation.\n"
-        "   - Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.\n"
-        "   - Ministry of Health, Ghana. (2017). Standard treatment guidelines (7th ed.). Ghana National Drugs Programme (GNDP), Ministry of Health."
+        "VERIFIED REFERENCE BANK (USE ONLY VERIFIABLE PEER-REVIEWED TEXTBOOKS, STATUTES, AND AUTHORITATIVE REPORTS — NEVER INVENT URLS OR ISBN NUMBERS):\n"
+        "1. Creswell, J. W., & Creswell, J. D. (2023). Research design: Qualitative, quantitative, and mixed methods approaches (6th ed.). SAGE Publications.\n"
+        "2. World Health Organization. (2021). Global patient safety action plan 2021–2030: Towards eliminating avoidable harm in health care. World Health Organization.\n"
+        "3. Republic of Ghana. (1992). Constitution of the Republic of Ghana, 1992. Ghana Publishing Corporation.\n"
+        "4. Republic of Ghana. (2003). Labour Act, 2003 (Act 651). Ghana Publishing Corporation.\n"
+        "5. Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation."
     )
-
-
-def build_arena_quiz_prompt(program: str | None, level: str, topic: str) -> tuple[str, str, str]:
-    """Return (examiner_system_prompt, user_prompt, fallback_rationale) for LiveAiQuizGenerateView."""
-    prof = resolve_program_profile(program=program, level=level)
-    prog_code = prof["short_code"]
-    sys_prompt = build_examiner_system_prompt(program=program, level=level)
-
-    if prof["council_key"] == "AHPC":
-        framing = (
-            f"Generate 5 brand-new, challenging AHPC Ghana Computer-Based Examination (CBE) style single-best-answer "
-            f"multiple-choice questions for {prog_code} Level {level} students on the topic: '{topic}'. "
-            "Each item must test applied allied-health reasoning, data/lab/field/ethics accuracy, or Ghana MoH/GHS/AHPC standards — "
-            "NOT bedside nursing diagnoses or N&MC nursing care plans."
-        )
-        fallback_rat = "Follow standard Ghanaian MoH/GHS and AHPC Ghana technical and safety standards."
-    elif prof["council_key"] == "MDC":
-        framing = (
-            f"Generate 5 brand-new, challenging MDC Ghana Physician Assistant licentiate-style single-best-answer "
-            f"clinical vignette MCQs for PA Level {level} students on the topic: '{topic}'. "
-            "Each item must test history/exam interpretation, differential diagnosis, targeted investigation, GHS STG therapeutics, "
-            "or acute red-flag referral — NOT nursing care plans."
-        )
-        fallback_rat = "Follow standard Ghanaian MoH/GHS Standard Treatment Guidelines and MDC Ghana clinical standards."
-    else:
-        framing = (
-            f"Generate 5 brand-new, challenging Ghanaian N&MC clinical scenario multiple-choice questions for "
-            f"{prog_code} Level {level} students on the topic: '{topic}'. "
-            "Each question must test clinical application, priority nursing/midwifery action, or patient safety — not trivial recall."
-        )
-        fallback_rat = "Follow standard Ghanaian MoH/GHS/N&MC clinical safety protocols."
-
-    user_prompt = (
-        f"{framing} "
-        "Return ONLY valid JSON with key 'questions' containing 5 objects, each with: "
-        "'id' (string), 'stem' (string), 'options' (array of 4 distinct strings), "
-        "'correct_index' (integer 0-3), and 'rationale' (concise 1-2 sentence explanation)."
-    )
-    return sys_prompt, user_prompt, fallback_rat

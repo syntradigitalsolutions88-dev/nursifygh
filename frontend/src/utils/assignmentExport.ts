@@ -659,6 +659,20 @@ function sanitizeExportReferences(markdown: string): string {
     const isChicagoExport = /chicago/i.test(text) || /\b20\d{2}\.\s+[A-Z]/.test(existingRefText)
     const requiredBodyRefs: Array<[boolean, string, string]> = [
         [
+            bodyLow.includes("act 851") || bodyLow.includes("public health act"),
+            "851",
+            isChicagoExport
+                ? "Republic of Ghana. 2012. Public Health Act, 2012 (Act 851). Ghana Publishing Corporation."
+                : "Republic of Ghana. (2012). Public Health Act, 2012 (Act 851). Ghana Publishing Corporation.",
+        ],
+        [
+            bodyLow.includes("act 651") || bodyLow.includes("labour act"),
+            "651",
+            isChicagoExport
+                ? "Republic of Ghana. 2003. Labour Act, 2003 (Act 651). Ghana Publishing Corporation."
+                : "Republic of Ghana. (2003). Labour Act, 2003 (Act 651). Ghana Publishing Corporation.",
+        ],
+        [
             bodyLow.includes("world health organization 2016") || bodyLow.includes("world health organization, 2016") || bodyLow.includes("who 2016") || bodyLow.includes("who, 2016") || bodyLow.includes("workforce 2030"),
             "2016",
             isChicagoExport

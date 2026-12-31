@@ -572,6 +572,30 @@ def _sanitize_references_and_citations(text: str, citation_style: str = "APA 7th
         if len(kept_entries) >= 8:
             break
 
+    # Strip hallucinated WHO ISBN URLs and replace fabricated WHO titles with real WHO publications
+    sanitized_kept: list[str] = []
+    for entry in kept_entries:
+        low_e = entry.lower()
+        if "who.int/publications/i/item/978924" in low_e:
+            entry = re.sub(r"\s*https?://www\.who\.int/publications/i/item/978924\S*", "", entry).strip()
+        if "world health organization" in low_e and "patient safety: a framework for action" in low_e:
+            entry = (
+                "World Health Organization. 2021. Global Patient Safety Action Plan 2021–2030: Towards Eliminating Avoidable Harm in Health Care. World Health Organization."
+                if "chicago" in (citation_style or "").lower()
+                else "World Health Organization. (2021). Global patient safety action plan 2021–2030: Towards eliminating avoidable harm in health care. World Health Organization."
+            )
+            body_part = re.sub(r"\((?:World Health Organization|WHO),?\s*2016\)", "(World Health Organization, 2021)" if "apa" in (citation_style or "").lower() else "(World Health Organization 2021)", body_part)
+        if "world health organization" in low_e and "interprofessional collaboration in health care: a guide" in low_e:
+            entry = (
+                "World Health Organization. 2010. Framework for Action on Interprofessional Education and Collaborative Practice. World Health Organization."
+                if "chicago" in (citation_style or "").lower()
+                else "World Health Organization. (2010). Framework for action on interprofessional education and collaborative practice. World Health Organization."
+            )
+            body_part = re.sub(r"\((?:World Health Organization|WHO),?\s*2023\)", "(World Health Organization, 2010)" if "apa" in (citation_style or "").lower() else "(World Health Organization 2010)", body_part)
+        if entry not in sanitized_kept:
+            sanitized_kept.append(entry)
+    kept_entries = sanitized_kept
+
     # Ensure every statutory/institutional source cited in the body appears in References
     existing_blob = " ".join(kept_entries).lower()
     is_chicago = "chicago" in (citation_style or "").lower()
@@ -582,6 +606,20 @@ def _sanitize_references_and_citations(text: str, citation_style: str = "APA 7th
             "World Health Organization. 2016. Global Strategy on Human Resources for Health: Workforce 2030. World Health Organization."
             if is_chicago
             else "World Health Organization. (2016). Global strategy on human resources for health: Workforce 2030. World Health Organization.",
+        ),
+        (
+            ("act 851" in body_lower or "public health act" in body_lower),
+            "851",
+            "Republic of Ghana. 2012. Public Health Act, 2012 (Act 851). Ghana Publishing Corporation."
+            if is_chicago
+            else "Republic of Ghana. (2012). Public Health Act, 2012 (Act 851). Ghana Publishing Corporation.",
+        ),
+        (
+            ("act 651" in body_lower or "labour act" in body_lower),
+            "651",
+            "Republic of Ghana. 2003. Labour Act, 2003 (Act 651). Ghana Publishing Corporation."
+            if is_chicago
+            else "Republic of Ghana. (2003). Labour Act, 2003 (Act 651). Ghana Publishing Corporation.",
         ),
         (
             ("act 857" in body_lower or "republic of ghana 2013" in body_lower or "health professions regulatory bodies act" in body_lower),
@@ -883,6 +921,7 @@ class AssignmentGenerateView(APIView):
             track_ref_bank = get_track_reference_bank(
                 programme,
                 VERIFIED_GHANA_CLINICAL_SOURCES,
+            live_verified_block,
                 programme_scope=programme_scope,
             )
 
@@ -1153,6 +1192,112 @@ class AssignmentGenerateView(APIView):
                 status=status.HTTP_503_SERVICE_UNAVAILABLE,
             )
 
+def _fetch_live_verified_references(query_text: str, limit: int = 5) -> list[dict]:
+    """Queries Crossref and OpenAlex live APIs for verified peer-reviewed literature with real DOIs."""
+    import urllib.parse
+    import urllib.request
+
+    q = re.sub(r"\s+", " ", (query_text or "").strip())[:180]
+    if len(q) < 4:
+        return []
+
+    results: list[dict] = []
+    seen_titles: set[str] = set()
+
+    try:
+        encoded = urllib.parse.quote(q)
+        url = f"https://api.crossref.org/works?query={encoded}&rows={limit}&select=DOI,title,author,published,container-title"
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "NursifyGH-AcademicEngine/1.0 (mailto:support@nursifygh.edu.gh)"},
+        )
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
+        for item in (payload.get("message", {}).get("items") or []):
+            titles = item.get("title") or []
+            title = str(titles[0]).strip() if titles else ""
+            if not title or len(title) < 12:
+                continue
+            t_key = re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
+            if t_key in seen_titles:
+                continue
+            authors_raw = item.get("author") or []
+            formatted_authors = []
+            for a in authors_raw[:4]:
+                fam = str(a.get("family") or "").strip()
+                giv = str(a.get("given") or "").strip()
+                if fam:
+                    initials = "".join(f"{part[0].upper()}." for part in giv.split() if part)
+                    formatted_authors.append(f"{fam}, {initials}".strip(", "))
+            if not formatted_authors:
+                continue
+            date_parts = ((item.get("published") or {}).get("date-parts") or [[None]])[0]
+            year = int(date_parts[0]) if date_parts and date_parts[0] else 0
+            if year < 2005 or year > 2026:
+                continue
+            containers = item.get("container-title") or []
+            journal = str(containers[0]).strip() if containers else ""
+            doi = str(item.get("DOI") or "").strip()
+            seen_titles.add(t_key)
+            results.append({
+                "authors": formatted_authors,
+                "year": year,
+                "title": title,
+                "journal": journal,
+                "doi": doi,
+            })
+            if len(results) >= limit:
+                return results
+    except Exception:
+        pass
+
+    try:
+        encoded = urllib.parse.quote(q)
+        url = f"https://api.openalex.org/works?search={encoded}&per-page={limit}&filter=from_publication_date:2012-01-01"
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "NursifyGH-AcademicEngine/1.0 (mailto:support@nursifygh.edu.gh)"},
+        )
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
+        for item in (payload.get("results") or []):
+            title = str(item.get("title") or "").strip()
+            year = int(item.get("publication_year") or 0)
+            if not title or year < 2010 or year > 2026:
+                continue
+            t_key = re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
+            if t_key in seen_titles:
+                continue
+            authorships = item.get("authorships") or []
+            formatted_authors = []
+            for au in authorships[:4]:
+                disp = str((au.get("author") or {}).get("display_name") or "").strip()
+                parts = disp.split()
+                if len(parts) >= 2:
+                    fam = parts[-1]
+                    initials = "".join(f"{p[0].upper()}." for p in parts[:-1] if p)
+                    formatted_authors.append(f"{fam}, {initials}")
+            if not formatted_authors:
+                continue
+            loc = item.get("primary_location") or {}
+            source_name = str((loc.get("source") or {}).get("display_name") or "").strip()
+            doi_raw = str(item.get("doi") or "").replace("https://doi.org/", "").strip()
+            seen_titles.add(t_key)
+            results.append({
+                "authors": formatted_authors,
+                "year": year,
+                "title": title,
+                "journal": source_name,
+                "doi": doi_raw,
+            })
+            if len(results) >= limit:
+                break
+    except Exception:
+        pass
+
+    return results
+
+
 class CitationBuildView(APIView):
     """Formats pasted notes, articles, books, or guidelines into verified APA 7th, Vancouver, or Harvard citations."""
 
@@ -1199,6 +1344,20 @@ class CitationBuildView(APIView):
             ),
         }
         rule_detail = style_rules.get(citation_style, style_rules["APA 7th Edition"])
+
+        live_works = _fetch_live_verified_references(f"{course_context} {raw_sources[:120]}", limit=5)
+        live_verified_block = ""
+        if live_works:
+            formatted_live = []
+            for idx, w in enumerate(live_works, 1):
+                auth_str = ", ".join(w["authors"])
+                doi_str = f" https://doi.org/{w['doi']}" if w.get("doi") else ""
+                j_str = f" {w['journal']}." if w.get("journal") else ""
+                formatted_live.append(f"{idx}. {auth_str} ({w['year']}). {w['title']}.{j_str}{doi_str}")
+            live_verified_block = (
+                "LIVE VERIFIED PEER-REVIEWED LITERATURE (RETRIEVED FROM CROSSREF / OPENALEX — USE THESE REAL DOIs & DETAILS):\n"
+                + "\n".join(formatted_live)
+            )
 
         prompt = "\n\n".join([
             "TASK: Convert the student's pasted sources, keywords, or notes into complete, publication-grade academic citations.",
@@ -1307,7 +1466,8 @@ class AssignmentIntegrityCoachView(APIView):
                 "7. Originality & Academic Integrity (max 5 — note observable repetitive/AI-like patterns without claiming AI detection certainty)",
                 "8. Presentation & Formatting (max 10)",
                 "STRICT EVALUATION RULES:",
-                "- Flag any incorrect clinical facts, wrong medical terminology morphology, misattributed Ghanaian laws/policies (e.g., Act 857 vs Act 843), fabricated statistics, or missing/uncited references.",
+                "- SUBJECT RELEVANCE & DISCIPLINE DEPTH CHECK: Distinguish between generic health-management padding and genuine discipline-specific depth (e.g., for Medical Nursing, require bedside medical-surgical nursing science, ADPIE, physiological reasoning, and MoH STGs—penalise Relevance & Subject Knowledge if the essay drifts into generic Labour Act/HR management).\n"
+                "- LIVE SOURCE VERIFICATION CHECK: Flag any hallucinated WHO publication titles, guessed ISBN URLs (e.g., 978924...), or citations missing from References.",
                 "- Never invent fake citations or fake statistics in your feedback.",
                 "Return ONLY a valid JSON object (no markdown fences) matching this exact schema:",
                 "{",
