@@ -713,6 +713,7 @@ def _call_deep_research_llm(
     user_prompt: str,
     max_tokens: int = 8192,
     temperature: float = 0.25,
+    json_mode: bool = False,
 ) -> tuple[str | None, str | None]:
     """Multi-provider research LLM call with automatic failover across Groq keys and Gemini models."""
     candidates: list[tuple[str, str, str, str]] = []
@@ -751,6 +752,8 @@ def _call_deep_research_llm(
         logger.warning("Deep Research LLM skipped: no API keys configured.")
         return None, None
 
+    if json_mode:
+        candidates.sort(key=lambda item: 0 if item[0] == 'gemini' else 1)
     seen: set[tuple[str, str, str]] = set()
     for kind, api_url, api_key, model in candidates:
         sig = (kind, api_key[:10], model)
@@ -767,7 +770,9 @@ def _call_deep_research_llm(
                     "maxOutputTokens": max_tokens,
                 },
             }
-            if not model.startswith("gemma-"):
+            if json_mode:
+                gemini_payload["generationConfig"]["responseMimeType"] = "application/json"
+            elif not model.startswith("gemma-"):
                 gemini_payload["tools"] = [{"google_search": {}}]
 
             sep = "&" if "?" in api_url else "?"
@@ -804,6 +809,8 @@ def _call_deep_research_llm(
                 {"role": "user", "content": user_prompt},
             ],
         }
+        if json_mode:
+            payload["response_format"] = {"type": "json_object"}
         req = urllib.request.Request(
             api_url,
             data=json.dumps(payload).encode("utf-8"),
@@ -1515,7 +1522,7 @@ class AssignmentIntegrityCoachView(APIView):
                 "STRICT EVALUATION RULES:",
                 "- PLAIN-TEXT EXPORT RULE (CRITICAL): You are auditing a plain-text Markdown draft BEFORE PDF/Word layout rendering. NEVER deduct marks on Presentation & Formatting or flag weaknesses for missing visual hanging indents, double line spacing, or page margins (the PDF/DOCX exporter applies 0.5-inch hanging indents and proper spacing automatically). Only evaluate heading hierarchy, clean table formatting, and APA 7th bibliographic metadata (author, year, italicized *Title*, publisher/journal, and verified DOIs).",
                 "- SUBJECT RELEVANCE & DISCIPLINE DEPTH CHECK: Distinguish between generic health-management padding and genuine discipline-specific depth (e.g., for Medical Nursing, require bedside medical-surgical nursing science, ADPIE, physiological reasoning, and MoH STGs—penalise Relevance & Subject Knowledge if the essay drifts into generic Labour Act/HR management).\n"
-                "- APA 7TH STATUTE & TEXTBOOK URL RULE: Under APA 7th Edition, enacted Ghanaian Acts of Parliament (e.g., Act 843, Act 857, Act 851 published by Ghana Publishing Corporation) and standard print textbooks do NOT require retrieval URLs—NEVER flag missing URLs on government Acts or print books, and NEVER ask the student to add unverified URLs.",
+                "- APA 7TH STATUTE, TEXTBOOK & INSTITUTIONAL REPORT DOI/URL RULE (CRITICAL): Under APA 7th Edition, enacted Ghanaian Acts of Parliament (Act 843, Act 857, Act 851, Act 651), standard print textbooks (e.g., Johns, Potter & Perry, Brunner & Suddarth, Myles, Cheesbrough, Harrison's), and institutional reports or clinical guidelines from WHO, Ghana Health Service (GHS), Ministry of Health (MoH), N&MC, AHPC, or MDC do NOT carry Crossref DOIs and do NOT require URLs—NEVER flag missing DOIs or missing URLs on WHO reports, GHS/MoH guidelines, government Acts, or print textbooks, and NEVER ask the student to add unverified DOIs/URLs.",
                 "- LIVE SOURCE VERIFICATION CHECK: Flag any hallucinated WHO publication titles, guessed ISBN URLs (e.g., 978924...), or citations missing from References.",
                 "- Never invent fake citations or fake statistics in your feedback.",
                 "Return ONLY a valid JSON object (no markdown fences) matching this exact schema:",
@@ -1564,6 +1571,7 @@ class AssignmentIntegrityCoachView(APIView):
                     user_prompt=audit_prompt,
                     max_tokens=4096,
                     temperature=0.15,
+                    json_mode=True,
                 )
                 if raw_json and "{" in raw_json and "}" in raw_json:
                     break
