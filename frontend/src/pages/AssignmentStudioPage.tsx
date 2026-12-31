@@ -700,6 +700,9 @@ interface SavedAssignmentRecord {
     indexNumber: string
     groupName: string
     groupMembers: GroupMember[]
+    groupMembersFormat?: "table" | "list"
+    groupMembersPlacement?: "cover" | "last_page"
+    groupMembersSerial?: boolean
     assignmentType: "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SOP_AUDIT" | "SEMINAR" | "PRACTICUM" | "PROPOSAL" | "LIT_REVIEW"
     citationStyle: string
     fontFamily: string
@@ -748,6 +751,9 @@ function normalizeSavedAssignmentRecord(raw: Partial<SavedAssignmentRecord>): Sa
             Array.isArray(raw.groupMembers) && raw.groupMembers.length > 0
                 ? raw.groupMembers
                 : [{ name: sName, indexNumber: idxNum }],
+        groupMembersFormat: raw.groupMembersFormat === "list" ? "list" : "table",
+        groupMembersPlacement: raw.groupMembersPlacement === "last_page" ? "last_page" : "cover",
+        groupMembersSerial: raw.groupMembersSerial !== false,
         assignmentType: raw.assignmentType || "ESSAY",
         citationStyle: String(raw.citationStyle || "APA 7th Edition"),
         fontFamily: String(raw.fontFamily || "Times New Roman"),
@@ -900,6 +906,9 @@ export default function AssignmentStudioPage({ defaultFormatMode = "document" }:
     const [studentName, setStudentName] = useState<string>(user?.full_name || "")
     const [indexNumber, setIndexNumber] = useState<string>("")
     const [groupName, setGroupName] = useState<string>("Group 1")
+    const [groupMembersFormat, setGroupMembersFormat] = useState<"table" | "list">("table")
+    const [groupMembersPlacement, setGroupMembersPlacement] = useState<"cover" | "last_page">("cover")
+    const [groupMembersSerial, setGroupMembersSerial] = useState<boolean>(true)
     const [groupMembers, setGroupMembers] = useState<GroupMember[]>([
         { name: user?.full_name || "", indexNumber: "" },
         { name: "", indexNumber: "" },
@@ -1887,6 +1896,9 @@ ${formattedCitations.trim()}`
             indexNumber,
             groupName,
             groupMembers,
+            groupMembersFormat,
+            groupMembersPlacement,
+            groupMembersSerial,
             assignmentType,
             citationStyle,
             fontFamily,
@@ -1922,6 +1934,9 @@ ${formattedCitations.trim()}`
         setIndexNumber(rec.indexNumber)
         setGroupName(rec.groupName)
         setGroupMembers(rec.groupMembers)
+        setGroupMembersFormat(rec.groupMembersFormat || "table")
+        setGroupMembersPlacement(rec.groupMembersPlacement || "cover")
+        setGroupMembersSerial(rec.groupMembersSerial !== false)
         setAssignmentType(rec.assignmentType)
         setCitationStyle(rec.citationStyle)
         setCitationStyleInput(rec.citationStyle)
@@ -2197,6 +2212,9 @@ ${formattedCitations.trim()}`
         indexNumber: indexNumber.trim(),
         groupName: groupName.trim(),
         groupMembers,
+        groupMembersFormat,
+        groupMembersPlacement,
+        groupMembersSerial,
         lecturerName: lecturerName.trim(),
         submissionDate: submissionDate.trim(),
         citationStyle,
@@ -2361,27 +2379,73 @@ ${formattedCitations.trim()}`
                                 {groupName.trim() && (
                                     <p>
                                         <span className="font-bold uppercase tracking-wide text-xs text-slate-600 mr-1.5">
-                                            Group:
+                                            Group Name:
                                         </span>
                                         <span className="font-semibold">{groupName.trim()}</span>
                                     </p>
                                 )}
-                                {(groupMembers.some((m) => m.name.trim()) || studentName.trim()) && (
-                                    <div>
-                                        <p className="font-bold uppercase tracking-wide text-xs text-slate-600 mb-0.5">
-                                            Submitted By:
-                                        </p>
-                                        <ul className={`${metaAlign === "center" ? "list-none" : "list-disc pl-4"} space-y-0.5`}>
-                                            {groupMembers
-                                                .filter((m) => m.name.trim())
-                                                .map((m, i) => (
+                                {groupMembersPlacement === "last_page" ? (
+                                    <p className="rounded-lg border border-dashed border-teal-300 bg-teal-50/70 px-2.5 py-1.5 text-[11px] font-semibold text-teal-900">
+                                        Group Members ({groupMembers.filter((m) => m.name.trim() || m.indexNumber.trim()).length || 1}) placed on Final Page •{" "}
+                                        {groupMembersFormat === "table" ? "Table Form" : "Clean List"}{" "}
+                                        {groupMembersSerial ? "(with S/N)" : "(no S/N)"}
+                                    </p>
+                                ) : (groupMembers.some((m) => m.name.trim() || m.indexNumber.trim()) || studentName.trim()) && (
+                                    groupMembersFormat === "table" ? (
+                                        <div className="my-1.5 overflow-x-auto">
+                                            <table className="w-full border-collapse border border-slate-800 text-left text-[11px]">
+                                                <thead>
+                                                    <tr className="bg-slate-100 font-bold text-slate-900">
+                                                        {groupMembersSerial && (
+                                                            <th className="border border-slate-800 px-2 py-1 w-10">S/N</th>
+                                                        )}
+                                                        <th className="border border-slate-800 px-2 py-1">Student Full Name</th>
+                                                        {showIndexNumber && (
+                                                            <th className="border border-slate-800 px-2 py-1">Index Number</th>
+                                                        )}
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    {(groupMembers.filter((m) => m.name.trim() || m.indexNumber.trim()).length > 0
+                                                        ? groupMembers.filter((m) => m.name.trim() || m.indexNumber.trim())
+                                                        : [{ name: studentName.trim() || "Student", indexNumber: indexNumber.trim() }]
+                                                    ).map((m, i) => (
+                                                        <tr key={i}>
+                                                            {groupMembersSerial && (
+                                                                <td className="border border-slate-800 px-2 py-1">{i + 1}</td>
+                                                            )}
+                                                            <td className="border border-slate-800 px-2 py-1 font-medium">
+                                                                {m.name.trim() || "Member"}
+                                                            </td>
+                                                            {showIndexNumber && (
+                                                                <td className="border border-slate-800 px-2 py-1">
+                                                                    {m.indexNumber.trim() || "N/A"}
+                                                                </td>
+                                                            )}
+                                                        </tr>
+                                                    ))}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    ) : (
+                                        <div>
+                                            <p className="font-bold uppercase tracking-wide text-xs text-slate-600 mb-0.5">
+                                                Group Members:
+                                            </p>
+                                            <ul className="list-none space-y-0.5">
+                                                {(groupMembers.filter((m) => m.name.trim() || m.indexNumber.trim()).length > 0
+                                                    ? groupMembers.filter((m) => m.name.trim() || m.indexNumber.trim())
+                                                    : [{ name: studentName.trim() || "Student", indexNumber: indexNumber.trim() }]
+                                                ).map((m, i) => (
                                                     <li key={i} className="font-medium">
-                                                        {m.name}
-                                                        {showIndexNumber && m.indexNumber ? ` (${m.indexNumber})` : ""}
+                                                        {groupMembersSerial ? `${i + 1}. ` : ""}
+                                                        {m.name.trim() || "Member"}
+                                                        {showIndexNumber && m.indexNumber.trim() ? ` - ${m.indexNumber.trim()}` : ""}
                                                     </li>
                                                 ))}
-                                        </ul>
-                                    </div>
+                                            </ul>
+                                        </div>
+                                    )
                                 )}
                             </>
                         ) : (
@@ -3816,6 +3880,9 @@ ${formattedCitations.trim()}`
                                                             indexNumber: rec.indexNumber,
                                                             groupName: rec.groupName,
                                                             groupMembers: rec.groupMembers,
+                                                            groupMembersFormat: rec.groupMembersFormat,
+                                                            groupMembersPlacement: rec.groupMembersPlacement,
+                                                            groupMembersSerial: rec.groupMembersSerial,
                                                             lecturerName: rec.lecturerName,
                                                             submissionDate: rec.submissionDate,
                                                             citationStyle: rec.citationStyle,
@@ -3847,6 +3914,9 @@ ${formattedCitations.trim()}`
                                                             indexNumber: rec.indexNumber,
                                                             groupName: rec.groupName,
                                                             groupMembers: rec.groupMembers,
+                                                            groupMembersFormat: rec.groupMembersFormat,
+                                                            groupMembersPlacement: rec.groupMembersPlacement,
+                                                            groupMembersSerial: rec.groupMembersSerial,
                                                             lecturerName: rec.lecturerName,
                                                             submissionDate: rec.submissionDate,
                                                             citationStyle: rec.citationStyle,
@@ -3997,6 +4067,104 @@ ${formattedCitations.trim()}`
                                                 + Add Another Group Member
                                             </button>
                                         )}
+                                    </div>
+
+                                    {/* Group Members Display Style, Placement & Serial Number Preferences */}
+                                    <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 space-y-2.5">
+                                        <span className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                                            Group Members List Style &amp; Page Placement
+                                        </span>
+                                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                            <div>
+                                                <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                                                    Format
+                                                </label>
+                                                <div className="grid grid-cols-2 rounded-lg border border-slate-300 bg-white p-0.5">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setGroupMembersFormat("table")}
+                                                        className={`rounded-md py-1 text-[11px] font-extrabold transition cursor-pointer ${
+                                                            groupMembersFormat === "table"
+                                                                ? "bg-teal-700 text-white"
+                                                                : "text-slate-700 hover:bg-slate-50"
+                                                        }`}
+                                                    >
+                                                        Table
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setGroupMembersFormat("list")}
+                                                        className={`rounded-md py-1 text-[11px] font-extrabold transition cursor-pointer ${
+                                                            groupMembersFormat === "list"
+                                                                ? "bg-teal-700 text-white"
+                                                                : "text-slate-700 hover:bg-slate-50"
+                                                        }`}
+                                                    >
+                                                        No Table
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div>
+                                                <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                                                    Placement
+                                                </label>
+                                                <div className="grid grid-cols-2 rounded-lg border border-slate-300 bg-white p-0.5">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setGroupMembersPlacement("cover")}
+                                                        className={`rounded-md py-1 text-[11px] font-extrabold transition cursor-pointer ${
+                                                            groupMembersPlacement === "cover"
+                                                                ? "bg-teal-700 text-white"
+                                                                : "text-slate-700 hover:bg-slate-50"
+                                                        }`}
+                                                    >
+                                                        Cover Page
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setGroupMembersPlacement("last_page")}
+                                                        className={`rounded-md py-1 text-[11px] font-extrabold transition cursor-pointer ${
+                                                            groupMembersPlacement === "last_page"
+                                                                ? "bg-teal-700 text-white"
+                                                                : "text-slate-700 hover:bg-slate-50"
+                                                        }`}
+                                                    >
+                                                        Last Page
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div>
+                                                <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                                                    Serial No. (S/N)
+                                                </label>
+                                                <div className="grid grid-cols-2 rounded-lg border border-slate-300 bg-white p-0.5">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setGroupMembersSerial(true)}
+                                                        className={`rounded-md py-1 text-[11px] font-extrabold transition cursor-pointer ${
+                                                            groupMembersSerial
+                                                                ? "bg-teal-700 text-white"
+                                                                : "text-slate-700 hover:bg-slate-50"
+                                                        }`}
+                                                    >
+                                                        With S/N
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setGroupMembersSerial(false)}
+                                                        className={`rounded-md py-1 text-[11px] font-extrabold transition cursor-pointer ${
+                                                            !groupMembersSerial
+                                                                ? "bg-teal-700 text-white"
+                                                                : "text-slate-700 hover:bg-slate-50"
+                                                        }`}
+                                                    >
+                                                        No S/N
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             )}

@@ -44,6 +44,9 @@ export interface AssignmentCoverMeta {
     indexNumber: string
     groupName: string
     groupMembers: GroupMember[]
+    groupMembersFormat?: "table" | "list"
+    groupMembersPlacement?: "cover" | "last_page"
+    groupMembersSerial?: boolean
     lecturerName: string
     submissionDate: string
     citationStyle: string
@@ -90,18 +93,7 @@ function buildCoverMetaLines(meta: AssignmentCoverMeta): string[] {
     const lines: string[] = []
     if (meta.submissionMode === "GROUP") {
         if (meta.groupName.trim()) {
-            lines.push(`GROUP: ${meta.groupName.trim()}`)
-        }
-        const validMembers = meta.groupMembers.filter((m) => m.name.trim() || m.indexNumber.trim())
-        if (validMembers.length > 0) {
-            lines.push("GROUP MEMBERS:")
-            validMembers.forEach((m, idx) => {
-                const idxPart = showIdx && m.indexNumber.trim() ? ` - Index No: ${m.indexNumber.trim()}` : ""
-                lines.push(`  ${idx + 1}. ${m.name.trim() || "Member"}${idxPart}`)
-            })
-        } else if (meta.studentName.trim() || allowBlanks) {
-            const idxPart = showIdx ? ` - Index No: ${meta.indexNumber.trim() || (meta.showCoverRuleLines && allowBlanks ? "____________________" : "")}` : ""
-            lines.push(`  1. ${meta.studentName.trim()}${idxPart.replace(/ - Index No: $/, "")}`)
+            lines.push(`GROUP NAME: ${meta.groupName.trim()}`)
         }
     } else {
         if (meta.studentName.trim() || allowBlanks) {
@@ -987,6 +979,115 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         }
     }
 
+    const drawPdfGroupMembers = (
+        targetOps: string[],
+        startY: number,
+        align: "center" | "left"
+    ): number => {
+        const gmFormat = meta.groupMembersFormat || "table"
+        const gmSerial = meta.groupMembersSerial !== false
+        const showIdx = meta.coverVisibility?.showIndexNumber !== false
+        const validMembers = meta.groupMembers.filter((m) => m.name.trim() || m.indexNumber.trim())
+        const rowsData =
+            validMembers.length > 0
+                ? validMembers
+                : [{ name: meta.studentName.trim() || "Student", indexNumber: meta.indexNumber.trim() }]
+
+        let yCur = startY - 4
+
+        if (gmFormat === "list") {
+            const hdr = "GROUP MEMBERS:"
+            if (align === "center") {
+                const w = measurePdfTextWidth(hdr, 11.5, true)
+                targetOps.push(`/F2 11.5 Tf 1 0 0 1 ${Math.max(72, (595 - w) / 2).toFixed(1)} ${yCur.toFixed(1)} Tm (${escapePdf(hdr)}) Tj`)
+            } else {
+                targetOps.push(`/F2 11.5 Tf 1 0 0 1 72.0 ${yCur.toFixed(1)} Tm (${escapePdf(hdr)}) Tj`)
+            }
+            yCur -= 18
+
+            rowsData.forEach((m, idx) => {
+                const numPrefix = gmSerial ? `${idx + 1}. ` : ""
+                const idxPart =
+                    showIdx && m.indexNumber.trim()
+                        ? ` - ${cleanAcademicPunctuation(m.indexNumber.trim())}`
+                        : ""
+                const rowText = `${numPrefix}${cleanAcademicPunctuation(m.name.trim() || "Member")}${idxPart}`
+                for (const line of wrapLinesByPdfWidth(rowText, 445, 11.5, false)) {
+                    if (align === "center") {
+                        const lw = measurePdfTextWidth(line, 11.5, false)
+                        targetOps.push(`/F1 11.5 Tf 1 0 0 1 ${Math.max(72, (595 - lw) / 2).toFixed(1)} ${yCur.toFixed(1)} Tm (${escapePdf(line)}) Tj`)
+                    } else {
+                        targetOps.push(`/F1 11.5 Tf 1 0 0 1 72.0 ${yCur.toFixed(1)} Tm (${escapePdf(line)}) Tj`)
+                    }
+                    yCur -= 16.5
+                }
+            })
+            return yCur - 6
+        }
+
+        // Table Form (with or without S/N and Index Number)
+        const cols: Array<{ header: string; width: number }> = []
+        if (gmSerial) cols.push({ header: "S/N", width: 46 })
+        cols.push({ header: "Student Full Name", width: showIdx ? (gmSerial ? 259 : 295) : (gmSerial ? 405 : 451) })
+        if (showIdx) cols.push({ header: "Index Number", width: gmSerial ? 146 : 156 })
+
+        const x0 = 72
+        const tableW = cols.reduce((acc, c) => acc + c.width, 0)
+        const rowH = 21
+
+        const drawTableRow = (cells: string[], isHeader: boolean, topY: number) => {
+            targetOps.push("ET")
+            targetOps.push(
+                `0.15 0.18 0.24 RG ${isHeader ? "0.90" : "0.60"} w ${x0.toFixed(1)} ${(topY - rowH).toFixed(1)} ${tableW.toFixed(1)} ${rowH.toFixed(1)} re S`
+            )
+            let cx = x0
+            for (let cIdx = 0; cIdx < cols.length - 1; cIdx++) {
+                cx += cols[cIdx].width
+                targetOps.push(
+                    `0.15 0.18 0.24 RG 0.60 w ${cx.toFixed(1)} ${topY.toFixed(1)} m ${cx.toFixed(1)} ${(topY - rowH).toFixed(1)} l S`
+                )
+            }
+            targetOps.push("BT")
+
+            let tx = x0
+            cols.forEach((col, cIdx) => {
+                const rawVal = cells[cIdx] || ""
+                const maxCellW = col.width - 12
+                let fitted = rawVal
+                while (fitted.length > 3 && measurePdfTextWidth(fitted, 10.5, isHeader) > maxCellW) {
+                    fitted = fitted.slice(0, -1)
+                }
+                const fontTag = isHeader ? "/F2" : "/F1"
+                targetOps.push(
+                    `${fontTag} 10.5 Tf 1 0 0 1 ${(tx + 6).toFixed(1)} ${(topY - 14.5).toFixed(1)} Tm (${escapePdf(fitted)}) Tj`
+                )
+                tx += col.width
+            })
+        }
+
+        drawTableRow(
+            cols.map((c) => c.header),
+            true,
+            yCur
+        )
+        yCur -= rowH
+
+        rowsData.forEach((m, idx) => {
+            const cellVals: string[] = []
+            if (gmSerial) cellVals.push(String(idx + 1))
+            cellVals.push(cleanAcademicPunctuation(m.name.trim() || "Member"))
+            if (showIdx) cellVals.push(cleanAcademicPunctuation(m.indexNumber.trim() || "N/A"))
+            drawTableRow(cellVals, false, yCur)
+            yCur -= rowH
+        })
+
+        return yCur - 10
+    }
+
+    if (meta.submissionMode === "GROUP" && (meta.groupMembersPlacement || "cover") === "cover") {
+        cy = drawPdfGroupMembers(coverOps, cy, metaAlign)
+    }
+
     if (meta.includeDeclaration !== false && cy > 110) {
         cy -= 12
         const declTitle = "DECLARATION OF ORIGINALITY"
@@ -1211,6 +1312,32 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
 
     if (curOps.length > 0) {
         bodyPageOps.push(curOps)
+    }
+
+    if (meta.submissionMode === "GROUP" && meta.groupMembersPlacement === "last_page") {
+        const lastOps: string[] = ["BT"]
+        let ly = 752
+        const pageTitle = "GROUP MEMBERS"
+        const titleW = measurePdfTextWidth(pageTitle, 14, true)
+        lastOps.push(`/F2 14 Tf 1 0 0 1 ${Math.max(72, (595 - titleW) / 2).toFixed(1)} ${ly.toFixed(1)} Tm (${pageTitle}) Tj`)
+        ly -= 22
+        if (meta.groupName.trim()) {
+            const grpLine = cleanAcademicPunctuation(`GROUP NAME: ${meta.groupName.trim()}`)
+            const gw = measurePdfTextWidth(grpLine, 11.5, true)
+            lastOps.push(`/F2 11.5 Tf 1 0 0 1 ${Math.max(72, (595 - gw) / 2).toFixed(1)} ${ly.toFixed(1)} Tm (${escapePdf(grpLine)}) Tj`)
+            ly -= 20
+        }
+        const subCourse = cleanAcademicPunctuation([meta.courseCode, meta.courseTitle].filter(Boolean).join(": "))
+        if (subCourse) {
+            const cw = measurePdfTextWidth(subCourse, 10.5, false)
+            lastOps.push(`/F1 10.5 Tf 1 0 0 1 ${Math.max(72, (595 - cw) / 2).toFixed(1)} ${ly.toFixed(1)} Tm (${escapePdf(subCourse)}) Tj`)
+            ly -= 22
+        } else {
+            ly -= 8
+        }
+        drawPdfGroupMembers(lastOps, ly, metaAlign)
+        lastOps.push("ET")
+        bodyPageOps.push(lastOps)
     }
     if (bodyPageOps.length === 0) {
         bodyPageOps.push(["BT", `/F2 12 Tf 1 0 0 1 ${leftMargin} 750 Tm (${escapePdf(meta.assignmentTitle)}) Tj`, "ET"])
@@ -1523,25 +1650,52 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
     const allowBlanks = Boolean(vis.showBlankLinesWhenEmpty)
     const useBorder = Boolean(meta.showPageBorder || layout === "bordered_frame")
 
+    const buildDocxGroupMembersBlocks = (): string[] => {
+        const gmFormat = meta.groupMembersFormat || "table"
+        const gmSerial = meta.groupMembersSerial !== false
+        const members = meta.groupMembers.filter((m) => m.name.trim() || m.indexNumber.trim())
+        const normalizedMembers =
+            members.length > 0
+                ? members
+                : [{ name: meta.studentName || "Student", indexNumber: meta.indexNumber || "N/A" }]
+
+        if (gmFormat === "list") {
+            const listBlocks: string[] = [
+                `<w:p><w:pPr><w:jc w:val="${metaAlign}"/><w:spacing w:before="100" w:after="70"/></w:pPr><w:r><w:rPr>${rFonts}<w:b/><w:sz w:val="23"/><w:szCs w:val="23"/></w:rPr><w:t>GROUP MEMBERS:</w:t></w:r></w:p>`,
+            ]
+            normalizedMembers.forEach((m, idx) => {
+                const prefix = gmSerial ? `${idx + 1}. ` : ""
+                const idxPart = showIdx && m.indexNumber.trim() ? ` - ${m.indexNumber.trim()}` : ""
+                const lineText = `${prefix}${m.name.trim() || "Member"}${idxPart}`
+                listBlocks.push(
+                    `<w:p><w:pPr><w:jc w:val="${metaAlign}"/><w:spacing w:after="65" w:line="260" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr><w:t xml:space="preserve">${escapeXml(lineText)}</w:t></w:r></w:p>`
+                )
+            })
+            return listBlocks
+        }
+
+        const tableHeaders: string[] = []
+        if (gmSerial) tableHeaders.push("S/N")
+        tableHeaders.push("Student Full Name")
+        if (showIdx) tableHeaders.push("Index Number")
+
+        const tableRows = normalizedMembers.map((m, idx) => {
+            const row: string[] = []
+            if (gmSerial) row.push(String(idx + 1))
+            row.push(m.name.trim() || "Member")
+            if (showIdx) row.push(m.indexNumber.trim() || "N/A")
+            return row
+        })
+        return [buildWordTable(tableHeaders, tableRows)]
+    }
+
     if (meta.submissionMode === "GROUP") {
         if (meta.groupName.trim()) {
             coverBlocks.push(metaRow("GROUP NAME", meta.groupName.trim()))
         }
-        const members = meta.groupMembers.filter((m) => m.name.trim() || m.indexNumber.trim())
-        const tableHeaders = showIdx ? ["S/N", "Student Full Name", "Index Number"] : ["S/N", "Student Full Name"]
-        const tableRows =
-            members.length > 0
-                ? members.map((m, idx) =>
-                      showIdx
-                          ? [String(idx + 1), m.name.trim() || "Member", m.indexNumber.trim() || "N/A"]
-                          : [String(idx + 1), m.name.trim() || "Member"]
-                  )
-                : [
-                      showIdx
-                          ? ["1", meta.studentName || "Student", meta.indexNumber || "N/A"]
-                          : ["1", meta.studentName || "Student"],
-                  ]
-        coverBlocks.push(buildWordTable(tableHeaders, tableRows))
+        if ((meta.groupMembersPlacement || "cover") === "cover") {
+            coverBlocks.push(...buildDocxGroupMembersBlocks())
+        }
     } else {
         if (meta.studentName.trim() || allowBlanks || useCoverRules) {
             coverBlocks.push(metaRow("STUDENT NAME", meta.studentName.trim()))
@@ -1683,6 +1837,21 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
                 )
             }
         }
+    }
+
+    if (meta.submissionMode === "GROUP" && meta.groupMembersPlacement === "last_page") {
+        bodyBlocks.push(
+            `<w:p><w:r><w:br w:type="page"/></w:r></w:p>`,
+            centerPara("GROUP MEMBERS", 28, true, 120)
+        )
+        if (meta.groupName.trim()) {
+            bodyBlocks.push(centerPara(`GROUP NAME: ${meta.groupName.trim()}`, 24, true, 100))
+        }
+        const subCourse = [meta.courseCode, meta.courseTitle].filter(Boolean).join(": ")
+        if (subCourse) {
+            bodyBlocks.push(centerPara(subCourse, 22, false, 180))
+        }
+        bodyBlocks.push(...buildDocxGroupMembersBlocks())
     }
 
     const fieldRun = (instr: string) =>
