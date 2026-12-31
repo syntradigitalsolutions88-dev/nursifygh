@@ -497,7 +497,7 @@ def _sanitize_references_and_citations(text: str, citation_style: str = "APA 7th
         if stem_key in seen_stems:
             continue
 
-        lead_token = re.split(r"[,(.(]", line_no_num, maxsplit=1)[0].strip().lower()
+        lead_token = re.split(r"[,(.\[]", line_no_num, maxsplit=1)[0].strip().lower()
         key_words = [
             w for w in re.findall(r"[a-z]{4,}", lead_token)
             if w not in {"republic", "ghana", "ministry", "health", "world", "organization", "service", "edition", "press"}
@@ -701,342 +701,349 @@ class AssignmentGenerateView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
-        user = request.user
-        has_pro = _has_studio_pro_access(user)
-        if not has_pro:
-            preview_key = f"assignment_free_preview_v1:{user.id}"
-            used_today = int(cache.get(preview_key) or 0)
-            if used_today >= 2:
+        try:
+            user = request.user
+            has_pro = _has_studio_pro_access(user)
+            if not has_pro:
+                preview_key = f"assignment_free_preview_v1:{user.id}"
+                used_today = int(cache.get(preview_key) or 0)
+                if used_today >= 2:
+                    return Response(
+                        {
+                            "detail": "You have used your 2 free Assignment Studio previews for today. Unlock unlimited full papers and .DOCX/.PPTX/.PDF exports from GHS 12.",
+                            "requires_payment": True,
+                        },
+                        status=status.HTTP_403_FORBIDDEN,
+                    )
+                cache.set(preview_key, used_today + 1, timeout=86400)
+
+            data = request.data or {}
+            preset_key = str(data.get("preset_id") or "nmtc_moh").strip().lower()
+            standard = NURSING_MIDWIFERY_INSTITUTIONS.get(preset_key, NURSING_MIDWIFERY_INSTITUTIONS["nmtc_moh"])
+
+            institution = str(data.get("institution") or standard["name"]).strip()[:180]
+            department = str(data.get("department") or "Department of Health Sciences").strip()[:160]
+            programme = str(data.get("programme") or getattr(user, "program", "") or "Health Sciences").strip()[:120]
+            clinical_track = str(data.get("clinical_track") or "Clinical & Health Sciences").strip()[:120]
+            level = str(data.get("level") or f"Level {getattr(user, 'level', 200)}").strip()[:40]
+            course_code = str(data.get("course_code") or "").strip()[:40]
+            course_title = str(data.get("course_title") or "").strip()[:160]
+            assignment_type = str(data.get("assignment_type") or "ESSAY").strip().upper()
+            paper_approach = str(data.get("paper_approach") or "Analytical & Explanatory").strip()[:100]
+            citation_style = str(data.get("citation_style") or standard["citation"]).strip()[:60]
+            word_target = str(data.get("word_target") or "1200-1500 words").strip()[:60]
+            deep_research = bool(data.get("deep_research", True))
+            topic = str(data.get("topic") or "").strip()
+            extra_instructions = str(data.get("extra_instructions") or "").strip()[:2500]
+            school_rules = str(data.get("school_rules") or "").strip()[:2500]
+            table_mode = str(data.get("table_mode") or "auto").strip().lower()
+            reference_notes = str(data.get("reference_notes") or "").strip()[:12000]
+
+            if not _is_valid_tertiary_context(institution, department, programme):
                 return Response(
                     {
-                        "detail": "You have used your 2 free Assignment Studio previews for today. Unlock unlimited full papers and .DOCX/.PPTX/.PDF exports from GHS 12.",
-                        "requires_payment": True,
+                        "detail": "Assignment Studio is dedicated to Tertiary, University, Nursing, Midwifery, and Health Sciences programmes.",
                     },
-                    status=status.HTTP_403_FORBIDDEN,
+                    status=status.HTTP_400_BAD_REQUEST,
                 )
-            cache.set(preview_key, used_today + 1, timeout=86400)
 
-        data = request.data or {}
-        preset_key = str(data.get("preset_id") or "nmtc_moh").strip().lower()
-        standard = NURSING_MIDWIFERY_INSTITUTIONS.get(preset_key, NURSING_MIDWIFERY_INSTITUTIONS["nmtc_moh"])
+            if not topic:
+                return Response(
+                    {"detail": "Please enter the assignment question or topic."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
 
-        institution = str(data.get("institution") or standard["name"]).strip()[:180]
-        department = str(data.get("department") or "Department of Health Sciences").strip()[:160]
-        programme = str(data.get("programme") or getattr(user, "program", "") or "Health Sciences").strip()[:120]
-        clinical_track = str(data.get("clinical_track") or "Clinical & Health Sciences").strip()[:120]
-        level = str(data.get("level") or f"Level {getattr(user, 'level', 200)}").strip()[:40]
-        course_code = str(data.get("course_code") or "").strip()[:40]
-        course_title = str(data.get("course_title") or "").strip()[:160]
-        assignment_type = str(data.get("assignment_type") or "ESSAY").strip().upper()
-        paper_approach = str(data.get("paper_approach") or "Analytical & Explanatory").strip()[:100]
-        citation_style = str(data.get("citation_style") or standard["citation"]).strip()[:60]
-        word_target = str(data.get("word_target") or "1200-1500 words").strip()[:60]
-        deep_research = bool(data.get("deep_research", True))
-        topic = str(data.get("topic") or "").strip()
-        extra_instructions = str(data.get("extra_instructions") or "").strip()[:2500]
-        school_rules = str(data.get("school_rules") or "").strip()[:2500]
-        table_mode = str(data.get("table_mode") or "auto").strip().lower()
-        reference_notes = str(data.get("reference_notes") or "").strip()[:12000]
+            min_words, max_words = _parse_word_target_bounds(word_target)
+            if not has_pro:
+                min_words, max_words = 280, 420
+            formatted_title = _format_academic_title(topic)
 
-        if not _is_valid_tertiary_context(institution, department, programme):
+            inst_grounding = ""
+            try:
+                inst_grounding = get_institution_grounding(institution) or ""
+            except Exception:
+                inst_grounding = ""
+
+            programme_focus_mode = str(data.get("programme_focus_mode") or "auto").strip().lower()
+            programme_scope = detect_assignment_programme_scope(
+                topic=topic,
+                course_code=course_code,
+                course_title=course_title,
+                programme=programme,
+                extra_instructions=extra_instructions,
+                requested_mode=programme_focus_mode,
+            )
+            is_general_scope = programme_scope == "general_course"
+            track_prof = resolve_program_profile(user=user, program=programme, level=level, institution=institution)
+            council_code = track_prof["council_code"]
+            case_impl_col = (
+                "Clinical & Monitoring Implications"
+                if is_general_scope or track_prof["council_key"] != "NMC"
+                else "Nursing Implications"
+            )
+            case_mgmt_heading = (
+                "## 4. Clinical & Organizational Management (GHS STGs & Best Practice)"
+                if is_general_scope
+                else (
+                    "## 4. Medical, Obstetric/Clinical & Nursing Management (GHS STGs & Care Priorities)"
+                    if track_prof["council_key"] == "NMC"
+                    else f"## 4. Clinical, Technical & {council_code}-Aligned Management (GHS STGs & Standards)"
+                )
+            )
+            track_system_prompt = build_assignment_system_prompt(
+                user=user,
+                programme=programme,
+                assignment_type=assignment_type,
+                deep_research=deep_research,
+                programme_scope=programme_scope,
+            )
+            track_ref_bank = get_track_reference_bank(
+                programme,
+                VERIFIED_GHANA_CLINICAL_SOURCES,
+                programme_scope=programme_scope,
+            )
+
+            if assignment_type == "CARE_PLAN":
+                structure_instruction = (
+                    "Write a thorough, lecturer-ready Nursing/Midwifery Care Plan grounded in NANDA-I (2024–2026), NIC, NOC, N&MC Ghana, and GHS/WHO guidelines:\n"
+                    "## 1. Client / Maternal-Neonatal Assessment Summary\n"
+                    "Provide detailed Biographical/Anonymized Summary, Subjective Data, Objective Data, Vital Signs / Obstetric or Clinical Parameters, and Key Clinical Findings (250–350 words).\n"
+                    "## 2. Prioritized Nursing Care Plan Matrix\n"
+                    "Present 4 prioritized nursing/midwifery diagnoses using a pipe-delimited table with these exact 5 columns:\n"
+                    "| Nursing Diagnosis | Expected Outcomes (SMART) | Nursing Interventions | Scientific Rationales | Evaluation |\n"
+                    "| --- | --- | --- | --- | --- |\n"
+                    "Ensure every diagnosis reflects accurate NANDA-I PES phrasing, measurable SMART outcomes, concrete nursing/midwifery actions, physiological/evidence rationales, and clear evaluation statements (no raw '|' inside cells).\n"
+                    "## 3. Pathophysiological & Pharmacological Rationale Discussion\n"
+                    "Provide 2–3 in-depth analytical paragraphs linking the client's clinical presentation to evidence-based interventions.\n"
+                    "## 4. Health Education, Discharge & Follow-Up Plan\n"
+                    f"## 5. References ({citation_style})"
+                )
+            elif assignment_type == "CASE_STUDY":
+                structure_instruction = (
+                    "Write a comprehensive Health Sciences / Clinical Case Study aligned with Ghana Health Service guidelines, WHO standards, and the regulatory council for the student's programme (N&MC, AHPC, or MDC):\n"
+                    "## 1. Introduction & Anonymized Case Presentation\n"
+                    "## 2. Pathophysiology & Clinical Mechanisms\n"
+                    "## 3. Diagnostic, Laboratory & Clinical Investigations (include normal reference ranges and clinical interpretation)\n"
+                    f"{case_mgmt_heading}\n"
+                    "## 5. Pharmacology & Drug Study Table\n"
+                    "Present 4 to 5 relevant medications using a pipe-delimited table with these exact 5 columns:\n"
+                    f"| Drug Name | Class | Dose & Route | Mechanism of Action | {case_impl_col} |\n"
+                    "| --- | --- | --- | --- | --- |\n"
+                    "Keep each cell concise and avoid raw '|' inside cells.\n"
+                    "## 6. Complications Prevention, Prognosis & Discharge Teaching\n"
+                    f"## 7. References ({citation_style})"
+                )
+            elif assignment_type == "SEMINAR":
+                structure_instruction = (
+                    "Write a direct, presentation-ready Academic Seminar & Defense Paper:\n"
+                    "## 1. Seminar Objectives & Academic/Clinical Significance\n"
+                    "## 2. Core Conceptual & Evidence-Based Analysis (4 to 5 focused '## Heading' sections explaining key concepts, mechanisms, and Ghanaian institutional/health-sector applications without fabricated statistics)\n"
+                    "## 3. Comparative Summary Matrix\n"
+                    "Include a clean 3-to-4-column markdown comparison table summarizing core dimensions, mechanisms, and practical implications.\n"
+                    "## 4. Evidence-Based Recommendations for Practice & Policy\n"
+                    "## 5. Key Takeaways for Seminar Defense\n"
+                    f"## 6. References ({citation_style}) — list 5 to 8 verified, distinct sources cited in the text."
+                )
+            elif assignment_type == "PROPOSAL":
+                structure_instruction = (
+                    "Write a rigorous Undergraduate Health Sciences Research Proposal / Concept Note aligned with Ghanaian tertiary ethics & research standards:\n"
+                    "## 1. Background to the Study & Ghanaian Health Context\n"
+                    "## 2. Problem Statement & Justification\n"
+                    "## 3. General Objective, Specific Objectives & Research Questions\n"
+                    "## 4. Brief Literature & Conceptual Overview\n"
+                    "## 5. Methodology (Study Design, Study Site/Population, Sample Size/Sampling, Data Collection Tool, Data Analysis, Ethical Considerations & GHS/ERC Clearance)\n"
+                    f"## 6. References ({citation_style})"
+                )
+            elif assignment_type == "LIT_REVIEW":
+                structure_instruction = (
+                    "Write a structured, critical Academic Literature Review:\n"
+                    "## 1. Introduction, Scope & Search Strategy (Databases, Keywords, Inclusion Criteria)\n"
+                    "## 2. Thematic Synthesis of Empirical Evidence (3 to 4 '### Subheading' themes comparing findings, methodologies, and Ghanaian/Sub-Saharan relevance)\n"
+                    "## 3. Summary Matrix of Key Studies Reviewed\n"
+                    "Include a clean 4-column markdown table: | Author(s) & Year | Study Setting & Design | Key Findings | Relevance to Ghana |\n"
+                    "## 4. Identified Evidence Gaps & Implications for Practice\n"
+                    f"## 5. References ({citation_style})"
+                )
+            elif assignment_type == "SOP_AUDIT":
+                structure_instruction = (
+                    f"Write a rigorous Technical Standard Operating Procedure (SOP) / Health System & Quality Audit aligned with {council_code} Ghana, Act 857, and GHS standards:\n"
+                    "## 1. Purpose, Scope & Institutional Mandate\n"
+                    "Define the operational objective, target facility/unit (e.g., Health Information/Records Unit, Clinical Laboratory, Outpatient/Diagnostic Unit), and regulatory mandate under Ghana Health Service and Act 857.\n"
+                    "## 2. Regulatory Standards, Definitions & Quality Benchmarks\n"
+                    "Detail applicable national/international benchmarks (e.g., LHIMS/DHIMS2 data quality dimensions, ICD-10/11 coding rules, ISO 15189 lab quality control, or GHS Patient Safety standards).\n"
+                    "## 3. Step-by-Step Standard Procedure / Audit Protocol Matrix\n"
+                    "Present a clear 4-column markdown operational table: | Step / Audit Domain | Responsible Officer | Standard Procedure & Control Criteria | Verification & Record Evidence |\n"
+                    "## 4. Risk Assessment, Compliance Gaps & Corrective Action Plan (CAPA)\n"
+                    "Analyze common operational vulnerabilities in Ghanaian health facilities and provide concrete corrective/preventive actions.\n"
+                    "## 5. Conclusion, Monitoring Indicators & Recommendations\n"
+                    f"## 6. References ({citation_style})"
+                )
+            elif assignment_type == "PRACTICUM":
+                structure_instruction = (
+                    "Write an authentic, formal Clinical / Health Facility Practicum Report following Ghanaian tertiary health training guidelines:\n"
+                    "## 1. Introduction & Clinical Facility / Unit Profile\n"
+                    "## 2. Practicum Objectives & Core Activities Performed\n"
+                    "## 3. Key Clinical / Health Information Procedures & Case Experiences\n"
+                    "## 4. Data Quality, Patient Safety & Ethical Reflections\n"
+                    "## 5. Challenges Encountered & Recommendations for Training\n"
+                    f"## 6. References ({citation_style})"
+                )
+            else:
+                domain_ctx = (
+                    "healthcare organizations, management practice, and policy in Ghana"
+                    if is_general_scope
+                    else f"healthcare delivery, policy, and {council_code}-aligned practice in Ghana"
+                )
+                structure_instruction = (
+                    "Write a direct, authoritative, well-structured university essay / term paper:\n"
+                    "## 1. Introduction\n"
+                    "Go straight to the point in 2 focused paragraphs: define the core topic immediately, establish its significance in "
+                    f"{domain_ctx}, and state a clear thesis outlining the paper's scope.\n"
+                    "## 2. Conceptual Definition & Scope\n"
+                    "Define the core constructs with scholarly precision, distinguish closely related concepts, and ground the conceptual boundaries in authoritative literature.\n"
+                    "## 3. Core Thematic & Applied Analysis\n"
+                    "Create 3 to 4 focused '### Subheading' subsections answering every part of the assignment question directly. "
+                    "Explain mechanisms, organizational/clinical significance, and applied Ghanaian context clearly—without fabricating percentages or repeating points.\n"
+                    "## 4. Practical Challenges & Governance in Ghana\n"
+                    "Analyze the real operational, institutional, or policy challenges in Ghana and how governance or management frameworks address them (do NOT repeat recommendations here).\n"
+                    "## 5. Conclusion & Recommendations\n"
+                    "Synthesize the main argument concisely and present 4 to 5 concrete, non-repetitive recommendations.\n"
+                    f"## 6. References ({citation_style})\n"
+                    f"List 5 to 8 (maximum 10) real, complete, accurately formatted {citation_style} references that are cited in the body above."
+                )
+
+            research_directive = (
+                (
+                    "DEEP RESEARCH & SUBJECT-FOCUSED DEPTH (ACTIVE): Synthesize authoritative disciplinary theory, statutory rules, and Ghanaian organizational/health-sector context directly relevant to the topic. "
+                    "Do NOT inject unrelated programme jargon and NEVER fabricate statistics or audit percentages. Cite 5 to 8 verified sources."
+                    if is_general_scope
+                    else f"DEEP RESEARCH & EVIDENCE DEPTH (ACTIVE): Synthesize authoritative clinical, policy, and {council_code} Ghana evidence directly relevant to the question. "
+                    "Explain real operational mechanisms without inventing fake hospital percentages or statistics. Cite 5 to 8 verified sources."
+                )
+                if deep_research
+                else "STANDARD ACADEMIC MODE: Provide crisp, straight-to-the-point, well-cited academic analysis without filler or fabricated figures."
+            )
+
+            prompt_parts = [
+                f"ASSIGNMENT QUESTION / PROMPT: {topic}",
+                f"FORMAL PAPER TITLE: {formatted_title}",
+                (
+                    f"COURSE & ACADEMIC LEVEL: {course_code} {course_title} ({level}) — Answer strictly on the course subject matter without forcing {programme} technical jargon.".strip()
+                    if is_general_scope
+                    else f"ACADEMIC LEVEL & COURSE: {programme} ({level}) — {course_code} {course_title}".strip()
+                ),
+                f"CITATION & RUBRIC STANDARD: {citation_style} — {standard['rubric_note']}",
+                f"ANALYTICAL APPROACH: {paper_approach}",
+                f"STRICT LENGTH REQUIREMENT: Write between {min_words} and {max_words} words to match the student's exact word/page expectation. Do NOT write a generic short summary; calibrate every section's depth to hit {min_words}–{max_words} words cleanly.",
+                research_directive,
+                f"REQUIRED DOCUMENT STRUCTURE:\n{structure_instruction}",
+                track_ref_bank,
+                "STRICT FORMATTING & ORIGINALITY RULES:",
+                "- Begin directly with '## 1. Introduction' (or the first section heading). Output zero conversational intro or outro.",
+                "- Do NOT mention the student's name, index number, or 'As a Level X student at...' inside the essay body; those belong strictly on the cover page.",
+                "- Use '## ' for main sections and '### ' for subsections.",
+                "- ZERO FABRICATED FIGURES: Never invent percentages, sample sizes, headcounts, or fake hospital audit results unless provided in the prompt/notes.",
+                "- STRAIGHT TO THE POINT: Open every section directly with the substantive answer; never pad paragraphs or repeat recommendations across multiple sections.",
+                "- STRICT REFERENCE INTEGRITY: Every in-text citation MUST appear in the References section at the end, and every reference entry MUST be cited in the text. List 5 to 8 (maximum 10) distinct verified sources—never repeat sequential Act numbers or years.",
+                "- NATURAL STUDENT SENTENCE RHYTHM: Vary sentence length naturally (combine crisp 10–14 word statements with deeper 20–26 word analytical sentences). Write predominantly in cohesive academic paragraphs rather than mechanical bullet dumps.",
+                (
+                    "- MEDICAL TERMINOLOGY PRECISION: Always format combining forms with a slash before the combining vowel (e.g., cardi/o, hepat/o, gastr/o, nephr/o) and break down concrete clinical examples into prefix + root/combining form + suffix (e.g., brady- + cardi/o + -ia = bradycardia; hepat/o + -megaly = hepatomegaly) linked to ICD-10 coding and LHIMS/DHIMS2 records in Ghana."
+                    if "terminology" in topic.lower()
+                    else ""
+                ),
+            ]
+            if inst_grounding:
+                prompt_parts.append(f"INSTITUTIONAL CONTEXT:\n{inst_grounding}")
+            if school_rules:
+                prompt_parts.append(
+                    "MANDATORY SAVED SCHOOL & DEPARTMENTAL RULES (THE SYSTEM MUST STRICTLY ABIDE BY EVERY RULE BELOW):\n"
+                    f"{school_rules}"
+                )
+            if table_mode == "none":
+                prompt_parts.append(
+                    "MANDATORY TABLE PROHIBITION RULE: Do NOT include any Markdown tables or pipe-delimited grids anywhere in this paper. Present all comparisons, classifications, and data in cohesive formal academic paragraphs."
+                )
+            elif table_mode == "include":
+                prompt_parts.append(
+                    "MANDATORY TABLE INCLUSION RULE: Include at least one concise, structured academic Markdown table where comparative or clinical synthesis adds clarity."
+                )
+            if extra_instructions:
+                prompt_parts.append(
+                    "LECTURER MARKING RUBRIC / MANDATORY SUB-QUESTIONS (CRITICAL — ADDRESS EVERY SINGLE POINT EXPLICITLY):\n"
+                    f"{extra_instructions}\n"
+                    "Map clear '##' or '###' subheadings directly to every sub-question, mark allocation, or formatting rule requested by the lecturer above so nothing is missed."
+                )
+            if reference_notes:
+                prompt_parts.append(f"STUDENT LECTURE NOTES / SOURCE HANDOUT TO INTEGRATE:\n{reference_notes}")
+
+            combined_prompt = "\n\n".join(prompt_parts)
+
+            raw_content, engine_tag = _call_deep_research_llm(
+                system_prompt=track_system_prompt,
+                user_prompt=combined_prompt,
+                max_tokens=8192,
+                temperature=0.58,
+            )
+
+            if not raw_content:
+                return Response(
+                    {"detail": "The deep research engine timed out or returned empty content. Please retry."},
+                    status=status.HTTP_502_BAD_GATEWAY,
+                )
+
+            content = _sanitize_references_and_citations(_humanize_academic_prose(raw_content), citation_style)
+            word_count = len(content.split())
+
+            if has_pro and word_count < int(min_words * 0.58) and "## " in content:
+                ref_match = re.search(r"(^##\s*(?:\d+\.\s*)?References.*$)", content, flags=re.IGNORECASE | re.MULTILINE | re.DOTALL)
+                refs_block = ref_match.group(1).strip() if ref_match else ""
+                body_without_refs = content[: ref_match.start()].strip() if ref_match else content
+
+                expansion_prompt = (
+                    f"The academic draft below for '{formatted_title}' is currently {word_count} words, which is shorter than the requested "
+                    f"{min_words}–{max_words} words.\n\n"
+                    "Deepen the analysis by adding distinct, substantive points, theoretical/policy mechanisms, and applied Ghanaian context "
+                    "across the body sections—going straight to the point without repeating existing sentences or fabricating statistics/percentages. "
+                    f"Preserve all '## ' and '### ' headings and keep the '{citation_style}' References section to 5–8 verified sources.\n\n"
+                    f"CURRENT DRAFT:\n{body_without_refs}\n\n{refs_block}"
+                )
+                expanded_raw, _ = _call_deep_research_llm(
+                    system_prompt=track_system_prompt,
+                    user_prompt=expansion_prompt,
+                    max_tokens=8192,
+                    temperature=0.48,
+                )
+                if expanded_raw and len(expanded_raw.split()) > word_count:
+                    content = _sanitize_references_and_citations(_humanize_academic_prose(expanded_raw), citation_style)
+                    word_count = len(content.split())
+
             return Response(
                 {
-                    "detail": "Assignment Studio is dedicated to Tertiary, University, Nursing, Midwifery, and Health Sciences programmes.",
+                    "title": formatted_title,
+                    "raw_topic": topic,
+                    "institution": institution,
+                    "department": department,
+                    "programme": programme,
+                    "clinical_track": clinical_track,
+                    "level": level,
+                    "course_code": course_code,
+                    "course_title": course_title,
+                    "citation_style": citation_style,
+                    "assignment_type": assignment_type,
+                    "word_count": word_count,
+                    "engine": engine_tag or "NursifyGH Deep Research Engine",
+                    "content": content,
+                    "live_llm_used": True,
                 },
-                status=status.HTTP_400_BAD_REQUEST,
+                status=status.HTTP_200_OK,
             )
 
-        if not topic:
+        except Exception as exc:
+            logger.exception("AssignmentGenerateView error: %s", exc)
             return Response(
-                {"detail": "Please enter the assignment question or topic."},
-                status=status.HTTP_400_BAD_REQUEST,
+                {"detail": f"Assignment engine error ({type(exc).__name__}): {str(exc)[:220]}"},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
             )
-
-        min_words, max_words = _parse_word_target_bounds(word_target)
-        if not has_pro:
-            min_words, max_words = 280, 420
-        formatted_title = _format_academic_title(topic)
-
-        inst_grounding = ""
-        try:
-            inst_grounding = get_institution_grounding(institution) or ""
-        except Exception:
-            inst_grounding = ""
-
-        programme_focus_mode = str(data.get("programme_focus_mode") or "auto").strip().lower()
-        programme_scope = detect_assignment_programme_scope(
-            topic=topic,
-            course_code=course_code,
-            course_title=course_title,
-            programme=programme,
-            extra_instructions=extra_instructions,
-            requested_mode=programme_focus_mode,
-        )
-        is_general_scope = programme_scope == "general_course"
-        track_prof = resolve_program_profile(user=user, program=programme, level=level, institution=institution)
-        council_code = track_prof["council_code"]
-        case_impl_col = (
-            "Clinical & Monitoring Implications"
-            if is_general_scope or track_prof["council_key"] != "NMC"
-            else "Nursing Implications"
-        )
-        case_mgmt_heading = (
-            "## 4. Clinical & Organizational Management (GHS STGs & Best Practice)"
-            if is_general_scope
-            else (
-                "## 4. Medical, Obstetric/Clinical & Nursing Management (GHS STGs & Care Priorities)"
-                if track_prof["council_key"] == "NMC"
-                else f"## 4. Clinical, Technical & {council_code}-Aligned Management (GHS STGs & Standards)"
-            )
-        )
-        track_system_prompt = build_assignment_system_prompt(
-            user=user,
-            programme=programme,
-            assignment_type=assignment_type,
-            deep_research=deep_research,
-            programme_scope=programme_scope,
-        )
-        track_ref_bank = get_track_reference_bank(
-            programme,
-            VERIFIED_GHANA_CLINICAL_SOURCES,
-            programme_scope=programme_scope,
-        )
-
-        if assignment_type == "CARE_PLAN":
-            structure_instruction = (
-                "Write a thorough, lecturer-ready Nursing/Midwifery Care Plan grounded in NANDA-I (2024–2026), NIC, NOC, N&MC Ghana, and GHS/WHO guidelines:\n"
-                "## 1. Client / Maternal-Neonatal Assessment Summary\n"
-                "Provide detailed Biographical/Anonymized Summary, Subjective Data, Objective Data, Vital Signs / Obstetric or Clinical Parameters, and Key Clinical Findings (250–350 words).\n"
-                "## 2. Prioritized Nursing Care Plan Matrix\n"
-                "Present 4 prioritized nursing/midwifery diagnoses using a pipe-delimited table with these exact 5 columns:\n"
-                "| Nursing Diagnosis | Expected Outcomes (SMART) | Nursing Interventions | Scientific Rationales | Evaluation |\n"
-                "| --- | --- | --- | --- | --- |\n"
-                "Ensure every diagnosis reflects accurate NANDA-I PES phrasing, measurable SMART outcomes, concrete nursing/midwifery actions, physiological/evidence rationales, and clear evaluation statements (no raw '|' inside cells).\n"
-                "## 3. Pathophysiological & Pharmacological Rationale Discussion\n"
-                "Provide 2–3 in-depth analytical paragraphs linking the client's clinical presentation to evidence-based interventions.\n"
-                "## 4. Health Education, Discharge & Follow-Up Plan\n"
-                f"## 5. References ({citation_style})"
-            )
-        elif assignment_type == "CASE_STUDY":
-            structure_instruction = (
-                "Write a comprehensive Health Sciences / Clinical Case Study aligned with Ghana Health Service guidelines, WHO standards, and the regulatory council for the student's programme (N&MC, AHPC, or MDC):\n"
-                "## 1. Introduction & Anonymized Case Presentation\n"
-                "## 2. Pathophysiology & Clinical Mechanisms\n"
-                "## 3. Diagnostic, Laboratory & Clinical Investigations (include normal reference ranges and clinical interpretation)\n"
-                f"{case_mgmt_heading}\n"
-                "## 5. Pharmacology & Drug Study Table\n"
-                "Present 4 to 5 relevant medications using a pipe-delimited table with these exact 5 columns:\n"
-                f"| Drug Name | Class | Dose & Route | Mechanism of Action | {case_impl_col} |\n"
-                "| --- | --- | --- | --- | --- |\n"
-                "Keep each cell concise and avoid raw '|' inside cells.\n"
-                "## 6. Complications Prevention, Prognosis & Discharge Teaching\n"
-                f"## 7. References ({citation_style})"
-            )
-        elif assignment_type == "SEMINAR":
-            structure_instruction = (
-                "Write a direct, presentation-ready Academic Seminar & Defense Paper:\n"
-                "## 1. Seminar Objectives & Academic/Clinical Significance\n"
-                "## 2. Core Conceptual & Evidence-Based Analysis (4 to 5 focused '## Heading' sections explaining key concepts, mechanisms, and Ghanaian institutional/health-sector applications without fabricated statistics)\n"
-                "## 3. Comparative Summary Matrix\n"
-                "Include a clean 3-to-4-column markdown comparison table summarizing core dimensions, mechanisms, and practical implications.\n"
-                "## 4. Evidence-Based Recommendations for Practice & Policy\n"
-                "## 5. Key Takeaways for Seminar Defense\n"
-                f"## 6. References ({citation_style}) — list 5 to 8 verified, distinct sources cited in the text."
-            )
-        elif assignment_type == "PROPOSAL":
-            structure_instruction = (
-                "Write a rigorous Undergraduate Health Sciences Research Proposal / Concept Note aligned with Ghanaian tertiary ethics & research standards:\n"
-                "## 1. Background to the Study & Ghanaian Health Context\n"
-                "## 2. Problem Statement & Justification\n"
-                "## 3. General Objective, Specific Objectives & Research Questions\n"
-                "## 4. Brief Literature & Conceptual Overview\n"
-                "## 5. Methodology (Study Design, Study Site/Population, Sample Size/Sampling, Data Collection Tool, Data Analysis, Ethical Considerations & GHS/ERC Clearance)\n"
-                f"## 6. References ({citation_style})"
-            )
-        elif assignment_type == "LIT_REVIEW":
-            structure_instruction = (
-                "Write a structured, critical Academic Literature Review:\n"
-                "## 1. Introduction, Scope & Search Strategy (Databases, Keywords, Inclusion Criteria)\n"
-                "## 2. Thematic Synthesis of Empirical Evidence (3 to 4 '### Subheading' themes comparing findings, methodologies, and Ghanaian/Sub-Saharan relevance)\n"
-                "## 3. Summary Matrix of Key Studies Reviewed\n"
-                "Include a clean 4-column markdown table: | Author(s) & Year | Study Setting & Design | Key Findings | Relevance to Ghana |\n"
-                "## 4. Identified Evidence Gaps & Implications for Practice\n"
-                f"## 5. References ({citation_style})"
-            )
-        elif assignment_type == "SOP_AUDIT":
-            structure_instruction = (
-                f"Write a rigorous Technical Standard Operating Procedure (SOP) / Health System & Quality Audit aligned with {council_code} Ghana, Act 857, and GHS standards:\n"
-                "## 1. Purpose, Scope & Institutional Mandate\n"
-                "Define the operational objective, target facility/unit (e.g., Health Information/Records Unit, Clinical Laboratory, Outpatient/Diagnostic Unit), and regulatory mandate under Ghana Health Service and Act 857.\n"
-                "## 2. Regulatory Standards, Definitions & Quality Benchmarks\n"
-                "Detail applicable national/international benchmarks (e.g., LHIMS/DHIMS2 data quality dimensions, ICD-10/11 coding rules, ISO 15189 lab quality control, or GHS Patient Safety standards).\n"
-                "## 3. Step-by-Step Standard Procedure / Audit Protocol Matrix\n"
-                "Present a clear 4-column markdown operational table: | Step / Audit Domain | Responsible Officer | Standard Procedure & Control Criteria | Verification & Record Evidence |\n"
-                "## 4. Risk Assessment, Compliance Gaps & Corrective Action Plan (CAPA)\n"
-                "Analyze common operational vulnerabilities in Ghanaian health facilities and provide concrete corrective/preventive actions.\n"
-                "## 5. Conclusion, Monitoring Indicators & Recommendations\n"
-                f"## 6. References ({citation_style})"
-            )
-        elif assignment_type == "PRACTICUM":
-            structure_instruction = (
-                "Write an authentic, formal Clinical / Health Facility Practicum Report following Ghanaian tertiary health training guidelines:\n"
-                "## 1. Introduction & Clinical Facility / Unit Profile\n"
-                "## 2. Practicum Objectives & Core Activities Performed\n"
-                "## 3. Key Clinical / Health Information Procedures & Case Experiences\n"
-                "## 4. Data Quality, Patient Safety & Ethical Reflections\n"
-                "## 5. Challenges Encountered & Recommendations for Training\n"
-                f"## 6. References ({citation_style})"
-            )
-        else:
-            domain_ctx = (
-                "healthcare organizations, management practice, and policy in Ghana"
-                if is_general_scope
-                else f"healthcare delivery, policy, and {council_code}-aligned practice in Ghana"
-            )
-            structure_instruction = (
-                "Write a direct, authoritative, well-structured university essay / term paper:\n"
-                "## 1. Introduction\n"
-                "Go straight to the point in 2 focused paragraphs: define the core topic immediately, establish its significance in "
-                f"{domain_ctx}, and state a clear thesis outlining the paper's scope.\n"
-                "## 2. Conceptual Definition & Scope\n"
-                "Define the core constructs with scholarly precision, distinguish closely related concepts, and ground the conceptual boundaries in authoritative literature.\n"
-                "## 3. Core Thematic & Applied Analysis\n"
-                "Create 3 to 4 focused '### Subheading' subsections answering every part of the assignment question directly. "
-                "Explain mechanisms, organizational/clinical significance, and applied Ghanaian context clearly—without fabricating percentages or repeating points.\n"
-                "## 4. Practical Challenges & Governance in Ghana\n"
-                "Analyze the real operational, institutional, or policy challenges in Ghana and how governance or management frameworks address them (do NOT repeat recommendations here).\n"
-                "## 5. Conclusion & Recommendations\n"
-                "Synthesize the main argument concisely and present 4 to 5 concrete, non-repetitive recommendations.\n"
-                f"## 6. References ({citation_style})\n"
-                f"List 5 to 8 (maximum 10) real, complete, accurately formatted {citation_style} references that are cited in the body above."
-            )
-
-        research_directive = (
-            (
-                "DEEP RESEARCH & SUBJECT-FOCUSED DEPTH (ACTIVE): Synthesize authoritative disciplinary theory, statutory rules, and Ghanaian organizational/health-sector context directly relevant to the topic. "
-                "Do NOT inject unrelated programme jargon and NEVER fabricate statistics or audit percentages. Cite 5 to 8 verified sources."
-                if is_general_scope
-                else f"DEEP RESEARCH & EVIDENCE DEPTH (ACTIVE): Synthesize authoritative clinical, policy, and {council_code} Ghana evidence directly relevant to the question. "
-                "Explain real operational mechanisms without inventing fake hospital percentages or statistics. Cite 5 to 8 verified sources."
-            )
-            if deep_research
-            else "STANDARD ACADEMIC MODE: Provide crisp, straight-to-the-point, well-cited academic analysis without filler or fabricated figures."
-        )
-
-        prompt_parts = [
-            f"ASSIGNMENT QUESTION / PROMPT: {topic}",
-            f"FORMAL PAPER TITLE: {formatted_title}",
-            (
-                f"COURSE & ACADEMIC LEVEL: {course_code} {course_title} ({level}) — Answer strictly on the course subject matter without forcing {programme} technical jargon.".strip()
-                if is_general_scope
-                else f"ACADEMIC LEVEL & COURSE: {programme} ({level}) — {course_code} {course_title}".strip()
-            ),
-            f"CITATION & RUBRIC STANDARD: {citation_style} — {standard['rubric_note']}",
-            f"ANALYTICAL APPROACH: {paper_approach}",
-            f"STRICT LENGTH REQUIREMENT: Write between {min_words} and {max_words} words to match the student's exact word/page expectation. Do NOT write a generic short summary; calibrate every section's depth to hit {min_words}–{max_words} words cleanly.",
-            research_directive,
-            f"REQUIRED DOCUMENT STRUCTURE:\n{structure_instruction}",
-            track_ref_bank,
-            "STRICT FORMATTING & ORIGINALITY RULES:",
-            "- Begin directly with '## 1. Introduction' (or the first section heading). Output zero conversational intro or outro.",
-            "- Do NOT mention the student's name, index number, or 'As a Level X student at...' inside the essay body; those belong strictly on the cover page.",
-            "- Use '## ' for main sections and '### ' for subsections.",
-            "- ZERO FABRICATED FIGURES: Never invent percentages, sample sizes, headcounts, or fake hospital audit results unless provided in the prompt/notes.",
-            "- STRAIGHT TO THE POINT: Open every section directly with the substantive answer; never pad paragraphs or repeat recommendations across multiple sections.",
-            "- STRICT REFERENCE INTEGRITY: Every in-text citation MUST appear in the References section at the end, and every reference entry MUST be cited in the text. List 5 to 8 (maximum 10) distinct verified sources—never repeat sequential Act numbers or years.",
-            "- NATURAL STUDENT SENTENCE RHYTHM: Vary sentence length naturally (combine crisp 10–14 word statements with deeper 20–26 word analytical sentences). Write predominantly in cohesive academic paragraphs rather than mechanical bullet dumps.",
-            (
-                "- MEDICAL TERMINOLOGY PRECISION: Always format combining forms with a slash before the combining vowel (e.g., cardi/o, hepat/o, gastr/o, nephr/o) and break down concrete clinical examples into prefix + root/combining form + suffix (e.g., brady- + cardi/o + -ia = bradycardia; hepat/o + -megaly = hepatomegaly) linked to ICD-10 coding and LHIMS/DHIMS2 records in Ghana."
-                if "terminology" in topic.lower()
-                else ""
-            ),
-        ]
-        if inst_grounding:
-            prompt_parts.append(f"INSTITUTIONAL CONTEXT:\n{inst_grounding}")
-        if school_rules:
-            prompt_parts.append(
-                "MANDATORY SAVED SCHOOL & DEPARTMENTAL RULES (THE SYSTEM MUST STRICTLY ABIDE BY EVERY RULE BELOW):\n"
-                f"{school_rules}"
-            )
-        if table_mode == "none":
-            prompt_parts.append(
-                "MANDATORY TABLE PROHIBITION RULE: Do NOT include any Markdown tables or pipe-delimited grids anywhere in this paper. Present all comparisons, classifications, and data in cohesive formal academic paragraphs."
-            )
-        elif table_mode == "include":
-            prompt_parts.append(
-                "MANDATORY TABLE INCLUSION RULE: Include at least one concise, structured academic Markdown table where comparative or clinical synthesis adds clarity."
-            )
-        if extra_instructions:
-            prompt_parts.append(
-                "LECTURER MARKING RUBRIC / MANDATORY SUB-QUESTIONS (CRITICAL — ADDRESS EVERY SINGLE POINT EXPLICITLY):\n"
-                f"{extra_instructions}\n"
-                "Map clear '##' or '###' subheadings directly to every sub-question, mark allocation, or formatting rule requested by the lecturer above so nothing is missed."
-            )
-        if reference_notes:
-            prompt_parts.append(f"STUDENT LECTURE NOTES / SOURCE HANDOUT TO INTEGRATE:\n{reference_notes}")
-
-        combined_prompt = "\n\n".join(prompt_parts)
-
-        raw_content, engine_tag = _call_deep_research_llm(
-            system_prompt=track_system_prompt,
-            user_prompt=combined_prompt,
-            max_tokens=8192,
-            temperature=0.58,
-        )
-
-        if not raw_content:
-            return Response(
-                {"detail": "The deep research engine timed out or returned empty content. Please retry."},
-                status=status.HTTP_502_BAD_GATEWAY,
-            )
-
-        content = _sanitize_references_and_citations(_humanize_academic_prose(raw_content), citation_style)
-        word_count = len(content.split())
-
-        if has_pro and word_count < int(min_words * 0.58) and "## " in content:
-            ref_match = re.search(r"(^##\s*(?:\d+\.\s*)?References.*$)", content, flags=re.IGNORECASE | re.MULTILINE | re.DOTALL)
-            refs_block = ref_match.group(1).strip() if ref_match else ""
-            body_without_refs = content[: ref_match.start()].strip() if ref_match else content
-
-            expansion_prompt = (
-                f"The academic draft below for '{formatted_title}' is currently {word_count} words, which is shorter than the requested "
-                f"{min_words}–{max_words} words.\n\n"
-                "Deepen the analysis by adding distinct, substantive points, theoretical/policy mechanisms, and applied Ghanaian context "
-                "across the body sections—going straight to the point without repeating existing sentences or fabricating statistics/percentages. "
-                f"Preserve all '## ' and '### ' headings and keep the '{citation_style}' References section to 5–8 verified sources.\n\n"
-                f"CURRENT DRAFT:\n{body_without_refs}\n\n{refs_block}"
-            )
-            expanded_raw, _ = _call_deep_research_llm(
-                system_prompt=track_system_prompt,
-                user_prompt=expansion_prompt,
-                max_tokens=8192,
-                temperature=0.48,
-            )
-            if expanded_raw and len(expanded_raw.split()) > word_count:
-                content = _sanitize_references_and_citations(_humanize_academic_prose(expanded_raw), citation_style)
-                word_count = len(content.split())
-
-        return Response(
-            {
-                "title": formatted_title,
-                "raw_topic": topic,
-                "institution": institution,
-                "department": department,
-                "programme": programme,
-                "clinical_track": clinical_track,
-                "level": level,
-                "course_code": course_code,
-                "course_title": course_title,
-                "citation_style": citation_style,
-                "assignment_type": assignment_type,
-                "word_count": word_count,
-                "engine": engine_tag or "NursifyGH Deep Research Engine",
-                "content": content,
-                "live_llm_used": True,
-            },
-            status=status.HTTP_200_OK,
-        )
-
 
 class CitationBuildView(APIView):
     """Formats pasted notes, articles, books, or guidelines into verified APA 7th, Vancouver, or Harvard citations."""
