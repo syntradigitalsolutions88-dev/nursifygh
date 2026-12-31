@@ -933,7 +933,8 @@ class AssignmentGenerateView(APIView):
             )
             track_ref_bank = get_track_reference_bank(
                 programme,
-                VERIFIED_GHANA_CLINICAL_SOURCES,
+                "HEADING & CRITICAL APPRAISAL STANDARD: Number all main sections 1. through 6. and number EVERY subsection consistently (e.g., 3.1, 3.2, 4.1, 4.2 — never mix numbered subsections in Section 3 with unnumbered headings in Section 4). Include balanced critical appraisal (both clinical/system benefits and real Ghanaian operational constraints) in Section 3, and italicize book/journal titles with single asterisks (*Title*) in Section 6 References.",
+            VERIFIED_GHANA_CLINICAL_SOURCES,
                 live_verified_block,
                 programme_scope=programme_scope,
             )
