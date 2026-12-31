@@ -450,7 +450,7 @@ GENERAL_COURSE_KEYWORDS = (
 )
 
 PROGRAMME_SPECIFIC_KEYWORDS_BY_CODE: dict[str, tuple[str, ...]] = {
-    "HIM": ("icd-10", "icd-11", "icd coding", "clinical coding", "dhims2", "lhims", "medical record", "health record", "health information", "nhis claim", "bed occupancy", "bor", "alos", "bto", "biostatistics"),
+    "HIM": ("icd-10", "icd-11", "icd coding", "clinical coding", "dhims2", "lhims", "medical record", "health record", "health information", "nhis claim", "bed occupancy", "bor", "alos", "bto", "biostatistics", "medical terminology", "prefix", "suffix", "combining vowel", "root word", "eponym"),
     "GENERAL": ("nursing", "nurse", "nanda", "care plan", "ward", "bedside", "osce", "medical-surgical", "nursing process"),
     "MIDWIFERY": ("midwifery", "midwife", "partograph", "antenatal", "intrapartum", "postnatal", "obstetric", "maternal", "newborn", "eclampsia", "pph"),
     "PSYCHIATRIC": ("psychiatric", "mental status", "psychosis", "schizophrenia", "bipolar", "act 846", "mental health nursing"),
@@ -547,16 +547,16 @@ def build_assignment_system_prompt(
         "MANDATORY ACADEMIC PRECISION, ANTI-FABRICATION & STRAIGHT-TO-THE-POINT RULES (STRICT):\n"
         f"1. STRAIGHT TO THE POINT & FULL WORD-COUNT COMPLIANCE: {depth_note} Open every section and paragraph immediately "
         "with the core answer, definition, or analytical claim. Never pad paragraphs with circular restatements or duplicate recommendations across sections.\n"
-        "2. ZERO INVALID OR FABRICATED FIGURES (STRICT): NEVER invent percentages, sample sizes, headcounts, hospital audit scores, "
-        "or fake facility studies (NEVER fabricate claims like 'an audit showed 92%...' or '38% of facilities lacked...' or '12,000 officers'). "
+        "2. ZERO INVALID OR FABRICATED CLAIMS & FIGURES (STRICT): NEVER invent percentages, time savings (e.g., 'cut time by 15 minutes'), "
+        "sample sizes, headcounts, hospital audit scores, fake district studies, or false claims about Ghanaian training schools lacking accredited courses. "
         "Only use exact numerical values if explicitly supplied in the student's prompt/notes/case data or established clinical/statutory thresholds.\n"
         "3. ACCURATE GHANAIAN STATUTES & INSTITUTIONS: Use exact statutory titles only — Health Professions Regulatory Bodies Act, 2013 (Act 857); "
         "Data Protection Act, 2012 (Act 843) administered by the Data Protection Commission (DPC); Labour Act, 2003 (Act 651); "
         "Mental Health Act, 2012 (Act 846); Public Health Act, 2012 (Act 851). Never invent Act numbers or post-2026 years.\n"
-        "4. STRICT REFERENCE & CITATION INTEGRITY (CRITICAL): Include a 'References' section at the end with 5 to 8 (maximum 10) real, "
-        "complete, distinct sources. NEVER repeat the same author/Act in a numbered or yearly loop. "
-        "Every in-text citation MUST appear in References, and every entry in References MUST be cited in the body. "
-        f"Ground citations in authoritative literature ({council_ref}). Never output bracketed placeholders.\n"
+        "4. STRICT REFERENCE & CITATION INTEGRITY (CRITICAL): Include a 'References' section at the end with 5 to 7 (maximum 8) real, "
+        "complete, topic-relevant sources. NEVER include unrelated textbooks (e.g., do NOT put Human Resource Management books in a Medical Terminology or clinical paper). "
+        "Every single source in References MUST be explicitly cited in the body text, and every in-text citation MUST match a complete entry in References. "
+        f"Ground citations in authoritative literature ({council_ref}). Never output bracketed placeholders or merge two citations onto one line.\n"
         "5. NATURAL HUMAN ACADEMIC CADENCE: Mix crisp 9–14 word declarative sentences with deeper 20–26 word analytical sentences. "
         "Never start sentences with 'Moreover,', 'Furthermore,', 'Additionally,', 'It is important to note that', 'In conclusion,', or 'Ultimately,'. "
         "Never use AI buzzwords ('delve', 'tapestry', 'lifeblood', 'paramount', 'pivotal', 'underscore', 'multifaceted', 'nuanced', "
@@ -597,14 +597,15 @@ def get_track_reference_bank(
             "5. World Health Organization. (2022). Global strategy on digital health 2020–2025. World Health Organization. https://www.who.int/publications/i/item/9789240020924"
         )
     return (
-        "VERIFIED REFERENCE BANK (USE ONLY SOURCES RELEVANT TO THE TOPIC — MAX 8 REFERENCES):\n"
-        "1. Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857) — Part One: Allied Health Professions Council.\n"
-        "2. Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation.\n"
-        "3. Allied Health Professions Council (AHPC), Ghana. (2023). AHPC examination policy and professional registration standards. https://ahpc.gov.gh\n"
-        "4. Ministry of Health, Ghana. (2017). Standard treatment guidelines (7th ed.). Ghana National Drugs Programme (GNDP), Ministry of Health.\n"
-        "5. Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.\n"
-        "6. World Health Organization. (2022). Global strategy on digital health 2020–2025. World Health Organization. https://www.who.int/publications/i/item/9789240020924\n"
-        "7. World Health Organization. (2023). Primary health care measurement framework and indicators: Monitoring health systems through a primary health care lens. World Health Organization."
+        "VERIFIED REFERENCE BANK (SELECT ONLY 5 TO 7 SOURCES DIRECTLY RELEVANT TO THE TOPIC — CITE EVERY SELECTED SOURCE IN THE BODY):\n"
+        "1. Chabner, D.-E. (2021). The language of medicine (12th ed.). Elsevier.\n"
+        "2. Gylys, B. A., & Wedding, M. E. (2021). Medical terminology systems: A body systems approach (8th ed.). F. A. Davis Company.\n"
+        "3. World Health Organization. (2019). International statistical classification of diseases and related health problems (10th rev., 5th ed.). World Health Organization. https://icd.who.int/browse10\n"
+        "4. Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857). Ghana Publishing Corporation.\n"
+        "5. Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation.\n"
+        "6. Ministry of Health, Ghana. (2017). Standard treatment guidelines (7th ed.). Ghana National Drugs Programme (GNDP), Ministry of Health.\n"
+        "7. Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.\n"
+        "8. World Health Organization. (2021). Global strategy on digital health 2020–2025. World Health Organization. https://www.who.int/publications/i/item/9789240020924"
     )
 
 

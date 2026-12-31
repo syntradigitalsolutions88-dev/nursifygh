@@ -299,82 +299,32 @@ AI_CLICHE_REPLACEMENTS: list[tuple[str, str]] = [
 
 
 def _format_academic_title(raw_topic: str) -> str:
-    """Converts a raw lowercase student prompt into a clean formal academic cover title."""
-    cleaned = re.sub(r"\s+", " ", (raw_topic or "").strip()).rstrip("?.!")
+    cleaned = re.sub(r"\s+", " ", (raw_topic or "").strip()).rstrip(".")
     if not cleaned:
-        return "Academic Assignment"
+        return "Academic Health Sciences Assignment"
+    # Fix common student prompt grammar slips before Title Casing
+    grammar_fixes = [
+        (r"\band\s+it\s+important\b", "and Its Importance"),
+        (r"\band\s+its\s+important\b", "and Its Importance"),
+        (r"\bit\s+important\b", "Its Importance"),
+        (r"\bimportance\s+of\s+it\b", "Its Importance"),
+    ]
+    for pat, repl in grammar_fixes:
+        cleaned = re.sub(pat, repl, cleaned, flags=re.IGNORECASE)
 
-    lower = cleaned.lower()
-    m = re.match(
-        r"^what\s+(?:is|are)\s+(.+?)\s+(?:and\s+)?(?:give|state|explain|discuss|outline|list|highlight)\s+(.+)$",
-        lower,
-    )
-    if m:
-        subject = m.group(1).strip()
-        second = m.group(2).strip()
-        second = re.sub(r"\bimportance\b", "Key Roles and Importance of", second, count=1)
-        cleaned = f"Concept of {subject} and {second}"
-    elif lower.startswith(("what is ", "what are ", "define ")):
-        subject = re.sub(r"^(?:what\s+is|what\s+are|define)\s+", "", lower).strip()
-        cleaned = f"Conceptual Overview and Clinical Significance of {subject}"
-
-    small_words = {
-        "a", "an", "and", "as", "at", "but", "by", "for", "in", "nor",
-        "of", "on", "or", "per", "the", "to", "vs", "via", "with",
-    }
-    acronyms = {
-        "nhis", "ghs", "moh", "who", "nanda", "nanda-i", "lhims", "chps",
-        "hiv", "aids", "icds", "icd-10", "icd-11", "ehr", "emr", "him",
-        "hit", "n&mc", "ucc", "uhas", "knust",
-    }
+    minor_words = {"a", "an", "the", "and", "but", "or", "for", "nor", "on", "at", "to", "from", "by", "in", "of", "with", "via"}
+    acronyms = {"HIV", "AIDS", "TB", "WHO", "GHS", "MOH", "NMC", "AHPC", "MDC", "NHIS", "CHPS", "OPD", "IPD", "ICU", "NICU", "HIM", "LHIMS", "DHIMS2", "ICD", "SOP", "EHR", "EMR", "ICT", "HRM", "STI", "UTIs", "UTI", "PPH", "ANC", "PNC", "EPI", "IDSR", "STG", "STGs", "SOPs"}
     words = cleaned.split(" ")
-    titled: list[str] = []
+    out = []
     for idx, w in enumerate(words):
-        bare = re.sub(r"[^a-zA-Z0-9&-]", "", w).lower()
-        if bare in acronyms:
-            titled.append(w.upper())
-        elif 0 < idx < len(words) - 1 and bare in small_words:
-            titled.append(w.lower())
+        bare = re.sub(r"[^A-Za-z0-9]", "", w)
+        if bare.upper() in acronyms:
+            out.append(w.upper())
+        elif idx == 0 or idx == len(words) - 1 or w.lower() not in minor_words:
+            out.append(w[:1].upper() + w[1:])
         else:
-            titled.append(w[:1].upper() + w[1:])
-    return " ".join(titled)
-
-
-_CONTRACTION_EXPANSIONS: list[tuple[str, str]] = [
-    (r"\bcan't\b", "cannot"),
-    (r"\bwon't\b", "will not"),
-    (r"\bshan't\b", "shall not"),
-    (r"\bdon't\b", "do not"),
-    (r"\bdoesn't\b", "does not"),
-    (r"\bdidn't\b", "did not"),
-    (r"\bcouldn't\b", "could not"),
-    (r"\bwouldn't\b", "would not"),
-    (r"\bshouldn't\b", "should not"),
-    (r"\bisn't\b", "is not"),
-    (r"\baren't\b", "are not"),
-    (r"\bwasn't\b", "was not"),
-    (r"\bweren't\b", "were not"),
-    (r"\bhasn't\b", "has not"),
-    (r"\bhaven't\b", "have not"),
-    (r"\bhadn't\b", "had not"),
-    (r"\bit's\b", "it is"),
-    (r"\bthat's\b", "that is"),
-    (r"\bthere's\b", "there is"),
-    (r"\bhere's\b", "here is"),
-    (r"\bwhat's\b", "what is"),
-    (r"\bwho's\b", "who is"),
-    (r"\bthey're\b", "they are"),
-    (r"\bwe're\b", "we are"),
-    (r"\byou're\b", "you are"),
-    (r"\bthey've\b", "they have"),
-    (r"\bwe've\b", "we have"),
-    (r"\byou've\b", "you have"),
-    (r"\bthey'll\b", "they will"),
-    (r"\bwe'll\b", "we will"),
-    (r"\byou'll\b", "you will"),
-    (r"\blet's\b", "it is necessary to"),
-]
-
+            out.append(w.lower())
+    return " ".join(out)
 
 def _humanize_academic_prose(text: str) -> str:
     """Scrubs AI clichés, @ symbols, emojis, em-dashes, contractions, and informal syntax for university submission."""
@@ -495,12 +445,17 @@ def _fix_ghana_statutory_accuracy(text: str) -> str:
 
 
 def _sanitize_references_and_citations(text: str, citation_style: str = "APA 7th Edition") -> str:
-    """
-    Eliminate runaway repetitive reference loops (e.g., Data Protection Act 2023..2148),
-    strip hallucinated future years or truncated trailing fragments, cap reference count
-    to <= 10 unique verified items, and reconcile in-text citations with the reference list.
-    """
-    cleaned = _fix_ghana_statutory_accuracy(text)
+    if not text:
+        return text
+    cleaned = (
+        text.replace("Data Protection Act, 2012 (Act 842)", "Data Protection Act, 2012 (Act 843)")
+        .replace("Data Protection Act (Act 842)", "Data Protection Act, 2012 (Act 843)")
+        .replace("Ghana Data Protection Authority (GDPA)", "Data Protection Commission (DPC)")
+        .replace("Ghana Data Protection Authority", "Data Protection Commission, Ghana")
+        .replace("(GDPA ", "(DPC ")
+    )
+    cleaned = re.sub(r"\[(?:Verify|Insert|Check|Citation|Author|Year)[^\]]*\]", "", cleaned, flags=re.IGNORECASE)
+
     ref_match = re.search(
         r"(^##\s*(?:\d+\.\s*)?(?:(?:Key|Selected|Academic|Core)\s+)?(?:References|Bibliography|Works Cited)[^\n]*\n)(.*)$",
         cleaned,
@@ -509,91 +464,78 @@ def _sanitize_references_and_citations(text: str, citation_style: str = "APA 7th
     if not ref_match:
         return cleaned
 
-    body = cleaned[: ref_match.start()].rstrip()
-    ref_heading = ref_match.group(1).strip()
-    ref_raw = ref_match.group(2).strip()
+    body_part = cleaned[: ref_match.start()].rstrip()
+    heading_line = ref_match.group(1).strip()
+    raw_refs = ref_match.group(2).strip()
+    body_lower = body_part.lower()
 
-    raw_lines = [ln.strip() for ln in ref_raw.splitlines() if ln.strip()]
-    entries: list[str] = []
-    for ln in raw_lines:
-        if ln.startswith("## "):
-            break
-        is_new_vancouver = bool(re.match(r"^\[?\d+\]?[.)]\s+", ln))
-        is_new_bullet = bool(re.match(r"^[-*•]\s+", ln))
-        is_new_author = bool(
-            re.match(
-                r"^(?:[A-Z][A-Za-z'’-]+(?:,\s*(?:[A-Z]\.|[A-Z][a-z]+)|\s+(?:Health|Data|Ministry|World|Allied|Nursing|Medical|Republic|Office|National|Institute|University|Department|Centre|Center|Commission|Council|Service|Organization|Organisation))|[A-Z]{2,}\b)",
-                ln,
-            )
-        )
-        if not entries or is_new_vancouver or is_new_bullet or (is_new_author and len(entries[-1]) > 35):
-            entries.append(re.sub(r"^[-*•]\s+", "", ln))
-        else:
-            entries[-1] = f"{entries[-1]} {ln}".strip()
-
+    kept_entries: list[str] = []
+    seen_stems: set[str] = set()
     seen_exact: set[str] = set()
-    stem_counts: dict[str, int] = {}
-    filtered: list[str] = []
 
-    for entry in entries:
-        item = re.sub(r"\s{2,}", " ", entry).strip()
-        item_no_num = re.sub(r"^\[?\d+\]?[.)]\s*", "", item).strip()
-
-        if len(item_no_num) < 22 or (
-            not item_no_num.endswith((".", ")"))
-            and "http" not in item_no_num.lower()
-            and not re.search(r"\b(19|20)\d{2}\b", item_no_num)
-        ):
+    for raw_line in raw_refs.splitlines():
+        line = raw_line.strip()
+        if not line:
             continue
-
-        years = [int(y) for y in re.findall(r"\b(20\d{2}|21\d{2})\b", item_no_num)]
+        if line.startswith("## "):
+            break
+        line = re.sub(r"^[-*•]\s+", "", line)
+        line_no_num = re.sub(r"^\[?\d+\]?[.)]\s*", "", line).strip()
+        line_no_num = re.sub(r"\bWorld Health Organization\.\s+Republic of Ghana\.?$", "World Health Organization.", line_no_num)
+        if len(line_no_num) < 20:
+            continue
+        if not re.search(r"[.)]$", line_no_num) and not re.search(r"https?://", line_no_num) and not re.search(r"\b(19|20)\d{2}\b", line_no_num):
+            continue
+        years = [int(y) for y in re.findall(r"\b(20\d{2}|21\d{2})\b", line_no_num)]
         if any(y > 2026 for y in years):
             continue
 
-        norm_exact = re.sub(r"[^a-z0-9]+", " ", item_no_num.lower()).strip()
-        if norm_exact in seen_exact:
+        exact_key = re.sub(r"[^a-z0-9]+", " ", line_no_num.lower()).strip()
+        if exact_key in seen_exact:
+            continue
+        stem_key = " ".join(re.sub(r"[^a-z#]+", " ", re.sub(r"\b\d+\b", "#", line_no_num.lower())).split()[:10])
+        if stem_key in seen_stems:
             continue
 
-        stem = re.sub(r"\b\d+\b", "#", item_no_num.lower())
-        stem = re.sub(r"[^a-z#]+", " ", stem).strip()
-        stem_prefix = " ".join(stem.split()[:10])
-        if stem_counts.get(stem_prefix, 0) >= 1:
+        lead_token = re.split(r"[,(.(]", line_no_num, maxsplit=1)[0].strip().lower()
+        key_words = [
+            w for w in re.findall(r"[a-z]{4,}", lead_token)
+            if w not in {"republic", "ghana", "ministry", "health", "world", "organization", "service", "edition", "press"}
+        ]
+        is_cited = False
+        if "world health organization" in line_no_num.lower() and ("world health organization" in body_lower or "(who" in body_lower):
+            is_cited = True
+        elif "ghana health service" in line_no_num.lower() and ("ghana health service" in body_lower or "(ghs" in body_lower):
+            is_cited = True
+        elif "ministry of health" in line_no_num.lower() and ("ministry of health" in body_lower or "(moh" in body_lower):
+            is_cited = True
+        elif "act 857" in line_no_num.lower() and "857" in body_lower:
+            is_cited = True
+        elif "act 843" in line_no_num.lower() and "843" in body_lower:
+            is_cited = True
+        elif "act 651" in line_no_num.lower() and "651" in body_lower:
+            is_cited = True
+        elif key_words and any(kw in body_lower for kw in key_words[:2]):
+            is_cited = True
+
+        if not is_cited:
             continue
 
-        seen_exact.add(norm_exact)
-        stem_counts[stem_prefix] = stem_counts.get(stem_prefix, 0) + 1
-        filtered.append(item)
-
-        if len(filtered) >= 10:
+        seen_exact.add(exact_key)
+        seen_stems.add(stem_key)
+        kept_entries.append(line_no_num)
+        if len(kept_entries) >= 8:
             break
 
-    is_vancouver = "vancouver" in (citation_style or "").lower()
-    if not is_vancouver and len(filtered) > 5:
-        body_lower = body.lower()
-        cited_matched: list[str] = []
-        for item in filtered:
-            lead = re.split(r"[.(]", re.sub(r"^\[?\d+\]?[.)]\s*", "", item), maxsplit=1)[0].strip().lower()
-            tokens = [
-                t
-                for t in re.findall(r"[a-z]{3,}", lead)
-                if t not in {"the", "and", "for", "of", "ghana", "act", "national", "ministry"}
-            ]
-            acronyms = re.findall(r"\b[A-Z]{2,6}\b", item[:70])
-            matched = any(tok in body_lower for tok in tokens[:2]) or any(ac.lower() in body_lower for ac in acronyms)
-            if matched:
-                cited_matched.append(item)
-        if len(cited_matched) >= 4:
-            filtered = cited_matched[:10]
+    if not kept_entries:
+        return cleaned
 
-    if is_vancouver:
-        renumbered: list[str] = []
-        for idx, item in enumerate(filtered, 1):
-            stripped = re.sub(r"^\[?\d+\]?[.)]\s*", "", item).strip()
-            renumbered.append(f"{idx}. {stripped}")
-        filtered = renumbered
+    if "vancouver" in (citation_style or "").lower() or "ama" in (citation_style or "").lower():
+        formatted_refs = "\n".join(f"{idx}. {entry}" for idx, entry in enumerate(kept_entries, start=1))
+    else:
+        formatted_refs = "\n\n".join(kept_entries)
 
-    final_refs = "\n\n".join(filtered)
-    return f"{body}\n\n{ref_heading}\n\n{final_refs}".strip()
+    return f"{body_part}\n\n{heading_line}\n\n{formatted_refs}"
 
 
 def _is_valid_tertiary_context(institution: str, department: str, programme: str) -> bool:
@@ -1003,6 +945,11 @@ class AssignmentGenerateView(APIView):
             "- STRAIGHT TO THE POINT: Open every section directly with the substantive answer; never pad paragraphs or repeat recommendations across multiple sections.",
             "- STRICT REFERENCE INTEGRITY: Every in-text citation MUST appear in the References section at the end, and every reference entry MUST be cited in the text. List 5 to 8 (maximum 10) distinct verified sources—never repeat sequential Act numbers or years.",
             "- NATURAL STUDENT SENTENCE RHYTHM: Vary sentence length naturally (combine crisp 10–14 word statements with deeper 20–26 word analytical sentences). Write predominantly in cohesive academic paragraphs rather than mechanical bullet dumps.",
+            (
+                "- MEDICAL TERMINOLOGY PRECISION: Always format combining forms with a slash before the combining vowel (e.g., cardi/o, hepat/o, gastr/o, nephr/o) and break down concrete clinical examples into prefix + root/combining form + suffix (e.g., brady- + cardi/o + -ia = bradycardia; hepat/o + -megaly = hepatomegaly) linked to ICD-10 coding and LHIMS/DHIMS2 records in Ghana."
+                if "terminology" in topic.lower()
+                else ""
+            ),
         ]
         if inst_grounding:
             prompt_parts.append(f"INSTITUTIONAL CONTEXT:\n{inst_grounding}")

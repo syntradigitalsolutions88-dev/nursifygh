@@ -609,11 +609,26 @@ function sanitizeExportReferences(markdown: string): string {
     const seenStems = new Set<string>()
     const kept: string[] = []
 
+    const bodyLower = bodyPart.toLowerCase()
     for (const line of rawRefLines) {
         if (line.startsWith("## ")) break
-        const cleanLine = line.replace(/^[-*•]\s+/, "").trim()
+        const cleanLine = line
+            .replace(/^[-*•]\s+/, "")
+            .replace(/\bWorld Health Organization\.\s+Republic of Ghana\.?$/i, "World Health Organization.")
+            .trim()
         const withoutNum = cleanLine.replace(/^\[?\d+\]?[.)]\s*/, "").trim()
         if (withoutNum.length < 20) continue
+        const leadAuthor = withoutNum.split(/[,(.]/)[0].trim().toLowerCase()
+        const authorTokens = leadAuthor.split(/\s+/).filter((w) => w.length >= 4 && !["republic", "ghana", "ministry", "health", "world", "organization", "service"].includes(w))
+        const citedInBody =
+            (/world health organization/i.test(withoutNum) && (bodyLower.includes("world health organization") || bodyLower.includes("(who"))) ||
+            (/ghana health service/i.test(withoutNum) && (bodyLower.includes("ghana health service") || bodyLower.includes("(ghs"))) ||
+            (/ministry of health/i.test(withoutNum) && (bodyLower.includes("ministry of health") || bodyLower.includes("(moh"))) ||
+            (/act\s*857/i.test(withoutNum) && bodyLower.includes("857")) ||
+            (/act\s*843/i.test(withoutNum) && bodyLower.includes("843")) ||
+            (/act\s*651/i.test(withoutNum) && bodyLower.includes("651")) ||
+            (authorTokens.length > 0 && authorTokens.slice(0, 2).some((tok) => bodyLower.includes(tok)))
+        if (!citedInBody) continue
         if (!/[.)]$/.test(withoutNum) && !/https?:\/\//i.test(withoutNum) && !/\b(19|20)\d{2}\b/.test(withoutNum)) {
             continue
         }
