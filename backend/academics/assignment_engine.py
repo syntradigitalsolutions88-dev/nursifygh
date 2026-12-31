@@ -442,6 +442,7 @@ def _humanize_academic_prose(text: str) -> str:
         (r"\bThe thesis argues that\b", "This paper demonstrates that"),
         (r"\bis the linguistic backbone of\b", "serves as a foundational clinical language for"),
         (r"\bforms the linguistic backbone of\b", "serves as a foundational clinical language for"),
+        (r"\bconstitutes the backbone of\b", "serves as a core operational pillar for"),
         (r",\s*§\s*\d+[a-z0-9\-]*", ""),
     ]
     for pat, repl in natural_swaps:
@@ -502,6 +503,12 @@ def _sanitize_references_and_citations(text: str, citation_style: str = "APA 7th
     body_part = cleaned[: ref_match.start()].rstrip()
     heading_line = ref_match.group(1).strip()
     raw_refs = ref_match.group(2).strip()
+    if "apa" in (citation_style or "").lower():
+        body_part = re.sub(
+            r"\(([A-Z][A-Za-z&.\-\s]{2,45}?)\s+((?:19|20)\d{2})\)",
+            r"(\1, \2)",
+            body_part,
+        )
     body_lower = body_part.lower()
 
     kept_entries: list[str] = []
@@ -1011,7 +1018,8 @@ class AssignmentGenerateView(APIView):
                 "- ZERO FABRICATED FIGURES: Never invent percentages, sample sizes, headcounts, or fake hospital audit results unless provided in the prompt/notes.",
                 "- STRAIGHT TO THE POINT: Open every section directly with the substantive answer; never pad paragraphs or repeat recommendations across multiple sections.",
                 "- STRICT REFERENCE INTEGRITY: Every in-text citation MUST appear in the References section at the end, and every reference entry MUST be cited in the text. List 5 to 8 (maximum 10) distinct verified sources—never repeat sequential Act numbers or years.",
-                "- NATURAL STUDENT SENTENCE RHYTHM: Vary sentence length naturally (combine crisp 10–14 word statements with deeper 20–26 word analytical sentences). Write predominantly in cohesive academic paragraphs rather than mechanical bullet dumps.",
+                "- NATURAL STUDENT SENTENCE RHYTHM & LEVEL CALIBRATION: Write in clear, authentic undergraduate prose appropriate to the student's academic level (Level 100/200 foundational clarity; Level 300/400 deeper policy analysis). Vary sentence length naturally and avoid stiff filler.",
+            "- STRICT LECTURER QUALITY AUDIT: Every definition, technical classification, statutory reference, and citation must pass strict university examiner scrutiny—never cite a Medical Terminology textbook to define computer hardware/software, and never invent policy deadlines or pilot percentages.",
                 (
                     "- MEDICAL TERMINOLOGY PRECISION: Always format combining forms with a slash before the combining vowel (e.g., cardi/o, hepat/o, gastr/o, nephr/o) and break down concrete clinical examples into prefix + root/combining form + suffix (e.g., brady- + cardi/o + -ia = bradycardia; hepat/o + -megaly = hepatomegaly) linked to ICD-10 coding and LHIMS/DHIMS2 records in Ghana."
                     if "terminology" in topic.lower()
