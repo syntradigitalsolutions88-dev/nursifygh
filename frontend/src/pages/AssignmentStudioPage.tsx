@@ -940,7 +940,7 @@ export default function AssignmentStudioPage({ defaultFormatMode = "document" }:
     ])
 
     const [assignmentType, setAssignmentType] = useState<"ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SOP_AUDIT" | "SEMINAR" | "PRACTICUM" | "PROPOSAL" | "LIT_REVIEW">("ESSAY")
-    const [autoDetectFormat, setAutoDetectFormat] = useState<boolean>(defaultFormatMode !== "slides")
+    const [autoDetectFormat, setAutoDetectFormat] = useState<boolean>(true)
     const [showAdvancedOptions, setShowAdvancedOptions] = useState<boolean>(false)
 
     type AssignmentFormatId = "ESSAY" | "CARE_PLAN" | "CASE_STUDY" | "SOP_AUDIT" | "SEMINAR" | "PRACTICUM" | "PROPOSAL" | "LIT_REVIEW"

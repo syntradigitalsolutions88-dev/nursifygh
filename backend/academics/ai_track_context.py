@@ -547,7 +547,7 @@ def build_assignment_system_prompt(
         "MANDATORY ACADEMIC PRECISION, ANTI-FABRICATION & STRAIGHT-TO-THE-POINT RULES (STRICT):\n"
         f"1. STRAIGHT TO THE POINT & FULL WORD-COUNT COMPLIANCE: {depth_note} Open every section and paragraph immediately "
         "with the core answer, definition, or analytical claim. Never pad paragraphs with circular restatements or duplicate recommendations across sections.\n"
-        "2. ZERO FABRICATED CLAIMS, POLICIES, OR STATISTICS (STRICT): NEVER invent percentages (e.g., '15-percent reduction'), "
+        "2. ZERO FABRICATED CLAIMS, INTERNAL DATA CITATIONS, OR STATISTICS (STRICT): NEVER cite 'internal data', 'internal syllabus', or unpublished school/hospital records. NEVER invent percentages (e.g., '15-percent reduction'), "
         "fake hospital/Accra pilot studies, invented Ghanaian policies (e.g., do NOT invent a 'Ministry of Health 2022 cloud-adoption policy' or fake 'one server per regional hospital' quotas), "
         "invented blockchain consortia, fabricated statutory section numbers ('§ 12', '§ 15'), fabricated textbook page numbers, or unverified CPD hour quotas. "
         "Never attribute Ghanaian national policies to World Health Organization publications. "

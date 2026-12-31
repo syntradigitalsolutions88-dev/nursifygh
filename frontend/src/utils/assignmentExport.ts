@@ -659,6 +659,13 @@ function sanitizeExportReferences(markdown: string): string {
     const isChicagoExport = /chicago/i.test(text) || /\b20\d{2}\.\s+[A-Z]/.test(existingRefText)
     const requiredBodyRefs: Array<[boolean, string, string]> = [
         [
+            bodyLow.includes("world health organization 2016") || bodyLow.includes("world health organization, 2016") || bodyLow.includes("who 2016") || bodyLow.includes("who, 2016") || bodyLow.includes("workforce 2030"),
+            "2016",
+            isChicagoExport
+                ? "World Health Organization. 2016. Global Strategy on Human Resources for Health: Workforce 2030. World Health Organization."
+                : "World Health Organization. (2016). Global strategy on human resources for health: Workforce 2030. World Health Organization.",
+        ],
+        [
             bodyLow.includes("857") || bodyLow.includes("republic of ghana 2013") || bodyLow.includes("health professions regulatory bodies act"),
             "857",
             isChicagoExport

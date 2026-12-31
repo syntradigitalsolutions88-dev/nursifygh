@@ -443,6 +443,9 @@ def _humanize_academic_prose(text: str) -> str:
         (r"\bis the linguistic backbone of\b", "serves as a foundational clinical language for"),
         (r"\bforms the linguistic backbone of\b", "serves as a foundational clinical language for"),
         (r"\bconstitutes the backbone of\b", "serves as a core operational pillar for"),
+        (r"\([^)]*internal\s+(?:data|syllabus|records|report)[^)]*\)", ""),
+        (r"^Speaker Notes:.*$", ""),
+        (r"^##\s*(?:Cover Slide|Outline Slide)\s*$", ""),
         (r",\s*§\s*\d+[a-z0-9\-]*", ""),
     ]
     for pat, repl in natural_swaps:
@@ -573,6 +576,13 @@ def _sanitize_references_and_citations(text: str, citation_style: str = "APA 7th
     existing_blob = " ".join(kept_entries).lower()
     is_chicago = "chicago" in (citation_style or "").lower()
     canonical_body_sources = [
+        (
+            ("world health organization 2016" in body_lower or "world health organization, 2016" in body_lower or "who 2016" in body_lower or "who, 2016" in body_lower or "workforce 2030" in body_lower),
+            "2016",
+            "World Health Organization. 2016. Global Strategy on Human Resources for Health: Workforce 2030. World Health Organization."
+            if is_chicago
+            else "World Health Organization. (2016). Global strategy on human resources for health: Workforce 2030. World Health Organization.",
+        ),
         (
             ("act 857" in body_lower or "republic of ghana 2013" in body_lower or "health professions regulatory bodies act" in body_lower),
             "857",
@@ -1089,6 +1099,30 @@ class AssignmentGenerateView(APIView):
                 )
                 if expanded_raw and len(expanded_raw.split()) > word_count:
                     content = _sanitize_references_and_citations(_humanize_academic_prose(expanded_raw), citation_style)
+                    word_count = len(content.split())
+
+            # Automatic Pre-Delivery Lecturer Quality & Citation Verification Pass
+            if has_pro and assignment_type != "SEMINAR" and "## " in content:
+                qa_verify_prompt = (
+                    f"Perform a rapid, strict pre-submission academic verification on this {programme} ({level}) assignment titled '{formatted_title}'.\n"
+                    "Fix ONLY genuine defects without altering the section headings or shrinking the length:\n"
+                    "1. Ensure 100% two-way parity between in-text citations and the References list in "
+                    f"{citation_style} (every cited source must be in References; every reference must be cited in text).\n"
+                    "2. Replace any irrelevant citation (e.g., citing an HR/Management book for medical terminology or clinical care) with an authoritative, verified health/clinical source.\n"
+                    "3. Remove any unsupported statistics, invented policy quotas, or 'internal data' citations.\n"
+                    "4. Ensure prose is clear, natural, and appropriately pitched for "
+                    f"{level} without robotic filler or slide-deck artifacts.\n"
+                    "Output ONLY the verified, publication-ready assignment markdown.\n\n"
+                    f"DRAFT TO VERIFY:\n{content}"
+                )
+                verified_raw, _ = _call_deep_research_llm(
+                    system_prompt=track_system_prompt,
+                    user_prompt=qa_verify_prompt,
+                    max_tokens=8192,
+                    temperature=0.25,
+                )
+                if verified_raw and len(verified_raw.split()) >= int(word_count * 0.80) and "## " in verified_raw:
+                    content = _sanitize_references_and_citations(_humanize_academic_prose(verified_raw), citation_style)
                     word_count = len(content.split())
 
             return Response(
