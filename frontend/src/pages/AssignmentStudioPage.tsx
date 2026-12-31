@@ -1393,7 +1393,7 @@ export default function AssignmentStudioPage({ defaultFormatMode = "document" }:
         setReviewError("")
         setReviewLoading(true)
         try {
-            const res = await api.post("/academics/assignment-review/", {
+            const reviewPayload = {
                 topic: topic.trim(),
                 content: contentToAudit,
                 citation_style: citationStyle,
@@ -1411,7 +1411,14 @@ export default function AssignmentStudioPage({ defaultFormatMode = "document" }:
                           ? "Academic Depth: Clinical Case & Ward Defense — emphasize clinical reasoning, pathophysiological rationale, Ghana MoH Standard Treatment Guidelines (STG) protocols, and patient safety justification."
                           : "Academic Depth: Standard Undergraduate Tertiary — clear, formal academic prose aligned with Ghanaian university/NMTC marking schemes.",
                 ].filter(Boolean).join("\n"),
-            })
+            }
+            let res
+            try {
+                res = await api.post("/academics/assignment-review/", reviewPayload)
+            } catch {
+                await new Promise((resolve) => setTimeout(resolve, 2200))
+                res = await api.post("/academics/assignment-review/", reviewPayload)
+            }
             setReviewReport(res.data as IntegrityReviewReport)
             setOpenVivaIdx(0)
         } catch (err: unknown) {

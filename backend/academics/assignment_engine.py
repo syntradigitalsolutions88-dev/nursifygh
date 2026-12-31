@@ -351,6 +351,34 @@ _CONTRACTION_EXPANSIONS: tuple[tuple[str, str], ...] = (
     (r"\byou're\b", "you are"),
 )
 
+def _sanitize_references_and_citations(text: str, citation_style: str = "APA 7th Edition") -> str:
+    cleaned = _sanitize_references_and_citations_base(text, citation_style)
+    if not cleaned:
+        return cleaned
+    ref_match = re.search(
+        r"(^##\s*(?:\d+\.\s*)?(?:(?:Key|Selected|Academic|Core)\s+)?(?:References|Bibliography|Works Cited)[^\n]*\n)(.*)$",
+        cleaned,
+        flags=re.IGNORECASE | re.MULTILINE | re.DOTALL,
+    )
+    if not ref_match or "apa" not in (citation_style or "apa").lower():
+        return cleaned
+    body_part = cleaned[: ref_match.start()].rstrip()
+    heading_line = ref_match.group(1).strip()
+    raw_lines = [ln.strip() for ln in ref_match.group(2).strip().splitlines() if ln.strip()]
+    normalized: list[str] = []
+    for ln in raw_lines:
+        ln = re.sub(r"^([^()]{3,160}),\s+and\s+([^()]{2,70}\(\d{4})", r"\1, & \2", ln)
+        if "*" not in ln:
+            ln = re.sub(
+                r"(\(\d{4}[a-z]?\)\.\s+)([^.]+?)(\.\s+(?:Ghana|World Health|American Health|Elsevier|Pearson|SAGE|F\. A\. Davis|McGraw|Lippincott|Springer|Oxford|Cambridge|Kogan|Mosby|Wiley|Routledge|Ministry of Health))",
+                r"\1*\2*\3",
+                ln,
+            )
+        normalized.append(ln)
+    normalized.sort(key=lambda s: re.sub(r"^[^A-Za-z0-9]+", "", s).lower())
+    return f"{body_part}\n\n{heading_line}\n" + "\n".join(normalized)
+
+
 def _humanize_academic_prose(text: str) -> str:
     """Scrubs AI clichés, @ symbols, emojis, em-dashes, contractions, and informal syntax for university submission."""
     cleaned = text.strip()
@@ -483,7 +511,7 @@ def _fix_ghana_statutory_accuracy(text: str) -> str:
     return out
 
 
-def _sanitize_references_and_citations(text: str, citation_style: str = "APA 7th Edition") -> str:
+def _sanitize_references_and_citations_base(text: str, citation_style: str = "APA 7th Edition") -> str:
     if not text:
         return text
     cleaned = (
@@ -934,6 +962,7 @@ class AssignmentGenerateView(APIView):
             track_ref_bank = get_track_reference_bank(
                 programme,
                 "HEADING & CRITICAL APPRAISAL STANDARD: Number all main sections 1. through 6. and number EVERY subsection consistently (e.g., 3.1, 3.2, 4.1, 4.2 — never mix numbered subsections in Section 3 with unnumbered headings in Section 4). Include deep critical appraisal in EVERY subsection of Section 3 (explicitly analyzing operational bottlenecks, interoperability/data-latency limits, resource constraints, and counter-arguments alongside benefits), and italicize book/journal titles with single asterisks (*Title*) in Section 6 References.",
+            "ZERO-FABRICATED-INSTITUTIONS & STATUTORY ACCURACY RULE (CRITICAL): NEVER invent fictitious Ghanaian committees, councils, mandatory training durations, or policy schemes (do NOT invent bodies like a 'National Health Information Management Committee' or fake 'six-month mandatory GHS training modules'). Cite ONLY real statutory bodies (Ministry of Health, Ghana Health Service, NHIA, N&MC, AHPC, MDC, Pharmacy Council, Data Protection Commission) and state accurate statutory scopes without inventing unverified retention periods or section numbers (Act 857 regulates health professions and standards; Act 843 governs personal data protection and Data Protection Commission oversight; Act 851 governs public health and disease surveillance; Act 651 governs labour relations).",
             VERIFIED_GHANA_CLINICAL_SOURCES,
                 live_verified_block,
                 programme_scope=programme_scope,
@@ -1231,6 +1260,9 @@ def _fetch_live_verified_references(query_text: str, limit: int = 5) -> list[dic
             titles = item.get("title") or []
             title = str(titles[0]).strip() if titles else ""
             if not title or len(title) < 12:
+                continue
+            _low_t = title.lower()
+            if any(bad in _low_t for bad in ('social media', 'twitter', 'facebook', 'instagram', 'tiktok', 'e-commerce', 'cryptocurrency', 'stock market', 'tourism', 'hotel', 'marketing')):
                 continue
             t_key = re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
             if t_key in seen_titles:
@@ -1653,7 +1685,7 @@ class AssignmentHumanizeView(APIView):
                 )
 
             if mode == "lecturer_fix":
-                search_seed = f"{course_title} {topic} {programme}".strip() or f"{programme} {refinement_goal[:120]}"
+                search_seed = f"{topic} {course_title}".strip() or f"{programme} {refinement_goal[:120]}"
                 track_bank = get_track_reference_bank(programme, course_title=course_title or topic)
                 live_works = _fetch_live_verified_references(search_seed, limit=4)
                 live_doi_note = ""
