@@ -1483,6 +1483,7 @@ class AssignmentIntegrityCoachView(APIView):
                 "STRICT EVALUATION RULES:",
                 "- PLAIN-TEXT EXPORT RULE (CRITICAL): You are auditing a plain-text Markdown draft BEFORE PDF/Word layout rendering. NEVER deduct marks on Presentation & Formatting or flag weaknesses for missing visual hanging indents, double line spacing, or page margins (the PDF/DOCX exporter applies 0.5-inch hanging indents and proper spacing automatically). Only evaluate heading hierarchy, clean table formatting, and APA 7th bibliographic metadata (author, year, italicized *Title*, publisher/journal, and verified DOIs).",
                 "- SUBJECT RELEVANCE & DISCIPLINE DEPTH CHECK: Distinguish between generic health-management padding and genuine discipline-specific depth (e.g., for Medical Nursing, require bedside medical-surgical nursing science, ADPIE, physiological reasoning, and MoH STGs—penalise Relevance & Subject Knowledge if the essay drifts into generic Labour Act/HR management).\n"
+                "- APA 7TH STATUTE & TEXTBOOK URL RULE: Under APA 7th Edition, enacted Ghanaian Acts of Parliament (e.g., Act 843, Act 857, Act 851 published by Ghana Publishing Corporation) and standard print textbooks do NOT require retrieval URLs—NEVER flag missing URLs on government Acts or print books, and NEVER ask the student to add unverified URLs.",
                 "- LIVE SOURCE VERIFICATION CHECK: Flag any hallucinated WHO publication titles, guessed ISBN URLs (e.g., 978924...), or citations missing from References.",
                 "- Never invent fake citations or fake statistics in your feedback.",
                 "Return ONLY a valid JSON object (no markdown fences) matching this exact schema:",
@@ -1649,7 +1650,7 @@ class AssignmentHumanizeView(APIView):
                 )
 
             if mode == "lecturer_fix":
-                live_works = _fetch_live_verified_references(f"{programme} {refinement_goal[:160]}", max_results=4)
+                live_works = _fetch_live_verified_references(f"{programme} {refinement_goal[:160]}", limit=4)
                 live_doi_note = ""
                 if live_works:
                     doi_lines = []
