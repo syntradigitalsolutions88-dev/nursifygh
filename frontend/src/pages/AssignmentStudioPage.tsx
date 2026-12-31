@@ -889,6 +889,14 @@ export default function AssignmentStudioPage({ defaultFormatMode = "document" }:
     )
 
     const [submissionMode, setSubmissionMode] = useState<"INDIVIDUAL" | "GROUP">("INDIVIDUAL")
+    const [depthManuallyOverridden, setDepthManuallyOverridden] = useState<boolean>(false)
+
+    const handleSubmissionModeChange = (nextMode: "INDIVIDUAL" | "GROUP") => {
+        setSubmissionMode(nextMode)
+        if (!depthManuallyOverridden) {
+            setWordTarget(nextMode === "GROUP" ? "1200-1500 words" : "800-1000 words (Concise)")
+        }
+    }
     const [studentName, setStudentName] = useState<string>(user?.full_name || "")
     const [indexNumber, setIndexNumber] = useState<string>("")
     const [groupName, setGroupName] = useState<string>("Group 1")
@@ -1646,7 +1654,7 @@ export default function AssignmentStudioPage({ defaultFormatMode = "document" }:
 
     const [academicDepth, setAcademicDepth] = useState<"UNDERGRADUATE" | "DISSERTATION" | "CLINICAL_DEFENSE">("UNDERGRADUATE")
     const [formalismCleanedNotice, setFormalismCleanedNotice] = useState<boolean>(false)
-    const [wordTarget, setWordTarget] = useState<string>("1200-1500 words")
+    const [wordTarget, setWordTarget] = useState<string>("800-1000 words (Concise)")
     const [paperApproach, setPaperApproach] = useState<string>("Analytical & Explanatory")
 
     const [topic, setTopic] = useState<string>("")
@@ -2842,7 +2850,7 @@ ${formattedCitations.trim()}`
                                     <div className="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200">
                                         <button
                                             type="button"
-                                            onClick={() => setSubmissionMode("INDIVIDUAL")}
+                                            onClick={() => handleSubmissionModeChange("INDIVIDUAL")}
                                             className={`px-3 py-1 rounded-md text-xs font-bold transition ${
                                                 submissionMode === "INDIVIDUAL"
                                                     ? "bg-white text-teal-800 shadow-2xs"
@@ -2853,7 +2861,7 @@ ${formattedCitations.trim()}`
                                         </button>
                                         <button
                                             type="button"
-                                            onClick={() => setSubmissionMode("GROUP")}
+                                            onClick={() => handleSubmissionModeChange("GROUP")}
                                             className={`px-3 py-1 rounded-md text-xs font-bold transition ${
                                                 submissionMode === "GROUP"
                                                     ? "bg-white text-teal-800 shadow-2xs"
@@ -3902,6 +3910,7 @@ ${formattedCitations.trim()}`
                                                             key={opt.id}
                                                             type="button"
                                                             onClick={() => {
+                                                                setDepthManuallyOverridden(true)
                                                                 setWordTarget(opt.wordTargetVal)
                                                                 if (academicDepth !== "CLINICAL_DEFENSE") {
                                                                     setAcademicDepth(opt.depthVal)
@@ -4088,7 +4097,7 @@ ${formattedCitations.trim()}`
                                     </label>
                                     <select
                                         value={wordTarget}
-                                        onChange={(e) => setWordTarget(e.target.value)}
+                                        onChange={(e) => { setDepthManuallyOverridden(true); setWordTarget(e.target.value) }}
                                         className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
                                     >
                                         <option value="800-1000 words (Concise)">800–1,000 words (Short Brief)</option>
