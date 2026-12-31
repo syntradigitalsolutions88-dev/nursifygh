@@ -472,11 +472,15 @@ def _is_valid_tertiary_context(institution: str, department: str, programme: str
 
 
 def _parse_word_target_bounds(word_target: str) -> tuple[int, int]:
-    nums = [int(n) for n in re.findall(r"\d{3,4}", word_target or "")]
+    nums = [int(n) for n in re.findall(r"\d{3,5}", word_target or "")]
     if len(nums) >= 2:
-        return nums[0], nums[1]
+        low = max(300, min(nums[0], 4800))
+        high = max(low + 100, min(nums[1], 5000))
+        return low, high
     if len(nums) == 1:
-        return max(700, nums[0] - 150), nums[0] + 200
+        target = max(350, min(nums[0], 4800))
+        margin = max(75, int(target * 0.1))
+        return max(300, target - margin), min(5000, target + margin)
     return 1200, 1500
 
 
@@ -816,7 +820,7 @@ class AssignmentGenerateView(APIView):
             f"ACADEMIC LEVEL & COURSE: {programme} ({level}) — {course_code} {course_title}".strip(),
             f"CITATION & RUBRIC STANDARD: {citation_style} — {standard['rubric_note']}",
             f"ANALYTICAL APPROACH: {paper_approach}",
-            f"STRICT MINIMUM LENGTH REQUIREMENT: Write between {min_words} and {max_words} words. Do NOT write a short summary; expand every section with full academic depth, concrete examples, and scholarly analysis.",
+            f"STRICT LENGTH REQUIREMENT: Write between {min_words} and {max_words} words to match the student's exact word/page expectation. Do NOT write a generic short summary; calibrate every section's depth to hit {min_words}–{max_words} words cleanly.",
             research_directive,
             f"REQUIRED DOCUMENT STRUCTURE:\n{structure_instruction}",
             track_ref_bank,

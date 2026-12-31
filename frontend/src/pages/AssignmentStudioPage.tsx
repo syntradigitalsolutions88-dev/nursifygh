@@ -1655,6 +1655,46 @@ export default function AssignmentStudioPage({ defaultFormatMode = "document" }:
     const [academicDepth, setAcademicDepth] = useState<"UNDERGRADUATE" | "DISSERTATION" | "CLINICAL_DEFENSE">("UNDERGRADUATE")
     const [formalismCleanedNotice, setFormalismCleanedNotice] = useState<boolean>(false)
     const [wordTarget, setWordTarget] = useState<string>("800-1000 words (Concise)")
+    const [customWordCount, setCustomWordCount] = useState<string>("")
+    const [targetPageCount, setTargetPageCount] = useState<string>("")
+
+    const getWordsPerBodyPage = (spacing: AcademicLineSpacing): number => {
+        if (spacing === "2.0") return 260
+        if (spacing === "1.5") return 330
+        return 450
+    }
+
+    const applyCustomWords = (rawDigits: string) => {
+        const clean = rawDigits.replace(/[^0-9]/g, "").slice(0, 4)
+        setCustomWordCount(clean)
+        setTargetPageCount("")
+        const num = Number(clean)
+        if (num >= 300) {
+            const clamped = Math.min(5000, num)
+            const margin = Math.max(50, Math.round(clamped * 0.08))
+            setDepthManuallyOverridden(true)
+            setWordTarget(`${Math.max(300, clamped - margin)}-${Math.min(5000, clamped + margin)} words`)
+        }
+    }
+
+    const applyTargetPages = (rawDigits: string, spacingOverride?: AcademicLineSpacing) => {
+        const clean = rawDigits.replace(/[^0-9]/g, "").slice(0, 2)
+        setTargetPageCount(clean)
+        const pages = Number(clean)
+        if (pages >= 1) {
+            const clampedPages = Math.min(20, pages)
+            const wpp = getWordsPerBodyPage(spacingOverride || lineSpacing)
+            const estWords = Math.min(4800, Math.max(350, clampedPages * wpp))
+            const margin = Math.max(60, Math.round(estWords * 0.08))
+            setCustomWordCount(String(estWords))
+            setDepthManuallyOverridden(true)
+            setWordTarget(
+                `${Math.max(300, estWords - margin)}-${Math.min(5000, estWords + margin)} words (${clampedPages} ${clampedPages === 1 ? "page" : "pages"})`
+            )
+        } else {
+            setCustomWordCount("")
+        }
+    }
     const [paperApproach, setPaperApproach] = useState<string>("Analytical & Explanatory")
 
     const [topic, setTopic] = useState<string>("")
@@ -1985,6 +2025,11 @@ ${formattedCitations.trim()}`
         setGroupMembers((prev) => [...prev, { name: "", indexNumber: "" }])
     }
 
+    const removeMemberRow = (idx: number) => {
+        if (groupMembers.length <= 1) return
+        setGroupMembers((prev) => prev.filter((_, i) => i !== idx))
+    }
+
     const handleGenerate = async () => {
         if (!topic.trim()) {
             setErrorMsg("Enter your assignment question or topic first.")
@@ -2024,6 +2069,11 @@ ${formattedCitations.trim()}`
                         : tableMode === "include"
                           ? "Table Rule: Include a formal academic comparative/synthesis table."
                           : "Table Rule: Smart course-appropriate tables only when genuinely needed.",
+                    targetPageCount && Number(targetPageCount) >= 1
+                        ? `Target Page Expectation: Approximately ${targetPageCount} body ${Number(targetPageCount) === 1 ? "page" : "pages"} (${wordTarget} at ${lineSpacing} line spacing, excluding cover page).`
+                        : customWordCount && Number(customWordCount) >= 300
+                          ? `Custom Word Count Expectation: Target approximately ${customWordCount} words (${wordTarget}).`
+                          : "",
                     wordTarget === "800-1000 words (Concise)"
                         ? "Response Depth Mode: STANDARD (Individual Work, 800-1000 words) — keep explanations direct, concise, and well-structured without unnecessary padding."
                         : wordTarget === "1800-2500 words (Comprehensive)"
@@ -3003,7 +3053,13 @@ ${formattedCitations.trim()}`
                                     </label>
                                     <select
                                         value={lineSpacing}
-                                        onChange={(e) => setLineSpacing(e.target.value as AcademicLineSpacing)}
+                                        onChange={(e) => (() => {
+                                            const nextSp = e.target.value as AcademicLineSpacing
+                                            setLineSpacing(nextSp)
+                                            if (targetPageCount && Number(targetPageCount) >= 1) {
+                                                applyTargetPages(targetPageCount, nextSp)
+                                            }
+                                        })()}
                                         className="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-900 focus:border-teal-600 focus:outline-none"
                                     >
                                         <option value="1.0">Single (1.0)</option>
@@ -3817,6 +3873,135 @@ ${formattedCitations.trim()}`
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                     {/* Left Column: Prompt & Topic Builder */}
                     <div className="lg:col-span-5 space-y-4">
+                        {/* Card 1A: Individual vs Group Work & Group Members (Always Visible Up Front) */}
+                        <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3.5">
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                                <div>
+                                    <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
+                                        Step 1 • Individual or Group Submission
+                                    </span>
+                                    <h2 className="text-base font-bold text-slate-900">
+                                        Is this an Individual or Group Assignment?
+                                    </h2>
+                                </div>
+                                <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+                                    <button
+                                        type="button"
+                                        onClick={() => handleSubmissionModeChange("INDIVIDUAL")}
+                                        className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer ${
+                                            submissionMode === "INDIVIDUAL"
+                                                ? "bg-teal-700 text-white shadow-2xs"
+                                                : "text-slate-700 hover:text-slate-900"
+                                        }`}
+                                    >
+                                        Individual
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => handleSubmissionModeChange("GROUP")}
+                                        className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer ${
+                                            submissionMode === "GROUP"
+                                                ? "bg-teal-700 text-white shadow-2xs"
+                                                : "text-slate-700 hover:text-slate-900"
+                                        }`}
+                                    >
+                                        Group Work
+                                    </button>
+                                </div>
+                            </div>
+
+                            {submissionMode === "INDIVIDUAL" ? (
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                                            Student Full Name
+                                        </label>
+                                        <input
+                                            type="text"
+                                            value={studentName}
+                                            onChange={(e) => setStudentName(e.target.value)}
+                                            placeholder="Full name as on student ID"
+                                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                                            Index / Student ID Number
+                                        </label>
+                                        <input
+                                            type="text"
+                                            value={indexNumber}
+                                            onChange={(e) => setIndexNumber(e.target.value)}
+                                            placeholder="e.g. COHY/HIM/24/0123"
+                                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                        />
+                                    </div>
+                                </div>
+                            ) : (
+                                <div className="space-y-2.5">
+                                    <div>
+                                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                                            Group Name / Number
+                                        </label>
+                                        <input
+                                            type="text"
+                                            value={groupName}
+                                            onChange={(e) => setGroupName(e.target.value)}
+                                            placeholder="e.g. Group 4 — Ward B"
+                                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                        />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <div className="flex items-center justify-between">
+                                            <span className="text-xs font-bold text-slate-700">
+                                                Group Members (Full Name &amp; Index No.)
+                                            </span>
+                                            <span className="text-[11px] font-semibold text-slate-500">
+                                                {groupMembers.length}/12 members
+                                            </span>
+                                        </div>
+                                        {groupMembers.map((m, idx) => (
+                                            <div key={idx} className="flex items-center gap-1.5">
+                                                <input
+                                                    type="text"
+                                                    value={m.name}
+                                                    onChange={(e) => updateMember(idx, "name", e.target.value)}
+                                                    placeholder={`Member ${idx + 1} Full Name`}
+                                                    className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs sm:text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                                />
+                                                <input
+                                                    type="text"
+                                                    value={m.indexNumber}
+                                                    onChange={(e) => updateMember(idx, "indexNumber", e.target.value)}
+                                                    placeholder="Index No."
+                                                    className="w-32 sm:w-36 shrink-0 rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                                                />
+                                                {groupMembers.length > 1 && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => removeMemberRow(idx)}
+                                                        title="Remove member"
+                                                        className="shrink-0 rounded-lg border border-slate-200 px-2 py-1.5 text-xs font-bold text-slate-500 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 cursor-pointer"
+                                                    >
+                                                        ×
+                                                    </button>
+                                                )}
+                                            </div>
+                                        ))}
+                                        {groupMembers.length < 12 && (
+                                            <button
+                                                type="button"
+                                                onClick={addMemberRow}
+                                                className="inline-flex items-center gap-1 rounded-lg border border-teal-300 bg-teal-50 px-2.5 py-1.5 text-xs font-extrabold text-teal-900 hover:bg-teal-100 cursor-pointer"
+                                            >
+                                                + Add Another Group Member
+                                            </button>
+                                        )}
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
                         {/* Card 2: Assignment Topic, Course & Format (Top of Left Panel) */}
                         <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-4">
                             <div className="border-b border-slate-100 pb-3">
@@ -3847,19 +4032,25 @@ ${formattedCitations.trim()}`
                                 </div>
 
                                 {topic.trim().length > 0 && studioFormatMode !== "slides" && (() => {
-                                    const activeTier =
-                                        wordTarget === "800-1000 words (Concise)"
-                                            ? "STANDARD"
-                                            : wordTarget === "1800-2500 words (Comprehensive)"
-                                              ? "MORE_DETAILED"
-                                              : "DETAILED"
+                                    const hasCustomLength = Boolean(customWordCount.trim() || targetPageCount.trim())
+                                    const activeTier = hasCustomLength
+                                        ? "CUSTOM"
+                                        : wordTarget === "800-1000 words (Concise)"
+                                          ? "STANDARD"
+                                          : wordTarget === "1800-2500 words (Comprehensive)"
+                                            ? "MORE_DETAILED"
+                                            : "DETAILED"
+
+                                    const wpp = getWordsPerBodyPage(lineSpacing)
+                                    const parsedCustomWords = Number(customWordCount || 0)
+                                    const estimatedPages = parsedCustomWords >= 300 ? Math.max(1, Math.round(parsedCustomWords / wpp)) : 0
 
                                     const depthOptions = [
                                         {
                                             id: "STANDARD" as const,
                                             title: "Standard",
                                             tag: "Individual Work",
-                                            words: "800–1,000 words",
+                                            words: "800–1,000 words (~3 pages)",
                                             desc: "Focused & direct — ideal for personal assignments",
                                             wordTargetVal: "800-1000 words (Concise)",
                                             depthVal: "UNDERGRADUATE" as const,
@@ -3868,7 +4059,7 @@ ${formattedCitations.trim()}`
                                             id: "DETAILED" as const,
                                             title: "Detailed",
                                             tag: "Full Paper",
-                                            words: "1,200–1,500 words",
+                                            words: "1,200–1,500 words (~4–5 pages)",
                                             desc: "Expanded explanations, examples & full citations",
                                             wordTargetVal: "1200-1500 words",
                                             depthVal: "UNDERGRADUATE" as const,
@@ -3877,7 +4068,7 @@ ${formattedCitations.trim()}`
                                             id: "MORE_DETAILED" as const,
                                             title: "More Detailed",
                                             tag: "Group / Major Work",
-                                            words: "1,800–2,500 words",
+                                            words: "1,800–2,500 words (~6–8 pages)",
                                             desc: "Deep synthesis, tables & comprehensive analysis",
                                             wordTargetVal: "1800-2500 words (Comprehensive)",
                                             depthVal: "DISSERTATION" as const,
@@ -3893,8 +4084,8 @@ ${formattedCitations.trim()}`
                                                     </p>
                                                     <p className="text-[11px] text-slate-600">
                                                         {submissionMode === "GROUP"
-                                                            ? "Group work selected — Detailed or More Detailed is recommended."
-                                                            : "Personal assignments usually only need Standard depth unless your lecturer asked for an extended paper."}
+                                                            ? "Group work selected — pick a preset or enter your exact word/page target below."
+                                                            : "Pick Standard for personal work, or enter your exact word count or page target below."}
                                                     </p>
                                                 </div>
                                                 <span className="rounded-full bg-teal-100 px-2 py-0.5 text-[11px] font-bold text-teal-900">
@@ -3910,6 +4101,8 @@ ${formattedCitations.trim()}`
                                                             key={opt.id}
                                                             type="button"
                                                             onClick={() => {
+                                                                setCustomWordCount("")
+                                                                setTargetPageCount("")
                                                                 setDepthManuallyOverridden(true)
                                                                 setWordTarget(opt.wordTargetVal)
                                                                 if (academicDepth !== "CLINICAL_DEFENSE") {
@@ -3951,6 +4144,75 @@ ${formattedCitations.trim()}`
                                                         </button>
                                                     )
                                                 })}
+                                            </div>
+
+                                            {/* Custom Word Count & Target Number of Pages */}
+                                            <div className="rounded-xl border border-slate-200 bg-white p-2.5 space-y-2">
+                                                <div className="flex items-center justify-between">
+                                                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                                                        Or Enter Exact Words / Number of Pages
+                                                    </span>
+                                                    {hasCustomLength && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => {
+                                                                setCustomWordCount("")
+                                                                setTargetPageCount("")
+                                                                setWordTarget(submissionMode === "GROUP" ? "1200-1500 words" : "800-1000 words (Concise)")
+                                                            }}
+                                                            className="text-[11px] font-bold text-teal-700 hover:underline cursor-pointer"
+                                                        >
+                                                            Reset to Preset
+                                                        </button>
+                                                    )}
+                                                </div>
+                                                <div className="grid grid-cols-2 gap-2.5">
+                                                    <div>
+                                                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                                                            Exact Number of Words
+                                                        </label>
+                                                        <input
+                                                            type="number"
+                                                            min={300}
+                                                            max={5000}
+                                                            step={50}
+                                                            value={customWordCount}
+                                                            onChange={(e) => applyCustomWords(e.target.value)}
+                                                            placeholder="e.g. 1500"
+                                                            className="w-full rounded-lg border border-slate-300 bg-slate-50/60 px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none"
+                                                        />
+                                                    </div>
+                                                    <div>
+                                                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                                                            Target Body Pages
+                                                        </label>
+                                                        <input
+                                                            type="number"
+                                                            min={1}
+                                                            max={20}
+                                                            step={1}
+                                                            value={targetPageCount}
+                                                            onChange={(e) => applyTargetPages(e.target.value)}
+                                                            placeholder="e.g. 5"
+                                                            className="w-full rounded-lg border border-slate-300 bg-slate-50/60 px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none"
+                                                        />
+                                                    </div>
+                                                </div>
+                                                <p className="text-[11px] text-slate-600">
+                                                    {targetPageCount && Number(targetPageCount) >= 1 ? (
+                                                        <>
+                                                            <strong>Expectation set:</strong> ~{targetPageCount} body {Number(targetPageCount) === 1 ? "page" : "pages"} (≈ {parsedCustomWords.toLocaleString()} words at {lineSpacing} spacing, excluding cover page).
+                                                        </>
+                                                    ) : parsedCustomWords >= 300 ? (
+                                                        <>
+                                                            <strong>Expectation set:</strong> ~{parsedCustomWords.toLocaleString()} words (≈ {estimatedPages} body {estimatedPages === 1 ? "page" : "pages"} at {lineSpacing} spacing, excluding cover page).
+                                                        </>
+                                                    ) : (
+                                                        <>
+                                                            Enter either your lecturer&apos;s word requirement (300–5,000) or desired body page count (1–20 pages, excluding cover page).
+                                                        </>
+                                                    )}
+                                                </p>
                                             </div>
                                         </div>
                                     )
