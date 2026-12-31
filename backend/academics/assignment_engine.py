@@ -1523,20 +1523,20 @@ class AssignmentIntegrityCoachView(APIView):
 
             import time as _time
             raw_json = ""
-            for _attempt in range(2):
+            for _attempt in range(3):
                 raw_json, _ = _call_deep_research_llm(
                     system_prompt=(
                         "You are the NursifyGH Master Academic Assessment & Grading Engine for Ghanaian nursing, midwifery, and allied health institutions. "
                         "Output strictly valid JSON matching the requested schema."
                     ),
                     user_prompt=audit_prompt,
-                    max_tokens=3800,
-                    temperature=0.18,
+                    max_tokens=4096,
+                    temperature=0.15,
                 )
                 if raw_json and "{" in raw_json and "}" in raw_json:
                     break
-                if _attempt == 0:
-                    _time.sleep(1.5)
+                if _attempt < 2:
+                    _time.sleep(2.0)
 
             if not raw_json:
                 return Response(
@@ -1637,6 +1637,9 @@ class AssignmentHumanizeView(APIView):
 
             data = request.data or {}
             content = str(data.get("content") or "").strip()[:28000]
+            topic = str(data.get("topic") or "").strip()[:400]
+            course_code = str(data.get("course_code") or "").strip()[:40]
+            course_title = str(data.get("course_title") or "").strip()[:140]
             citation_style = str(data.get("citation_style") or "APA 7th Edition").strip()[:60]
             programme = str(data.get("programme") or getattr(user, "program", "") or "Health Sciences").strip()[:120]
             level = str(data.get("level") or f"Level {getattr(user, 'level', 200)}").strip()[:40]
@@ -1650,7 +1653,9 @@ class AssignmentHumanizeView(APIView):
                 )
 
             if mode == "lecturer_fix":
-                live_works = _fetch_live_verified_references(f"{programme} {refinement_goal[:160]}", limit=4)
+                search_seed = f"{course_title} {topic} {programme}".strip() or f"{programme} {refinement_goal[:120]}"
+                track_bank = get_track_reference_bank(programme, course_title=course_title or topic)
+                live_works = _fetch_live_verified_references(search_seed, limit=4)
                 live_doi_note = ""
                 if live_works:
                     doi_lines = []
@@ -1663,11 +1668,12 @@ class AssignmentHumanizeView(APIView):
                 goal_line = (
                     "MODE: MASTER LECTURER DOCUMENT CORRECTION MODE.\n"
                     f"SPECIFIC AUDITOR CORRECTIONS TO APPLY:\n{refinement_goal or 'Fix all clinical/technical inaccuracies, remove unsupported statistics or invented policy deadlines, ensure every in-text citation has a matching complete reference in the bibliography, and calibrate prose clearly to the student academic level.'}"
+                    f"\n{track_bank}"
                     f"{live_doi_note}"
                 )
                 rules_block = "\n".join([
                     "STRICT DOCUMENT CORRECTION RULES (CONSERVATIVE, COMPLETE & ACCURATE):",
-                    "1. FULL-LENGTH PRESERVATION (CRITICAL): Preserve ALL '##' and '###' section headings, markdown tables, full body paragraphs, and the complete Section 6 References list—NEVER shorten, summarize, or truncate any section.",
+                    "1. MANDATORY COMPLETE REFERENCES SECTION (CRITICAL): You MUST end the paper with the complete '## 6. References' section containing 6 to 8 formatted APA 7th references matching EVERY in-text citation in the body. NEVER stop early or omit the References section.",
                     "2. Correct factual, clinical, medical terminology (e.g., cardi/o, hepat/o), statutory (Act 857, Act 843), and grammatical errors.",
                     "3. Remove any fabricated percentages, invented pilot studies, or guessed statutory section numbers (§ 12, § 15) rather than replacing them with new guesses.",
                     f"4. Ensure 100% two-way citation parity in {citation_style}: every source cited in the text MUST appear as a complete bibliographic entry in References, and every entry in References MUST be cited in the text.",
@@ -1717,6 +1723,12 @@ class AssignmentHumanizeView(APIView):
                 )
 
             cleaned = _sanitize_references_and_citations(_humanize_academic_prose(revised), citation_style)
+            # Safety net: if LLM truncated before writing References, re-attach original References section
+            if not re.search(r"(?im)^##\s*(?:6\.\s*)?References\b", cleaned):
+                orig_ref_m = re.search(r"(?im)(^##\s*(?:6\.\s*)?References\b.*)", content, flags=re.DOTALL)
+                if orig_ref_m:
+                    cleaned = cleaned.rstrip() + "\n\n" + orig_ref_m.group(1).strip()
+                    cleaned = _sanitize_references_and_citations(cleaned, citation_style)
             return Response(
                 {
                     "content": cleaned,

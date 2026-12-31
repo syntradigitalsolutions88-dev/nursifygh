@@ -2255,6 +2255,9 @@ ${formattedCitations.trim()}`
             }
             const res = await api.post("/academics/assignment-humanize/", {
                 content: generatedContent.trim(),
+                topic: topic.trim(),
+                course_code: courseCode.trim(),
+                course_title: courseTitle.trim(),
                 citation_style: citationStyle,
                 programme,
                 level,
@@ -2265,7 +2268,7 @@ ${formattedCitations.trim()}`
             if (revised) {
                 setGeneratedContent(revised)
                 setIsEditingDraft(false)
-                await new Promise((resolve) => setTimeout(resolve, 900))
+                await new Promise((resolve) => setTimeout(resolve, 1800))
                 await handleRunIntegrityCoach(revised)
             }
         } catch (err: unknown) {
