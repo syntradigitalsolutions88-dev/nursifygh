@@ -351,10 +351,53 @@ _CONTRACTION_EXPANSIONS: tuple[tuple[str, str], ...] = (
     (r"\byou're\b", "you are"),
 )
 
+def _normalize_section_numbering(text: str) -> str:
+    """Ensure top-level '##' headings are numbered sequentially (1, 2, 3...) with zero skipped numbers."""
+    lines = text.splitlines()
+    out_lines: list[str] = []
+    sec_num = 0
+    for ln in lines:
+        m = re.match(r"^##\s+(?:(\d+)\.\s*)?(.+)$", ln.strip())
+        if m:
+            title_txt = m.group(2).strip()
+            low_title = title_txt.lower()
+            if low_title in ("executive summary", "abstract", "preamble"):
+                out_lines.append(f"## {title_txt}")
+            else:
+                sec_num += 1
+                out_lines.append(f"## {sec_num}. {title_txt}")
+        else:
+            out_lines.append(ln)
+    return "\n".join(out_lines)
+
+
+def _format_apa7_entry(ln: str) -> str:
+    """Deterministically enforce APA 7th '&', italicized *Book/Report/Journal Title*, and clean punctuation."""
+    ln = re.sub(r"^([^()]{3,160}),\s+and\s+([^()]{2,70}\(\d{4})", r"\1, & \2", ln)
+    ln = re.sub(r"\*\*([^*]+)\*\*", r"*\1*", ln)
+    if "*" in ln:
+        return ln
+    jm = re.match(
+        r"^(.+?\(\d{4}[a-z]?\)\.\s+)([^.]+?\.)\s+([^,]+?)(,\s*\d+.*)$",
+        ln,
+    )
+    if jm:
+        return f"{jm.group(1)}{jm.group(2)} *{jm.group(3).strip()}*{jm.group(4)}"
+    bm = re.match(
+        r"^(.+?\(\d{4}[a-z]?\)\.\s+)(.+?)(\s*\([^)]*(?:ed\.|rev\.|Vol\.)[^)]*\))?(\.\s+[^.]+.*)$",
+        ln,
+    )
+    if bm:
+        ed_part = bm.group(3) or ""
+        return f"{bm.group(1)}*{bm.group(2).strip()}*{ed_part}{bm.group(4)}"
+    return ln
+
+
 def _sanitize_references_and_citations(text: str, citation_style: str = "APA 7th Edition") -> str:
     cleaned = _sanitize_references_and_citations_base(text, citation_style)
     if not cleaned:
         return cleaned
+    cleaned = _normalize_section_numbering(cleaned)
     ref_match = re.search(
         r"(^##\s*(?:\d+\.\s*)?(?:(?:Key|Selected|Academic|Core)\s+)?(?:References|Bibliography|Works Cited)[^\n]*\n)(.*)$",
         cleaned,
@@ -365,16 +408,7 @@ def _sanitize_references_and_citations(text: str, citation_style: str = "APA 7th
     body_part = cleaned[: ref_match.start()].rstrip()
     heading_line = ref_match.group(1).strip()
     raw_lines = [ln.strip() for ln in ref_match.group(2).strip().splitlines() if ln.strip()]
-    normalized: list[str] = []
-    for ln in raw_lines:
-        ln = re.sub(r"^([^()]{3,160}),\s+and\s+([^()]{2,70}\(\d{4})", r"\1, & \2", ln)
-        if "*" not in ln:
-            ln = re.sub(
-                r"(\(\d{4}[a-z]?\)\.\s+)([^.]+?)(\.\s+(?:Ghana|World Health|American Health|Elsevier|Pearson|SAGE|F\. A\. Davis|McGraw|Lippincott|Springer|Oxford|Cambridge|Kogan|Mosby|Wiley|Routledge|Ministry of Health))",
-                r"\1*\2*\3",
-                ln,
-            )
-        normalized.append(ln)
+    normalized = [_format_apa7_entry(ln) for ln in raw_lines]
     normalized.sort(key=lambda s: re.sub(r"^[^A-Za-z0-9]+", "", s).lower())
     return f"{body_part}\n\n{heading_line}\n" + "\n".join(normalized)
 
@@ -772,6 +806,8 @@ def _call_deep_research_llm(
             }
             if json_mode:
                 gemini_payload["generationConfig"]["responseMimeType"] = "application/json"
+                if "gemini-2.5" in model:
+                    gemini_payload["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}
             elif not model.startswith("gemma-"):
                 gemini_payload["tools"] = [{"google_search": {}}]
 
@@ -847,7 +883,7 @@ ACADEMIC_RESEARCH_SYSTEM_PROMPT = (
     "3. VERIFIED REFERENCES & EXACT CITATION PARITY: Include 5 to 8 (maximum 10) real, distinct sources in References. "
     "Never repeat sequential Act numbers or years. Every in-text citation must match an entry in References and vice versa.\n"
     "4. CLEAN MARKDOWN STRUCTURE: Use '## Section Title' for main sections and '### Subheading' for subsections. "
-    "Start immediately with '## 1. Introduction' (or the first section)."
+    "Start immediately with '## 1. Introduction' (or the first section). Always include a dedicated '## 5. Conclusion and Recommendations' section before '## 6. References', and include balanced critical appraisal (evaluating policy/clinical effectiveness, implementation limitations, and counter-arguments) in the main analysis."
 )
 
 
@@ -1522,6 +1558,7 @@ class AssignmentIntegrityCoachView(APIView):
                 "STRICT EVALUATION RULES:",
                 "- PLAIN-TEXT EXPORT RULE (CRITICAL): You are auditing a plain-text Markdown draft BEFORE PDF/Word layout rendering. NEVER deduct marks on Presentation & Formatting or flag weaknesses for missing visual hanging indents, double line spacing, or page margins (the PDF/DOCX exporter applies 0.5-inch hanging indents and proper spacing automatically). Only evaluate heading hierarchy, clean table formatting, and APA 7th bibliographic metadata (author, year, italicized *Title*, publisher/journal, and verified DOIs).",
                 "- SUBJECT RELEVANCE & DISCIPLINE DEPTH CHECK: Distinguish between generic health-management padding and genuine discipline-specific depth (e.g., for Medical Nursing, require bedside medical-surgical nursing science, ADPIE, physiological reasoning, and MoH STGs—penalise Relevance & Subject Knowledge if the essay drifts into generic Labour Act/HR management).\n"
+                "- APA 7TH PUBLISHER LOCATION RULE: Under APA 7th Edition (2020+), publisher city/country locations were ELIMINATED—NEVER deduct marks or ask the student to add publisher locations.",
                 "- APA 7TH STATUTE, TEXTBOOK & INSTITUTIONAL REPORT DOI/URL RULE (CRITICAL): Under APA 7th Edition, enacted Ghanaian Acts of Parliament (Act 843, Act 857, Act 851, Act 651), standard print textbooks (e.g., Johns, Potter & Perry, Brunner & Suddarth, Myles, Cheesbrough, Harrison's), and institutional reports or clinical guidelines from WHO, Ghana Health Service (GHS), Ministry of Health (MoH), N&MC, AHPC, or MDC do NOT carry Crossref DOIs and do NOT require URLs—NEVER flag missing DOIs or missing URLs on WHO reports, GHS/MoH guidelines, government Acts, or print textbooks, and NEVER ask the student to add unverified DOIs/URLs.",
                 "- LIVE SOURCE VERIFICATION CHECK: Flag any hallucinated WHO publication titles, guessed ISBN URLs (e.g., 978924...), or citations missing from References.",
                 "- Never invent fake citations or fake statistics in your feedback.",
