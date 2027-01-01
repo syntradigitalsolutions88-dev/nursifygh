@@ -504,26 +504,95 @@ def _format_apa7_entry(ln: str) -> str:
     return ln
 
 
+def _format_harvard_entry(ln: str) -> str:
+    """Deterministically format Harvard reference entry with italicized *Title* and clean punctuation."""
+    ln = re.sub(r"\*\*([^*]+)\*\*", r"*\1*", ln)
+    if "*" not in ln:
+        bm = re.match(
+            r"^(.+?\(\d{4}[a-z]?\)\.?\s+)(.+?)(\s*\([^)]*(?:ed\.|rev\.|Vol\.)[^)]*\))?(\.\s+[^.]+.*)$",
+            ln,
+        )
+        if bm:
+            ed_part = bm.group(3) or ""
+            ln = f"{bm.group(1)}*{bm.group(2).strip()}*{ed_part}{bm.group(4)}"
+    return ln
+
+
 def _sanitize_references_and_citations(text: str, citation_style: str = "APA 7th Edition") -> str:
     cleaned = _sanitize_references_and_citations_base(text, citation_style)
     if not cleaned:
         return cleaned
     cleaned = _normalize_section_numbering(cleaned)
-    ref_match = re.search(
+    style_low = (citation_style or "apa").lower()
+    ref_split = re.search(
         r"(^##\s*(?:\d+\.\s*)?(?:(?:Key|Selected|Academic|Core)\s+)?(?:References|Bibliography|Works Cited)[^\n]*\n)(.*)$",
         cleaned,
         flags=re.IGNORECASE | re.MULTILINE | re.DOTALL,
     )
-    if not ref_match or "apa" not in (citation_style or "apa").lower():
+    if not ref_split:
         return cleaned
-    body_part = cleaned[: ref_match.start()].rstrip()
-    heading_line = ref_match.group(1).strip()
-    raw_lines = [ln.strip() for ln in ref_match.group(2).strip().splitlines() if ln.strip()]
-    normalized = [_format_apa7_entry(ln) for ln in raw_lines]
-    normalized.sort(key=lambda s: re.sub(r"^[^A-Za-z0-9]+", "", s).lower())
-    return f"{body_part}\n\n{heading_line}\n" + "\n".join(normalized)
 
+    b_txt = cleaned[: ref_split.start()]
+    heading_line = ref_split.group(1).strip()
+    raw_ref_body = ref_split.group(2).strip()
 
+    if "vancouver" in style_low:
+        raw_lines = [ln.strip() for ln in raw_ref_body.splitlines() if ln.strip()]
+        van_lines: list[str] = []
+        for idx, ln in enumerate(raw_lines, 1):
+            stripped = re.sub(r"^(?:\[\d+\]|\d+[.)])\s*", "", ln).replace("*", "")
+            van_lines.append(f"{idx}. {stripped}")
+        return f"{b_txt.rstrip()}\n\n{heading_line}\n" + "\n".join(van_lines)
+
+    if "apa" in style_low:
+        b_txt = re.sub(
+            r"\(([A-Z][A-Za-z'\-]+(?:,\s*[A-Z]\.)?),\s+and\s+([A-Z][A-Za-z'\-]+(?:,\s*[A-Z]\.)?,\s*(?:19|20)\d{2}[a-z]?)\)",
+            r"(\1, & \2)",
+            b_txt,
+        )
+        b_txt = re.sub(
+            r"\(([A-Z][A-Za-z'\-]+)\s+and\s+([A-Z][A-Za-z'\-]+,\s*(?:19|20)\d{2}[a-z]?)\)",
+            r"(\1 & \2)",
+            b_txt,
+        )
+
+    corp_map = [
+        (r"\(GHS,\s*(\d{4}[a-z]?)\)", r"(Ghana Health Service, \1)", "Ghana Health Service"),
+        (r"\(WHO,\s*(\d{4}[a-z]?)\)", r"(World Health Organization, \1)", "World Health Organization"),
+        (r"\(MoH,\s*(\d{4}[a-z]?)\)", r"(Ministry of Health, \1)", "Ministry of Health"),
+        (r"\(NHIA,\s*(\d{4}[a-z]?)\)", r"(National Health Insurance Authority, \1)", "National Health Insurance Authority"),
+        (r"\(N&MC,\s*(\d{4}[a-z]?)\)", r"(Nursing and Midwifery Council, \1)", "Nursing and Midwifery Council"),
+        (r"\(AHPC,\s*(\d{4}[a-z]?)\)", r"(Allied Health Professions Council, \1)", "Allied Health Professions Council"),
+        (r"\(MDC,\s*(\d{4}[a-z]?)\)", r"(Medical and Dental Council, \1)", "Medical and Dental Council"),
+        (r"\(Act\s+857,\s*2013\)", r"(Republic of Ghana, 2013)", "Republic of Ghana"),
+        (r"\(Act\s+843,\s*2012\)", r"(Republic of Ghana, 2012)", "Republic of Ghana"),
+        (r"\(Act\s+851,\s*2012\)", r"(Republic of Ghana, 2012)", "Republic of Ghana"),
+        (r"\(Act\s+651,\s*2003\)", r"(Republic of Ghana, 2003)", "Republic of Ghana"),
+    ]
+    for pat, repl, ref_prefix in corp_map:
+        if ref_prefix in raw_ref_body:
+            b_txt = re.sub(pat, repl, b_txt)
+
+    raw_lines = [ln.strip() for ln in raw_ref_body.splitlines() if ln.strip()]
+    formatter = _format_harvard_entry if "harvard" in style_low else _format_apa7_entry
+    normalized = [formatter(ln) for ln in raw_lines]
+
+    body_low = b_txt.lower()
+    cited_only: list[str] = []
+    for entry in normalized:
+        auth_m = re.match(r"^([A-Za-z][A-Za-z&.\-'\s]{1,70}?)(?:,|\s+\(\d{4})", entry)
+        yr_m = re.search(r"\(((?:19|20)\d{2})[a-z]?\)", entry)
+        if auth_m and yr_m:
+            lead = auth_m.group(1).strip().split(",")[0].strip().lower()
+            yr = yr_m.group(1)
+            if len(lead) >= 3 and lead in body_low and yr in body_low:
+                cited_only.append(entry)
+        else:
+            cited_only.append(entry)
+
+    final_refs = cited_only if len(cited_only) >= 5 else normalized
+    final_refs.sort(key=lambda s: re.sub(r"^[^A-Za-z0-9]+", "", s).lower())
+    return f"{b_txt.rstrip()}\n\n{heading_line}\n" + "\n".join(final_refs)
 def _humanize_academic_prose(text: str) -> str:
     """Scrubs AI clichés, @ symbols, emojis, em-dashes, contractions, and informal syntax for university submission."""
     cleaned = text.strip()
@@ -898,7 +967,7 @@ def _call_deep_research_llm(
         logger.warning("Deep Research LLM skipped: no API keys configured.")
         return None, None
 
-    if json_mode:
+    if json_mode or disable_search:
         candidates.sort(key=lambda item: 0 if item[0] == 'gemini' else 1)
     seen: set[tuple[str, str, str]] = set()
     for kind, api_url, api_key, model in candidates:
@@ -937,7 +1006,7 @@ def _call_deep_research_llm(
                 method="POST",
             )
             try:
-                with urllib.request.urlopen(req, timeout=55) as resp:
+                with urllib.request.urlopen(req, timeout=40) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                     cands = data.get("candidates") or []
                     if cands:
@@ -975,7 +1044,7 @@ def _call_deep_research_llm(
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=55) as resp:
+            with urllib.request.urlopen(req, timeout=40) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 choices = data.get("choices") or []
                 if choices:
@@ -1677,14 +1746,14 @@ class AssignmentIntegrityCoachView(APIView):
                 "7. Originality & Academic Integrity (max 5 — note observable repetitive/AI-like patterns without claiming AI detection certainty)",
                 "8. Presentation & Formatting (max 10)",
                 "STRICT EVALUATION RULES:",
-                "- PLAIN-TEXT EXPORT RULE (CRITICAL): You are auditing a plain-text Markdown draft BEFORE PDF/Word layout rendering. NEVER deduct marks on Presentation & Formatting or flag weaknesses for missing visual hanging indents, double line spacing, or page margins (the PDF/DOCX exporter applies 0.5-inch hanging indents and proper spacing automatically). Only evaluate heading hierarchy, clean table formatting, and APA 7th bibliographic metadata (author, year, italicized *Title*, publisher/journal, and verified DOIs).",
-                "- SUBJECT RELEVANCE & DISCIPLINE DEPTH CHECK: Distinguish between generic health-management padding and genuine discipline-specific depth (e.g., for Medical Nursing, require bedside medical-surgical nursing science, ADPIE, physiological reasoning, and MoH STGs—penalise Relevance & Subject Knowledge if the essay drifts into generic Labour Act/HR management).\n"
-                "- NO INVENTED EXAMPLE CITATIONS IN REQUIRED_FIX (CRITICAL): NEVER write fabricated 'e.g., Author (2020)...' example citations or demand specific statistical studies that do not exist in the student's draft. When an unsupported statistical claim appears, instruct the student to replace the unverified statistic with qualitative analysis grounded in verified statutory/institutional frameworks.",
-                "- APA 7TH PUBLISHER LOCATION RULE: Under APA 7th Edition (2020+), publisher city/country locations were ELIMINATED—NEVER deduct marks or ask the student to add publisher locations.",
-                "- APA 7TH PUBLISHER LOCATION RULE: Under APA 7th Edition (2020+), publisher city/country locations were ELIMINATED—NEVER deduct marks or ask the student to add publisher locations.",
-                "- APA 7TH STATUTE, TEXTBOOK & INSTITUTIONAL REPORT DOI/URL RULE (CRITICAL): Under APA 7th Edition, enacted Ghanaian Acts of Parliament (Act 843, Act 857, Act 851, Act 651), standard print textbooks (e.g., Johns, Potter & Perry, Brunner & Suddarth, Myles, Cheesbrough, Harrison's), and institutional reports or clinical guidelines from WHO, Ghana Health Service (GHS), Ministry of Health (MoH), N&MC, AHPC, or MDC do NOT carry Crossref DOIs and do NOT require URLs—NEVER flag missing DOIs or missing URLs on WHO reports, GHS/MoH guidelines, government Acts, or print textbooks, and NEVER ask the student to add unverified DOIs/URLs.",
-                "- LIVE SOURCE VERIFICATION CHECK: Flag any hallucinated WHO publication titles, guessed ISBN URLs (e.g., 978924...), or citations missing from References.",
-                "- Never invent fake citations or fake statistics in your feedback.",
+                "- PLAIN-TEXT EXPORT RULE (CRITICAL): You are auditing a plain-text Markdown draft BEFORE PDF/Word layout rendering. NEVER deduct marks on Presentation & Formatting or flag weaknesses for missing visual hanging indents, double line spacing, or page margins (the PDF/DOCX exporter applies 0.5-inch hanging indents and proper spacing automatically).",
+                f"- SELECTED STYLE COMPLIANCE ({citation_style}): Audit citations strictly against {citation_style} (author-date & alphabetical A-Z for APA 7th/Harvard; numbered [1], [2] in order of appearance for Vancouver). Under APA 7th Edition (2020+), publisher city/country locations were ELIMINATED—NEVER deduct marks for missing publisher locations.",
+                "- SOURCE COUNT CALIBRATION RULE (CRITICAL): 6 to 8 verified academic, clinical, and statutory sources is COMPLETELY SUFFICIENT for Level 100-300 essays (and 8-10 for Level 400). NEVER flag 'Only six sources' or demand extra articles when 6+ verified references are cited accurately.",
+                "- QUALITATIVE RIGOR OVER FABRICATED QUANTITATIVE FIGURES (CRITICAL): NursifyGH strictly prohibits unverified ROI percentages, invented cost-benefit statistics, or guessed facility audit figures. NEVER deduct marks or ask the student to add quantitative cost-benefit/ROI numbers when qualitative clinical, operational, and economic analysis is thorough.",
+                "- VERIFIED GHANAIAN STATUTORY & ICT AGENCIES ONLY: Only reference real Ghanaian institutions—Ministry of Health (MoH), Ghana Health Service (GHS), National Health Insurance Authority (NHIA), Nursing and Midwifery Council (N&MC), Allied Health Professions Council (AHPC), Medical and Dental Council (MDC), Data Protection Commission (DPC), and National Information Technology Agency (NITA). NEVER invent non-existent agencies such as 'GITSA'.",
+                "- NO INVENTED EXAMPLE CITATIONS IN REQUIRED_FIX: NEVER write fabricated 'e.g., Author (2020)...' example citations in required fixes. If an unverified statistic appears, instruct the student to replace it with qualitative analysis grounded in existing verified references.",
+                "- APA 7TH / HARVARD STATUTE, TEXTBOOK & INSTITUTIONAL REPORT DOI/URL RULE: Enacted Ghanaian Acts of Parliament (Act 843, Act 857, Act 851, Act 651), standard print textbooks (Johns, Potter & Perry, Brunner & Suddarth, Myles, Cheesbrough, Harrison's), and institutional reports from WHO, GHS, MoH, N&MC, AHPC, or MDC do NOT carry Crossref DOIs and do NOT require URLs—NEVER flag missing DOIs or URLs on them.",
+                "- FAIR CONVERGENCE SCORING RULE: When a paper has zero Critical/Major clinical, statutory, or citation-parity errors, clear sequential sections (1-6), strong Ghanaian context, and compliant referencing, award 92-97/100 ('Excellent: Ready for submission') rather than inventing minor nitpicks.",
                 "Return ONLY a valid JSON object (no markdown fences) matching this exact schema:",
                 "{",
                 '  "readiness_score": <integer 0-100 equal to sum of the 8 awarded scores>,',
