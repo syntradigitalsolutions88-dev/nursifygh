@@ -366,6 +366,9 @@ export function reconcileExportReferencesAndCitations(markdown: string, citation
             .replace(/\(((?:19|20)\d{2})[a-z]\)/, "($1)")
             .replace(/(\(Act\s*\d+\)\.?)\s+(?:Ghana\s+Publishing|Ghana\s+Corporation|Publishing\s+Corporation|Assembly\s+Press)\.?/gi, "$1 Ghana Publishing Corporation.")
             .replace(/^([^()]{3,200}?),\s+and\s+([^()]{2,80}\(\d{4})/g, "$1, & $2")
+            .replace(/&(?=[A-Z][A-Za-z]+)/g, "& ")
+            .replace(/\.\s+Assembly\s+Press\.?$/i, ". Ghana Publishing Corporation.")
+            .replace(/\s*https?:\/\/apps\.who\.int\/iris\/handle\/\S+/gi, "")
             .trim()
         const sig = canonicalRefSig(stripped)
         if (stripped && !seen.has(sig)) {

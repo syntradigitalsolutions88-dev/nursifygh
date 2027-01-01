@@ -103,6 +103,10 @@ def format_apa7_reference_entry(raw_line: str) -> str:
     """Enforce APA 7th reference list punctuation, ', & ' co-author separator, and italicized titles."""
     ln = re.sub(r"^(?:\[\d+\]|\d+[.)]|[-*•])\s+", "", raw_line.strip())
     ln = re.sub(r"\bWorld Health Organization\.\s+Republic of Ghana\.?$", "World Health Organization.", ln)
+    ln = re.sub(r"&(?=[A-Z][A-Za-z]+)", "& ", ln)
+    ln = re.sub(r"\.\s+Assembly\s+Press\.?$", ". Ghana Publishing Corporation.", ln, flags=re.IGNORECASE)
+    if ln.startswith("World Health Organization. (2021") and not ln.rstrip().endswith("World Health Organization."):
+        ln = ln.rstrip(" .") + ". World Health Organization."
     ln = re.sub(
         r"(\(Act\s*\d+\)\.?)\s+(?:Ghana\s+Publishing|Ghana\s+Corporation|Publishing\s+Corporation|Assembly\s+Press)\.?",
         r"\1 Ghana Publishing Corporation.",
@@ -300,6 +304,8 @@ def enforce_reference_integrity(
     )
     cleaned = re.sub(r"\[(?:Verify|Insert|Check|Citation|Author|Year)[^\]]*\]", "", cleaned, flags=re.IGNORECASE)
     cleaned = strip_unverified_dois(cleaned, verified_pool)
+    cleaned = re.sub(r"\s*https?://apps\.who\.int/iris/handle/\S+", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"&(?=[A-Z][A-Za-z]+)", "& ", cleaned)
 
     # Replace known hallucinated WHO titles with verified WHO publications
     cleaned = re.sub(
@@ -364,6 +370,19 @@ def enforce_reference_integrity(
     body_part = re.sub(r"(\(Republic of Ghana,\s*(?:19|20)\d{2})[a-z](\))", r"\1\2", body_part, flags=re.IGNORECASE)
 
     # Step A (Body -> Bibliography): Ensure every Ghanaian Act mentioned in body has both parenthetical & Reference entry
+    act_year_map = {
+        "Data Protection Act": ("843", "2012"),
+        "Public Health Act": ("851", "2012"),
+        "Mental Health Act": ("852", "2012"),
+        "Health Professions Regulatory Bodies Act": ("857", "2013"),
+        "Labour Act": ("651", "2003"),
+    }
+    for act_title, (a_num, a_yr) in act_year_map.items():
+        body_part = re.sub(
+            rf"(\b{re.escape(act_title)}\s*\({a_yr}\))(?!\s*\(Republic of Ghana)",
+            rf"\1 (Republic of Ghana, {a_yr})",
+            body_part,
+        )
     for act in CANONICAL_GHANA_ACTS:
         act_num = act["num"]
         act_yr = act["year"]
