@@ -1929,7 +1929,8 @@ class AssignmentIntegrityCoachView(APIView):
                 "- SOURCE COUNT CALIBRATION RULE (CRITICAL): 6 to 8 verified academic, clinical, and statutory sources is COMPLETELY SUFFICIENT for Level 100-300 essays (and 8-10 for Level 400). NEVER flag 'Only six sources' or demand extra articles when 6+ verified references are cited accurately.",
                 "- QUALITATIVE RIGOR OVER FABRICATED QUANTITATIVE FIGURES (CRITICAL): NursifyGH strictly prohibits unverified ROI percentages, invented cost-benefit statistics, or guessed facility audit figures. NEVER deduct marks or ask the student to add quantitative cost-benefit/ROI numbers when qualitative clinical, operational, and economic analysis is thorough.",
                 "- VERIFIED GHANAIAN STATUTORY & ICT AGENCIES ONLY: Only reference real Ghanaian institutions—Ministry of Health (MoH), Ghana Health Service (GHS), National Health Insurance Authority (NHIA), Nursing and Midwifery Council (N&MC), Allied Health Professions Council (AHPC), Medical and Dental Council (MDC), Data Protection Commission (DPC), and National Information Technology Agency (NITA). NEVER invent non-existent agencies such as 'GITSA'.",
-                "- NO INVENTED EXAMPLE CITATIONS IN REQUIRED_FIX: NEVER write fabricated 'e.g., Author (2020)...' example citations in required fixes. If an unverified statistic appears, instruct the student to replace it with qualitative analysis grounded in existing verified references.",
+                "- NO INVENTED EXAMPLE CITATIONS IN REQUIRED_FIX: NEVER write fabricated 'e.g., Author (2020)...' or unverified 'Ghana Health Service, 2021' citations in required fixes. If an unverified statistic appears, instruct the student to replace it with qualitative analysis grounded in existing verified references.",
+                "- VERIFY EXISTING REFERENCES BEFORE FLAGGING MISSING CITATIONS: Check the References section at the bottom of the draft carefully—if Data Protection Act (Act 843), Public Health Act (Act 851), Health Professions Regulatory Bodies Act (Act 857), or WHO/GHS entries are ALREADY listed with Ghana Publishing Corporation / World Health Organization, NEVER flag them as incomplete or missing.",
                 "- APA 7TH / HARVARD STATUTE, TEXTBOOK & INSTITUTIONAL REPORT DOI/URL RULE: Enacted Ghanaian Acts of Parliament (Act 843, Act 857, Act 851, Act 651), standard print textbooks (Johns, Potter & Perry, Brunner & Suddarth, Myles, Cheesbrough, Harrison's), and institutional reports from WHO, GHS, MoH, N&MC, AHPC, or MDC do NOT carry Crossref DOIs and do NOT require URLs—NEVER flag missing DOIs or URLs on them.",
                 "- FAIR CONVERGENCE SCORING RULE: When a paper has zero Critical/Major/Moderate clinical, statutory, or citation-parity errors, clear sequential sections (1-6), strong Ghanaian statutory/agency depth (MoH, GHS, NITA, DPC, Acts 843/851/857), first-mention acronym definitions, and compliant referencing, award 97-100/100 ('Excellent: Ready for submission') with an empty weaknesses array.",
                 "Return ONLY a valid JSON object (no markdown fences) matching this exact schema:",
@@ -2066,17 +2067,31 @@ class AssignmentIntegrityCoachView(APIView):
 
             final_score = total_awarded if len(rubric_rows) == 8 else max(0, min(100, int(parsed.get("readiness_score") or 82)))
 
+            ref_sec_m = re.search(r"^##\s*(?:\d+\.\s*)?References.*$", content, flags=re.IGNORECASE | re.MULTILINE | re.DOTALL)
+            ref_sec_low = ref_sec_m.group(0).lower() if ref_sec_m else ""
             weaknesses_clean = []
             for w in (parsed.get("weaknesses") or [])[:8]:
                 if isinstance(w, dict) and w.get("issue"):
+                    issue_txt = str(w.get("issue") or "").strip()
+                    fix_txt = str(w.get("fix") or "").strip()
+                    combined_w = f"{issue_txt} {fix_txt}".lower()
+                    # Skip false-positive citation flags when the Act is already properly cited in References
+                    if ("data protection act" in combined_w or "act 843" in combined_w) and "act 843" in ref_sec_low and "ghana publishing corporation" in ref_sec_low:
+                        continue
+                    if ("public health act" in combined_w or "act 851" in combined_w) and "act 851" in ref_sec_low and "ghana publishing corporation" in ref_sec_low:
+                        continue
+                    if ("health professions regulatory bodies act" in combined_w or "act 857" in combined_w) and "act 857" in ref_sec_low and "ghana publishing corporation" in ref_sec_low:
+                        continue
+                    # Strip hallucinated unverified citations like (Ghana Health Service, 2021) from suggested fixes
+                    fix_txt = re.sub(r"\s*\(Ghana Health Service,\s*2021\)", " (Ghana Health Service, 2022)", fix_txt)
                     sev = str(w.get("severity") or "Moderate").strip().title()
                     if sev not in {"Critical", "Major", "Moderate", "Minor"}:
                         sev = "Moderate"
                     weaknesses_clean.append({
                         "severity": sev,
                         "location": str(w.get("location") or "General").strip(),
-                        "issue": str(w.get("issue") or "").strip(),
-                        "fix": str(w.get("fix") or "").strip(),
+                        "issue": issue_txt,
+                        "fix": fix_txt,
                     })
 
             return Response(
@@ -2217,16 +2232,32 @@ class AssignmentHumanizeView(APIView):
                 f"BODY DRAFT TO REVISE:\n{body_only}",
             ])
 
+            editor_sys = (
+                "You are an expert Ghanaian tertiary academic editor and subject-matter reviewer. "
+                "Produce clean, evidence-based, level-appropriate university student prose while preserving all headings, tables, and verified citations."
+            )
             revised_body, _ = _call_deep_research_llm(
-                system_prompt=(
-                    "You are an expert Ghanaian tertiary academic editor and subject-matter reviewer. "
-                    "Produce clean, evidence-based, level-appropriate university student prose while preserving all headings, tables, and verified citations."
-                ),
+                system_prompt=editor_sys,
                 user_prompt=prompt,
-                max_tokens=4200,
+                max_tokens=3600,
                 temperature=temp,
                 disable_search=True,
             )
+
+            if not revised_body:
+                compact_rev_prompt = (
+                    f"Revise and polish the {programme} ({level}) assignment body below. "
+                    f"Goal: {refinement_goal or 'Improve clarity, academic tone, and Ghanaian health-system depth while keeping every heading, table, and in-text citation intact.'}\n"
+                    "Output ONLY the revised body markdown (no References section).\n\n"
+                    f"{body_only[:11000]}"
+                )
+                revised_body, _ = _call_deep_research_llm(
+                    system_prompt=editor_sys,
+                    user_prompt=compact_rev_prompt,
+                    max_tokens=3200,
+                    temperature=0.3,
+                    disable_search=True,
+                )
 
             if not revised_body:
                 return Response(

@@ -286,6 +286,8 @@ export function reconcileExportReferencesAndCitations(markdown: string, citation
             .replace(/\bet\.\s*al\.?/g, "et al.")
             .replace(/\bet\s+al(?!\.)/g, "et al.")
             .replace(/&(?=[A-Z][A-Za-z]+)/g, "& ")
+            .replace(/Local Health Information Management System/g, "Lightwave Health Information Management System")
+            .replace(/\(Republic of Ghana,\s*((?:19|20)\d{2})[a-z]?\)\s*\(Act\s*(\d{3,4})\)/gi, "(Act $2) (Republic of Ghana, $1)")
             .replace(/\b(Data Protection Act)(?:,\s*2012|\s*\(2012\))(?!\s*\(Republic of Ghana)/g, "$1 (2012) (Republic of Ghana, 2012)")
             .replace(/\b(Public Health Act)(?:,\s*2012|\s*\(2012\))(?!\s*\(Republic of Ghana)/g, "$1 (2012) (Republic of Ghana, 2012)")
             .replace(/\b(Health Professions Regulatory Bodies Act)(?:,\s*2013|\s*\(2013\))(?!\s*\(Republic of Ghana)/g, "$1 (2013) (Republic of Ghana, 2013)")

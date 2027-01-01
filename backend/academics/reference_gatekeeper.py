@@ -303,6 +303,11 @@ def enforce_reference_integrity(
         .replace("Ghana Data Protection Authority (GDPA)", "Data Protection Commission (DPC)")
         .replace("Ghana Data Protection Authority", "Data Protection Commission, Ghana")
         .replace("(GDPA ", "(DPC ")
+        .replace("Local Health Information Management System (LHIMS)", "Lightwave Health Information Management System (LHIMS)")
+        .replace("Local Health Information Management System", "Lightwave Health Information Management System")
+    )
+    cleaned = re.sub(r"\(Republic of Ghana,\s*((?:19|20)\d{2})[a-z]?\)\s*\(Act\s*(\d{3,4})\)", r"(Act \2) (Republic of Ghana, \1)", cleaned, flags=re.IGNORECASE)
+    cleaned = (cleaned
     )
     cleaned = re.sub(r"\[(?:Verify|Insert|Check|Citation|Author|Year)[^\]]*\]", "", cleaned, flags=re.IGNORECASE)
     cleaned = strip_unverified_dois(cleaned, verified_pool)
@@ -368,6 +373,8 @@ def enforce_reference_integrity(
             seen_sigs.add(sig)
             deduped_refs.append(formatted)
 
+    # Collapse split "(Republic of Ghana, YYYY) (Act NNN)" into "(Act NNN) (Republic of Ghana, YYYY)"
+    body_part = re.sub(r"\(Republic of Ghana,\s*((?:19|20)\d{2})[a-z]?\)\s*\(Act\s*(\d{3,4})\)", r"(Act \2) (Republic of Ghana, \1)", body_part, flags=re.IGNORECASE)
     # Strip stale a/b suffixes on Republic of Ghana citations in body before fresh disambiguation
     body_part = re.sub(r"(\(Republic of Ghana,\s*(?:19|20)\d{2})[a-z](\))", r"\1\2", body_part, flags=re.IGNORECASE)
 
@@ -381,7 +388,7 @@ def enforce_reference_integrity(
     ]
     for act_title, a_num, a_yr in act_title_map:
         pat_title_yr = re.compile(
-            rf"(\b{re.escape(act_title)}(?:,\s*{a_yr}|\s*\({a_yr}\)))(?!\s*\(Republic of Ghana)",
+            rf"(\b{re.escape(act_title)}(?:,\s*{a_yr}|\s*\({a_yr}\))(?:\s*\(Act\s*{a_num}\))?)(?!\s*\(Republic of Ghana)",
             flags=re.IGNORECASE,
         )
         if pat_title_yr.search(body_part):
@@ -409,6 +416,13 @@ def enforce_reference_integrity(
             else:
                 bare_pat = rf"(\bAct\s+{act_num}\b)(?!\s*\)|\s*\(Republic of Ghana,\s*{act_yr})"
                 body_part = re.sub(bare_pat, rf"\1 (Republic of Ghana, {act_yr})", body_part, count=1, flags=re.IGNORECASE)
+
+    body_part = re.sub(
+        r"\(Republic of Ghana,\s*((?:19|20)\d{2}[a-z]?)\)\s*\(Act\s*(\d{3,4})\)(?:\s*\(Republic of Ghana,\s*(?:19|20)\d{2}[a-z]?\))?",
+        r"(Act \2) (Republic of Ghana, \1)",
+        body_part,
+        flags=re.IGNORECASE,
+    )
 
     # Step B (Body -> Bibliography): Auto-inject any (Author, Year) or Author (Year) cited in body from pool_entries
     cited_pairs = _extract_cited_author_years(body_part)
@@ -463,7 +477,7 @@ def enforce_reference_integrity(
                     "651": "Labour Act",
                 }
                 esc_title = re.escape(act_num_to_title[act_n]) if act_n in act_num_to_title else ""
-                title_alt = rf"|{esc_title}(?:,\s*{k[1]}|\s*\({k[1]}\))" if esc_title else ""
+                title_alt = rf"|{esc_title}(?:,\s*{k[1]}|\s*\({k[1]}\))(?:\s*\(Act\s*{act_n}\))?" if esc_title else ""
                 pat_disamb = re.compile(
                     rf"((?:Act\s+{act_n}\)?{title_alt})\s*\(Republic of Ghana,\s*){k[1]}[a-z]?(\))",
                     flags=re.IGNORECASE,
