@@ -332,31 +332,47 @@ def enforce_reference_integrity(
     pool_entries: list[str] = [format_apa7_reference_entry(p) for p in (verified_pool or []) if str(p).strip()]
     pool_entries.extend(CURATED_FALLBACK_SOURCES)
 
-    # Normalize & deduplicate draft reference entries
+    def _canonical_ref_key(entry: str) -> str:
+        plain = re.sub(r"[*]", "", entry).lower()
+        act_m = re.search(r"\bact\s+(\d{3,4})\b", plain)
+        if act_m:
+            return f"ghana_act_{act_m.group(1)}"
+        m_ay = re.match(r"^(.+?)\(((?:19|20)\d{2})[a-z]?\)\.?\s*(.*)$", plain)
+        if m_ay:
+            auth_stem = re.sub(r"[^a-z0-9]+", "", m_ay.group(1)[:40])
+            title_stem = re.sub(r"[^a-z0-9]+", "", m_ay.group(3)[:45])
+            return f"{auth_stem}|{m_ay.group(2)}|{title_stem}"
+        return re.sub(r"[^a-z0-9]+", "", plain[:75])
+
+    # Normalize & deduplicate draft reference entries (stripping stale a/b year suffixes before clean reassignment)
     deduped_refs: list[str] = []
     seen_sigs: set[str] = set()
     for raw_ln in raw_ref_lines:
         formatted = format_apa7_reference_entry(raw_ln)
+        formatted = re.sub(r"\(((?:19|20)\d{2})[a-z]\)", r"(\1)", formatted, count=1)
         if len(formatted) < 18:
             continue
         years = [int(y) for y in re.findall(r"\b(20\d{2}|21\d{2})\b", formatted)]
         if any(y > 2026 for y in years):
             continue
-        sig = re.sub(r"[^a-z0-9]+", "", formatted[:75].lower())
+        sig = _canonical_ref_key(formatted)
         if sig and sig not in seen_sigs:
             seen_sigs.add(sig)
             deduped_refs.append(formatted)
 
+    # Strip stale a/b suffixes on Republic of Ghana citations in body before fresh disambiguation
+    body_part = re.sub(r"(\(Republic of Ghana,\s*(?:19|20)\d{2})[a-z](\))", r"\1\2", body_part, flags=re.IGNORECASE)
+
     # Step A (Body -> Bibliography): Ensure every Ghanaian Act mentioned in body has both parenthetical & Reference entry
-    ref_blob_low = "\n".join(deduped_refs).lower()
     for act in CANONICAL_GHANA_ACTS:
         act_num = act["num"]
         act_yr = act["year"]
         if re.search(rf"\bAct\s+{act_num}\b", body_part, flags=re.IGNORECASE):
-            if f"act {act_num}" not in ref_blob_low:
+            act_sig = f"ghana_act_{act_num}"
+            if act_sig not in seen_sigs:
                 entry_str = act["chicago"] if is_chicago else act["apa"]
+                seen_sigs.add(act_sig)
                 deduped_refs.append(entry_str)
-                ref_blob_low += "\n" + entry_str.lower()
             paren_pat = rf"(\(Act\s+{act_num}\))(?!\s*\(Republic of Ghana,\s*{act_yr})"
             if re.search(paren_pat, body_part, flags=re.IGNORECASE):
                 body_part = re.sub(paren_pat, rf"\1 (Republic of Ghana, {act_yr})", body_part, count=1, flags=re.IGNORECASE)
@@ -371,7 +387,7 @@ def enforce_reference_integrity(
             continue
         for cand in pool_entries:
             if _entry_matches_author_year(cand, norm_lead, yr):
-                sig = re.sub(r"[^a-z0-9]+", "", cand[:75].lower())
+                sig = _canonical_ref_key(cand)
                 if sig not in seen_sigs:
                     seen_sigs.add(sig)
                     deduped_refs.append(cand)
@@ -424,5 +440,21 @@ def enforce_reference_integrity(
         body_part,
         flags=re.IGNORECASE,
     )
+
+    # Strip any orphan parenthetical (Author, Year) in body that has no matching entry in References
+    def _keep_or_strip_orphan_paren(m: re.Match) -> str:
+        raw_lead = re.split(r"[,&]|\bet\s+al\.?\b|\band\b", m.group(1))[0].strip().lower()
+        norm_lead = CORPORATE_ALIAS_MAP.get(raw_lead, raw_lead)
+        yr = m.group(2)
+        if any(_entry_matches_author_year(r, norm_lead, yr) for r in disambiguated):
+            return m.group(0)
+        return ""
+
+    body_part = re.sub(
+        r"\s*\(([A-Z][A-Za-z&.,'\-\s]{1,75}?),\s*((?:19|20)\d{2})[a-z]?\)",
+        _keep_or_strip_orphan_paren,
+        body_part,
+    )
+    body_part = re.sub(r"\s+([.,;:])", r"\1", body_part)
 
     return f"{body_part}\n\n{heading_line}\n" + "\n".join(disambiguated)

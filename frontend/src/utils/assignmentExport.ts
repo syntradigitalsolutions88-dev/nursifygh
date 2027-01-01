@@ -345,27 +345,42 @@ export function reconcileExportReferencesAndCitations(markdown: string, citation
         "Gylys, B. A., & Wedding, M. E. (2021). *Medical terminology systems: A body systems approach* (8th ed.). F. A. Davis Company.",
     ]
 
+    const canonicalRefSig = (entry: string): string => {
+        const plain = entry.replace(/\*/g, "").toLowerCase()
+        const actM = /\bact\s+(\d{3,4})\b/.exec(plain)
+        if (actM) return `ghana_act_${actM[1]}`
+        const mAy = /^(.+?)\(((?:19|20)\d{2})[a-z]?\)\.?\s*(.*)$/.exec(plain)
+        if (mAy) {
+            const authStem = mAy[1].replace(/[^a-z0-9]+/g, "").slice(0, 40)
+            const titleStem = mAy[3].replace(/[^a-z0-9]+/g, "").slice(0, 45)
+            return `${authStem}|${mAy[2]}|${titleStem}`
+        }
+        return plain.replace(/[^a-z0-9]+/g, "").slice(0, 75)
+    }
+
     const cleanedRefs: string[] = []
     const seen = new Set<string>()
     for (const raw of rawLines) {
         let stripped = raw
             .replace(/^(?:\[\d+\]|\d+[.)]|[-*•])\s+/, "")
+            .replace(/\(((?:19|20)\d{2})[a-z]\)/, "($1)")
             .replace(/(\(Act\s*\d+\)\.?)\s+(?:Ghana\s+Publishing|Ghana\s+Corporation|Publishing\s+Corporation|Assembly\s+Press)\.?/gi, "$1 Ghana Publishing Corporation.")
             .replace(/^([^()]{3,200}?),\s+and\s+([^()]{2,80}\(\d{4})/g, "$1, & $2")
             .trim()
-        const sig = stripped.toLowerCase().replace(/[^a-z0-9]+/g, "")
+        const sig = canonicalRefSig(stripped)
         if (stripped && !seen.has(sig)) {
             seen.add(sig)
             cleanedRefs.push(stripped)
         }
     }
 
+    bodyPart = bodyPart.replace(/(\(Republic of Ghana,\s*(?:19|20)\d{2})[a-z](\))/gi, "$1$2")
+
     // Auto-inject cited Ghanaian Acts
-    let refBlobLow = cleanedRefs.join("\n").toLowerCase()
     for (const act of canonicalActs) {
-        if (new RegExp(`\\bAct\\s+${act.num}\\b`, "i").test(bodyPart) && !refBlobLow.includes(`act ${act.num}`)) {
+        if (new RegExp(`\\bAct\\s+${act.num}\\b`, "i").test(bodyPart) && !seen.has(`ghana_act_${act.num}`)) {
+            seen.add(`ghana_act_${act.num}`)
             cleanedRefs.push(act.entry)
-            refBlobLow += `\n${act.entry.toLowerCase()}`
         }
     }
 
@@ -909,8 +924,7 @@ function sanitizeExportReferences(markdown: string): string {
 export function cleanAcademicPunctuation(text: string): string {
     if (!text) return ""
     return text
-        .replace(/&amp;/gi, " and ")
-        .replace(/\s+&\s+/g, " and ")
+        .replace(/&amp;/gi, "&")
         .replace(/(\d)\s+%/g, "$1%")
         .replace(/[ \t]{2,}/g, " ")
         .trim()
@@ -1571,11 +1585,20 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
 
         const styledSegs = isHeading ? [{ text: plainForWrap, bold: true }] : parseInlineSegments(prefix + cleanBlockText)
         const styledTokens: Array<{ word: string; font: "/F1" | "/F2" | "/F3" }> = []
+        let attachToPrev = false
         for (const seg of styledSegs) {
             const fTag: "/F1" | "/F2" | "/F3" = seg.bold ? "/F2" : seg.italic ? "/F3" : "/F1"
-            for (const wPart of seg.text.split(/\s+/).filter(Boolean)) {
-                styledTokens.push({ word: wPart, font: fTag })
-            }
+            const startsWithSpace = /^\s/.test(seg.text)
+            const endsWithSpace = /\s$/.test(seg.text)
+            const parts = seg.text.split(/\s+/).filter(Boolean)
+            parts.forEach((wPart, pIdx) => {
+                if (pIdx === 0 && attachToPrev && !startsWithSpace && styledTokens.length > 0) {
+                    styledTokens[styledTokens.length - 1].word += wPart
+                } else {
+                    styledTokens.push({ word: wPart, font: fTag })
+                }
+            })
+            attachToPrev = !endsWithSpace && seg.text.length > 0
         }
         let tokenCursor = 0
 
