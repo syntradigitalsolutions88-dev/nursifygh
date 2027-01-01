@@ -350,7 +350,7 @@ export function reconcileExportReferencesAndCitations(markdown: string, citation
     for (const raw of rawLines) {
         let stripped = raw
             .replace(/^(?:\[\d+\]|\d+[.)]|[-*•])\s+/, "")
-            .replace(/(\(Act\s*\d+\)\.?)\s+(?:Ghana\s+Corporation|Publishing\s+Corporation|Assembly\s+Press)\.?/gi, "$1 Ghana Publishing Corporation.")
+            .replace(/(\(Act\s*\d+\)\.?)\s+(?:Ghana\s+Publishing|Ghana\s+Corporation|Publishing\s+Corporation|Assembly\s+Press)\.?/gi, "$1 Ghana Publishing Corporation.")
             .replace(/^([^()]{3,200}?),\s+and\s+([^()]{2,80}\(\d{4})/g, "$1, & $2")
             .trim()
         const sig = stripped.toLowerCase().replace(/[^a-z0-9]+/g, "")

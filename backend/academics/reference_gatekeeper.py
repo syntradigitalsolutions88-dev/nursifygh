@@ -104,7 +104,7 @@ def format_apa7_reference_entry(raw_line: str) -> str:
     ln = re.sub(r"^(?:\[\d+\]|\d+[.)]|[-*•])\s+", "", raw_line.strip())
     ln = re.sub(r"\bWorld Health Organization\.\s+Republic of Ghana\.?$", "World Health Organization.", ln)
     ln = re.sub(
-        r"(\(Act\s*\d+\)\.?)\s+(?:Ghana\s+Corporation|Publishing\s+Corporation|Assembly\s+Press)\.?",
+        r"(\(Act\s*\d+\)\.?)\s+(?:Ghana\s+Publishing|Ghana\s+Corporation|Publishing\s+Corporation|Assembly\s+Press)\.?",
         r"\1 Ghana Publishing Corporation.",
         ln,
         flags=re.IGNORECASE,
@@ -115,7 +115,6 @@ def format_apa7_reference_entry(raw_line: str) -> str:
     if "*" in ln:
         return ln
 
-    # Ghanaian Act pattern: keep (Act 843) inside the italicized statute title
     act_m = re.match(
         r"^(.+?\(\d{4}[a-z]?\)\.\s+)(.+?\(Act\s+\d+\))(\.\s+[^.]+.*)$",
         ln,
@@ -124,7 +123,6 @@ def format_apa7_reference_entry(raw_line: str) -> str:
     if act_m:
         return f"{act_m.group(1)}*{act_m.group(2).strip()}*{act_m.group(3)}"
 
-    # Journal article pattern: Authors (Year). Article title. Journal Name, 14(2), 101-115.
     jm = re.match(
         r"^(.+?\(\d{4}[a-z]?\)\.\s+)([^.]+?\.)\s+([^,]+?)(,\s*\d+.*)$",
         ln,
@@ -132,7 +130,6 @@ def format_apa7_reference_entry(raw_line: str) -> str:
     if jm:
         return f"{jm.group(1)}{jm.group(2)} *{jm.group(3).strip()}*{jm.group(4)}"
 
-    # Book / Report pattern: Authors (Year). Title (Edition). Publisher.
     bm = re.match(
         r"^(.+?\(\d{4}[a-z]?\)\.\s+)(.+?)(\s*\([^)]*(?:ed\.|rev\.|Vol\.)[^)]*\))?(\.\s+[^.]+.*)$",
         ln,
@@ -146,19 +143,13 @@ def format_apa7_reference_entry(raw_line: str) -> str:
 def _normalize_apa7_in_text(body: str) -> str:
     """Enforce official APA 7th in-text citation rules across parenthetical and narrative citations."""
     out = body
-
-    # 1. Fix 'et. al.' or 'et al' (missing period) -> 'et al.'
     out = re.sub(r"\bet\.\s*al\.?", "et al.", out)
     out = re.sub(r"\bet\s+al(?!\.)", "et al.", out)
-
-    # 2. Insert comma between Author and Year ONLY when missing: (Mensah 2020) -> (Mensah, 2020)
     out = re.sub(
         r"\(([A-Z][A-Za-z&.,'\-\s]{1,55}?[^,\s])\s+((?:19|20)\d{2}[a-z]?)\)",
         r"(\1, \2)",
         out,
     )
-
-    # 3. 3+ authors in parenthetical citations -> (FirstAuthor et al., Year) from FIRST mention
     out = re.sub(
         r"\(([A-Z][A-Za-z'\-]+)(?:,\s*[A-Z]\.){0,2},\s+[A-Z][A-Za-z'\-]+(?:,\s*[A-Z]\.){0,2}(?:,\s*[A-Z][A-Za-z'\-]+(?:,\s*[A-Z]\.){0,2})*,?\s*(?:&|and)\s+[A-Z][A-Za-z'\-]+(?:,\s*[A-Z]\.){0,2},\s*((?:19|20)\d{2}[a-z]?)\)",
         r"(\1 et al., \2)",
@@ -169,29 +160,21 @@ def _normalize_apa7_in_text(body: str) -> str:
         r"(\1 et al., \2)",
         out,
     )
-
-    # 4. 3+ authors in narrative citations -> FirstAuthor et al. (Year)
     out = re.sub(
         r"\b([A-Z][A-Za-z'\-]+),\s+[A-Z][A-Za-z'\-]+(?:,\s+[A-Z][A-Za-z'\-]+)*,?\s+(?:and|&)\s+[A-Z][A-Za-z'\-]+\s*\(((?:19|20)\d{2}[a-z]?)\)",
         r"\1 et al. (\2)",
         out,
     )
-
-    # 5. 2 authors in parenthetical citations -> (Author1 & Author2, Year) — NO comma before &
     out = re.sub(
         r"\(([A-Z][A-Za-z'\-]+)(?:,\s*[A-Z]\.)?,?\s+(?:and|&)\s+([A-Z][A-Za-z'\-]+)(?:,\s*[A-Z]\.)?,\s*((?:19|20)\d{2}[a-z]?)\)",
         r"(\1 & \2, \3)",
         out,
     )
-
-    # 6. 2 authors in narrative citations -> Author1 and Author2 (Year) — spell out 'and', NEVER '&'
     out = re.sub(
         r"\b([A-Z][A-Za-z'\-]+)\s+&\s+([A-Z][A-Za-z'\-]+)\s*\(((?:19|20)\d{2}[a-z]?)\)",
         r"\1 and \2 (\3)",
         out,
     )
-
-    # 7. Normalize corporate/statutory shorthand citations to match Reference List authors
     corp_paren_map = [
         (r"\(GHS,\s*(\d{4}[a-z]?)\)", r"(Ghana Health Service, \1)"),
         (r"\(WHO,\s*(\d{4}[a-z]?)\)", r"(World Health Organization, \1)"),
@@ -221,7 +204,6 @@ def _normalize_apa7_in_text(body: str) -> str:
     ]
     for pat, repl in narrative_corp_map:
         out = re.sub(pat, repl, out)
-
     return out
 
 
