@@ -194,19 +194,29 @@ NURSING_MIDWIFERY_INSTITUTIONS: dict[str, dict[str, str]] = {
 }
 
 VERIFIED_GHANA_CLINICAL_SOURCES = """
-VERIFIED REFERENCE BANK (USE REAL, COMPLETE CITATIONS — NEVER OUTPUT BRACKETED PLACEHOLDERS):
-1. Ministry of Health, Ghana. (2017). Standard treatment guidelines (7th ed.). Ghana National Drugs Programme (GNDP), Ministry of Health.
-2. Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.
-3. Nursing and Midwifery Council of Ghana. (2017). Code of professional conduct for nurses and midwives in Ghana. N&MC Ghana.
-4. World Health Organization. (2022). Global strategy on digital health 2020–2025. World Health Organization. https://www.who.int/publications/i/item/9789240020924
-5. World Health Organization. (2021). WHO recommendations on maternal and newborn care for a positive postnatal experience. World Health Organization.
-6. Herdman, T. H., Kamitsuru, S., & Lopes, C. T. (Eds.). (2024). NANDA International nursing diagnoses: Definitions and classification, 2024–2026 (13th ed.). Thieme.
-7. Hinkle, J. L., Cheever, K. H., & Overbaugh, K. J. (2022). Brunner & Suddarth's textbook of medical-surgical nursing (15th ed.). Wolters Kluwer.
-8. Perry, A. G., Potter, P. A., & Ostendorf, W. R. (2022). Clinical nursing skills & techniques (10th ed.). Elsevier.
-9. Marshall, J. E., & Raynor, M. D. (Eds.). (2020). Myles textbook for midwives (17th ed.). Elsevier.
-10. Abdelhak, M., & Hanken, M. A. (2020). Health information: Management of a strategic resource (6th ed.). Elsevier.
-11. World Health Organization. (2023). Primary health care measurement framework and indicators: Monitoring health systems through a primary health care lens. World Health Organization.
-12. Ministry of Health, Ghana. (2020). National health policy: Ensuring healthy lives for all (Revised ed.). Government of Ghana.
+VERIFIED GHANAIAN STATUTORY, CLINICAL & TEXTBOOK REFERENCE VAULT (CITE ONLY REAL ENTRIES FROM THIS VAULT OR THE LIVE DOI PACKET BELOW):
+1. Ministry of Health, Ghana. (2017). *Standard treatment guidelines* (7th ed.). Ghana National Drugs Programme, Ministry of Health.
+2. Ghana Health Service. (2022). *National guidelines for clinical governance and patient safety in health facilities*. Ghana Health Service Institutional Care Division.
+3. Ghana Health Service. (2018). *Standard operating procedures for health information management*. Ghana Health Service Policy, Planning, Monitoring and Evaluation Division.
+4. Ministry of Health, Ghana. (2010). *Ghana national e-health strategy*. Ministry of Health.
+5. Ministry of Health, Ghana. (2020). *National health policy: Ensuring healthy lives for all* (Revised ed.). Government of Ghana.
+6. Republic of Ghana. (2013). *Health Professions Regulatory Bodies Act, 2013 (Act 857)*. Assembly Press.
+7. Republic of Ghana. (2012). *Data Protection Act, 2012 (Act 843)*. Assembly Press.
+8. Republic of Ghana. (2012). *Public Health Act, 2012 (Act 851)*. Assembly Press.
+9. Republic of Ghana. (2012). *National Health Insurance Act, 2012 (Act 852)*. Assembly Press.
+10. Republic of Ghana. (2003). *Labour Act, 2003 (Act 651)*. Assembly Press.
+11. Nursing and Midwifery Council of Ghana. (2017). *Code of professional conduct for nurses and midwives in Ghana*. N&MC Ghana.
+12. Allied Health Professions Council. (2019). *Code of ethics and standards of practice for allied health professionals in Ghana*. AHPC Ghana.
+13. Medical and Dental Council. (2018). *Code of ethics and standards of professional conduct*. MDC Ghana.
+14. World Health Organization. (2021). *Global strategy on digital health 2020–2025*. World Health Organization.
+15. World Health Organization. (2019). *WHO guideline: Recommendations on digital interventions for health system strengthening*. World Health Organization.
+16. World Health Organization. (2021). *WHO recommendations on maternal and newborn care for a positive postnatal experience*. World Health Organization.
+17. World Health Organization. (2023). *Primary health care measurement framework and indicators: Monitoring health systems through a primary health care lens*. World Health Organization.
+18. Herdman, T. H., Kamitsuru, S., & Lopes, C. T. (Eds.). (2024). *NANDA International nursing diagnoses: Definitions and classification, 2024–2026* (13th ed.). Thieme.
+19. Hinkle, J. L., Cheever, K. H., & Overbaugh, K. J. (2022). *Brunner & Suddarth's textbook of medical-surgical nursing* (15th ed.). Wolters Kluwer.
+20. Perry, A. G., Potter, P. A., & Ostendorf, W. R. (2022). *Clinical nursing skills & techniques* (10th ed.). Elsevier.
+21. Marshall, J. E., & Raynor, M. D. (Eds.). (2020). *Myles textbook for midwives* (17th ed.). Elsevier.
+22. Abdelhak, M., & Hanken, M. A. (2020). *Health information: Management of a strategic resource* (6th ed.). Elsevier.
 """.strip()
 
 DISALLOWED_NON_HEALTH_TERMS = (
@@ -504,6 +514,123 @@ def _format_apa7_entry(ln: str) -> str:
     return ln
 
 
+_LIVE_REF_CACHE: dict[str, list[dict]] = {}
+
+
+def _get_cached_live_references(query: str, limit: int = 6) -> list[dict]:
+    """Fetch and cache live Crossref/OpenAlex peer-reviewed works so re-audits and fixes are instantaneous."""
+    key = f"{query.strip().lower()[:140]}::{limit}"
+    if key in _LIVE_REF_CACHE:
+        return _LIVE_REF_CACHE[key]
+    works = _fetch_live_verified_references(query, limit=limit)
+    if works:
+        _LIVE_REF_CACHE[key] = works
+    return works
+
+
+def _format_live_work_apa7(w: dict) -> str:
+    authors = w.get("authors") or []
+    if len(authors) == 1:
+        auth_str = authors[0]
+    elif len(authors) == 2:
+        auth_str = f"{authors[0]}, & {authors[1]}"
+    elif len(authors) > 2:
+        auth_str = ", ".join(authors[:3]) + ", et al."
+    else:
+        auth_str = "World Health Organization"
+    year = str(w.get("year") or "2022").strip()
+    title = str(w.get("title") or "").strip().rstrip(".")
+    journal = str(w.get("journal") or "").strip().rstrip(".")
+    doi = str(w.get("doi") or "").strip()
+    j_part = f" *{journal}*." if journal else ""
+    doi_part = f" https://doi.org/{doi}" if doi else ""
+    return f"{auth_str} ({year}). {title}.{j_part}{doi_part}".strip()
+
+
+def _extract_vault_entries() -> list[str]:
+    entries: list[str] = []
+    for line in VERIFIED_GHANA_CLINICAL_SOURCES.splitlines():
+        m = re.match(r"^\d+\.\s+(.+)$", line.strip())
+        if m:
+            entries.append(m.group(1).strip())
+    return entries
+
+
+def _auto_inject_missing_references(body_text: str, ref_lines: list[str], extra_pool: list[str] | None = None) -> list[str]:
+    """Deterministically inject verified bibliographic entries for any in-text citation missing from References."""
+    candidate_pool = _extract_vault_entries() + (extra_pool or [])
+    existing_blob = "\n".join(ref_lines).lower()
+    updated = list(ref_lines)
+
+    # 1. Ensure any Ghanaian Act mentioned in text has its statutory Republic of Ghana entry in References
+    act_year_map = {
+        "857": "2013",
+        "843": "2012",
+        "851": "2012",
+        "852": "2012",
+        "651": "2003",
+    }
+    for act_num, act_yr in act_year_map.items():
+        if re.search(rf"\bAct\s+{act_num}\b", body_text, flags=re.IGNORECASE):
+            if f"act {act_num}" not in existing_blob:
+                for cand in candidate_pool:
+                    if f"act {act_num}" in cand.lower():
+                        updated.append(cand)
+                        existing_blob += "\n" + cand.lower()
+                        break
+
+    # 2. Extract all (Author, Year) and Author (Year) citations from body text
+    cited_pairs: list[tuple[str, str]] = []
+    for m in re.finditer(r"\(([A-Z][A-Za-z&.,'\-\s]{1,65}?),\s*((?:19|20)\d{2})[a-z]?\)", body_text):
+        lead = re.split(r"[,&]|\bet\s+al\b|\band\b", m.group(1))[0].strip().lower()
+        if len(lead) >= 3:
+            cited_pairs.append((lead, m.group(2)))
+    for m in re.finditer(r"\b([A-Z][A-Za-z&'\-\s]{2,55}?)\s*\(((?:19|20)\d{2})[a-z]?\)", body_text):
+        lead = re.split(r"[,&]|\bet\s+al\b|\band\b", m.group(1))[0].strip().lower()
+        if len(lead) >= 3:
+            cited_pairs.append((lead, m.group(2)))
+
+    alias_map = {
+        "who": "world health organization",
+        "ghs": "ghana health service",
+        "moh": "ministry of health, ghana",
+        "ministry of health": "ministry of health, ghana",
+        "n&mc": "nursing and midwifery council of ghana",
+        "nursing and midwifery council": "nursing and midwifery council of ghana",
+        "ahpc": "allied health professions council",
+        "mdc": "medical and dental council",
+    }
+
+    seen_added: set[str] = set()
+    for raw_lead, yr in cited_pairs:
+        norm_lead = alias_map.get(raw_lead, raw_lead)
+        # Check if already present in References
+        already = any(
+            norm_lead.split()[0] in r.lower() and f"({yr}" in r.lower()
+            for r in updated
+        )
+        if already:
+            continue
+        # Search verified pool for exact author + year match (or WHO 2021/2022 digital health alias)
+        matched_entry = None
+        for cand in candidate_pool:
+            cand_low = cand.lower()
+            if norm_lead.split()[0] in cand_low and f"({yr}" in cand_low:
+                matched_entry = cand
+                break
+        if not matched_entry and "world health" in norm_lead and yr in {"2021", "2022"}:
+            for cand in candidate_pool:
+                if "global strategy on digital health" in cand.lower():
+                    matched_entry = cand
+                    break
+        if matched_entry and matched_entry.lower() not in seen_added:
+            updated.append(matched_entry)
+            seen_added.add(matched_entry.lower())
+            existing_blob += "\n" + matched_entry.lower()
+
+    return updated
+
+
 def _format_harvard_entry(ln: str) -> str:
     """Deterministically format Harvard reference entry with italicized *Title* and clean punctuation."""
     ln = re.sub(r"\*\*([^*]+)\*\*", r"*\1*", ln)
@@ -518,7 +645,11 @@ def _format_harvard_entry(ln: str) -> str:
     return ln
 
 
-def _sanitize_references_and_citations(text: str, citation_style: str = "APA 7th Edition") -> str:
+def _sanitize_references_and_citations(
+    text: str,
+    citation_style: str = "APA 7th Edition",
+    verified_pool: list[str] | None = None,
+) -> str:
     cleaned = _sanitize_references_and_citations_base(text, citation_style)
     if not cleaned:
         return cleaned
@@ -535,9 +666,41 @@ def _sanitize_references_and_citations(text: str, citation_style: str = "APA 7th
     b_txt = cleaned[: ref_split.start()]
     heading_line = ref_split.group(1).strip()
     raw_ref_body = ref_split.group(2).strip()
+    raw_lines = [ln.strip() for ln in raw_ref_body.splitlines() if ln.strip()]
+
+    # Align corporate & statutory citations in body text first so matching is 100% deterministic
+    corp_map = [
+        (r"\(GHS,\s*(\d{4}[a-z]?)\)", r"(Ghana Health Service, \1)"),
+        (r"\(WHO,\s*(\d{4}[a-z]?)\)", r"(World Health Organization, \1)"),
+        (r"\(MoH,\s*(\d{4}[a-z]?)\)", r"(Ministry of Health, Ghana, \1)"),
+        (r"\(NHIA,\s*(\d{4}[a-z]?)\)", r"(National Health Insurance Authority, \1)"),
+        (r"\(N&MC,\s*(\d{4}[a-z]?)\)", r"(Nursing and Midwifery Council of Ghana, \1)"),
+        (r"\(AHPC,\s*(\d{4}[a-z]?)\)", r"(Allied Health Professions Council, \1)"),
+        (r"\(MDC,\s*(\d{4}[a-z]?)\)", r"(Medical and Dental Council, \1)"),
+        (r"\(Act\s+857,\s*2013\)", r"(Republic of Ghana, 2013)"),
+        (r"\(Act\s+843,\s*2012\)", r"(Republic of Ghana, 2012)"),
+        (r"\(Act\s+851,\s*2012\)", r"(Republic of Ghana, 2012)"),
+        (r"\(Act\s+852,\s*2012\)", r"(Republic of Ghana, 2012)"),
+        (r"\(Act\s+651,\s*2003\)", r"(Republic of Ghana, 2003)"),
+    ]
+    for pat, repl in corp_map:
+        b_txt = re.sub(pat, repl, b_txt)
+
+    narrative_corp_map = [
+        (r"\bGHS\s*\((\d{4}[a-z]?)\)", r"Ghana Health Service (\1)"),
+        (r"\bWHO\s*\((\d{4}[a-z]?)\)", r"World Health Organization (\1)"),
+        (r"\bMoH\s*\((\d{4}[a-z]?)\)", r"Ministry of Health, Ghana (\1)"),
+        (r"\bN&MC\s*\((\d{4}[a-z]?)\)", r"Nursing and Midwifery Council of Ghana (\1)"),
+        (r"\bAHPC\s*\((\d{4}[a-z]?)\)", r"Allied Health Professions Council (\1)"),
+        (r"\bMDC\s*\((\d{4}[a-z]?)\)", r"Medical and Dental Council (\1)"),
+    ]
+    for pat, repl in narrative_corp_map:
+        b_txt = re.sub(pat, repl, b_txt)
+
+    # Auto-inject any cited verified reference that the LLM forgot to list in References
+    raw_lines = _auto_inject_missing_references(b_txt, raw_lines, extra_pool=verified_pool)
 
     if "vancouver" in style_low:
-        raw_lines = [ln.strip() for ln in raw_ref_body.splitlines() if ln.strip()]
         van_lines: list[str] = []
         for idx, ln in enumerate(raw_lines, 1):
             stripped = re.sub(r"^(?:\[\d+\]|\d+[.)])\s*", "", ln).replace("*", "")
@@ -556,42 +719,21 @@ def _sanitize_references_and_citations(text: str, citation_style: str = "APA 7th
             b_txt,
         )
 
-    corp_map = [
-        (r"\(GHS,\s*(\d{4}[a-z]?)\)", r"(Ghana Health Service, \1)", "Ghana Health Service"),
-        (r"\(WHO,\s*(\d{4}[a-z]?)\)", r"(World Health Organization, \1)", "World Health Organization"),
-        (r"\(MoH,\s*(\d{4}[a-z]?)\)", r"(Ministry of Health, \1)", "Ministry of Health"),
-        (r"\(NHIA,\s*(\d{4}[a-z]?)\)", r"(National Health Insurance Authority, \1)", "National Health Insurance Authority"),
-        (r"\(N&MC,\s*(\d{4}[a-z]?)\)", r"(Nursing and Midwifery Council, \1)", "Nursing and Midwifery Council"),
-        (r"\(AHPC,\s*(\d{4}[a-z]?)\)", r"(Allied Health Professions Council, \1)", "Allied Health Professions Council"),
-        (r"\(MDC,\s*(\d{4}[a-z]?)\)", r"(Medical and Dental Council, \1)", "Medical and Dental Council"),
-        (r"\(Act\s+857,\s*2013\)", r"(Republic of Ghana, 2013)", "Republic of Ghana"),
-        (r"\(Act\s+843,\s*2012\)", r"(Republic of Ghana, 2012)", "Republic of Ghana"),
-        (r"\(Act\s+851,\s*2012\)", r"(Republic of Ghana, 2012)", "Republic of Ghana"),
-        (r"\(Act\s+651,\s*2003\)", r"(Republic of Ghana, 2003)", "Republic of Ghana"),
-    ]
-    for pat, repl, ref_prefix in corp_map:
-        if ref_prefix in raw_ref_body:
-            b_txt = re.sub(pat, repl, b_txt)
-    narrative_corp_map = [
-        (r"\bGHS\s*\((\d{4}[a-z]?)\)", r"Ghana Health Service (\1)", "Ghana Health Service"),
-        (r"\bWHO\s*\((\d{4}[a-z]?)\)", r"World Health Organization (\1)", "World Health Organization"),
-        (r"\bMoH\s*\((\d{4}[a-z]?)\)", r"Ministry of Health (\1)", "Ministry of Health"),
-        (r"\bNHIA\s*\((\d{4}[a-z]?)\)", r"National Health Insurance Authority (\1)", "National Health Insurance Authority"),
-        (r"\bN&MC\s*\((\d{4}[a-z]?)\)", r"Nursing and Midwifery Council (\1)", "Nursing and Midwifery Council"),
-        (r"\bAHPC\s*\((\d{4}[a-z]?)\)", r"Allied Health Professions Council (\1)", "Allied Health Professions Council"),
-        (r"\bMDC\s*\((\d{4}[a-z]?)\)", r"Medical and Dental Council (\1)", "Medical and Dental Council"),
-    ]
-    for pat, repl, ref_prefix in narrative_corp_map:
-        if ref_prefix in raw_ref_body:
-            b_txt = re.sub(pat, repl, b_txt)
-
-    raw_lines = [ln.strip() for ln in raw_ref_body.splitlines() if ln.strip()]
     formatter = _format_harvard_entry if "harvard" in style_low else _format_apa7_entry
     normalized = [formatter(ln) for ln in raw_lines]
 
+    # Deduplicate by normalized author+year key
+    deduped: list[str] = []
+    seen_keys: set[str] = set()
+    for entry in normalized:
+        k = re.sub(r"[^a-z0-9]", "", entry[:65].lower())
+        if k not in seen_keys:
+            seen_keys.add(k)
+            deduped.append(entry)
+
     body_low = b_txt.lower()
     cited_only: list[str] = []
-    for entry in normalized:
+    for entry in deduped:
         auth_m = re.match(r"^([A-Za-z][A-Za-z&.\-'\s]{1,70}?)(?:,|\s+\(\d{4})", entry)
         yr_m = re.search(r"\(((?:19|20)\d{2})[a-z]?\)", entry)
         if auth_m and yr_m:
@@ -602,7 +744,7 @@ def _sanitize_references_and_citations(text: str, citation_style: str = "APA 7th
         else:
             cited_only.append(entry)
 
-    final_refs = cited_only if len(cited_only) >= 5 else normalized
+    final_refs = cited_only if len(cited_only) >= 5 else deduped
     final_refs.sort(key=lambda s: re.sub(r"^[^A-Za-z0-9]+", "", s).lower())
     return f"{b_txt.rstrip()}\n\n{heading_line}\n" + "\n".join(final_refs)
 def _humanize_academic_prose(text: str) -> str:
@@ -1186,18 +1328,19 @@ class AssignmentGenerateView(APIView):
                     else f"## 4. Clinical, Technical & {council_code}-Aligned Management (GHS STGs & Standards)"
                 )
             )
-            live_works = _fetch_live_verified_references(f"{data.get('course_title', '')} {topic}", limit=5) if data.get("deep_research", True) else []
+            live_works = _get_cached_live_references(f"{data.get('course_title', '')} {topic}", limit=6)
+            verified_pool_entries: list[str] = []
             live_verified_block = ""
             if live_works:
                 formatted_live = []
                 for idx, w in enumerate(live_works, 1):
-                    auth_str = ", ".join(w["authors"])
-                    doi_str = f" https://doi.org/{w['doi']}" if w.get("doi") else ""
-                    j_str = f" {w['journal']}." if w.get("journal") else ""
-                    formatted_live.append(f"{idx}. {auth_str} ({w['year']}). {w['title']}.{j_str}{doi_str}")
+                    apa_entry = _format_live_work_apa7(w)
+                    verified_pool_entries.append(apa_entry)
+                    formatted_live.append(f"{idx}. {apa_entry}")
                 live_verified_block = (
-                    "LIVE VERIFIED PEER-REVIEWED LITERATURE (CROSSREF / OPENALEX — CITE ONLY IF RELEVANT TO THE TOPIC):\n"
+                    "CLOSED-BOOK PEER-REVIEWED DOI LITERATURE (REAL VERIFIED ARTICLES — USE 3 TO 4 OF THESE IN YOUR ANALYSIS AND REFERENCES):\n"
                     + "\n".join(formatted_live)
+                    + "\nEVIDENCE-BASED WRITING RULE: Cite ONLY from the Verified Vault above and this Peer-Reviewed DOI Packet. Structure every analytical paragraph using the Evidence Triad: (1) Formal Academic Claim -> (2) Specific Mechanism/Finding from a Verified Source -> (3) Ghanaian Health-System Application."
                 )
             track_system_prompt = build_assignment_system_prompt(
                 user=user,
@@ -1405,7 +1548,7 @@ class AssignmentGenerateView(APIView):
                     status=status.HTTP_502_BAD_GATEWAY,
                 )
 
-            content = _sanitize_references_and_citations(_humanize_academic_prose(raw_content), citation_style)
+            content = _sanitize_references_and_citations(_humanize_academic_prose(raw_content), citation_style, verified_pool=verified_pool_entries)
             word_count = len(content.split())
 
             if has_pro and word_count < int(min_words * 0.58) and "## " in content:
@@ -1906,7 +2049,7 @@ class AssignmentIntegrityCoachView(APIView):
 
 
 class AssignmentHumanizeView(APIView):
-    """Refines prose or runs Document Correction Mode to fix lecturer-audited weaknesses, missing citations, and clinical accuracy."""
+    """Refines prose or runs Fast Surgical Document Correction Mode to fix lecturer-audited weaknesses and citations without timeouts."""
 
     permission_classes = [permissions.IsAuthenticated]
 
@@ -1939,74 +2082,102 @@ class AssignmentHumanizeView(APIView):
                     status=status.HTTP_400_BAD_REQUEST,
                 )
 
+            search_seed = f"{course_title} {topic}".strip() or f"{programme} {refinement_goal[:100]}"
+            cached_works = _get_cached_live_references(search_seed, limit=6)
+            verified_pool_entries = [_format_live_work_apa7(w) for w in cached_works]
+
+            # Step 1: Run deterministic Python citation/reference reconciliation immediately (<1ms)
+            pre_reconciled = _sanitize_references_and_citations(
+                content,
+                citation_style,
+                verified_pool=verified_pool_entries,
+            )
+
+            # Separate body from References so the LLM never wastes tokens/time regenerating References
+            ref_m = re.search(
+                r"(^##\s*(?:\d+\.\s*)?(?:(?:Key|Selected|Academic|Core)\s+)?(?:References|Bibliography|Works Cited)[^\n]*\n.*)$",
+                pre_reconciled,
+                flags=re.IGNORECASE | re.MULTILINE | re.DOTALL,
+            )
+            body_only = pre_reconciled[: ref_m.start()].strip() if ref_m else pre_reconciled
+            refs_tail = ref_m.group(1).strip() if ref_m else ""
+
             if mode == "lecturer_fix":
                 track_bank = get_track_reference_bank(programme, course_title=course_title or topic)
-                live_doi_note = ""
+                doi_lines = [f"- {entry}" for entry in verified_pool_entries[:5]]
+                live_doi_note = (
+                    "\nVERIFIED PEER-REVIEWED LITERATURE WITH REAL DOIs (USE ONLY THESE IF ADDING EMPIRICAL STUDIES):\n"
+                    + "\n".join(doi_lines)
+                    if doi_lines
+                    else ""
+                )
                 goal_line = (
-                    "MODE: MASTER LECTURER DOCUMENT CORRECTION MODE.\n"
-                    f"SPECIFIC AUDITOR CORRECTIONS TO APPLY:\n{refinement_goal or 'Fix all clinical/technical inaccuracies, remove unsupported statistics or invented policy deadlines, ensure every in-text citation has a matching complete reference in the bibliography, and calibrate prose clearly to the student academic level.'}"
+                    "MODE: FAST SURGICAL LECTURER CORRECTION MODE (BODY SECTIONS ONLY).\n"
+                    f"SPECIFIC AUDITOR CORRECTIONS TO APPLY:\n{refinement_goal or 'Deepen critical appraisal, strengthen Ghanaian statutory/clinical grounding, and verify all in-text citations.'}"
                     f"\n{track_bank}"
                     f"{live_doi_note}"
                 )
                 rules_block = "\n".join([
-                    "STRICT DOCUMENT CORRECTION RULES (CONSERVATIVE, COMPLETE & ACCURATE):",
-                    "1. MANDATORY COMPLETE REFERENCES SECTION (CRITICAL): You MUST end the paper with the complete '## 6. References' section containing 6 to 8 formatted APA 7th references matching EVERY in-text citation in the body. NEVER stop early or omit the References section.",
-                    "2. Correct factual, clinical, medical terminology (e.g., cardi/o, hepat/o), statutory (Act 857, Act 843), and grammatical errors.",
-                    "3. Remove any fabricated percentages, invented pilot studies, or guessed statutory section numbers (§ 12, § 15)—and NEVER invent a new citation or fake study to satisfy an auditor suggestion; replace unsupported quantitative claims with accurate qualitative analysis grounded in the verified references.",
-                    f"4. Ensure 100% two-way citation parity in {citation_style}: every source cited in the text MUST appear as a complete bibliographic entry in References, and every entry in References MUST be cited in the text.",
-                    f"5. Calibrate writing to an articulate {programme} ({level}) student—clear, accurate, and defensible without unnecessarily convoluted vocabulary.",
-                    "6. Format every entry in Section 6 References strictly in APA 7th Edition with italicized book/journal titles using single asterisks (*Title*), alphabetical order, and real DOIs from the verified list above where applicable—never invent URLs or DOIs.",
-                    "7. Strengthen critical appraisal in Section 3 by explicitly evaluating Ghanaian clinical/system limitations, interoperability or resource bottlenecks, empirical evidence, and counter-arguments alongside benefits.",
-                    "8. Output ONLY the complete corrected assignment markdown—no conversational intro or outro.",
+                    "STRICT SURGICAL CORRECTION RULES:",
+                    "1. Revise ONLY the body sections below (Sections 1 to 5)—DO NOT output a References section (References are compiled automatically from your citations).",
+                    "2. Deepen critical appraisal in Sections 3, 4, and 5 using the Evidence Triad: Formal Claim -> Verified Source Mechanism -> Ghanaian Health-System Constraints & Application.",
+                    "3. Remove any fabricated percentages, invented ROI numbers, or fictitious agencies; cite ONLY real verified sources from the Vault or DOI list above.",
+                    f"4. Calibrate prose to an articulate {programme} ({level}) university student.",
+                    "5. Preserve all '##' and '###' headings and markdown tables cleanly. Output ONLY the revised body markdown.",
                 ])
-                temp = 0.25
+                temp = 0.22
             else:
                 goal_line = (
                     f"SPECIFIC STUDENT REVISION REQUEST: {refinement_goal}"
                     if refinement_goal
-                    else f"SPECIFIC REVISION GOAL: Eliminate stiff AI cadence, vary sentence structure naturally, convert mechanical bullet dumps into flowing academic paragraphs where appropriate, and make the voice sound like an authentic, knowledgeable {programme} ({level}) student."
+                    else f"SPECIFIC REVISION GOAL: Eliminate stiff AI cadence, vary sentence structure naturally, and make the voice sound like an authentic, knowledgeable {programme} ({level}) student."
                 )
                 rules_block = "\n".join([
                     "STRICT PRESERVATION & HUMANIZATION RULES:",
-                    "1. Keep ALL '##' and '###' section headings, markdown tables, factual/clinical accuracy, and approximate word length intact.",
-                    f"2. Preserve every in-text citation and ensure the complete {citation_style} References section at the end matches every in-text citation.",
-                    "3. Vary sentence openings and lengths naturally so no three consecutive sentences follow the same template.",
-                    "4. Never use AI buzzwords ('delve', 'tapestry', 'paramount', 'pivotal', 'underscore', 'lifeblood', 'myriad', 'plethora', 'healthcare landscape').",
-                    "5. Output ONLY the revised assignment markdown—no conversational intro or outro.",
+                    "1. Revise ONLY the body sections below—preserve all '##' and '###' headings, tables, factual accuracy, and every in-text citation.",
+                    "2. Vary sentence openings and lengths naturally; avoid AI buzzwords ('delve', 'tapestry', 'paramount', 'pivotal', 'underscore', 'lifeblood', 'myriad', 'plethora').",
+                    "3. Output ONLY the revised body markdown—no intro, outro, or References section.",
                 ])
-                temp = 0.52
+                temp = 0.45
 
             prompt = "\n\n".join([
                 f"You are an experienced Ghanaian Tertiary Academic Writing Editor mentoring a {programme} ({level}) student.",
                 goal_line,
                 rules_block,
-                f"DRAFT TO REVISE:\n{content}",
+                f"BODY DRAFT TO REVISE:\n{body_only}",
             ])
 
-            revised, _ = _call_deep_research_llm(
+            revised_body, _ = _call_deep_research_llm(
                 system_prompt=(
                     "You are an expert Ghanaian tertiary academic editor and subject-matter reviewer. "
-                    "Produce clean, accurate, level-appropriate university student prose while preserving all headings, tables, and verified citations."
+                    "Produce clean, evidence-based, level-appropriate university student prose while preserving all headings, tables, and verified citations."
                 ),
                 user_prompt=prompt,
-                max_tokens=7200,
+                max_tokens=4200,
                 temperature=temp,
                 disable_search=True,
             )
 
-            if not revised:
+            if not revised_body:
                 return Response(
                     {"detail": "Document refinement could not complete right now. Please retry."},
                     status=status.HTTP_502_BAD_GATEWAY,
                 )
 
-            cleaned = _sanitize_references_and_citations(_humanize_academic_prose(revised), citation_style)
-            # Safety net: if LLM truncated before writing References, re-attach original References section
-            if not re.search(r"(?im)^##\s*(?:6\.\s*)?References\b", cleaned):
-                orig_ref_m = re.search(r"(?im)(^##\s*(?:6\.\s*)?References\b.*)", content, flags=re.DOTALL)
-                if orig_ref_m:
-                    cleaned = cleaned.rstrip() + "\n\n" + orig_ref_m.group(1).strip()
-                    cleaned = _sanitize_references_and_citations(cleaned, citation_style)
+            # Strip any accidental References section emitted by LLM and re-attach reconciled References
+            revised_body_clean = re.sub(
+                r"(^##\s*(?:\d+\.\s*)?(?:(?:Key|Selected|Academic|Core)\s+)?(?:References|Bibliography|Works Cited)[^\n]*\n.*)$",
+                "",
+                revised_body.strip(),
+                flags=re.IGNORECASE | re.MULTILINE | re.DOTALL,
+            ).strip()
+
+            merged = f"{revised_body_clean}\n\n{refs_tail}".strip() if refs_tail else revised_body_clean
+            cleaned = _sanitize_references_and_citations(
+                _humanize_academic_prose(merged),
+                citation_style,
+                verified_pool=verified_pool_entries,
+            )
             return Response(
                 {
                     "content": cleaned,
@@ -2020,6 +2191,7 @@ class AssignmentHumanizeView(APIView):
                 {"detail": f"Document correction error ({type(exc).__name__}): {str(exc)[:220]}"},
                 status=status.HTTP_503_SERVICE_UNAVAILABLE,
             )
+
 
 class AssignmentSectionExpandView(APIView):
     """Expands and deepens a single target '##' section inside an existing assignment while preserving all other sections and citations."""
