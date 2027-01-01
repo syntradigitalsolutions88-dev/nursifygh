@@ -1210,9 +1210,9 @@ def _call_deep_research_llm(
     gemini_key = (os.getenv("GEMINI_API_KEY") or "").strip()
     if gemini_key:
         for g_model in (
-            "gemini-flash-lite-latest",
             "gemini-2.0-flash",
-            "gemini-3.5-flash-lite",
+            "gemini-flash-lite-latest",
+            "gemini-2.5-flash",
             "gemma-4-31b-it",
         ):
             g_url = f"https://generativelanguage.googleapis.com/v1beta/models/{g_model}:generateContent"
@@ -1222,8 +1222,7 @@ def _call_deep_research_llm(
         logger.warning("Deep Research LLM skipped: no API keys configured.")
         return None, None
 
-    if json_mode or disable_search:
-        candidates.sort(key=lambda item: 0 if item[0] == 'gemini' else 1)
+    candidates.sort(key=lambda item: 0 if item[0] == 'gemini' else 1)
     deduped_cands: list[tuple[str, str, str, str]] = []
     seen_models: set[tuple[str, str, str]] = set()
     for item in candidates:
@@ -1260,8 +1259,8 @@ def _call_deep_research_llm(
             elif disable_search:
                 if "gemini-2.5" in model:
                     gemini_payload["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}
-            elif not model.startswith("gemma-"):
-                gemini_payload["tools"] = [{"google_search": {}}]
+            elif not model.startswith("gemma-") and "gemini-2.5" in model:
+                gemini_payload["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}
 
             sep = "&" if "?" in api_url else "?"
             full_url = f"{api_url}{sep}key={api_key}" if "key=" not in api_url else api_url
@@ -1272,7 +1271,7 @@ def _call_deep_research_llm(
                 method="POST",
             )
             try:
-                with urllib.request.urlopen(req, timeout=(15 if json_mode else 38)) as resp:
+                with urllib.request.urlopen(req, timeout=(14 if json_mode else 22)) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                     cands = data.get("candidates") or []
                     if cands:
@@ -1286,10 +1285,11 @@ def _call_deep_research_llm(
                 logger.warning("Gemini Deep Research (%s) failed (%s): %s — failing over", model, type(exc).__name__, exc)
             continue
 
+        effective_max_tokens = min(int(max_tokens or 6000), 6500) if "api.groq.com" in api_url else max_tokens
         payload = {
             "model": model,
             "temperature": temperature,
-            "max_tokens": max_tokens,
+            "max_tokens": effective_max_tokens,
             "frequency_penalty": 0.25,
             "presence_penalty": 0.2,
             "messages": [
@@ -1310,7 +1310,7 @@ def _call_deep_research_llm(
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=(15 if json_mode else 38)) as resp:
+            with urllib.request.urlopen(req, timeout=(14 if json_mode else 22)) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 choices = data.get("choices") or []
                 if choices:
