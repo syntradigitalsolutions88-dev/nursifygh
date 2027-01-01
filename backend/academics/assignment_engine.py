@@ -468,7 +468,8 @@ def _sanitize_references_and_citations_base(text: str, citation_style: str = "AP
         else:
             cited_only.append(entry)
     final_refs = cited_only if len(cited_only) >= 5 else normalized
-    final_refs.sort(key=lambda s: re.sub(r"^[^A-Za-z0-9]+", "", s).lower())
+    final_refs = [re.sub(r"^(?:\[\d+\]|\d+[.)]|[-*•])\s+", "", s.strip()) for s in final_refs if s.strip()]
+    final_refs.sort(key=lambda s: re.sub(r"^[^A-Za-z]+", "", s).lower())
     return f"{body_part}\n\n{heading_line}\n" + "\n".join(final_refs)
 
 
@@ -565,7 +566,7 @@ def _auto_inject_missing_references(
     candidate_pool = _extract_vault_entries() + (extra_pool or [])
     existing_blob = "\n".join(ref_lines).lower()
     updated_body = body_text
-    updated = list(ref_lines)
+    updated = [re.sub(r"^(?:\[\d+\]|\d+[.)]|[-*•])\s+", "", ln.strip()) for ln in ref_lines if ln.strip()]
 
     # 1. Two-way statutory parity for Ghanaian Acts (inject parenthetical in body AND entry in References)
     act_year_map = {
@@ -577,14 +578,12 @@ def _auto_inject_missing_references(
     }
     for act_num, act_yr in act_year_map.items():
         if re.search(rf"\bAct\s+{act_num}\b", updated_body, flags=re.IGNORECASE):
-            # Ensure matching Republic of Ghana entry is in References
             if f"act {act_num}" not in existing_blob:
                 for cand in candidate_pool:
                     if f"act {act_num}" in cand.lower():
                         updated.append(cand)
                         existing_blob += "\n" + cand.lower()
                         break
-            # Ensure first mention of Act <num> in body text carries (Republic of Ghana, <year>)
             paren_pat = rf"(\(Act\s+{act_num}\))(?!\s*\(Republic of Ghana,\s*{act_yr}\))"
             if re.search(paren_pat, updated_body, flags=re.IGNORECASE):
                 updated_body = re.sub(
@@ -653,10 +652,6 @@ def _auto_inject_missing_references(
 
     return updated_body, updated
 
-
-_LIVE_REF_CACHE: dict[str, list[dict]] = {}
-
-
 def _get_cached_live_references(query: str, limit: int = 6) -> list[dict]:
     """Fetch and cache live Crossref/OpenAlex peer-reviewed works so re-audits and fixes are instantaneous."""
     key = f"{query.strip().lower()[:140]}::{limit}"
@@ -694,77 +689,6 @@ def _extract_vault_entries() -> list[str]:
         if m:
             entries.append(m.group(1).strip())
     return entries
-
-
-def _auto_inject_missing_references(body_text: str, ref_lines: list[str], extra_pool: list[str] | None = None) -> list[str]:
-    """Deterministically inject verified bibliographic entries for any in-text citation missing from References."""
-    candidate_pool = _extract_vault_entries() + (extra_pool or [])
-    existing_blob = "\n".join(ref_lines).lower()
-    updated = list(ref_lines)
-
-    act_year_map = {
-        "857": "2013",
-        "843": "2012",
-        "851": "2012",
-        "852": "2012",
-        "651": "2003",
-    }
-    for act_num, act_yr in act_year_map.items():
-        if re.search(rf"\bAct\s+{act_num}\b", body_text, flags=re.IGNORECASE):
-            if f"act {act_num}" not in existing_blob:
-                for cand in candidate_pool:
-                    if f"act {act_num}" in cand.lower():
-                        updated.append(cand)
-                        existing_blob += "\n" + cand.lower()
-                        break
-
-    cited_pairs: list[tuple[str, str]] = []
-    for m in re.finditer(r"\(([A-Z][A-Za-z&.,'\-\s]{1,65}?),\s*((?:19|20)\d{2})[a-z]?\)", body_text):
-        lead = re.split(r"[,&]|\bet\s+al\b|\band\b", m.group(1))[0].strip().lower()
-        if len(lead) >= 3:
-            cited_pairs.append((lead, m.group(2)))
-    for m in re.finditer(r"\b([A-Z][A-Za-z&'\-\s]{2,55}?)\s*\(((?:19|20)\d{2})[a-z]?\)", body_text):
-        lead = re.split(r"[,&]|\bet\s+al\b|\band\b", m.group(1))[0].strip().lower()
-        if len(lead) >= 3:
-            cited_pairs.append((lead, m.group(2)))
-
-    alias_map = {
-        "who": "world health organization",
-        "ghs": "ghana health service",
-        "moh": "ministry of health, ghana",
-        "ministry of health": "ministry of health, ghana",
-        "n&mc": "nursing and midwifery council of ghana",
-        "nursing and midwifery council": "nursing and midwifery council of ghana",
-        "ahpc": "allied health professions council",
-        "mdc": "medical and dental council",
-    }
-
-    seen_added: set[str] = set()
-    for raw_lead, yr in cited_pairs:
-        norm_lead = alias_map.get(raw_lead, raw_lead)
-        already = any(
-            norm_lead.split()[0] in r.lower() and f"({yr}" in r.lower()
-            for r in updated
-        )
-        if already:
-            continue
-        matched_entry = None
-        for cand in candidate_pool:
-            cand_low = cand.lower()
-            if norm_lead.split()[0] in cand_low and f"({yr}" in cand_low:
-                matched_entry = cand
-                break
-        if not matched_entry and "world health" in norm_lead and yr in {"2021", "2022"}:
-            for cand in candidate_pool:
-                if "global strategy on digital health" in cand.lower():
-                    matched_entry = cand
-                    break
-        if matched_entry and matched_entry.lower() not in seen_added:
-            updated.append(matched_entry)
-            seen_added.add(matched_entry.lower())
-            existing_blob += "\n" + matched_entry.lower()
-
-    return updated
 
 
 def _format_harvard_entry(ln: str) -> str:
@@ -878,7 +802,8 @@ def _sanitize_references_and_citations(
             cited_only.append(entry)
 
     final_refs = cited_only if len(cited_only) >= 5 else deduped
-    final_refs.sort(key=lambda s: re.sub(r"^[^A-Za-z0-9]+", "", s).lower())
+    final_refs = [re.sub(r"^(?:\[\d+\]|\d+[.)]|[-*•])\s+", "", s.strip()) for s in final_refs if s.strip()]
+    final_refs.sort(key=lambda s: re.sub(r"^[^A-Za-z]+", "", s).lower())
     return f"{b_txt.rstrip()}\n\n{heading_line}\n" + "\n".join(final_refs)
 def _humanize_academic_prose(text: str) -> str:
     """Scrubs AI clichés, @ symbols, emojis, em-dashes, contractions, and informal syntax for university submission."""
@@ -1933,7 +1858,7 @@ class CitationBuildView(APIView):
             live_verified_block = (
                 "CLOSED-BOOK PEER-REVIEWED DOI LITERATURE (REAL VERIFIED ARTICLES — USE 3 TO 4 OF THESE IN YOUR ANALYSIS AND REFERENCES):\n"
                 + "\n".join(formatted_live)
-                + "\nEVIDENCE-BASED TECHNICAL & GOVERNANCE DEPTH RULE: Cite ONLY from the Verified Vault and this Peer-Reviewed DOI Packet. Structure every analytical paragraph using the Evidence Triad: (1) Formal Academic Claim -> (2) Specific Mechanism/Finding from a Verified Source -> (3) Ghanaian Health-System Technical & Operational Depth (explicitly addressing interoperability/HL7 FHIR legacy constraints, rural and district-level implementation bottlenecks—including unstable internet bandwidth, intermittent power supply, legacy non-interoperable facility systems versus HL7 FHIR/ICD-10/11 standards, Health Information Officer staffing gaps, role-based access controls, encryption, informed consent workflows, and NITA/DPC governance)."
+                + "\nEVIDENCE-BASED TECHNICAL & GOVERNANCE DEPTH RULE: Cite ONLY from the Verified Vault and this Peer-Reviewed DOI Packet. Structure every analytical paragraph using the Evidence Triad: (1) Formal Academic Claim -> (2) Specific Mechanism/Finding from a Verified Source -> (3) Ghanaian Health-System Technical & Operational Depth (explicitly addressing interoperability/HL7 FHIR legacy constraints, rural and district-level implementation bottlenecks—including unstable internet bandwidth, intermittent power supply, legacy non-interoperable facility systems versus HL7 FHIR/ICD-10/11 standards, Health Information Officer staffing gaps, role-based access controls, encryption, informed consent workflows, and national ICT governance—explicitly discussing the National Information Technology Agency (NITA) for public-sector e-government interoperability standards and the Data Protection Commission (DPC) for statutory patient data protection oversight under Act 843)."
             )
 
         prompt = "\n\n".join([
