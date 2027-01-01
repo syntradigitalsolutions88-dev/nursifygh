@@ -304,7 +304,7 @@ function reconcileExportReferencesAndCitations(markdown: string): string {
     const seen = new Set<string>()
     for (const raw of rawLines) {
         let stripped = raw.replace(/^(?:\[\d+\]|\d+[.)]|[-*•])\s+/, "").trim()
-        stripped = stripped.replace(/,[\s\u00a0\u202f]+and[\s\u00a0\u202f]+(?=[A-Z][A-Za-z'-]+,[\s\u00a0\u202f]*[A-Z]\.)/g, ", & ")
+        stripped = stripped.replace(/,\s+and\s+(?=[A-Z][^()]{1,45}\((?:19|20)\d{2})/gu, ", & ")
         const sig = stripped.toLowerCase().replace(/\s+/g, " ")
         if (stripped && !seen.has(sig)) {
             seen.add(sig)
@@ -379,13 +379,17 @@ function reconcileExportReferencesAndCitations(markdown: string): string {
             const hasParen = new RegExp(`Act\\s+${actNum}\\)?\\s*\\(Republic of Ghana,\\s*${yrTag}\\)`, "i").test(bodyPart)
             if (!hasParen) {
                 bodyPart = bodyPart.replace(
-                    new RegExp(`(\\(Act\\s+${actNum}\\)|\\bAct\\s+${actNum}\\b)(?!\\s*\\(Republic of Ghana)`, "i"),
+                    new RegExp(`(\\(Act\\s+${actNum}\\)|\\bAct\\s+${actNum}\\b)(?!\\s*\\(Republic of Ghana)`, "iu"),
                     `$1 (Republic of Ghana, ${yrTag})`,
                 )
             }
         }
     }
 
+    bodyPart = bodyPart.replace(
+        /(\(Republic of Ghana,\s*(?:19|20)\d{2}[a-z]?\))(?:\s*\1)+/giu,
+        "$1",
+    )
     return `${bodyPart}\n\n${headingLine}\n${finalRefs.join("\n")}`
 }
 
