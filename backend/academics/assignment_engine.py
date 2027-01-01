@@ -2262,8 +2262,17 @@ class AssignmentHumanizeView(APIView):
             if mode == "lecturer_fix":
                 track_bank = get_track_reference_bank(programme, course_title=course_title or topic)
                 doi_lines = [f"- {entry}" for entry in verified_pool_entries[:5]]
+                anti_fab_guard = (
+                    "\nSTRICT ANTI-FABRICATION & CLINICAL ACCURACY RULE IN REVISIONS:\n"
+                    "- NEVER invent unverified regional outbreak statistics, fabricated hospital case studies, or guessed response timelines "
+                    "(e.g., 'in 2021 Upper West Region... within 48 hours'). Ground all applied examples qualitatively in verified national "
+                    "systems (LHIMS, DHIMS2, NHIS) and existing cited references.\n"
+                    "- Use ONLY clinically authentic medical terms (e.g., hypertension, hepatomegaly, bradycardia, pneumonitis, nephritis)—"
+                    "never invent malformed morpheme hybrids.\n"
+                )
                 live_doi_note = (
-                    "\nVERIFIED PEER-REVIEWED LITERATURE WITH REAL DOIs (USE ONLY THESE IF ADDING EMPIRICAL STUDIES):\n"
+                    anti_fab_guard
+                    + "\nVERIFIED PEER-REVIEWED LITERATURE WITH REAL DOIs (USE ONLY THESE IF ADDING EMPIRICAL STUDIES):\n"
                     + "\n".join(doi_lines)
                     if doi_lines
                     else ""
