@@ -480,13 +480,19 @@ def detect_assignment_programme_scope(
     if mode in ("general_course", "general", "subject_only"):
         return "general_course"
 
+    code_upper = str(course_code or "").upper()
+    if re.search(r"\b(?:BHIM|HIM|NUR|RGN|MID|RMW|RPN|CHN|NAC|NAP|BMLS|MLS|PA|HEP|NUT|CMH|DCE|PHAR|MED|MBCHB)\b", code_upper):
+        return "programme_specific"
+
     prof = resolve_program_profile(program=programme)
     haystack = f"{course_code} {course_title} {topic} {extra_instructions}".lower()
     if any(kw in haystack for kw in PROGRAMME_SPECIFIC_KEYWORDS_BY_CODE.get(prof["program_code"], ())):
         return "programme_specific"
+    if any(kw in haystack for kws in PROGRAMME_SPECIFIC_KEYWORDS_BY_CODE.values() for kw in kws):
+        return "programme_specific"
     if any(kw in haystack for kw in GENERAL_COURSE_KEYWORDS):
         return "general_course"
-    if re.search(r"\b(?:HRM|MGT|MGMT|COMM|ENGL|SOC|PSYC|ECON|ICT|COMP|ETH|PHIL|ENTR|RES|STAT)\b", str(course_code or "").upper()):
+    if re.search(r"\b(?:HRM|MGT|MGMT|COMM|ENGL|SOC|PSYC|ECON|ICT|COMP|ETH|PHIL|ENTR|RES|STAT)\b", code_upper):
         return "general_course"
     return "programme_specific"
 

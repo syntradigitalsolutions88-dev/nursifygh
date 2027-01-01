@@ -1995,6 +1995,8 @@ class AssignmentIntegrityCoachView(APIView):
                 course_code=course_code,
                 course_title=course_title,
                 programme=programme,
+                extra_instructions=extra_instructions,
+                requested_mode=str(data.get("programme_focus_mode") or "auto").strip().lower(),
             )
             scope_note = (
                 "COURSE SCOPE: General / non-clinical university course — evaluate strictly on the course subject matter without penalising for omitting unrelated clinical/HIM jargon."
