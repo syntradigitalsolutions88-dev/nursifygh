@@ -1256,13 +1256,17 @@ def _call_deep_research_llm(
 
     if json_mode or disable_search:
         candidates.sort(key=lambda item: 0 if item[0] == 'gemini' else 1)
-    seen: set[tuple[str, str, str]] = set()
-    for kind, api_url, api_key, model in candidates:
-        sig = (kind, api_key[:10], model)
-        if sig in seen:
-            continue
-        seen.add(sig)
+    deduped_cands: list[tuple[str, str, str, str]] = []
+    seen_models: set[tuple[str, str]] = set()
+    for item in candidates:
+        msig = (item[0], item[3])
+        if msig not in seen_models:
+            seen_models.add(msig)
+            deduped_cands.append(item)
+    if json_mode:
+        deduped_cands = [c for c in deduped_cands if not c[3].startswith("gemma-")][:3]
 
+    for kind, api_url, api_key, model in deduped_cands:
         if kind == "gemini":
             gemini_payload: dict = {
                 "systemInstruction": {"parts": [{"text": system_prompt}]},
@@ -1273,9 +1277,8 @@ def _call_deep_research_llm(
                 },
             }
             if json_mode:
-                gemini_payload["generationConfig"]["responseMimeType"] = "application/json"
-                if "gemini-2.5" in model:
-                    gemini_payload["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}
+                if not model.startswith("gemma-"):
+                    gemini_payload["generationConfig"]["responseMimeType"] = "application/json"
                 if "gemini-2.5" in model:
                     gemini_payload["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}
             elif disable_search:
@@ -1293,7 +1296,7 @@ def _call_deep_research_llm(
                 method="POST",
             )
             try:
-                with urllib.request.urlopen(req, timeout=(28 if json_mode else 40)) as resp:
+                with urllib.request.urlopen(req, timeout=(14 if json_mode else 35)) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                     cands = data.get("candidates") or []
                     if cands:
@@ -2086,7 +2089,7 @@ class AssignmentIntegrityCoachView(APIView):
 
             import time as _time
             raw_json = ""
-            for _attempt in range(2):
+            for _attempt in range(1):
                 raw_json, _ = _call_deep_research_llm(
                     system_prompt=(
                         "You are the NursifyGH Master Academic Assessment & Grading Engine for Ghanaian nursing, midwifery, and allied health institutions. "
