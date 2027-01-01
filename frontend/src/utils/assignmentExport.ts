@@ -1849,13 +1849,11 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
                 const hdrBorders = isHdr
                     ? `<w:tcBorders><w:bottom w:val="double" w:sz="6" w:space="0" w:color="000000"/></w:tcBorders>`
                     : ""
-                const color = `<w:color w:val="000000"/>`
-                const bold = isHdr ? `<w:b/>` : ""
+                const cellRuns = buildDocxInlineRuns(txt, rFonts, tableHalfPts, isHdr)
                 return (
                     `<w:tc><w:tcPr><w:tcW w:w="${colDxa}" w:type="dxa"/>${hdrBorders}</w:tcPr>` +
                     `<w:p><w:pPr><w:spacing w:after="40" w:line="240" w:lineRule="auto"/></w:pPr>` +
-                    `<w:r><w:rPr>${rFonts}${bold}${color}<w:sz w:val="${tableHalfPts}"/><w:szCs w:val="${tableHalfPts}"/></w:rPr>` +
-                    `<w:t xml:space="preserve">${escapeXml(txt)}</w:t></w:r></w:p></w:tc>`
+                    `${cellRuns}</w:p></w:tc>`
                 )
             }).join("")
             const trPr = isHdr ? `<w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>` : `<w:trPr><w:cantSplit/></w:trPr>`

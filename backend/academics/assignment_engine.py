@@ -470,6 +470,8 @@ def _sanitize_references_and_citations_base(text: str, citation_style: str = "AP
     final_refs = cited_only if len(cited_only) >= 5 else normalized
     final_refs = [re.sub(r"^(?:\[\d+\]|\d+[.)]|[-*•])\s+", "", s.strip()) for s in final_refs if s.strip()]
     if "apa" in style_low:
+        final_refs = [re.sub(r",\s+and\s+(?=[A-Z][^()]{1,45}\((?:19|20)\d{2})", ", & ", s) for s in final_refs]
+    if "apa" in style_low:
         final_refs = [re.sub(r"^([A-Z][^()]+?),\s+and\s+([A-Z][^()]+?\(\d{4})", r"\1, & \2", s) for s in final_refs]
     final_refs.sort(key=lambda s: re.sub(r"^[^A-Za-z]+", "", s).lower())
     return f"{body_part}\n\n{heading_line}\n" + "\n".join(final_refs)

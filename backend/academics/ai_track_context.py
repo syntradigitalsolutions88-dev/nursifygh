@@ -576,7 +576,12 @@ def get_track_reference_bank(*args, **kwargs) -> str:
     extra_pos = " ".join(str(a) for a in args[1:] if a)
     programme_scope = str(kwargs.get("programme_scope") or "").strip().lower()
     course_title = str(kwargs.get("course_title") or "").strip()
-    if programme_scope == "general_course":
+    raw_probe = f"{programme_or_council} {extra_pos} {course_title}".strip().lower()
+    is_health_subject = bool(re.search(
+        r"\b(?:bhim|med|nur|mid|phar|mls|bmls|health\s+information|him|medical|terminology|anatomy|physiology|pathology|clinical|nursing|midwifery|epidemiology|biostatistics|public\s+health|laboratory|pharmacy)\b",
+        raw_probe,
+    ))
+    if programme_scope == "general_course" and not is_health_subject:
         return (
             "VERIFIED REFERENCE BANK — GENERAL & MANAGEMENT COURSES (SELECT ONLY 5 TO 7 SOURCES RELEVANT TO THE COURSE — NEVER INVENT URLS):\n"
             "1. Robbins, S. P., & Judge, T. A. (2022). Organizational behavior (19th ed.). Pearson.\n"
