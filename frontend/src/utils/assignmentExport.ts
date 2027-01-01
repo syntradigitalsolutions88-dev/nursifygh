@@ -304,7 +304,7 @@ function reconcileExportReferencesAndCitations(markdown: string): string {
     const seen = new Set<string>()
     for (const raw of rawLines) {
         let stripped = raw.replace(/^(?:\[\d+\]|\d+[.)]|[-*•])\s+/, "").trim()
-        stripped = stripped.replace(/^([A-Z][^()]+?),[\s\u00a0\u202f]+and[\s\u00a0\u202f]+([A-Z][^()]+?\(\d{4})/, "$1, & $2")
+        stripped = stripped.replace(/,[\s\u00a0\u202f]+and[\s\u00a0\u202f]+(?=[A-Z][A-Za-z'-]+,[\s\u00a0\u202f]*[A-Z]\.)/g, ", & ")
         const sig = stripped.toLowerCase().replace(/\s+/g, " ")
         if (stripped && !seen.has(sig)) {
             seen.add(sig)
@@ -360,7 +360,7 @@ function reconcileExportReferencesAndCitations(markdown: string): string {
             if (actMatch && author.includes("republic of ghana")) {
                 const actNum = actMatch[1]
                 bodyPart = bodyPart.replace(
-                    new RegExp(`(Act[\\s\\u00a0\\u202f]+${actNum}[^\n]{0,420}?\\(Republic of Ghana,[\\s\\u00a0\\u202f]*)${yr}[a-z]?(\\))`, "gi"),
+                    new RegExp(`(Act[\\s\\u00a0\\u202f]+${actNum}[^\n]*?\\(Republic of Ghana,[\\s\\u00a0\\u202f]*)${yr}[a-z]?(\\))`, "gi"),
                     `$1${yr}${letter}$2`,
                 )
             }
