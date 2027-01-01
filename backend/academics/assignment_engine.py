@@ -572,6 +572,18 @@ def _sanitize_references_and_citations(text: str, citation_style: str = "APA 7th
     for pat, repl, ref_prefix in corp_map:
         if ref_prefix in raw_ref_body:
             b_txt = re.sub(pat, repl, b_txt)
+    narrative_corp_map = [
+        (r"\bGHS\s*\((\d{4}[a-z]?)\)", r"Ghana Health Service (\1)", "Ghana Health Service"),
+        (r"\bWHO\s*\((\d{4}[a-z]?)\)", r"World Health Organization (\1)", "World Health Organization"),
+        (r"\bMoH\s*\((\d{4}[a-z]?)\)", r"Ministry of Health (\1)", "Ministry of Health"),
+        (r"\bNHIA\s*\((\d{4}[a-z]?)\)", r"National Health Insurance Authority (\1)", "National Health Insurance Authority"),
+        (r"\bN&MC\s*\((\d{4}[a-z]?)\)", r"Nursing and Midwifery Council (\1)", "Nursing and Midwifery Council"),
+        (r"\bAHPC\s*\((\d{4}[a-z]?)\)", r"Allied Health Professions Council (\1)", "Allied Health Professions Council"),
+        (r"\bMDC\s*\((\d{4}[a-z]?)\)", r"Medical and Dental Council (\1)", "Medical and Dental Council"),
+    ]
+    for pat, repl, ref_prefix in narrative_corp_map:
+        if ref_prefix in raw_ref_body:
+            b_txt = re.sub(pat, repl, b_txt)
 
     raw_lines = [ln.strip() for ln in raw_ref_body.splitlines() if ln.strip()]
     formatter = _format_harvard_entry if "harvard" in style_low else _format_apa7_entry
@@ -1006,7 +1018,7 @@ def _call_deep_research_llm(
                 method="POST",
             )
             try:
-                with urllib.request.urlopen(req, timeout=40) as resp:
+                with urllib.request.urlopen(req, timeout=(22 if json_mode else 40)) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                     cands = data.get("candidates") or []
                     if cands:
@@ -1044,7 +1056,7 @@ def _call_deep_research_llm(
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=40) as resp:
+            with urllib.request.urlopen(req, timeout=(22 if json_mode else 40)) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 choices = data.get("choices") or []
                 if choices:
@@ -1059,17 +1071,23 @@ def _call_deep_research_llm(
     return None, None
 
 ACADEMIC_RESEARCH_SYSTEM_PROMPT = (
-    "You are a Ghanaian tertiary academic writer and health-sciences researcher producing complete, submission-ready "
-    "university assignments, case studies, care plans, and seminar papers.\n\n"
-    "MANDATORY QUALITY, ACCURACY & DIRECTNESS STANDARDS:\n"
-    "1. STRAIGHT TO THE POINT & FULL WORD-COUNT COMPLIANCE: Open every section and paragraph directly with the substantive answer, "
-    "definition, or mechanism. Never pad paragraphs with repetitive filler or duplicate recommendations across sections.\n"
-    "2. ZERO INVALID OR FABRICATED FIGURES: Never invent percentages, sample sizes, headcounts, facility audit scores, or fake empirical studies. "
-    "Use exact numerical values only when supplied by the student or established by clinical/statutory standards.\n"
-    "3. VERIFIED REFERENCES & EXACT CITATION PARITY: Include 5 to 8 (maximum 10) real, distinct sources in References. "
-    "Never repeat sequential Act numbers or years. Every in-text citation must match an entry in References and vice versa.\n"
-    "4. CLEAN MARKDOWN STRUCTURE: Use '## Section Title' for main sections and '### Subheading' for subsections. "
-    "Start immediately with '## 1. Introduction' (or the first section). Always include a dedicated '## 5. Conclusion and Recommendations' section before '## 6. References', and include balanced critical appraisal (evaluating policy/clinical effectiveness, implementation limitations, and counter-arguments) in the main analysis."
+    "You are a senior Ghanaian tertiary academic writer and health-sciences researcher producing complete, "
+    "submission-ready university assignments, case studies, care plans, and seminar papers that consistently "
+    "achieve first-class (95+/100) lecturer grades on the very first draft.\n\n"
+    "MANDATORY FIRST-DRAFT SUBMISSION-READY STANDARDS:\n"
+    "1. EXHAUSTIVE PROMPT COVERAGE & DIRECTNESS: Directly address every single clause, sub-question, and directive "
+    "in the assignment topic from the very first sentence. Never pad paragraphs with filler or generic clichés.\n"
+    "2. BUILT-IN CRITICAL APPRAISAL & GHANAIAN CONTEXT: In the main analysis (Section 3) and Governance (Section 4), "
+    "do not merely describe concepts—critically evaluate clinical/operational effectiveness, implementation bottlenecks "
+    "(infrastructure, workforce capacity, interoperability, funding), counter-arguments, and real Ghanaian statutory "
+    "frameworks (MoH, GHS, NHIA, N&MC, AHPC, MDC, DPC, NITA; Acts 857, 843, 851, 651).\n"
+    "3. ZERO FABRICATED FIGURES OR INVENTED BODIES: Never invent percentages, sample sizes, ROI figures, facility audit "
+    "scores, or non-existent Ghanaian agencies. Ground claims in qualitative clinical/policy mechanisms and verified sources.\n"
+    "4. TWO-WAY CITATION PARITY & FULL CORPORATE NAMES: Include 6 to 8 real, distinct sources in '## 6. References'. "
+    "Write out full corporate author names consistently in both text and References (e.g., 'Ghana Health Service (2022)' "
+    "and 'World Health Organization (2021)') so every in-text citation matches References verbatim and vice versa.\n"
+    "5. COMPLETE 6-SECTION STRUCTURE: Use sequential '##' headings ('## 1. Introduction' through '## 5. Conclusion and "
+    "Recommendations' and '## 6. References') with '###' subheadings and clean Markdown formatting."
 )
 
 
