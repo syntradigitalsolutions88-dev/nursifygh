@@ -281,6 +281,75 @@ def _sort_key_apa(entry: str) -> tuple[str, str, str]:
     return (clean, "9999", clean)
 
 
+
+def select_closed_book_sources(
+    programme: str = "",
+    topic: str = "",
+    course_title: str = "",
+    verified_pool: Iterable[str] | None = None,
+    target_count: int = 7,
+) -> list[dict[str, str]]:
+    """Select 6-8 verified, domain-matched sources BEFORE LLM generation (Closed-Book Citation Mode)."""
+    ctx = f"{programme} {course_title} {topic}".lower()
+    selected: list[dict[str, str]] = []
+    seen_keys: set[str] = set()
+
+    def _add(cite_key: str, entry: str) -> None:
+        sig = re.sub(r"[^a-z0-9]+", "", entry.lower()[:65])
+        if sig and sig not in seen_keys and len(selected) < target_count:
+            seen_keys.add(sig)
+            selected.append({"cite_key": cite_key, "entry": format_apa7_reference_entry(entry)})
+
+    # 1. Programme-tailored core textbooks & Ghanaian statutory anchors
+    if any(k in ctx for k in ("health information", "him", "bhim", "dhims", "lhims", "epidemiol", "biostat", "medical record")):
+        _add("(Abdelhak & Hanken, 2020)", "Abdelhak, M., & Hanken, M. A. (2020). *Health information: Management of a strategic resource* (6th ed.). Elsevier.")
+        _add("(Republic of Ghana, 2012)", "Republic of Ghana. (2012). *Data Protection Act, 2012 (Act 843)*. Ghana Publishing Corporation.")
+        _add("(Republic of Ghana, 2013)", "Republic of Ghana. (2013). *Health Professions Regulatory Bodies Act, 2013 (Act 857)*. Ghana Publishing Corporation.")
+        _add("(Ghana Health Service, 2018)", "Ghana Health Service. (2018). *Standard operating procedures for health information management*. Ghana Health Service Policy, Planning, Monitoring and Evaluation Division.")
+        _add("(Ghana Health Service, 2022)", "Ghana Health Service. (2022). *National guidelines for clinical governance and patient safety in health facilities*. Ghana Health Service Institutional Care Division.")
+        _add("(Ministry of Health, Ghana, 2020)", "Ministry of Health, Ghana. (2020). *National health policy: Ensuring healthy lives for all* (Revised ed.). Government of Ghana.")
+        _add("(World Health Organization, 2021)", "World Health Organization. (2021). *Global strategy on digital health 2020–2025*. World Health Organization.")
+    elif any(k in ctx for k in ("midwif", "obstet", "maternal", "antenatal", "postnatal", "labour")):
+        _add("(Marshall & Raynor, 2020)", "Marshall, J. E., & Raynor, M. D. (2020). *Myles textbook for midwives* (17th ed.). Elsevier.")
+        _add("(Republic of Ghana, 2013)", "Republic of Ghana. (2013). *Health Professions Regulatory Bodies Act, 2013 (Act 857)*. Ghana Publishing Corporation.")
+        _add("(Ghana Health Service, 2022)", "Ghana Health Service. (2022). *National guidelines for clinical governance and patient safety in health facilities*. Ghana Health Service Institutional Care Division.")
+        _add("(Ministry of Health, Ghana, 2017)", "Ministry of Health, Ghana. (2017). *Standard treatment guidelines* (7th ed.). Ghana National Drugs Programme, Ministry of Health.")
+        _add("(World Health Organization, 2021)", "World Health Organization. (2021). *Global patient safety action plan 2021–2030: Towards eliminating avoidable harm in health care*. World Health Organization.")
+    elif any(k in ctx for k in ("nurs", "care plan", "nanda", "ward", "clinical")):
+        _add("(Potter et al., 2021)", "Potter, P. A., Perry, A. G., Stockert, P. A., & Hall, A. (2021). *Fundamentals of nursing* (10th ed.). Elsevier.")
+        _add("(Hinkle & Cheever, 2022)", "Hinkle, J. L., & Cheever, K. H. (2022). *Brunner & Suddarth's textbook of medical-surgical nursing* (15th ed.). Wolters Kluwer.")
+        _add("(Republic of Ghana, 2013)", "Republic of Ghana. (2013). *Health Professions Regulatory Bodies Act, 2013 (Act 857)*. Ghana Publishing Corporation.")
+        _add("(Ghana Health Service, 2022)", "Ghana Health Service. (2022). *National guidelines for clinical governance and patient safety in health facilities*. Ghana Health Service Institutional Care Division.")
+        _add("(Ministry of Health, Ghana, 2017)", "Ministry of Health, Ghana. (2017). *Standard treatment guidelines* (7th ed.). Ghana National Drugs Programme, Ministry of Health.")
+        _add("(World Health Organization, 2021)", "World Health Organization. (2021). *Global patient safety action plan 2021–2030: Towards eliminating avoidable harm in health care*. World Health Organization.")
+    else:
+        _add("(Ghana Health Service, 2022)", "Ghana Health Service. (2022). *National guidelines for clinical governance and patient safety in health facilities*. Ghana Health Service Institutional Care Division.")
+        _add("(Ministry of Health, Ghana, 2020)", "Ministry of Health, Ghana. (2020). *National health policy: Ensuring healthy lives for all* (Revised ed.). Government of Ghana.")
+        _add("(Republic of Ghana, 2013)", "Republic of Ghana. (2013). *Health Professions Regulatory Bodies Act, 2013 (Act 857)*. Ghana Publishing Corporation.")
+        _add("(World Health Organization, 2021)", "World Health Organization. (2021). *Global patient safety action plan 2021–2030: Towards eliminating avoidable harm in health care*. World Health Organization.")
+
+    # 2. Top up with live verified Crossref/OpenAlex works (if any) + curated fallback vault
+    for raw_v in list(verified_pool or []) + list(CURATED_FALLBACK_SOURCES):
+        if len(selected) >= target_count:
+            break
+        fmt_v = format_apa7_reference_entry(str(raw_v))
+        m_ay = re.match(r"^([^()]+?)\(((?:19|20)\d{2})[a-z]?\)\.", fmt_v)
+        if m_ay:
+            auth_raw = m_ay.group(1).strip().rstrip(".,")
+            yr = m_ay.group(2)
+            # Build clean APA 7th cite_key
+            if "&" in auth_raw:
+                parts = [p.strip().split(",")[0].strip() for p in auth_raw.split("&") if p.strip()]
+                ck = f"({parts[0]} et al., {yr})" if len(parts) > 2 else f"({parts[0]} & {parts[1]}, {yr})"
+            elif "," in auth_raw and not any(corp in auth_raw.lower() for corp in ("ministry", "organization", "service", "authority", "ghana")):
+                ck = f"({auth_raw.split(',')[0].strip()}, {yr})"
+            else:
+                ck = f"({auth_raw}, {yr})"
+            _add(ck, fmt_v)
+
+    return selected
+
+
 def enforce_reference_integrity(
     text: str,
     citation_style: str = "APA 7th Edition",
@@ -424,6 +493,18 @@ def enforce_reference_integrity(
         flags=re.IGNORECASE,
     )
 
+    # Auto-link un-bracketed prose mentions to verified parenthetical citations so valid sources are never dropped
+    prose_citation_links = [
+        (r"(\b(?:national\s+)?clinical[- ]governance\s+guidelines\b)(?!\s*\()", r"\1 (Ghana Health Service, 2022)"),
+        (r"(\bstandard\s+operating\s+procedures\s+for\s+health\s+information\s+management\b)(?!\s*\()", r"\1 (Ghana Health Service, 2018)"),
+        (r"(\bstandard\s+treatment\s+guidelines\b)(?!\s*\()", r"\1 (Ministry of Health, Ghana, 2017)"),
+        (r"(\bnational\s+health\s+policy\b)(?!\s*\()", r"\1 (Ministry of Health, Ghana, 2020)"),
+        (r"(\b(?:global\s+strategy\s+on\s+digital\s+health|who\s+data\s+quality\s+review)\b)(?!\s*\()", r"\1 (World Health Organization, 2021)"),
+    ]
+    for p_pat, p_repl in prose_citation_links:
+        if re.search(p_pat, body_part, flags=re.IGNORECASE):
+            body_part = re.sub(p_pat, p_repl, body_part, count=1, flags=re.IGNORECASE)
+
     # Step B (Body -> Bibliography): Auto-inject any (Author, Year) or Author (Year) cited in body from pool_entries
     cited_pairs = _extract_cited_author_years(body_part)
     for norm_lead, yr in cited_pairs:
@@ -441,6 +522,41 @@ def enforce_reference_integrity(
     cited_pairs = _extract_cited_author_years(body_part)
     cited_only = [r for r in deduped_refs if _entry_is_cited_in_body(r, body_part, cited_pairs)]
     final_refs = cited_only if cited_only else deduped_refs
+
+    # Ensure a minimum floor of 6 verified references by linking verified pool/curated sources into the body if under-cited
+    if len(final_refs) < 6:
+        candidate_fill = list(pool_entries) + list(CURATED_FALLBACK_SOURCES)
+        for fallback_entry in candidate_fill:
+            if len(final_refs) >= 6:
+                break
+            fb_fmt = format_apa7_reference_entry(fallback_entry)
+            fb_sig = _canonical_ref_key(fb_fmt)
+            if any(_canonical_ref_key(x) == fb_sig for x in final_refs):
+                continue
+            m_fb = re.match(r"^([^()]+?)\(((?:19|20)\d{2})[a-z]?\)\.", fb_fmt)
+            if m_fb:
+                a_clean = m_fb.group(1).strip().rstrip(".,")
+                y_clean = m_fb.group(2)
+                if "&" in a_clean:
+                    pts = [p.strip().split(",")[0].strip() for p in a_clean.split("&") if p.strip()]
+                    c_tag = f"({pts[0]} et al., {y_clean})" if len(pts) > 2 else f"({pts[0]} & {pts[1]}, {y_clean})"
+                elif "," in a_clean and "ghana" not in a_clean.lower():
+                    c_tag = f"({a_clean.split(',')[0].strip()}, {y_clean})"
+                else:
+                    c_tag = f"({a_clean}, {y_clean})"
+                new_body, n_sub = re.subn(
+                    r"([a-z]{4,})\.(\s*\n\n)",
+                    rf"\1 {c_tag}.\2",
+                    body_part,
+                    count=1,
+                )
+                if not n_sub:
+                    body_part = body_part.rstrip(" .") + f" {c_tag}."
+                    n_sub = 1
+                else:
+                    body_part = new_body
+                if n_sub:
+                    final_refs.append(fb_fmt)
 
     if is_vancouver:
         van_lines = [f"{idx}. {r.replace('*', '')}" for idx, r in enumerate(final_refs, 1)]

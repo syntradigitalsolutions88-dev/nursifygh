@@ -24,7 +24,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from academics.ghana_health_institutions import get_institution_grounding
-from academics.reference_gatekeeper import enforce_reference_integrity
+from academics.reference_gatekeeper import enforce_reference_integrity, select_closed_book_sources
 from academics.ai_track_context import (
     build_assignment_system_prompt,
     detect_assignment_programme_scope,
@@ -1535,6 +1535,24 @@ class AssignmentGenerateView(APIView):
                 prompt_parts.append(f"STUDENT LECTURE NOTES / SOURCE HANDOUT TO INTEGRATE:\n{reference_notes}")
 
             combined_prompt = "\n\n".join(prompt_parts)
+
+            closed_book_list = select_closed_book_sources(
+                programme=programme,
+                topic=formatted_title,
+                course_title=course_title,
+                verified_pool=verified_pool_entries if "verified_pool_entries" in locals() else [],
+                target_count=7,
+            )
+            if closed_book_list:
+                cb_lines = "\n".join(f"- Cite as {item['cite_key']} -> {item['entry']}" for item in closed_book_list)
+                combined_prompt = (
+                    f"{combined_prompt}\n\n"
+                    "MANDATORY CLOSED-BOOK CITATION VAULT (STRICT COMPLIANCE REQUIRED):\n"
+                    "1. You MUST cite ALL 7 verified sources listed below at least once in the body using their EXACT in-text tag.\n"
+                    "2. DO NOT invent any other citations, unverified outbreak percentages, or guessed hospital statistics.\n"
+                    "3. DO NOT write a References section—it is compiled automatically from this verified vault.\n"
+                    f"{cb_lines}"
+                )
 
             raw_content, engine_tag = _call_deep_research_llm(
                 system_prompt=track_system_prompt,
