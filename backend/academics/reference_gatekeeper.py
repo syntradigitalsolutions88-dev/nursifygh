@@ -105,10 +105,12 @@ def format_apa7_reference_entry(raw_line: str) -> str:
     ln = re.sub(r"\bWorld Health Organization\.\s+Republic of Ghana\.?$", "World Health Organization.", ln)
     ln = re.sub(r"&(?=[A-Z][A-Za-z]+)", "& ", ln)
     ln = re.sub(r"\.\s+Assembly\s+Press\.?$", ". Ghana Publishing Corporation.", ln, flags=re.IGNORECASE)
-    if ln.startswith("World Health Organization. (2021") and not ln.rstrip().endswith("World Health Organization."):
+    ln = re.sub(r"Ghana Publishing Corporation\.\s*Corporation\.?", "Ghana Publishing Corporation.", ln, flags=re.IGNORECASE)
+    ln = re.sub(r"Ghana Publishing Corporation\.\s*Corporation\.?", "Ghana Publishing Corporation.", ln, flags=re.IGNORECASE)
+    if (ln.startswith("World Health Organization. (2019") or ln.startswith("World Health Organization. (2021")) and not ln.rstrip().endswith("World Health Organization."):
         ln = ln.rstrip(" .") + ". World Health Organization."
     ln = re.sub(
-        r"(\(Act\s*\d+\)\.?)\s+(?:Ghana\s+Publishing|Ghana\s+Corporation|Publishing\s+Corporation|Assembly\s+Press)\.?",
+        r"(\(Act\s*\d+\)\.?)\s+(?:Ghana\s+Publishing(?:\s+Corporation)?|Ghana\s+Corporation|Publishing\s+Corporation|Assembly\s+Press)\.?",
         r"\1 Ghana Publishing Corporation.",
         ln,
         flags=re.IGNORECASE,
@@ -370,19 +372,28 @@ def enforce_reference_integrity(
     body_part = re.sub(r"(\(Republic of Ghana,\s*(?:19|20)\d{2})[a-z](\))", r"\1\2", body_part, flags=re.IGNORECASE)
 
     # Step A (Body -> Bibliography): Ensure every Ghanaian Act mentioned in body has both parenthetical & Reference entry
-    act_year_map = {
-        "Data Protection Act": ("843", "2012"),
-        "Public Health Act": ("851", "2012"),
-        "Mental Health Act": ("852", "2012"),
-        "Health Professions Regulatory Bodies Act": ("857", "2013"),
-        "Labour Act": ("651", "2003"),
-    }
-    for act_title, (a_num, a_yr) in act_year_map.items():
-        body_part = re.sub(
-            rf"(\b{re.escape(act_title)}\s*\({a_yr}\))(?!\s*\(Republic of Ghana)",
-            rf"\1 (Republic of Ghana, {a_yr})",
-            body_part,
+    act_title_map = [
+        ("Data Protection Act", "843", "2012"),
+        ("Public Health Act", "851", "2012"),
+        ("Mental Health Act", "852", "2012"),
+        ("Health Professions Regulatory Bodies Act", "857", "2013"),
+        ("Labour Act", "651", "2003"),
+    ]
+    for act_title, a_num, a_yr in act_title_map:
+        pat_title_yr = re.compile(
+            rf"(\b{re.escape(act_title)}(?:,\s*{a_yr}|\s*\({a_yr}\)))(?!\s*\(Republic of Ghana)",
+            flags=re.IGNORECASE,
         )
+        if pat_title_yr.search(body_part):
+            body_part = pat_title_yr.sub(rf"\1 (Republic of Ghana, {a_yr})", body_part)
+            act_sig = f"ghana_act_{a_num}"
+            if act_sig not in seen_sigs:
+                for act_obj in CANONICAL_GHANA_ACTS:
+                    if act_obj["num"] == a_num:
+                        seen_sigs.add(act_sig)
+                        deduped_refs.append(act_obj["chicago"] if is_chicago else act_obj["apa"])
+                        break
+
     for act in CANONICAL_GHANA_ACTS:
         act_num = act["num"]
         act_yr = act["year"]
@@ -444,12 +455,20 @@ def enforce_reference_integrity(
             act_m = re.search(r"\bAct\s+(\d+)\b", ref_with_let, flags=re.IGNORECASE)
             if act_m and "republic of ghana" in k[0]:
                 act_n = act_m.group(1)
-                body_part = re.sub(
-                    rf"(Act\s+{act_n}\)?\s*\(Republic of Ghana,\s*){k[1]}[a-z]?(\))",
-                    rf"\g<1>{k[1]}{letter}\2",
-                    body_part,
+                act_num_to_title = {
+                    "843": "Data Protection Act",
+                    "851": "Public Health Act",
+                    "852": "Mental Health Act",
+                    "857": "Health Professions Regulatory Bodies Act",
+                    "651": "Labour Act",
+                }
+                esc_title = re.escape(act_num_to_title[act_n]) if act_n in act_num_to_title else ""
+                title_alt = rf"|{esc_title}(?:,\s*{k[1]}|\s*\({k[1]}\))" if esc_title else ""
+                pat_disamb = re.compile(
+                    rf"((?:Act\s+{act_n}\)?{title_alt})\s*\(Republic of Ghana,\s*){k[1]}[a-z]?(\))",
                     flags=re.IGNORECASE,
                 )
+                body_part = pat_disamb.sub(rf"\g<1>{k[1]}{letter}\2", body_part)
         else:
             disambiguated.append(ref)
 

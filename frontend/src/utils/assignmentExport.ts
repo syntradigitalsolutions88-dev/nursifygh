@@ -285,6 +285,11 @@ export function reconcileExportReferencesAndCitations(markdown: string, citation
             .replace(/Data Protection Act\s*\(Act\s*842\)/gi, "Data Protection Act, 2012 (Act 843)")
             .replace(/\bet\.\s*al\.?/g, "et al.")
             .replace(/\bet\s+al(?!\.)/g, "et al.")
+            .replace(/&(?=[A-Z][A-Za-z]+)/g, "& ")
+            .replace(/\b(Data Protection Act)(?:,\s*2012|\s*\(2012\))(?!\s*\(Republic of Ghana)/g, "$1 (2012) (Republic of Ghana, 2012)")
+            .replace(/\b(Public Health Act)(?:,\s*2012|\s*\(2012\))(?!\s*\(Republic of Ghana)/g, "$1 (2012) (Republic of Ghana, 2012)")
+            .replace(/\b(Health Professions Regulatory Bodies Act)(?:,\s*2013|\s*\(2013\))(?!\s*\(Republic of Ghana)/g, "$1 (2013) (Republic of Ghana, 2013)")
+            .replace(/\b(Labour Act)(?:,\s*2003|\s*\(2003\))(?!\s*\(Republic of Ghana)/g, "$1 (2003) (Republic of Ghana, 2003)")
         if (!isApa) return out
         out = out
             .replace(/\(([A-Z][A-Za-z&.,'\-\s]{1,55}?[^,\s])\s+((?:19|20)\d{2}[a-z]?)\)/g, "($1, $2)")
@@ -364,11 +369,13 @@ export function reconcileExportReferencesAndCitations(markdown: string, citation
         let stripped = raw
             .replace(/^(?:\[\d+\]|\d+[.)]|[-*•])\s+/, "")
             .replace(/\(((?:19|20)\d{2})[a-z]\)/, "($1)")
-            .replace(/(\(Act\s*\d+\)\.?)\s+(?:Ghana\s+Publishing|Ghana\s+Corporation|Publishing\s+Corporation|Assembly\s+Press)\.?/gi, "$1 Ghana Publishing Corporation.")
+            .replace(/(\(Act\s*\d+\)\.?)\s+(?:Ghana\s+Publishing(?:\s+Corporation)?|Ghana\s+Corporation|Publishing\s+Corporation|Assembly\s+Press)\.?/gi, "$1 Ghana Publishing Corporation.")
             .replace(/^([^()]{3,200}?),\s+and\s+([^()]{2,80}\(\d{4})/g, "$1, & $2")
             .replace(/&(?=[A-Z][A-Za-z]+)/g, "& ")
             .replace(/\.\s+Assembly\s+Press\.?$/i, ". Ghana Publishing Corporation.")
+            .replace(/Ghana Publishing Corporation\.\s*Corporation\.?/gi, "Ghana Publishing Corporation.")
             .replace(/\s*https?:\/\/apps\.who\.int\/iris\/handle\/\S+/gi, "")
+            .replace(/^(World Health Organization\. \((?:2019|2021)[a-z]?\)\.[^.]+)\.?$/i, "$1. World Health Organization.")
             .trim()
         const sig = canonicalRefSig(stripped)
         if (stripped && !seen.has(sig)) {
@@ -381,7 +388,8 @@ export function reconcileExportReferencesAndCitations(markdown: string, citation
 
     // Auto-inject cited Ghanaian Acts
     for (const act of canonicalActs) {
-        if (new RegExp(`\\bAct\\s+${act.num}\\b`, "i").test(bodyPart) && !seen.has(`ghana_act_${act.num}`)) {
+        const actMentioned = new RegExp(`\\bAct\\s+${act.num}\\b`, "i").test(bodyPart) || (act.num === "851" && /Public Health Act/i.test(bodyPart)) || (act.num === "857" && /Health Professions Regulatory Bodies Act/i.test(bodyPart)) || (act.num === "651" && /Labour Act/i.test(bodyPart));
+        if (actMentioned && !seen.has(`ghana_act_${act.num}`)) {
             seen.add(`ghana_act_${act.num}`)
             cleanedRefs.push(act.entry)
         }
