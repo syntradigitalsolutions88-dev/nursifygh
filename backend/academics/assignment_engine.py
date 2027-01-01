@@ -1112,24 +1112,23 @@ def _call_deep_research_llm(
         logger.warning("Deep Research LLM skipped: no API keys configured.")
         return None, None
 
-    candidates.sort(key=lambda item: 0 if item[0] == 'gemini' else 1)
-    deduped_cands: list[tuple[str, str, str, str]] = []
+    deduped_raw: list[tuple[str, str, str, str]] = []
     seen_models: set[tuple[str, str, str]] = set()
     for item in candidates:
         msig = (item[0], item[2][:10], item[3])
         if msig not in seen_models:
             seen_models.add(msig)
-            deduped_cands.append(item)
-    if json_mode:
-        gemini_cands = [c for c in deduped_cands if c[0] == "gemini" and not c[3].startswith("gemma-")]
-        groq_cands = [c for c in deduped_cands if c[0] == "openai"]
-        interleaved: list[tuple[str, str, str, str]] = []
-        if gemini_cands:
-            interleaved.append(gemini_cands[0])
-        interleaved.extend(groq_cands[:2])
-        if len(gemini_cands) > 1:
-            interleaved.append(gemini_cands[1])
-        deduped_cands = interleaved[:4]
+            deduped_raw.append(item)
+
+    gemini_cands = [c for c in deduped_raw if c[0] == "gemini" and not c[3].startswith("gemma-")]
+    groq_cands = [c for c in deduped_raw if c[0] == "openai"]
+    interleaved: list[tuple[str, str, str, str]] = []
+    for idx in range(max(len(groq_cands), len(gemini_cands))):
+        if idx < len(groq_cands):
+            interleaved.append(groq_cands[idx])
+        if idx < len(gemini_cands):
+            interleaved.append(gemini_cands[idx])
+    deduped_cands = interleaved[:4] if interleaved else deduped_raw[:4]
 
     for kind, api_url, api_key, model in deduped_cands:
         if kind == "gemini":
@@ -1161,7 +1160,7 @@ def _call_deep_research_llm(
                 method="POST",
             )
             try:
-                with urllib.request.urlopen(req, timeout=(14 if json_mode else 22)) as resp:
+                with urllib.request.urlopen(req, timeout=(11 if json_mode else 14)) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                     cands = data.get("candidates") or []
                     if cands:
@@ -1200,7 +1199,7 @@ def _call_deep_research_llm(
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=(14 if json_mode else 22)) as resp:
+            with urllib.request.urlopen(req, timeout=(11 if json_mode else 14)) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 choices = data.get("choices") or []
                 if choices:
@@ -1540,9 +1539,22 @@ class AssignmentGenerateView(APIView):
             raw_content, engine_tag = _call_deep_research_llm(
                 system_prompt=track_system_prompt,
                 user_prompt=combined_prompt,
-                max_tokens=12000,
-                temperature=0.58,
+                max_tokens=8192,
+                temperature=0.55,
             )
+
+            if not raw_content:
+                compact_prompt = (
+                    f"Write a complete, well-structured university assignment titled '{formatted_title}' "
+                    f"for {programme} ({level}) using {citation_style} citations ({min_words}-{max_words} words).\n\n"
+                    f"{structure_instruction}\n\n{VERIFIED_GHANA_CLINICAL_SOURCES}"
+                )
+                raw_content, engine_tag = _call_deep_research_llm(
+                    system_prompt=track_system_prompt,
+                    user_prompt=compact_prompt,
+                    max_tokens=4500,
+                    temperature=0.45,
+                )
 
             if not raw_content:
                 return Response(
