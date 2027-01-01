@@ -7,7 +7,7 @@ import api from "../api/client"
 import {
     exportAssignmentDocx,
     formatInstitutionTitleCase,
-    auditAcademicFormalism, cleanAcademicFormalism, exportAssignmentPdf,
+    auditAcademicFormalism, cleanAcademicFormalism, reconcileExportReferencesAndCitations, exportAssignmentPdf,
     exportAssignmentPptx, enrichMetaWithRealSlideImages, buildPptxPreviewSlides,
     PPTX_TEMPLATES,
     type AssignmentCoverMeta,
@@ -1997,7 +1997,7 @@ ${formattedCitations.trim()}`
             return
         }
 
-        setGeneratedContent(rec.content)
+        setGeneratedContent(reconcileExportReferencesAndCitations(rec.content, rec.citationStyle || citationStyle))
         setErrorMsg("")
         window.setTimeout(() => {
             const targetEl = document.getElementById("generated-output-panel")
@@ -2157,8 +2157,9 @@ ${formattedCitations.trim()}`
             }
             const cleanTitle = String(res.data?.title || "").trim()
             if (cleanTitle) setFormattedPaperTitle(cleanTitle)
-            setGeneratedContent(text)
-            saveCurrentAssignmentToHistory(text, cleanTitle)
+            const syncedText = reconcileExportReferencesAndCitations(text, citationStyleInput || citationStyle)
+            setGeneratedContent(syncedText)
+            saveCurrentAssignmentToHistory(syncedText, cleanTitle)
         } catch (err: unknown) {
             const axiosErr = err as { response?: { data?: { detail?: string; reply?: string } }; message?: string }
             const msg =
@@ -2216,7 +2217,7 @@ ${formattedCitations.trim()}`
             })
             const revised = String(res.data?.content || "").trim()
             if (revised) {
-                setGeneratedContent(revised)
+                setGeneratedContent(reconcileExportReferencesAndCitations(revised, citationStyleInput || citationStyle))
                 setReviewReport(null)
             }
         } catch (err: unknown) {
@@ -2280,7 +2281,8 @@ ${formattedCitations.trim()}`
             }
             const revised = String(res.data?.content || "").trim()
             if (revised) {
-                setGeneratedContent(revised)
+                const syncedRevised = reconcileExportReferencesAndCitations(revised, citationStyleInput || citationStyle)
+                setGeneratedContent(syncedRevised)
                 setIsEditingDraft(false)
                 await new Promise((resolve) => setTimeout(resolve, 1800))
                 await handleRunIntegrityCoach(revised)

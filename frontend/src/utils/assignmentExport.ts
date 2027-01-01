@@ -273,12 +273,41 @@ export function formatInstitutionTitleCase(raw: string): string {
         .join(" ")
 }
 
-function reconcileExportReferencesAndCitations(markdown: string, citationStyle: string = "APA 7th Edition"): string {
-    const refHeadingRx = /^(##\s*(?:\d+\.\s*)?References\s*)$/im
+export function reconcileExportReferencesAndCitations(markdown: string, citationStyle: string = "APA 7th Edition"): string {
+    if (!markdown || !markdown.trim()) return markdown
+    const refHeadingRx = /^(##\s*(?:\d+\.\s*)?(?:(?:Key|Selected|Academic|Core)\s+)?(?:References|Bibliography|Works Cited)\s*)$/im
     const match = refHeadingRx.exec(markdown)
-    if (!match || match.index === undefined) return markdown
 
-    let bodyPart = markdown.slice(0, match.index).trimEnd()
+    const isApa = /apa/i.test(citationStyle || "apa")
+    const normalizeApaBody = (txt: string): string => {
+        let out = txt
+            .replace(/Data Protection Act,\s*2012\s*\(Act\s*842\)/gi, "Data Protection Act, 2012 (Act 843)")
+            .replace(/Data Protection Act\s*\(Act\s*842\)/gi, "Data Protection Act, 2012 (Act 843)")
+            .replace(/\bet\.\s*al\.?/g, "et al.")
+            .replace(/\bet\s+al(?!\.)/g, "et al.")
+        if (!isApa) return out
+        out = out
+            .replace(/\(([A-Z][A-Za-z&.,'\-\s]{1,55}?[^,\s])\s+((?:19|20)\d{2}[a-z]?)\)/g, "($1, $2)")
+            .replace(/\(([A-Z][A-Za-z'\-]+)(?:,\s*[A-Z]\.){0,2},\s+[A-Z][A-Za-z'\-]+(?:,\s*[A-Z]\.){0,2}(?:,\s*[A-Z][A-Za-z'\-]+(?:,\s*[A-Z]\.){0,2})*,?\s*(?:&|and)\s+[A-Z][A-Za-z'\-]+(?:,\s*[A-Z]\.){0,2},\s*((?:19|20)\d{2}[a-z]?)\)/g, "($1 et al., $2)")
+            .replace(/\(([A-Z][A-Za-z'\-]+),\s+[A-Z][A-Za-z'\-]+(?:,\s+[A-Z][A-Za-z'\-]+)+,\s*((?:19|20)\d{2}[a-z]?)\)/g, "($1 et al., $2)")
+            .replace(/\b([A-Z][A-Za-z'\-]+),\s+[A-Z][A-Za-z'\-]+(?:,\s+[A-Z][A-Za-z'\-]+)*,?\s+(?:and|&)\s+[A-Z][A-Za-z'\-]+\s*\(((?:19|20)\d{2}[a-z]?)\)/g, "$1 et al. ($2)")
+            .replace(/\(([A-Z][A-Za-z'\-]+)(?:,\s*[A-Z]\.)?,?\s+(?:and|&)\s+([A-Z][A-Za-z'\-]+)(?:,\s*[A-Z]\.)?,\s*((?:19|20)\d{2}[a-z]?)\)/g, "($1 & $2, $3)")
+            .replace(/\b([A-Z][A-Za-z'\-]+)\s+&\s+([A-Z][A-Za-z'\-]+)\s*\(((?:19|20)\d{2}[a-z]?)\)/g, "$1 and $2 ($3)")
+            .replace(/\(WHO,\s*(\d{4}[a-z]?)\)/g, "(World Health Organization, $1)")
+            .replace(/\(GHS,\s*(\d{4}[a-z]?)\)/g, "(Ghana Health Service, $1)")
+            .replace(/\(MoH,\s*(\d{4}[a-z]?)\)/g, "(Ministry of Health, Ghana, $1)")
+            .replace(/\(N&MC,\s*(\d{4}[a-z]?)\)/g, "(Nursing and Midwifery Council of Ghana, $1)")
+            .replace(/\(AHPC,\s*(\d{4}[a-z]?)\)/g, "(Allied Health Professions Council, $1)")
+            .replace(/\(MDC,\s*(\d{4}[a-z]?)\)/g, "(Medical and Dental Council, $1)")
+            .replace(/\(APA,\s*(\d{4}[a-z]?)\)/g, "(American Psychological Association, $1)")
+        return out
+    }
+
+    if (!match || match.index === undefined) {
+        return normalizeApaBody(markdown)
+    }
+
+    let bodyPart = normalizeApaBody(markdown.slice(0, match.index).trimEnd())
     const headingLine = match[1].trim()
     const refSection = markdown.slice(match.index + match[0].length).trim()
     const rawLines = refSection
@@ -286,17 +315,12 @@ function reconcileExportReferencesAndCitations(markdown: string, citationStyle: 
         .map((l) => l.trim())
         .filter((l) => l.length > 0 && !/^##\s+/.test(l))
 
-    if (rawLines.length < 2) return markdown
+    if (rawLines.length === 0) return bodyPart
 
-    // Detect Vancouver numbered style ([1] or 1.) vs APA/Harvard author-date
-    const isVancouver = rawLines.every((l) => /^(?:\[\d+\]|\d+\.)\s+/.test(l))
-    if (isVancouver) return markdown
-
-    const isApa = /apa/i.test(citationStyle || "apa")
-    if (isApa) {
-        bodyPart = bodyPart
-            .replace(/\(([A-Z][A-Za-z'\-]+),\s+and\s+([A-Z][A-Za-z'\-]+,\s*(?:19|20)\d{2}[a-z]?)\)/g, "($1, & $2)")
-            .replace(/\(([A-Z][A-Za-z'\-]+)\s+and\s+([A-Z][A-Za-z'\-]+,\s*(?:19|20)\d{2}[a-z]?)\)/g, "($1 & $2)")
+    const isVancouver = /vancouver|ama/i.test(citationStyle || "") || rawLines.every((l) => /^(?:\[\d+\]|\d+\.)\s+/.test(l))
+    if (isVancouver) {
+        const vanLines = rawLines.map((l, idx) => `${idx + 1}. ${l.replace(/^(?:\[\d+\]|\d+[.)])\s+/, "").replace(/\*/g, "")}`)
+        return `${bodyPart}\n\n${headingLine}\n${vanLines.join("\n")}`
     }
 
     const canonicalActs: Array<{ num: string; year: string; entry: string }> = [
@@ -307,36 +331,85 @@ function reconcileExportReferencesAndCitations(markdown: string, citationStyle: 
         { num: "651", year: "2003", entry: "Republic of Ghana. (2003). *Labour Act, 2003 (Act 651)*. Ghana Publishing Corporation." },
     ]
 
+    const fallbackSources: string[] = [
+        "American Psychological Association. (2020). *Publication manual of the American Psychological Association* (7th ed.). American Psychological Association.",
+        "Creswell, J. W., & Creswell, J. D. (2023). *Research design: Qualitative, quantitative, and mixed methods approaches* (6th ed.). SAGE Publications.",
+        "Polit, D. F., & Beck, C. T. (2021). *Nursing research: Generating and assessing evidence for nursing practice* (11th ed.). Wolters Kluwer.",
+        "World Health Organization. (2021). *Global patient safety action plan 2021–2030: Towards eliminating avoidable harm in health care*. World Health Organization.",
+        "World Health Organization. (2021). *Global strategy on digital health 2020–2025*. World Health Organization.",
+        "World Health Organization. (2019). *WHO guideline: Recommendations on digital interventions for health system strengthening*. World Health Organization.",
+        "Ghana Health Service. (2022). *National guidelines for clinical governance and patient safety in health facilities*. Ghana Health Service Institutional Care Division.",
+        "Ministry of Health, Ghana. (2017). *Standard treatment guidelines* (7th ed.). Ghana National Drugs Programme, Ministry of Health.",
+        "Johns, M. L. (2020). *Health information management technology: An applied approach* (6th ed.). AHIMA Press.",
+        "Chabner, D. E. (2021). *The language of medicine* (12th ed.). Elsevier.",
+        "Gylys, B. A., & Wedding, M. E. (2021). *Medical terminology systems: A body systems approach* (8th ed.). F. A. Davis Company.",
+    ]
+
     const cleanedRefs: string[] = []
     const seen = new Set<string>()
     for (const raw of rawLines) {
-        let stripped = raw.replace(/^(?:\[\d+\]|\d+[.)]|[-*•])\s+/, "").trim()
-        stripped = stripped.replace(/,\s+and\s+(?=[A-Z][^()]{1,45}\((?:19|20)\d{2})/gu, ", & ")
-        const sig = stripped.toLowerCase().replace(/\s+/g, " ")
+        let stripped = raw
+            .replace(/^(?:\[\d+\]|\d+[.)]|[-*•])\s+/, "")
+            .replace(/(\(Act\s*\d+\)\.?)\s+(?:Ghana\s+Corporation|Publishing\s+Corporation|Assembly\s+Press)\.?/gi, "$1 Ghana Publishing Corporation.")
+            .replace(/^([^()]{3,200}?),\s+and\s+([^()]{2,80}\(\d{4})/g, "$1, & $2")
+            .trim()
+        const sig = stripped.toLowerCase().replace(/[^a-z0-9]+/g, "")
         if (stripped && !seen.has(sig)) {
             seen.add(sig)
             cleanedRefs.push(stripped)
         }
     }
 
-    // Auto-inject any Ghana Act cited in body text that is missing from References
-    const refBlobLow = cleanedRefs.join("\n").toLowerCase()
+    // Auto-inject cited Ghanaian Acts
+    let refBlobLow = cleanedRefs.join("\n").toLowerCase()
     for (const act of canonicalActs) {
         if (new RegExp(`\\bAct\\s+${act.num}\\b`, "i").test(bodyPart) && !refBlobLow.includes(`act ${act.num}`)) {
             cleanedRefs.push(act.entry)
+            refBlobLow += `\n${act.entry.toLowerCase()}`
         }
     }
 
+    // Auto-inject cited canonical sources missing from References
+    const citedRx = /\(([A-Z][A-Za-z&.,'\-\s]{1,75}?),\s*((?:19|20)\d{2})[a-z]?\)/g
+    let cm: RegExpExecArray | null
+    while ((cm = citedRx.exec(bodyPart)) !== null) {
+        const lead = cm[1].split(/[,&]|\bet\s+al\.?\b|\band\b/i)[0].trim().toLowerCase()
+        const yr = cm[2]
+        if (lead.length < 3) continue
+        const exists = cleanedRefs.some((r) => r.toLowerCase().slice(0, 95).includes(lead.split(/\s+/)[0]) && r.includes(`(${yr}`))
+        if (!exists) {
+            const found = fallbackSources.find((s) => s.toLowerCase().slice(0, 95).includes(lead.split(/\s+/)[0]) && s.includes(`(${yr}`))
+            if (found) {
+                cleanedRefs.push(found)
+            }
+        }
+    }
+
+    // Filter out uncited reference entries so bibliography has 100% two-way parity with body text
+    const bodyLow = bodyPart.toLowerCase()
+    const citedFiltered = cleanedRefs.filter((ref) => {
+        const rLow = ref.toLowerCase()
+        const actM = /\bact\s+(\d{3,4})\b/.exec(rLow)
+        if (actM && new RegExp(`\\bact\\s+${actM[1]}\\b`, "i").test(bodyLow)) return true
+        const yrM = /\(((?:19|20)\d{2})[a-z]?\)/.exec(rLow)
+        const lead = rLow.split(/[,(]/)[0].trim()
+        if (yrM && lead.length >= 3) {
+            return bodyLow.includes(lead.split(/\s+/)[0]) && bodyLow.includes(yrM[1])
+        }
+        return true
+    })
+    const activeRefs = citedFiltered.length > 0 ? citedFiltered : cleanedRefs
+
     const sortKey = (entry: string): [string, string, string] => {
-        const clean = entry.replace(/^[^A-Za-z]+/, "").toLowerCase()
+        const clean = entry.replace(/^[^A-Za-z]+/, "").toLowerCase().replace(/^(?:the|an|a)\s+/, "")
         const m = /^(.+?)\(((?:19|20)\d{2})[a-z]?\)\.?\s*(.*)$/.exec(clean)
         if (m) {
-            return [m[1].trim(), m[2], m[3].trim()]
+            return [m[1].trim(), m[2], m[3].replace(/\*/g, "").trim()]
         }
         return [clean, "9999", clean]
     }
 
-    cleanedRefs.sort((a, b) => {
+    activeRefs.sort((a, b) => {
         const ka = sortKey(a)
         const kb = sortKey(b)
         if (ka[0] !== kb[0]) return ka[0].localeCompare(kb[0])
@@ -344,9 +417,8 @@ function reconcileExportReferencesAndCitations(markdown: string, citationStyle: 
         return ka[2].localeCompare(kb[2])
     })
 
-    // Disambiguate same-author + same-year entries (e.g., Republic of Ghana 2012a, 2012b)
     const groupCounts = new Map<string, number>()
-    for (const ref of cleanedRefs) {
+    for (const ref of activeRefs) {
         const [author, yr] = sortKey(ref)
         if (yr !== "9999") {
             const k = `${author}|${yr}`
@@ -355,7 +427,7 @@ function reconcileExportReferencesAndCitations(markdown: string, citationStyle: 
     }
 
     const groupSeen = new Map<string, number>()
-    const finalRefs = cleanedRefs.map((ref) => {
+    const finalRefs = activeRefs.map((ref) => {
         const [author, yr] = sortKey(ref)
         const k = `${author}|${yr}`
         if (yr !== "9999" && (groupCounts.get(k) || 0) > 1) {
@@ -376,7 +448,6 @@ function reconcileExportReferencesAndCitations(markdown: string, citationStyle: 
         return ref
     })
 
-    // Ensure every Ghana Act mentioned in body text has its matching (Republic of Ghana, <year>) citation
     for (const ref of finalRefs) {
         const actMatch = /\bAct\s+(\d+)\b/i.exec(ref)
         const yrMatch = /\(((?:19|20)\d{2}[a-z]?)\)/.exec(ref)
@@ -393,10 +464,7 @@ function reconcileExportReferencesAndCitations(markdown: string, citationStyle: 
         }
     }
 
-    bodyPart = bodyPart.replace(
-        /(\(Republic of Ghana,\s*(?:19|20)\d{2}[a-z]?\))(?:\s*\1)+/giu,
-        "$1",
-    )
+    bodyPart = bodyPart.replace(/(\(Republic of Ghana,\s*(?:19|20)\d{2}[a-z]?\))(?:\s*\1)+/giu, "$1")
     return `${bodyPart}\n\n${headingLine}\n${finalRefs.join("\n")}`
 }
 

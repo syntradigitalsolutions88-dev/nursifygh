@@ -24,6 +24,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from academics.ghana_health_institutions import get_institution_grounding
+from academics.reference_gatekeeper import enforce_reference_integrity
 from academics.ai_track_context import (
     build_assignment_system_prompt,
     detect_assignment_programme_scope,
@@ -733,153 +734,8 @@ def _sanitize_references_and_citations(
     citation_style: str = "APA 7th Edition",
     verified_pool: list[str] | None = None,
 ) -> str:
-    text = _strip_unverified_dois(text or "", verified_pool)
-    text = re.sub(
-        r"(\(Act\s*\d+\)\.)\s+(?:Ghana\s+Corporation|Publishing\s+Corporation)\.?",
-        r"\1 Ghana Publishing Corporation.",
-        text,
-        flags=re.IGNORECASE,
-    )
-    if "apa" in str(citation_style or "apa").lower():
-        text = re.sub(
-            r"\(([A-Z][A-Za-z'\-]+),?\s+and\s+([A-Z][A-Za-z'\-]+,\s*(?:19|20)\d{2}[a-z]?)\)",
-            r"(\1 & \2)",
-            text,
-        )
-    cleaned = _sanitize_references_and_citations_base(text, citation_style)
-    if not cleaned:
-        return cleaned
-    cleaned = _normalize_section_numbering(cleaned)
-    style_low = (citation_style or "apa").lower()
-    ref_split = re.search(
-        r"(^##\s*(?:\d+\.\s*)?(?:(?:Key|Selected|Academic|Core)\s+)?(?:References|Bibliography|Works Cited)[^\n]*\n)(.*)$",
-        cleaned,
-        flags=re.IGNORECASE | re.MULTILINE | re.DOTALL,
-    )
-    if not ref_split:
-        return cleaned
-
-    b_txt = cleaned[: ref_split.start()]
-    heading_line = ref_split.group(1).strip()
-    raw_ref_body = ref_split.group(2).strip()
-    raw_lines = [ln.strip() for ln in raw_ref_body.splitlines() if ln.strip()]
-
-    corp_map = [
-        (r"\(GHS,\s*(\d{4}[a-z]?)\)", r"(Ghana Health Service, \1)"),
-        (r"\(WHO,\s*(\d{4}[a-z]?)\)", r"(World Health Organization, \1)"),
-        (r"\(MoH,\s*(\d{4}[a-z]?)\)", r"(Ministry of Health, Ghana, \1)"),
-        (r"\(NHIA,\s*(\d{4}[a-z]?)\)", r"(National Health Insurance Authority, \1)"),
-        (r"\(N&MC,\s*(\d{4}[a-z]?)\)", r"(Nursing and Midwifery Council of Ghana, \1)"),
-        (r"\(AHPC,\s*(\d{4}[a-z]?)\)", r"(Allied Health Professions Council, \1)"),
-        (r"\(MDC,\s*(\d{4}[a-z]?)\)", r"(Medical and Dental Council, \1)"),
-        (r"\(Act\s+857,\s*2013\)", r"(Republic of Ghana, 2013)"),
-        (r"\(Act\s+843,\s*2012\)", r"(Republic of Ghana, 2012)"),
-        (r"\(Act\s+851,\s*2012\)", r"(Republic of Ghana, 2012)"),
-        (r"\(Act\s+852,\s*2012\)", r"(Republic of Ghana, 2012)"),
-        (r"\(Act\s+651,\s*2003\)", r"(Republic of Ghana, 2003)"),
-    ]
-    for pat, repl in corp_map:
-        b_txt = re.sub(pat, repl, b_txt)
-
-    narrative_corp_map = [
-        (r"\bGHS\s*\((\d{4}[a-z]?)\)", r"Ghana Health Service (\1)"),
-        (r"\bWHO\s*\((\d{4}[a-z]?)\)", r"World Health Organization (\1)"),
-        (r"\bMoH\s*\((\d{4}[a-z]?)\)", r"Ministry of Health, Ghana (\1)"),
-        (r"\bN&MC\s*\((\d{4}[a-z]?)\)", r"Nursing and Midwifery Council of Ghana (\1)"),
-        (r"\bAHPC\s*\((\d{4}[a-z]?)\)", r"Allied Health Professions Council (\1)"),
-        (r"\bMDC\s*\((\d{4}[a-z]?)\)", r"Medical and Dental Council (\1)"),
-    ]
-    for pat, repl in narrative_corp_map:
-        b_txt = re.sub(pat, repl, b_txt)
-
-    b_txt, raw_lines = _auto_inject_missing_references(b_txt, raw_lines, extra_pool=verified_pool)
-
-    if "vancouver" in style_low:
-        van_lines: list[str] = []
-        for idx, ln in enumerate(raw_lines, 1):
-            stripped = re.sub(r"^(?:\[\d+\]|\d+[.)])\s*", "", ln).replace("*", "")
-            van_lines.append(f"{idx}. {stripped}")
-        return f"{b_txt.rstrip()}\n\n{heading_line}\n" + "\n".join(van_lines)
-
-    if "apa" in style_low:
-        b_txt = re.sub(
-            r"\(([A-Z][A-Za-z'\-]+(?:,\s*[A-Z]\.)?),\s+and\s+([A-Z][A-Za-z'\-]+(?:,\s*[A-Z]\.)?,\s*(?:19|20)\d{2}[a-z]?)\)",
-            r"(\1, & \2)",
-            b_txt,
-        )
-        b_txt = re.sub(
-            r"\(([A-Z][A-Za-z'\-]+)\s+and\s+([A-Z][A-Za-z'\-]+,\s*(?:19|20)\d{2}[a-z]?)\)",
-            r"(\1 & \2)",
-            b_txt,
-        )
-
-    formatter = _format_harvard_entry if "harvard" in style_low else _format_apa7_entry
-    normalized = [formatter(ln) for ln in raw_lines]
-
-    deduped: list[str] = []
-    seen_keys: set[str] = set()
-    for entry in normalized:
-        k = re.sub(r"[^a-z0-9]", "", entry[:65].lower())
-        if k not in seen_keys:
-            seen_keys.add(k)
-            deduped.append(entry)
-
-    body_low = b_txt.lower()
-    cited_only: list[str] = []
-    for entry in deduped:
-        auth_m = re.match(r"^([A-Za-z][A-Za-z&.\-'\s]{1,70}?)(?:,|\s+\(\d{4})", entry)
-        yr_m = re.search(r"\(((?:19|20)\d{2})[a-z]?\)", entry)
-        if auth_m and yr_m:
-            lead = auth_m.group(1).strip().split(",")[0].strip().lower()
-            yr = yr_m.group(1)
-            if len(lead) >= 3 and lead in body_low and yr in body_low:
-                cited_only.append(entry)
-        else:
-            cited_only.append(entry)
-
-    final_refs = cited_only if len(cited_only) >= 5 else deduped
-    final_refs = [re.sub(r"^(?:\[\d+\]|\d+[.)]|[-*•])\s+", "", s.strip()) for s in final_refs if s.strip()]
-
-    def _ref_sort_key(entry: str) -> tuple[str, str, str]:
-        clean_e = re.sub(r"^[^A-Za-z]+", "", entry).lower()
-        m_ay = re.match(r"^(.+?)\(((?:19|20)\d{2})[a-z]?\)\.?\s*(.*)$", clean_e)
-        if m_ay:
-            return (m_ay.group(1).strip(), m_ay.group(2), m_ay.group(3).strip())
-        return (clean_e, "9999", clean_e)
-
-    final_refs.sort(key=_ref_sort_key)
-
-    # Disambiguate same-author + same-year entries with APA 7th letters (e.g., 2012a, 2012b)
-    if "apa" in style_low:
-        group_counts: dict[tuple[str, str], int] = {}
-        for ref in final_refs:
-            k = _ref_sort_key(ref)[:2]
-            group_counts[k] = group_counts.get(k, 0) + 1
-        group_seen: dict[tuple[str, str], int] = {}
-        disambiguated: list[str] = []
-        for ref in final_refs:
-            k = _ref_sort_key(ref)[:2]
-            if group_counts.get(k, 0) > 1 and k[1] != "9999":
-                idx_let = group_seen.get(k, 0)
-                group_seen[k] = idx_let + 1
-                letter = chr(ord("a") + idx_let)
-                ref_with_let = re.sub(rf"\({k[1]}[a-z]?\)", f"({k[1]}{letter})", ref, count=1)
-                disambiguated.append(ref_with_let)
-                # Sync Act parenthetical in body text when Republic of Ghana has multiple 2012 Acts
-                act_m = re.search(r"\bAct\s+(\d+)\b", ref_with_let, flags=re.IGNORECASE)
-                if act_m and "republic of ghana" in k[0]:
-                    act_n = act_m.group(1)
-                    b_txt = re.sub(
-                        rf"(Act\s+{act_n}\)?\s*\(Republic of Ghana,\s*){k[1]}[a-z]?(\))",
-                        rf"\g<1>{k[1]}{letter}\2",
-                        b_txt,
-                        flags=re.IGNORECASE,
-                    )
-            else:
-                disambiguated.append(ref)
-        final_refs = disambiguated
-
-    return f"{b_txt.rstrip()}\n\n{heading_line}\n" + "\n".join(final_refs)
+    cleaned = _normalize_section_numbering(text or "")
+    return enforce_reference_integrity(cleaned, citation_style=citation_style, verified_pool=verified_pool)
 def _humanize_academic_prose(text: str) -> str:
     """Scrubs AI clichés, @ symbols, emojis, em-dashes, contractions, and informal syntax for university submission."""
     cleaned = text.strip()
@@ -2494,7 +2350,7 @@ class AssignmentSectionExpandView(APIView):
             cleaned_body = "\n".join(body_lines[1:]).strip()
 
         updated_lines = lines[: start_idx + 1] + ["", cleaned_body, ""] + lines[end_idx:]
-        updated_content = "\n".join(updated_lines).strip()
+        updated_content = _sanitize_references_and_citations("\n".join(updated_lines).strip(), citation_style)
 
         return Response(
             {
