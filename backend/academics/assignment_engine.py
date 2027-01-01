@@ -803,7 +803,46 @@ def _sanitize_references_and_citations(
 
     final_refs = cited_only if len(cited_only) >= 5 else deduped
     final_refs = [re.sub(r"^(?:\[\d+\]|\d+[.)]|[-*•])\s+", "", s.strip()) for s in final_refs if s.strip()]
-    final_refs.sort(key=lambda s: re.sub(r"^[^A-Za-z]+", "", s).lower())
+
+    def _ref_sort_key(entry: str) -> tuple[str, str, str]:
+        clean_e = re.sub(r"^[^A-Za-z]+", "", entry).lower()
+        m_ay = re.match(r"^(.+?)\(((?:19|20)\d{2})[a-z]?\)\.?\s*(.*)$", clean_e)
+        if m_ay:
+            return (m_ay.group(1).strip(), m_ay.group(2), m_ay.group(3).strip())
+        return (clean_e, "9999", clean_e)
+
+    final_refs.sort(key=_ref_sort_key)
+
+    # Disambiguate same-author + same-year entries with APA 7th letters (e.g., 2012a, 2012b)
+    if "apa" in style_low:
+        group_counts: dict[tuple[str, str], int] = {}
+        for ref in final_refs:
+            k = _ref_sort_key(ref)[:2]
+            group_counts[k] = group_counts.get(k, 0) + 1
+        group_seen: dict[tuple[str, str], int] = {}
+        disambiguated: list[str] = []
+        for ref in final_refs:
+            k = _ref_sort_key(ref)[:2]
+            if group_counts.get(k, 0) > 1 and k[1] != "9999":
+                idx_let = group_seen.get(k, 0)
+                group_seen[k] = idx_let + 1
+                letter = chr(ord("a") + idx_let)
+                ref_with_let = re.sub(rf"\({k[1]}[a-z]?\)", f"({k[1]}{letter})", ref, count=1)
+                disambiguated.append(ref_with_let)
+                # Sync Act parenthetical in body text when Republic of Ghana has multiple 2012 Acts
+                act_m = re.search(r"\bAct\s+(\d+)\b", ref_with_let, flags=re.IGNORECASE)
+                if act_m and "republic of ghana" in k[0]:
+                    act_n = act_m.group(1)
+                    b_txt = re.sub(
+                        rf"(Act\s+{act_n}\)?\s*\(Republic of Ghana,\s*){k[1]}[a-z]?(\))",
+                        rf"\g<1>{k[1]}{letter}\2",
+                        b_txt,
+                        flags=re.IGNORECASE,
+                    )
+            else:
+                disambiguated.append(ref)
+        final_refs = disambiguated
+
     return f"{b_txt.rstrip()}\n\n{heading_line}\n" + "\n".join(final_refs)
 def _humanize_academic_prose(text: str) -> str:
     """Scrubs AI clichés, @ symbols, emojis, em-dashes, contractions, and informal syntax for university submission."""
@@ -1182,14 +1221,22 @@ def _call_deep_research_llm(
     if json_mode or disable_search:
         candidates.sort(key=lambda item: 0 if item[0] == 'gemini' else 1)
     deduped_cands: list[tuple[str, str, str, str]] = []
-    seen_models: set[tuple[str, str]] = set()
+    seen_models: set[tuple[str, str, str]] = set()
     for item in candidates:
-        msig = (item[0], item[3])
+        msig = (item[0], item[2][:10], item[3])
         if msig not in seen_models:
             seen_models.add(msig)
             deduped_cands.append(item)
     if json_mode:
-        deduped_cands = [c for c in deduped_cands if not c[3].startswith("gemma-")][:2]
+        gemini_cands = [c for c in deduped_cands if c[0] == "gemini" and not c[3].startswith("gemma-")]
+        groq_cands = [c for c in deduped_cands if c[0] == "openai"]
+        interleaved: list[tuple[str, str, str, str]] = []
+        if gemini_cands:
+            interleaved.append(gemini_cands[0])
+        interleaved.extend(groq_cands[:2])
+        if len(gemini_cands) > 1:
+            interleaved.append(gemini_cands[1])
+        deduped_cands = interleaved[:3]
 
     for kind, api_url, api_key, model in deduped_cands:
         if kind == "gemini":
@@ -1221,7 +1268,7 @@ def _call_deep_research_llm(
                 method="POST",
             )
             try:
-                with urllib.request.urlopen(req, timeout=(24 if json_mode else 38)) as resp:
+                with urllib.request.urlopen(req, timeout=(16 if json_mode else 38)) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                     cands = data.get("candidates") or []
                     if cands:
@@ -1259,7 +1306,7 @@ def _call_deep_research_llm(
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=(24 if json_mode else 38)) as resp:
+            with urllib.request.urlopen(req, timeout=(16 if json_mode else 38)) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 choices = data.get("choices") or []
                 if choices:
@@ -1970,7 +2017,7 @@ class AssignmentIntegrityCoachView(APIView):
                 "8. Presentation & Formatting (max 10)",
                 "STRICT EVALUATION RULES:",
                 "- PLAIN-TEXT EXPORT RULE (CRITICAL): You are auditing a plain-text Markdown draft BEFORE PDF/Word layout rendering. NEVER deduct marks on Presentation & Formatting or flag weaknesses for missing visual hanging indents, double line spacing, or page margins (the PDF/DOCX exporter applies 0.5-inch hanging indents and proper spacing automatically).",
-                f"- SELECTED STYLE COMPLIANCE ({citation_style}): Audit citations strictly against {citation_style} (author-date & alphabetical A-Z for APA 7th/Harvard; numbered [1], [2] in order of appearance for Vancouver). Under APA 7th Edition (2020+), publisher city/country locations were ELIMINATED—NEVER deduct marks for missing publisher locations.",
+                f"- SELECTED STYLE COMPLIANCE ({citation_style}): Audit citations strictly against {citation_style} (author-date & alphabetical A-Z by author surname/corporate name and title for APA 7th/Harvard; numbered [1], [2] in order of appearance for Vancouver). Verify the actual alphabetical order of the entries line-by-line before commenting on order—NEVER claim the reference list is out of order when entries are already sorted A-Z. Under APA 7th Edition (2020+), publisher city/country locations were ELIMINATED—NEVER deduct marks for missing publisher locations.",
                 "- SOURCE COUNT CALIBRATION RULE (CRITICAL): 6 to 8 verified academic, clinical, and statutory sources is COMPLETELY SUFFICIENT for Level 100-300 essays (and 8-10 for Level 400). NEVER flag 'Only six sources' or demand extra articles when 6+ verified references are cited accurately.",
                 "- QUALITATIVE RIGOR OVER FABRICATED QUANTITATIVE FIGURES (CRITICAL): NursifyGH strictly prohibits unverified ROI percentages, invented cost-benefit statistics, or guessed facility audit figures. NEVER deduct marks or ask the student to add quantitative cost-benefit/ROI numbers when qualitative clinical, operational, and economic analysis is thorough.",
                 "- VERIFIED GHANAIAN STATUTORY & ICT AGENCIES ONLY: Only reference real Ghanaian institutions—Ministry of Health (MoH), Ghana Health Service (GHS), National Health Insurance Authority (NHIA), Nursing and Midwifery Council (N&MC), Allied Health Professions Council (AHPC), Medical and Dental Council (MDC), Data Protection Commission (DPC), and National Information Technology Agency (NITA). NEVER invent non-existent agencies such as 'GITSA'.",
