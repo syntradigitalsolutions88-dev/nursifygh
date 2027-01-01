@@ -407,11 +407,28 @@ def _sanitize_references_and_citations_base(text: str, citation_style: str = "AP
         if ref_split:
             b_txt = cleaned[: ref_split.start()]
             r_txt = ref_split.group(1) + ref_split.group(2)
+            b_txt = re.sub(
+                r"\(([A-Z][A-Za-z'\-]+(?:,\s*[A-Z]\.)?),\s+and\s+([A-Z][A-Za-z'\-]+(?:,\s*[A-Z]\.)?,\s*(?:19|20)\d{2}[a-z]?)\)",
+                r"(\1, & \2)",
+                b_txt,
+            )
+            b_txt = re.sub(
+                r"\(([A-Z][A-Za-z'\-]+)\s+and\s+([A-Z][A-Za-z'\-]+,\s*(?:19|20)\d{2}[a-z]?)\)",
+                r"(\1 & \2)",
+                b_txt,
+            )
             corp_map = [
                 (r"\(GHS,\s*(\d{4}[a-z]?)\)", r"(Ghana Health Service, \1)", "Ghana Health Service."),
                 (r"\(WHO,\s*(\d{4}[a-z]?)\)", r"(World Health Organization, \1)", "World Health Organization."),
                 (r"\(MoH,\s*(\d{4}[a-z]?)\)", r"(Ministry of Health, \1)", "Ministry of Health."),
                 (r"\(NHIA,\s*(\d{4}[a-z]?)\)", r"(National Health Insurance Authority, \1)", "National Health Insurance Authority."),
+                (r"\(N&MC,\s*(\d{4}[a-z]?)\)", r"(Nursing and Midwifery Council, \1)", "Nursing and Midwifery Council."),
+                (r"\(AHPC,\s*(\d{4}[a-z]?)\)", r"(Allied Health Professions Council, \1)", "Allied Health Professions Council."),
+                (r"\(MDC,\s*(\d{4}[a-z]?)\)", r"(Medical and Dental Council, \1)", "Medical and Dental Council."),
+                (r"\(Act\s+857,\s*2013\)", r"(Republic of Ghana, 2013)", "Republic of Ghana."),
+                (r"\(Act\s+843,\s*2012\)", r"(Republic of Ghana, 2012)", "Republic of Ghana."),
+                (r"\(Act\s+851,\s*2012\)", r"(Republic of Ghana, 2012)", "Republic of Ghana."),
+                (r"\(Act\s+651,\s*2003\)", r"(Republic of Ghana, 2003)", "Republic of Ghana."),
             ]
             for pat, repl, ref_prefix in corp_map:
                 if ref_prefix in r_txt:
@@ -428,8 +445,21 @@ def _sanitize_references_and_citations_base(text: str, citation_style: str = "AP
     heading_line = ref_match.group(1).strip()
     raw_lines = [ln.strip() for ln in ref_match.group(2).strip().splitlines() if ln.strip()]
     normalized = [_format_apa7_entry(ln) for ln in raw_lines]
-    normalized.sort(key=lambda s: re.sub(r"^[^A-Za-z0-9]+", "", s).lower())
-    return f"{body_part}\n\n{heading_line}\n" + "\n".join(normalized)
+    body_low = body_part.lower()
+    cited_only: list[str] = []
+    for entry in normalized:
+        auth_m = re.match(r"^([A-Za-z][A-Za-z&.\-'\s]{1,70}?)(?:,|\s+\(\d{4})", entry)
+        yr_m = re.search(r"\(((?:19|20)\d{2})[a-z]?\)", entry)
+        if auth_m and yr_m:
+            lead = auth_m.group(1).strip().split(",")[0].strip().lower()
+            yr = yr_m.group(1)
+            if len(lead) >= 3 and lead in body_low and yr in body_low:
+                cited_only.append(entry)
+        else:
+            cited_only.append(entry)
+    final_refs = cited_only if len(cited_only) >= 5 else normalized
+    final_refs.sort(key=lambda s: re.sub(r"^[^A-Za-z0-9]+", "", s).lower())
+    return f"{body_part}\n\n{heading_line}\n" + "\n".join(final_refs)
 
 
 def _normalize_section_numbering(text: str) -> str:
@@ -829,6 +859,7 @@ def _call_deep_research_llm(
     max_tokens: int = 8192,
     temperature: float = 0.25,
     json_mode: bool = False,
+    disable_search: bool = False,
 ) -> tuple[str | None, str | None]:
     """Multi-provider research LLM call with automatic failover across Groq keys and Gemini models."""
     candidates: list[tuple[str, str, str, str]] = []
@@ -889,6 +920,9 @@ def _call_deep_research_llm(
                 gemini_payload["generationConfig"]["responseMimeType"] = "application/json"
                 if "gemini-2.5" in model:
                     gemini_payload["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}
+                if "gemini-2.5" in model:
+                    gemini_payload["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}
+            elif disable_search:
                 if "gemini-2.5" in model:
                     gemini_payload["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}
             elif not model.startswith("gemma-"):
@@ -1819,18 +1853,8 @@ class AssignmentHumanizeView(APIView):
                 )
 
             if mode == "lecturer_fix":
-                search_seed = f"{topic} {course_title}".strip() or f"{programme} {refinement_goal[:120]}"
                 track_bank = get_track_reference_bank(programme, course_title=course_title or topic)
-                live_works = _fetch_live_verified_references(search_seed, limit=4)
                 live_doi_note = ""
-                if live_works:
-                    doi_lines = []
-                    for w in live_works:
-                        auth_str = ", ".join(w["authors"][:3]) + (" et al." if len(w["authors"]) > 3 else "")
-                        j_str = f" *{w['journal']}*." if w.get("journal") else ""
-                        doi_str = f" https://doi.org/{w['doi']}" if w.get("doi") else ""
-                        doi_lines.append(f"- {auth_str} ({w['year']}). {w['title']}.{j_str}{doi_str}")
-                    live_doi_note = "\nVERIFIED PEER-REVIEWED LITERATURE WITH REAL DOIs (USE IF ADDING EMPIRICAL STUDIES):\n" + "\n".join(doi_lines)
                 goal_line = (
                     "MODE: MASTER LECTURER DOCUMENT CORRECTION MODE.\n"
                     f"SPECIFIC AUDITOR CORRECTIONS TO APPLY:\n{refinement_goal or 'Fix all clinical/technical inaccuracies, remove unsupported statistics or invented policy deadlines, ensure every in-text citation has a matching complete reference in the bibliography, and calibrate prose clearly to the student academic level.'}"
@@ -1878,8 +1902,9 @@ class AssignmentHumanizeView(APIView):
                     "Produce clean, accurate, level-appropriate university student prose while preserving all headings, tables, and verified citations."
                 ),
                 user_prompt=prompt,
-                max_tokens=8192,
+                max_tokens=7200,
                 temperature=temp,
+                disable_search=True,
             )
 
             if not revised:

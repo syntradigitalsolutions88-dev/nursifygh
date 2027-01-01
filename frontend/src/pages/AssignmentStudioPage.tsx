@@ -2260,7 +2260,7 @@ ${formattedCitations.trim()}`
                     correctionLines.push(`- [Priority Improvement] ${step}`)
                 }
             }
-            const res = await api.post("/academics/assignment-humanize/", {
+            const fixPayload = {
                 content: generatedContent.trim(),
                 topic: topic.trim(),
                 course_code: courseCode.trim(),
@@ -2270,7 +2270,14 @@ ${formattedCitations.trim()}`
                 level,
                 mode: "lecturer_fix",
                 refinement_goal: correctionLines.join("\n"),
-            })
+            }
+            let res
+            try {
+                res = await api.post("/academics/assignment-humanize/", fixPayload)
+            } catch {
+                await new Promise((resolve) => setTimeout(resolve, 1800))
+                res = await api.post("/academics/assignment-humanize/", fixPayload)
+            }
             const revised = String(res.data?.content || "").trim()
             if (revised) {
                 setGeneratedContent(revised)
