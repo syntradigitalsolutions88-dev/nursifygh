@@ -273,6 +273,105 @@ export function formatInstitutionTitleCase(raw: string): string {
         .join(" ")
 }
 
+function reconcileExportReferencesAndCitations(markdown: string): string {
+    const refHeadingRx = /^(##\s*(?:\d+\.\s*)?References\s*)$/im
+    const match = refHeadingRx.exec(markdown)
+    if (!match || match.index === undefined) return markdown
+
+    let bodyPart = markdown.slice(0, match.index).trimEnd()
+    const headingLine = match[1].trim()
+    const refSection = markdown.slice(match.index + match[0].length).trim()
+    const rawLines = refSection
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l.length > 0 && !/^##\s+/.test(l))
+
+    if (rawLines.length < 2) return markdown
+
+    // Detect Vancouver numbered style ([1] or 1.) vs APA/Harvard author-date
+    const isVancouver = rawLines.every((l) => /^(?:\[\d+\]|\d+\.)\s+/.test(l))
+    if (isVancouver) return markdown
+
+    const cleanedRefs: string[] = []
+    const seen = new Set<string>()
+    for (const raw of rawLines) {
+        const stripped = raw.replace(/^(?:\[\d+\]|\d+[.)]|[-*•])\s+/, "").trim()
+        const sig = stripped.toLowerCase().replace(/\s+/g, " ")
+        if (stripped && !seen.has(sig)) {
+            seen.add(sig)
+            cleanedRefs.push(stripped)
+        }
+    }
+
+    const sortKey = (entry: string): [string, string, string] => {
+        const clean = entry.replace(/^[^A-Za-z]+/, "").toLowerCase()
+        const m = /^(.+?)\(((?:19|20)\d{2})[a-z]?\)\.?\s*(.*)$/.exec(clean)
+        if (m) {
+            return [m[1].trim(), m[2], m[3].trim()]
+        }
+        return [clean, "9999", clean]
+    }
+
+    cleanedRefs.sort((a, b) => {
+        const ka = sortKey(a)
+        const kb = sortKey(b)
+        if (ka[0] !== kb[0]) return ka[0].localeCompare(kb[0])
+        if (ka[1] !== kb[1]) return ka[1].localeCompare(kb[1])
+        return ka[2].localeCompare(kb[2])
+    })
+
+    // Disambiguate same-author + same-year entries (e.g., Republic of Ghana 2012a, 2012b)
+    const groupCounts = new Map<string, number>()
+    for (const ref of cleanedRefs) {
+        const [author, yr] = sortKey(ref)
+        if (yr !== "9999") {
+            const k = `${author}|${yr}`
+            groupCounts.set(k, (groupCounts.get(k) || 0) + 1)
+        }
+    }
+
+    const groupSeen = new Map<string, number>()
+    const finalRefs = cleanedRefs.map((ref) => {
+        const [author, yr] = sortKey(ref)
+        const k = `${author}|${yr}`
+        if (yr !== "9999" && (groupCounts.get(k) || 0) > 1) {
+            const idx = groupSeen.get(k) || 0
+            groupSeen.set(k, idx + 1)
+            const letter = String.fromCharCode(97 + idx)
+            const updatedRef = ref.replace(new RegExp(`\\(${yr}[a-z]?\\)`), `(${yr}${letter})`)
+            const actMatch = /\bAct\s+(\d+)\b/i.exec(updatedRef)
+            if (actMatch && author.includes("republic of ghana")) {
+                const actNum = actMatch[1]
+                bodyPart = bodyPart.replace(
+                    new RegExp(`(Act\\s+${actNum}\\)?\\s*\\(Republic of Ghana,\\s*)${yr}[a-z]?(\\))`, "gi"),
+                    `$1${yr}${letter}$2`,
+                )
+            }
+            return updatedRef
+        }
+        return ref
+    })
+
+    // Ensure every Ghana Act mentioned in body text has its matching (Republic of Ghana, <year>) citation
+    for (const ref of finalRefs) {
+        const actMatch = /\bAct\s+(\d+)\b/i.exec(ref)
+        const yrMatch = /\(((?:19|20)\d{2}[a-z]?)\)/.exec(ref)
+        if (actMatch && yrMatch && /^Republic of Ghana/i.test(ref)) {
+            const actNum = actMatch[1]
+            const yrTag = yrMatch[1]
+            const hasParen = new RegExp(`Act\\s+${actNum}\\)?\\s*\\(Republic of Ghana,\\s*${yrTag}\\)`, "i").test(bodyPart)
+            if (!hasParen) {
+                bodyPart = bodyPart.replace(
+                    new RegExp(`(\\(Act\\s+${actNum}\\)|\\bAct\\s+${actNum}\\b)(?!\\s*\\(Republic of Ghana)`, "i"),
+                    `$1 (Republic of Ghana, ${yrTag})`,
+                )
+            }
+        }
+    }
+
+    return `${bodyPart}\n\n${headingLine}\n${finalRefs.join("\n")}`
+}
+
 export function cleanAcademicFormalism(raw: string): string {
     let text = (raw || "").trim()
     text = text.replace(/^```[a-zA-Z]*\s*/g, "").replace(/\s*```$/g, "")
@@ -310,7 +409,7 @@ export function cleanAcademicFormalism(raw: string): string {
     text = text.replace(/`/g, "")
     text = text.replace(/[ \t]{2,}/g, " ")
     text = text.replace(/\n{3,}/g, "\n\n")
-    return text.trim()
+    return reconcileExportReferencesAndCitations(text.trim())
 }
 
 export function auditAcademicFormalism(raw: string): AcademicFormalismAuditResult {
