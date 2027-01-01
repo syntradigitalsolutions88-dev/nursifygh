@@ -1242,8 +1242,8 @@ def _call_deep_research_llm(
     gemini_key = (os.getenv("GEMINI_API_KEY") or "").strip()
     if gemini_key:
         for g_model in (
-            "gemini-2.5-flash",
             "gemini-flash-lite-latest",
+            "gemini-2.0-flash",
             "gemini-3.5-flash-lite",
             "gemma-4-31b-it",
         ):
@@ -1264,7 +1264,7 @@ def _call_deep_research_llm(
             seen_models.add(msig)
             deduped_cands.append(item)
     if json_mode:
-        deduped_cands = [c for c in deduped_cands if not c[3].startswith("gemma-")][:3]
+        deduped_cands = [c for c in deduped_cands if not c[3].startswith("gemma-")][:2]
 
     for kind, api_url, api_key, model in deduped_cands:
         if kind == "gemini":
@@ -1296,7 +1296,7 @@ def _call_deep_research_llm(
                 method="POST",
             )
             try:
-                with urllib.request.urlopen(req, timeout=(14 if json_mode else 35)) as resp:
+                with urllib.request.urlopen(req, timeout=(24 if json_mode else 38)) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                     cands = data.get("candidates") or []
                     if cands:
@@ -1334,7 +1334,7 @@ def _call_deep_research_llm(
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=(28 if json_mode else 40)) as resp:
+            with urllib.request.urlopen(req, timeout=(24 if json_mode else 38)) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 choices = data.get("choices") or []
                 if choices:
@@ -1997,7 +1997,7 @@ class AssignmentIntegrityCoachView(APIView):
 
             data = request.data or {}
             topic = str(data.get("topic") or "").strip()[:500]
-            content = str(data.get("content") or "").strip()[:26000]
+            content = str(data.get("content") or "").strip()[:16000]
             citation_style = str(data.get("citation_style") or "APA 7th Edition").strip()[:60]
             programme = str(data.get("programme") or getattr(user, "program", "") or "Health Sciences").strip()[:120]
             level = str(data.get("level") or f"Level {getattr(user, 'level', 200)}").strip()[:40]
@@ -2096,7 +2096,7 @@ class AssignmentIntegrityCoachView(APIView):
                         "Output strictly valid JSON matching the requested schema."
                     ),
                     user_prompt=audit_prompt,
-                    max_tokens=3200,
+                    max_tokens=2400,
                     temperature=0.15,
                     json_mode=True,
                 )
