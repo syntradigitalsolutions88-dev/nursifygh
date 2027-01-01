@@ -556,13 +556,18 @@ def _extract_vault_entries() -> list[str]:
     return entries
 
 
-def _auto_inject_missing_references(body_text: str, ref_lines: list[str], extra_pool: list[str] | None = None) -> list[str]:
-    """Deterministically inject verified bibliographic entries for any in-text citation missing from References."""
+def _auto_inject_missing_references(
+    body_text: str,
+    ref_lines: list[str],
+    extra_pool: list[str] | None = None,
+) -> tuple[str, list[str]]:
+    """Deterministically enforce TWO-WAY citation parity between body text and References."""
     candidate_pool = _extract_vault_entries() + (extra_pool or [])
     existing_blob = "\n".join(ref_lines).lower()
+    updated_body = body_text
     updated = list(ref_lines)
 
-    # 1. Ensure any Ghanaian Act mentioned in text has its statutory Republic of Ghana entry in References
+    # 1. Two-way statutory parity for Ghanaian Acts (inject parenthetical in body AND entry in References)
     act_year_map = {
         "857": "2013",
         "843": "2012",
@@ -571,21 +576,41 @@ def _auto_inject_missing_references(body_text: str, ref_lines: list[str], extra_
         "651": "2003",
     }
     for act_num, act_yr in act_year_map.items():
-        if re.search(rf"\bAct\s+{act_num}\b", body_text, flags=re.IGNORECASE):
+        if re.search(rf"\bAct\s+{act_num}\b", updated_body, flags=re.IGNORECASE):
+            # Ensure matching Republic of Ghana entry is in References
             if f"act {act_num}" not in existing_blob:
                 for cand in candidate_pool:
                     if f"act {act_num}" in cand.lower():
                         updated.append(cand)
                         existing_blob += "\n" + cand.lower()
                         break
+            # Ensure first mention of Act <num> in body text carries (Republic of Ghana, <year>)
+            paren_pat = rf"(\(Act\s+{act_num}\))(?!\s*\(Republic of Ghana,\s*{act_yr}\))"
+            if re.search(paren_pat, updated_body, flags=re.IGNORECASE):
+                updated_body = re.sub(
+                    paren_pat,
+                    rf"\1 (Republic of Ghana, {act_yr})",
+                    updated_body,
+                    count=1,
+                    flags=re.IGNORECASE,
+                )
+            else:
+                bare_pat = rf"(\bAct\s+{act_num}\b)(?!\s*\)|\s*\(Republic of Ghana,\s*{act_yr}\))"
+                updated_body = re.sub(
+                    bare_pat,
+                    rf"\1 (Republic of Ghana, {act_yr})",
+                    updated_body,
+                    count=1,
+                    flags=re.IGNORECASE,
+                )
 
-    # 2. Extract all (Author, Year) and Author (Year) citations from body text
+    # 2. Extract all (Author, Year) and Author (Year) citations from body text and ensure they exist in References
     cited_pairs: list[tuple[str, str]] = []
-    for m in re.finditer(r"\(([A-Z][A-Za-z&.,'\-\s]{1,65}?),\s*((?:19|20)\d{2})[a-z]?\)", body_text):
+    for m in re.finditer(r"\(([A-Z][A-Za-z&.,'\-\s]{1,65}?),\s*((?:19|20)\d{2})[a-z]?\)", updated_body):
         lead = re.split(r"[,&]|\bet\s+al\b|\band\b", m.group(1))[0].strip().lower()
         if len(lead) >= 3:
             cited_pairs.append((lead, m.group(2)))
-    for m in re.finditer(r"\b([A-Z][A-Za-z&'\-\s]{2,55}?)\s*\(((?:19|20)\d{2})[a-z]?\)", body_text):
+    for m in re.finditer(r"\b([A-Z][A-Za-z&'\-\s]{2,55}?)\s*\(((?:19|20)\d{2})[a-z]?\)", updated_body):
         lead = re.split(r"[,&]|\bet\s+al\b|\band\b", m.group(1))[0].strip().lower()
         if len(lead) >= 3:
             cited_pairs.append((lead, m.group(2)))
@@ -604,14 +629,12 @@ def _auto_inject_missing_references(body_text: str, ref_lines: list[str], extra_
     seen_added: set[str] = set()
     for raw_lead, yr in cited_pairs:
         norm_lead = alias_map.get(raw_lead, raw_lead)
-        # Check if already present in References
         already = any(
             norm_lead.split()[0] in r.lower() and f"({yr}" in r.lower()
             for r in updated
         )
         if already:
             continue
-        # Search verified pool for exact author + year match (or WHO 2021/2022 digital health alias)
         matched_entry = None
         for cand in candidate_pool:
             cand_low = cand.lower()
@@ -628,7 +651,7 @@ def _auto_inject_missing_references(body_text: str, ref_lines: list[str], extra_
             seen_added.add(matched_entry.lower())
             existing_blob += "\n" + matched_entry.lower()
 
-    return updated
+    return updated_body, updated
 
 
 _LIVE_REF_CACHE: dict[str, list[dict]] = {}
@@ -809,7 +832,7 @@ def _sanitize_references_and_citations(
     for pat, repl in narrative_corp_map:
         b_txt = re.sub(pat, repl, b_txt)
 
-    raw_lines = _auto_inject_missing_references(b_txt, raw_lines, extra_pool=verified_pool)
+    b_txt, raw_lines = _auto_inject_missing_references(b_txt, raw_lines, extra_pool=verified_pool)
 
     if "vancouver" in style_low:
         van_lines: list[str] = []
@@ -1270,7 +1293,7 @@ def _call_deep_research_llm(
                 method="POST",
             )
             try:
-                with urllib.request.urlopen(req, timeout=(22 if json_mode else 40)) as resp:
+                with urllib.request.urlopen(req, timeout=(28 if json_mode else 40)) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                     cands = data.get("candidates") or []
                     if cands:
@@ -1308,7 +1331,7 @@ def _call_deep_research_llm(
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=(22 if json_mode else 40)) as resp:
+            with urllib.request.urlopen(req, timeout=(28 if json_mode else 40)) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 choices = data.get("choices") or []
                 if choices:
@@ -1907,7 +1930,7 @@ class CitationBuildView(APIView):
             live_verified_block = (
                 "CLOSED-BOOK PEER-REVIEWED DOI LITERATURE (REAL VERIFIED ARTICLES — USE 3 TO 4 OF THESE IN YOUR ANALYSIS AND REFERENCES):\n"
                 + "\n".join(formatted_live)
-                + "\nEVIDENCE-BASED TECHNICAL & GOVERNANCE DEPTH RULE: Cite ONLY from the Verified Vault and this Peer-Reviewed DOI Packet. Structure every analytical paragraph using the Evidence Triad: (1) Formal Academic Claim -> (2) Specific Mechanism/Finding from a Verified Source -> (3) Ghanaian Health-System Technical & Operational Depth (explicitly addressing interoperability/HL7 FHIR legacy constraints, rural bandwidth limits, role-based access controls, encryption, informed consent workflows, and NITA/DPC governance)."
+                + "\nEVIDENCE-BASED TECHNICAL & GOVERNANCE DEPTH RULE: Cite ONLY from the Verified Vault and this Peer-Reviewed DOI Packet. Structure every analytical paragraph using the Evidence Triad: (1) Formal Academic Claim -> (2) Specific Mechanism/Finding from a Verified Source -> (3) Ghanaian Health-System Technical & Operational Depth (explicitly addressing interoperability/HL7 FHIR legacy constraints, rural and district-level implementation bottlenecks—including unstable internet bandwidth, intermittent power supply, legacy non-interoperable facility systems versus HL7 FHIR/ICD-10/11 standards, Health Information Officer staffing gaps, role-based access controls, encryption, informed consent workflows, and NITA/DPC governance)."
             )
 
         prompt = "\n\n".join([
@@ -2063,14 +2086,14 @@ class AssignmentIntegrityCoachView(APIView):
 
             import time as _time
             raw_json = ""
-            for _attempt in range(3):
+            for _attempt in range(2):
                 raw_json, _ = _call_deep_research_llm(
                     system_prompt=(
                         "You are the NursifyGH Master Academic Assessment & Grading Engine for Ghanaian nursing, midwifery, and allied health institutions. "
                         "Output strictly valid JSON matching the requested schema."
                     ),
                     user_prompt=audit_prompt,
-                    max_tokens=4096,
+                    max_tokens=3200,
                     temperature=0.15,
                     json_mode=True,
                 )
