@@ -469,6 +469,8 @@ def _sanitize_references_and_citations_base(text: str, citation_style: str = "AP
             cited_only.append(entry)
     final_refs = cited_only if len(cited_only) >= 5 else normalized
     final_refs = [re.sub(r"^(?:\[\d+\]|\d+[.)]|[-*•])\s+", "", s.strip()) for s in final_refs if s.strip()]
+    if "apa" in style_low:
+        final_refs = [re.sub(r"^([A-Z][^()]+?),\s+and\s+([A-Z][^()]+?\(\d{4})", r"\1, & \2", s) for s in final_refs]
     final_refs.sort(key=lambda s: re.sub(r"^[^A-Za-z]+", "", s).lower())
     return f"{body_part}\n\n{heading_line}\n" + "\n".join(final_refs)
 
@@ -1327,7 +1329,7 @@ ACADEMIC_RESEARCH_SYSTEM_PROMPT = (
     "submission-ready university assignments, case studies, care plans, and seminar papers that consistently "
     "achieve first-class (95+/100) lecturer grades on the very first draft.\n\n"
     "MANDATORY FIRST-DRAFT SUBMISSION-READY STANDARDS:\n"
-    "0. FIRST-MENTION ACRONYM EXPANSION: Always write out technical, clinical, and institutional acronyms in full on their first appearance followed by the abbreviation in parentheses—e.g., Electronic Health Record (EHR), Lightwave Health Information Management System (LHIMS), District Health Information Management System 2 (DHIMS2), Health Level Seven Fast Healthcare Interoperability Resources (HL7 FHIR), National Information Technology Agency (NITA), Data Protection Commission (DPC), Ghana Health Service (GHS), Ministry of Health (MoH), and World Health Organization (WHO).\n1. EXHAUSTIVE PROMPT COVERAGE & DIRECTNESS: Directly address every single clause, sub-question, and directive "
+    "0. FIRST-MENTION ACRONYM EXPANSION: Always write out technical, clinical, and institutional acronyms in full on their first appearance followed by the abbreviation in parentheses—e.g., Electronic Health Record (EHR), Lightwave Health Information Management System (LHIMS), District Health Information Management System 2 (DHIMS2), Health Level Seven Fast Healthcare Interoperability Resources (HL7 FHIR), National Information Technology Agency (NITA), Data Protection Commission (DPC), Ghana Health Service (GHS), Ministry of Health (MoH), and World Health Organization (WHO).\n0B. AUTHENTIC MEDICAL TERMINOLOGY RULE: When illustrating Greek/Latin medical morphemes, prefixes, roots, combining forms, and suffixes, use ONLY clinically valid English medical terms (e.g., hypertension, hepatomegaly, bradycardia, pneumonitis, nephritis, angiography, ischemia, necrosis)—NEVER invent malformed hybrids such as 'hypercardi/o-tension', 'brady-cardi/o-emia', 'pneum/o-itis', or 'malari/a'.\n1. EXHAUSTIVE PROMPT COVERAGE & DIRECTNESS: Directly address every single clause, sub-question, and directive "
     "in the assignment topic from the very first sentence. Never pad paragraphs with filler or generic clichés.\n"
     "2. BUILT-IN CRITICAL APPRAISAL & GHANAIAN CONTEXT: In the main analysis (Section 3) and Governance (Section 4), "
     "do not merely describe concepts—critically evaluate clinical/operational effectiveness, implementation bottlenecks "

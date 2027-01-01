@@ -292,14 +292,31 @@ function reconcileExportReferencesAndCitations(markdown: string): string {
     const isVancouver = rawLines.every((l) => /^(?:\[\d+\]|\d+\.)\s+/.test(l))
     if (isVancouver) return markdown
 
+    const canonicalActs: Array<{ num: string; year: string; entry: string }> = [
+        { num: "843", year: "2012", entry: "Republic of Ghana. (2012). *Data Protection Act, 2012 (Act 843)*. Ghana Publishing Corporation." },
+        { num: "851", year: "2012", entry: "Republic of Ghana. (2012). *Public Health Act, 2012 (Act 851)*. Ghana Publishing Corporation." },
+        { num: "852", year: "2012", entry: "Republic of Ghana. (2012). *Mental Health Act, 2012 (Act 852)*. Ghana Publishing Corporation." },
+        { num: "857", year: "2013", entry: "Republic of Ghana. (2013). *Health Professions Regulatory Bodies Act, 2013 (Act 857)*. Ghana Publishing Corporation." },
+        { num: "651", year: "2003", entry: "Republic of Ghana. (2003). *Labour Act, 2003 (Act 651)*. Ghana Publishing Corporation." },
+    ]
+
     const cleanedRefs: string[] = []
     const seen = new Set<string>()
     for (const raw of rawLines) {
-        const stripped = raw.replace(/^(?:\[\d+\]|\d+[.)]|[-*•])\s+/, "").trim()
+        let stripped = raw.replace(/^(?:\[\d+\]|\d+[.)]|[-*•])\s+/, "").trim()
+        stripped = stripped.replace(/^([A-Z][^()]+?),\s+and\s+([A-Z][^()]+?\(\d{4})/, "$1, & $2")
         const sig = stripped.toLowerCase().replace(/\s+/g, " ")
         if (stripped && !seen.has(sig)) {
             seen.add(sig)
             cleanedRefs.push(stripped)
+        }
+    }
+
+    // Auto-inject any Ghana Act cited in body text that is missing from References
+    const refBlobLow = cleanedRefs.join("\n").toLowerCase()
+    for (const act of canonicalActs) {
+        if (new RegExp(`\\bAct\\s+${act.num}\\b`, "i").test(bodyPart) && !refBlobLow.includes(`act ${act.num}`)) {
+            cleanedRefs.push(act.entry)
         }
     }
 
@@ -343,7 +360,7 @@ function reconcileExportReferencesAndCitations(markdown: string): string {
             if (actMatch && author.includes("republic of ghana")) {
                 const actNum = actMatch[1]
                 bodyPart = bodyPart.replace(
-                    new RegExp(`(Act\\s+${actNum}\\)?\\s*\\(Republic of Ghana,\\s*)${yr}[a-z]?(\\))`, "gi"),
+                    new RegExp(`(Act\\s+${actNum}[^.\n]{0,180}?\\(Republic of Ghana,\\s*)${yr}[a-z]?(\\))`, "gi"),
                     `$1${yr}${letter}$2`,
                 )
             }
