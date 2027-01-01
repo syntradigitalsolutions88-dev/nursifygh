@@ -709,11 +709,43 @@ def _format_harvard_entry(ln: str) -> str:
     return ln
 
 
+
+def _strip_unverified_dois(text: str, verified_pool: list[str] | None = None) -> str:
+    """Remove any fabricated https://doi.org/... links not present in the verified Crossref/OpenAlex pool."""
+    allowed_dois: set[str] = set()
+    for item in verified_pool or []:
+        for m in re.findall(r"10\.\d{4,9}/[-._;()/:A-Za-z0-9]+", str(item or "")):
+            allowed_dois.add(m.rstrip(".,;)").lower())
+
+    def _repl(match: re.Match) -> str:
+        full = match.group(0)
+        doi_core = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", full, flags=re.I).rstrip(".,;)").lower()
+        if doi_core in allowed_dois:
+            return full
+        return ""
+
+    cleaned = re.sub(r"\s*https?://(?:dx\.)?doi\.org/10\.\d{4,9}/[-._;()/:A-Za-z0-9]+\.?", _repl, text, flags=re.I)
+    return re.sub(r"\n{3,}", "\n\n", cleaned)
+
+
 def _sanitize_references_and_citations(
     text: str,
     citation_style: str = "APA 7th Edition",
     verified_pool: list[str] | None = None,
 ) -> str:
+    text = _strip_unverified_dois(text or "", verified_pool)
+    text = re.sub(
+        r"(\(Act\s*\d+\)\.)\s+(?:Ghana\s+Corporation|Publishing\s+Corporation)\.?",
+        r"\1 Ghana Publishing Corporation.",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if "apa" in str(citation_style or "apa").lower():
+        text = re.sub(
+            r"\(([A-Z][A-Za-z'\-]+),?\s+and\s+([A-Z][A-Za-z'\-]+,\s*(?:19|20)\d{2}[a-z]?)\)",
+            r"(\1 & \2)",
+            text,
+        )
     cleaned = _sanitize_references_and_citations_base(text, citation_style)
     if not cleaned:
         return cleaned

@@ -587,6 +587,19 @@ def get_track_reference_bank(*args, **kwargs) -> str:
         r"\b(?:bhim|med|nur|mid|phar|mls|bmls|health\s+information|him|medical|terminology|anatomy|physiology|pathology|clinical|nursing|midwifery|epidemiology|biostatistics|public\s+health|laboratory|pharmacy)\b",
         raw_probe,
     ))
+    # 0. Academic Writing, Citation Styles & Research Methodology
+    if any(k in raw_probe for k in ["apa 7", "apa 6", "citation", "referencing", "bibliography", "plagiarism", "research method", "research methodology", "literature review"]):
+        return (
+            "VERIFIED REFERENCE BANK — ACADEMIC WRITING, CITATION & RESEARCH METHODOLOGY (SELECT ONLY 5 TO 7 SOURCES RELEVANT TO THE TOPIC — NEVER INVENT DOIS OR URLS):\n"
+            "1. American Psychological Association. (2020). Publication manual of the American Psychological Association (7th ed.). American Psychological Association.\n"
+            "2. Creswell, J. W., & Creswell, J. D. (2023). Research design: Qualitative, quantitative, and mixed methods approaches (6th ed.). SAGE Publications.\n"
+            "3. Polit, D. F., & Beck, C. T. (2021). Nursing research: Generating and assessing evidence for nursing practice (11th ed.). Wolters Kluwer.\n"
+            "4. World Health Organization. (2021). Global patient safety action plan 2021–2030: Towards eliminating avoidable harm in health care. World Health Organization.\n"
+            "5. Ghana Health Service. (2022). National guidelines for clinical governance and patient safety in health facilities. Ghana Health Service Institutional Care Division.\n"
+            "6. Republic of Ghana. (2012). Data Protection Act, 2012 (Act 843). Ghana Publishing Corporation.\n"
+            "7. Republic of Ghana. (2013). Health Professions Regulatory Bodies Act, 2013 (Act 857). Ghana Publishing Corporation."
+        )
+
     if programme_scope == "general_course" and not is_health_subject:
         return (
             "VERIFIED REFERENCE BANK — GENERAL & MANAGEMENT COURSES (SELECT ONLY 5 TO 7 SOURCES RELEVANT TO THE COURSE — NEVER INVENT URLS):\n"

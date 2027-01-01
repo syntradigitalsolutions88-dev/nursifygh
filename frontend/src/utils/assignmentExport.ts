@@ -273,7 +273,7 @@ export function formatInstitutionTitleCase(raw: string): string {
         .join(" ")
 }
 
-function reconcileExportReferencesAndCitations(markdown: string): string {
+function reconcileExportReferencesAndCitations(markdown: string, citationStyle: string = "APA 7th Edition"): string {
     const refHeadingRx = /^(##\s*(?:\d+\.\s*)?References\s*)$/im
     const match = refHeadingRx.exec(markdown)
     if (!match || match.index === undefined) return markdown
@@ -291,6 +291,13 @@ function reconcileExportReferencesAndCitations(markdown: string): string {
     // Detect Vancouver numbered style ([1] or 1.) vs APA/Harvard author-date
     const isVancouver = rawLines.every((l) => /^(?:\[\d+\]|\d+\.)\s+/.test(l))
     if (isVancouver) return markdown
+
+    const isApa = /apa/i.test(citationStyle || "apa")
+    if (isApa) {
+        bodyPart = bodyPart
+            .replace(/\(([A-Z][A-Za-z'\-]+),\s+and\s+([A-Z][A-Za-z'\-]+,\s*(?:19|20)\d{2}[a-z]?)\)/g, "($1, & $2)")
+            .replace(/\(([A-Z][A-Za-z'\-]+)\s+and\s+([A-Z][A-Za-z'\-]+,\s*(?:19|20)\d{2}[a-z]?)\)/g, "($1 & $2)")
+    }
 
     const canonicalActs: Array<{ num: string; year: string; entry: string }> = [
         { num: "843", year: "2012", entry: "Republic of Ghana. (2012). *Data Protection Act, 2012 (Act 843)*. Ghana Publishing Corporation." },
@@ -710,6 +717,7 @@ function sanitizeExportReferences(markdown: string): string {
     let text = markdown
         .replace(/Data Protection Act,\s*2012\s*\(Act\s*842\)/gi, "Data Protection Act, 2012 (Act 843)")
         .replace(/Data Protection Act\s*\(Act\s*842\)/gi, "Data Protection Act, 2012 (Act 843)")
+        .replace(/(\(Act\s*\d+\)\.)\s+(?:Ghana\s+Corporation|Publishing\s+Corporation)\.?/gi, "$1 Ghana Publishing Corporation.")
         .replace(/Ghana Data Protection Authority\s*\(GDPA\)/gi, "Data Protection Commission (DPC)")
         .replace(/Ghana Data Protection Authority/gi, "Data Protection Commission, Ghana")
         .replace(/\(GDPA\s+(20\d{2})\)/g, "(DPC $1)")
@@ -1344,15 +1352,15 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         const declText =
             (meta.declarationText || "").trim() ||
             "I/We declare that this assignment is my/our original academic work and that all academic guidelines, textbooks, and literature sources used have been properly cited."
-        for (const dLine of wrapLines(declText, 74)) {
+        for (const dLine of wrapLinesByPdfWidth(declText, 445, 11, false)) {
             if (metaAlign === "center") {
                 centerLine(dLine, cy, false, 11)
             } else {
                 coverOps.push(`/F1 11 Tf 1 0 0 1 72 ${cy.toFixed(1)} Tm (${escapePdf(dLine)}) Tj`)
             }
-            cy -= 14
+            cy -= 16
         }
-        cy -= 10
+        cy -= 14
         const sigStartX = metaAlign === "center" ? 132 : 72
         coverOps.push(`/F2 11 Tf 1 0 0 1 ${sigStartX.toFixed(1)} ${cy.toFixed(1)} Tm (Signature:) Tj`)
         drawPdfRule(cy - 2.5, sigStartX + 54, sigStartX + 188, 0.65)
@@ -1362,7 +1370,10 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
     coverOps.push("ET")
 
     // Build body pages (1-inch margins = 72pt; Arabic page numbering starts at 1 on Body Page 1)
-    const blocks = applyTableModeToBlocks(parseMarkdownBlocks(sanitizeExportReferences(bodyMarkdown)), meta.tableMode)
+    const blocks = applyTableModeToBlocks(
+        parseMarkdownBlocks(reconcileExportReferencesAndCitations(bodyMarkdown, meta.citationStyle)),
+        meta.tableMode
+    )
     const bodyPageOps: string[][] = []
     const tocEntries: Array<{ title: string; page: number }> = []
     let curOps: string[] = []
