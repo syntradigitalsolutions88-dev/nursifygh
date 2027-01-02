@@ -3285,13 +3285,19 @@ export function buildPptxPreviewSlides(
             curTitle = formatFormalSlideHeading(blk.text)
         } else if (blk.kind === "table") {
             flushSlide()
-            const tableBullets = formatTableAsFormalSlideBullets(blk.headers, blk.rows)
-            if (tableBullets.length > 0) {
-                slides.push({
-                    title: curTitle,
-                    bullets: tableBullets,
-                    notes: blk.rows.map((r) => r.filter(Boolean).join(": ")).join(". "),
-                })
+            const validRows = blk.rows.filter((r) => r.some((c) => Boolean(c && c.trim() && !/^[:\-]+$/.test(c.trim()))))
+            const chunkSize = 4
+            for (let rIdx = 0; rIdx < validRows.length; rIdx += chunkSize) {
+                const chunkRows = validRows.slice(rIdx, rIdx + chunkSize)
+                const tableBullets = formatTableAsFormalSlideBullets(blk.headers, chunkRows)
+                if (tableBullets.length > 0) {
+                    const partSuffix = validRows.length > chunkSize ? ` (${Math.floor(rIdx / chunkSize) + 1}/${Math.ceil(validRows.length / chunkSize)})` : ""
+                    slides.push({
+                        title: `${curTitle}${partSuffix}`,
+                        bullets: tableBullets,
+                        notes: chunkRows.map((r) => r.filter(Boolean).join(": ")).join(". "),
+                    })
+                }
             }
         } else {
             // Skip speaker-note label lines if present in markdown
@@ -3602,6 +3608,7 @@ export function exportAssignmentPptx(
   ${mediaOverrides.join("\n  ")}
   <Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
   ${slides.map((_, idx) => `<Override PartName="/ppt/slides/slide${idx + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`).join("\n  ")}
+  ${slides.map((_, idx) => `<Override PartName="/ppt/notesSlides/notesSlide${idx + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml"/>`).join("\n  ")}
 </Types>`
 
     const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -3818,7 +3825,7 @@ export function exportAssignmentPptx(
                     <p:blipFill><a:blip r:embed="rId2"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>
                     <p:spPr><a:xfrm><a:off x="${picX}" y="${picY}"/><a:ext cx="${picW}" cy="${picH}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
                   </p:pic>`
-            } else if (isGrid && sl.bullets.length >= 2) {
+            } else if (isGrid && !isReferenceSlide && sl.bullets.length >= 2) {
                 const mid = Math.ceil(sl.bullets.length / 2)
                 const leftItems = sl.bullets.slice(0, mid)
                 const rightItems = sl.bullets.slice(mid)
@@ -3850,7 +3857,7 @@ export function exportAssignmentPptx(
                   <p:sp>
                     <p:nvSpPr><p:cNvPr id="3" name="Content"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph idx="1"/></p:nvPr></p:nvSpPr>
                     <p:spPr><a:xfrm><a:off x="685800" y="1720000"/><a:ext cx="10820400" cy="4320000"/></a:xfrm></p:spPr>
-                    <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/>${buildBulletXml(sl.bullets, 1950)}</p:txBody>
+                    <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/>${buildBulletXml(sl.bullets, isReferenceSlide ? 1380 : 1950)}</p:txBody>
                   </p:sp>`
             }
 
@@ -3878,7 +3885,33 @@ export function exportAssignmentPptx(
   ${relsList.join("\n  ")}
 </Relationships>`
 
-        entries.push({ path: `ppt/slides/_rels/slide${sNum}.xml.rels`, content: slideRelsXml })
+        const slideRelsWithNotes = slideRelsXml.replace(
+            "</Relationships>",
+            `  <Relationship Id="rId9" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesSlide" Target="../notesSlides/notesSlide${sNum}.xml"/>\n</Relationships>`
+        )
+        const notesText = escapeXml((sl.notes || sl.title || "").trim())
+        const notesSlideXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:notes xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:cSld>
+    <p:spTree>
+      <p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
+      <p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>
+      <p:sp>
+        <p:nvSpPr><p:cNvPr id="2" name="NotesPlaceholder"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" idx="1"/></p:nvPr></p:nvSpPr>
+        <p:spPr><a:xfrm><a:off x="685800" y="1143000"/><a:ext cx="5486400" cy="6858000"/></a:xfrm></p:spPr>
+        <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB" sz="1200"/><a:t>${notesText}</a:t></a:r></a:p></p:txBody>
+      </p:sp>
+    </p:spTree>
+  </p:cSld>
+</p:notes>`
+        const notesSlideRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="../slides/slide${sNum}.xml"/>
+</Relationships>`
+
+        entries.push({ path: `ppt/slides/_rels/slide${sNum}.xml.rels`, content: slideRelsWithNotes })
+        entries.push({ path: `ppt/notesSlides/notesSlide${sNum}.xml`, content: notesSlideXml })
+        entries.push({ path: `ppt/notesSlides/_rels/notesSlide${sNum}.xml.rels`, content: notesSlideRelsXml })
     })
 
     const blob = buildZip(

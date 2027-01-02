@@ -481,8 +481,12 @@ def enforce_reference_integrity(
         body_part = _normalize_apa7_in_text(body_part)
 
     # Build candidate pool from verified Crossref/OpenAlex works + curated vault
+    is_apa_style = "apa" in (citation_style or "apa").lower()
     pool_entries: list[str] = [format_apa7_reference_entry(p) for p in (verified_pool or []) if str(p).strip()]
-    pool_entries.extend(CURATED_FALLBACK_SOURCES)
+    pool_entries.extend(
+        src for src in CURATED_FALLBACK_SOURCES
+        if is_apa_style or "american psychological association" not in src.lower()
+    )
 
     def _canonical_ref_key(entry: str) -> str:
         plain = re.sub(r"[*]", "", entry).lower()
@@ -812,7 +816,7 @@ def enforce_reference_integrity(
         for h_ref in disambiguated:
             m_hr = re.match(r"^([^()]+?)\(((?:19|20)\d{2}[a-z]?)\)\.\s*(.*)$", h_ref)
             if m_hr:
-                h_auth = m_hr.group(1).strip().replace(" & ", " and ")
+                h_auth = m_hr.group(1).strip().replace(", & ", " and ").replace(" & ", " and ")
                 h_yr = m_hr.group(2)
                 h_rest = m_hr.group(3).strip()
                 harvard_refs.append(f"{h_auth} ({h_yr}) {h_rest}")
