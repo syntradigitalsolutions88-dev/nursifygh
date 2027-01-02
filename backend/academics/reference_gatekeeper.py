@@ -382,6 +382,7 @@ def enforce_reference_integrity(
     cleaned = strip_unverified_dois(cleaned, verified_pool)
     cleaned = re.sub(r"\s*https?://apps\.who\.int/iris/handle/\S+", "", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"&(?=[A-Z][A-Za-z]+)", "& ", cleaned)
+    cleaned = re.sub(r"\bWorldHealth\b", "World Health", cleaned, flags=re.IGNORECASE)
 
     # Replace known hallucinated WHO titles with verified WHO publications
     cleaned = re.sub(
@@ -604,6 +605,20 @@ def enforce_reference_integrity(
 
     body_part = re.sub(
         r"(\(Republic of Ghana,\s*(?:19|20)\d{2}[a-z]?\))(?:\s*\1)+",
+        r"\1",
+        body_part,
+        flags=re.IGNORECASE,
+    )
+
+    # Collapse stacked Act/Republic of Ghana parenthetical chains into clean single tags
+    body_part = re.sub(
+        r"\((?:19|20)\d{2}[a-z]?\)\s*\(Republic of Ghana,\s*(?:19|20)\d{2}[a-z]?\)\s*\(Act\s*(\d{3,4})\)(?:\s*\(Republic of Ghana,\s*((?:19|20)\d{2}[a-z]?)\))+",
+        r"(Act \1) (Republic of Ghana, \2)",
+        body_part,
+        flags=re.IGNORECASE,
+    )
+    body_part = re.sub(
+        r"(\(Republic of Ghana,\s*(?:19|20)\d{2}[a-z]?\))(?:\s*\(Republic of Ghana,\s*(?:19|20)\d{2}[a-z]?\))+",
         r"\1",
         body_part,
         flags=re.IGNORECASE,
