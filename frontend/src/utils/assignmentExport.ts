@@ -1997,7 +1997,7 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
         centerPara(instHeading, 32, true, 110),
         centerPara(deptHeading, 26, true, 90),
         ...(meta.coverVisibility?.showProgrammeLevel !== false
-            ? [centerPara(meta.level.trim() ? `${meta.programme} (${meta.level})` : meta.programme, 24, false, 180)]
+            ? [centerPara(meta.level.trim() ? `${escapeXml(meta.programme)} (${escapeXml(meta.level)})` : meta.programme, 24, false, 180)]
             : []),
         ...(logoPlacement === "middle" && crestBlock ? [crestBlock] : []),
         centerPara((useCaps ? courseHeading.toUpperCase() : courseHeading) || "ACADEMIC ASSIGNMENT", 28, true, 160),
@@ -3213,7 +3213,7 @@ export function buildPptxPreviewSlides(
         [
             meta.department,
             meta.coverVisibility?.showProgrammeLevel !== false
-                ? [meta.programme, meta.level ? `(${meta.level})` : ""].filter(Boolean).join(" ")
+                ? [meta.programme, meta.level ? `(${escapeXml(meta.level)})` : ""].filter(Boolean).join(" ")
                 : "",
         ]
             .filter(Boolean)
@@ -3387,7 +3387,7 @@ export function exportAssignmentPptx(
 
     const pptxCoverBullets: string[] = [
         formatInstitutionTitleCase(meta.institution),
-        [meta.department, (meta.coverVisibility?.showProgrammeLevel !== false) ? [meta.programme, meta.level ? `(${meta.level})` : ""].filter(Boolean).join(" ") : ""].filter(Boolean).join(" • "),
+        [meta.department, (meta.coverVisibility?.showProgrammeLevel !== false) ? [meta.programme, meta.level ? `(${escapeXml(meta.level)})` : ""].filter(Boolean).join(" ") : ""].filter(Boolean).join(" • "),
         [meta.courseCode, meta.courseTitle].filter(Boolean).join(": "),
         presenterLine,
     ]

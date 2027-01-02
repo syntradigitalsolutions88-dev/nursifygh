@@ -806,12 +806,27 @@ def enforce_reference_integrity(
         disambiguated = [f"{pos + 1}. {raw_refs[orig_idx].replace('*', '')}" for pos, orig_idx in enumerate(appearance_order)]
 
     if "harvard" in (citation_style or "").lower():
-        # Harvard in-text citations omit the comma between author and year: (Author Year) / (Author et al. Year)
+        # Harvard in-text citations use 'and' (not '&'), omit comma before year, and combine adjacent citations with ';'
+        def _fmt_harvard_cite(m: re.Match) -> str:
+            auth = m.group(1).strip().replace(" & ", " and ")
+            yr = m.group(2)
+            return f"({auth} {yr})"
+
         body_part = re.sub(
-            r"\(([A-Z][A-Za-z&.,'\-\s]{1,75}?),\s*((?:19|20)\d{2}[a-z]?)(\))",
-            r"(\1 \2\3",
+            r"\(([A-Z][A-Za-z&.,'\-\s]{1,75}?),\s*((?:19|20)\d{2}[a-z]?)\)",
+            _fmt_harvard_cite,
             body_part,
         )
+        # Merge adjacent parenthetical Harvard citations: (Author A 2020) (Author B 2021) -> (Author A 2020; Author B 2021)
+        for _ in range(5):
+            merged_body = re.sub(
+                r"\(([A-Z][^()\n]{3,160}?(?:19|20)\d{2}[a-z]?)\)\s+\(([A-Z][^()\n]{3,90}?(?:19|20)\d{2}[a-z]?)\)",
+                r"(\1; \2)",
+                body_part,
+            )
+            if merged_body == body_part:
+                break
+            body_part = merged_body
         harvard_refs: list[str] = []
         for h_ref in disambiguated:
             m_hr = re.match(r"^([^()]+?)\(((?:19|20)\d{2}[a-z]?)\)\.\s*(.*)$", h_ref)
