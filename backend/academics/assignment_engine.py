@@ -1423,7 +1423,7 @@ class AssignmentGenerateView(APIView):
                 )
             elif assignment_type == "SOP_AUDIT":
                 structure_instruction = (
-                    f"Write a rigorous Technical Standard Operating Procedure (SOP) / Health System & Quality Audit aligned with {council_code} Ghana, Act 857, and GHS standards:\n"
+                    f"{compact_cb_note}\nWrite a rigorous Technical Standard Operating Procedure (SOP) / Health System & Quality Audit aligned with {council_code} Ghana, Act 857, and GHS standards:\n"
                     "## 1. Purpose, Scope & Institutional Mandate\n"
                     "Define the operational objective, target facility/unit (e.g., Health Information/Records Unit, Clinical Laboratory, Outpatient/Diagnostic Unit), and regulatory mandate under Ghana Health Service and Act 857.\n"
                     "## 2. Regulatory Standards, Definitions & Quality Benchmarks\n"
@@ -1547,10 +1547,12 @@ class AssignmentGenerateView(APIView):
                 cb_lines = "\n".join(f"- Cite as {item['cite_key']} -> {item['entry']}" for item in closed_book_list)
                 combined_prompt = (
                     f"{combined_prompt}\n\n"
-                    "MANDATORY CLOSED-BOOK CITATION VAULT (STRICT COMPLIANCE REQUIRED):\n"
-                    "1. You MUST cite ALL 7 verified sources listed below at least once in the body using their EXACT in-text tag.\n"
-                    "2. DO NOT invent any other citations, unverified outbreak percentages, or guessed hospital statistics.\n"
-                    "3. DO NOT write a References section—it is compiled automatically from this verified vault.\n"
+                    "MANDATORY CLOSED-BOOK CITATION VAULT & 100/100 LECTURER RIGOR RULES:\n"
+                    "1. CLAIM-TO-SOURCE PRECISION: Cite ONLY the specific source from the vault below that directly backs the claim being made (e.g., cite clinical textbooks & MoH Standard Treatment Guidelines for pathophysiology, nursing/midwifery care, and pharmacology; cite Ghanaian Acts [Act 843, Act 846, Act 851, Act 857] & GHS Clinical Governance Guidelines for legal, regulatory, and documentation accountability; cite WHO/HIM guidelines for digital health/LHIMS/DHIMS-2 systems). Never attach a digital-health policy to clinical physiology or study-design claims.\n"
+                    "2. FULL VAULT COVERAGE: Cite ALL verified sources listed below at least once in the body using their EXACT in-text tag.\n"
+                    "3. PARAPHRASE & NATURAL ACADEMIC CADENCE: Paraphrase all textbook definitions in formal academic English (never drop unpaged direct quotes). Vary sentence length naturally and avoid robotic AI transition clichés (e.g., 'in the ever-evolving landscape', 'it is crucial to note', 'delve into', 'testament to').\n"
+                    "4. ZERO FABRICATION: Do NOT invent any external citations, unverified outbreak percentages, or guessed hospital statistics.\n"
+                    "5. DO NOT write a References section—it is compiled deterministically from this verified vault.\n"
                     f"{cb_lines}"
                 )
 
@@ -1562,6 +1564,7 @@ class AssignmentGenerateView(APIView):
             )
 
             if not raw_content:
+                compact_cb_note = f"\n\nUse ONLY these exact verified citations in-text (do NOT write a References list):\n{cb_lines}" if closed_book_list else ""
                 compact_prompt = (
                     f"Write a complete, well-structured university assignment titled '{formatted_title}' "
                     f"for {programme} ({level}) using {citation_style} citations ({min_words}-{max_words} words).\n\n"

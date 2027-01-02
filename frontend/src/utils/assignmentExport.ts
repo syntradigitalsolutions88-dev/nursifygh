@@ -3250,13 +3250,22 @@ export function buildPptxPreviewSlides(
     let curBullets: string[] = []
     let curNotes: string[] = []
 
+    let refSlideCount = 0
     const flushSlide = () => {
-        const cleanBullets = curBullets.filter(Boolean).slice(0, 5)
+        const isRefHeading = /^references$/i.test(curTitle.trim())
+        const maxItems = isRefHeading ? 4 : 5
+        const cleanBullets = curBullets.filter(Boolean).slice(0, maxItems)
         if (cleanBullets.length > 0) {
+            const slideTitle = isRefHeading
+                ? (refSlideCount === 0 ? "References" : "References (Cont.)")
+                : curTitle
+            if (isRefHeading) refSlideCount += 1
             slides.push({
-                title: curTitle,
+                title: slideTitle,
                 bullets: cleanBullets,
-                notes: stripInlineMarkers(curNotes.join(" ")).slice(0, 1600) || curTitle,
+                notes: isRefHeading
+                    ? "Verified academic references supporting this presentation."
+                    : (stripInlineMarkers(curNotes.join(" ")).slice(0, 1600) || slideTitle),
             })
         }
         curBullets = []
@@ -3281,6 +3290,14 @@ export function buildPptxPreviewSlides(
             // Skip speaker-note label lines if present in markdown
             if (/^speaker\s*notes?\s*:/i.test(blk.text)) {
                 curNotes.push(blk.text.replace(/^speaker\s*notes?\s*:/i, "").trim())
+                continue
+            }
+            if (/^references$/i.test(curTitle.trim())) {
+                const refLine = stripInlineMarkers(blk.text).trim()
+                if (refLine) {
+                    curBullets.push(refLine)
+                    if (curBullets.length >= 4) flushSlide()
+                }
                 continue
             }
             curNotes.push(blk.text)
