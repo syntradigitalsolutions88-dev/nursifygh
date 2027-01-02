@@ -507,17 +507,30 @@ def enforce_reference_integrity(
         flags=re.IGNORECASE,
     )
 
-    # Auto-link un-bracketed prose mentions to verified parenthetical citations so valid sources are never dropped
-    prose_citation_links = [
+    # Auto-link un-bracketed prose mentions to verified parenthetical citations (Author-Date styles only)
+    if not is_vancouver:
+        prose_citation_links = [
         (r"(\b(?:national\s+)?clinical[- ]governance\s+guidelines\b)(?!\s*\()", r"\1 (Ghana Health Service, 2022)"),
         (r"(\bstandard\s+operating\s+procedures\s+for\s+health\s+information\s+management\b)(?!\s*\()", r"\1 (Ghana Health Service, 2018)"),
         (r"(\bstandard\s+treatment\s+guidelines\b)(?!\s*\()", r"\1 (Ministry of Health, Ghana, 2017)"),
         (r"(\bnational\s+health\s+policy\b)(?!\s*\()", r"\1 (Ministry of Health, Ghana, 2020)"),
         (r"(\b(?:global\s+strategy\s+on\s+digital\s+health(?:\s+2020[–-]2025)?|who\s+data\s+quality\s+review)\b)(?!\s*\()", r"\1 (World Health Organization, 2021)"),
     ]
-    for p_pat, p_repl in prose_citation_links:
-        if re.search(p_pat, body_part, flags=re.IGNORECASE):
-            body_part = re.sub(p_pat, p_repl, body_part, count=1, flags=re.IGNORECASE)
+        for p_pat, p_repl in prose_citation_links:
+            if re.search(p_pat, body_part, flags=re.IGNORECASE):
+                body_part = re.sub(p_pat, p_repl, body_part, count=1, flags=re.IGNORECASE)
+
+    # Expand semicolon-separated multi-citations (Author A, 2020; Author B, 2021) into individual tags for matching
+    if not is_vancouver:
+        def _split_semicolon_cite(m: re.Match) -> str:
+            inner = m.group(1)
+            if ";" not in inner:
+                return m.group(0)
+            chunks = [c.strip() for c in inner.split(";") if c.strip()]
+            if len(chunks) >= 2 and all(re.search(r"(?:19|20)\d{2}[a-z]?", c) for c in chunks):
+                return " ".join(f"({c})" for c in chunks)
+            return m.group(0)
+        body_part = re.sub(r"\(([^()\n]+;[^()\n]+)\)", _split_semicolon_cite, body_part)
 
     # Step B (Body -> Bibliography): Auto-inject any (Author, Year) or Author (Year) cited in body from pool_entries
     cited_pairs = _extract_cited_author_years(body_part)
@@ -538,7 +551,18 @@ def enforce_reference_integrity(
     final_refs = cited_only if cited_only else deduped_refs
 
     # Ensure a minimum floor of 6 verified references by linking verified pool/curated sources into the body if under-cited
-    if len(final_refs) < 6:
+    if is_vancouver and raw_ref_lines:
+        vanc_kept: list[str] = []
+        for idx_v, raw_v_line in enumerate(raw_ref_lines, start=1):
+            clean_v = re.sub(r"^\s*(?:\[\d+\]|\d+[.)])\s*", "", raw_v_line).strip()
+            if not clean_v:
+                continue
+            fmt_v = format_apa7_reference_entry(clean_v).replace("*", "")
+            vanc_kept.append(fmt_v)
+        if vanc_kept:
+            final_refs = vanc_kept
+
+    if not is_vancouver and len(final_refs) < 6:
         candidate_fill = list(pool_entries) + list(CURATED_FALLBACK_SOURCES)
         for fallback_entry in candidate_fill:
             if len(final_refs) >= 6:
