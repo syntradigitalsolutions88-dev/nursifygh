@@ -687,6 +687,7 @@ def enforce_reference_integrity(
                 act_n = act_m.group(1)
                 act_num_to_title = {
                     "843": "Data Protection Act",
+                    "846": "Mental Health Act",
                     "851": "Public Health Act",
                     "852": "Mental Health Act",
                     "857": "Health Professions Regulatory Bodies Act",
@@ -745,4 +746,49 @@ def enforce_reference_integrity(
         body_part,
         flags=re.IGNORECASE,
     )
+    if "vancouver" in (citation_style or "").lower():
+        # Strip existing numeric prefixes so we can re-number in exact first-appearance order
+        raw_refs = [re.sub(r"^\s*(?:\[\d+\]|\d+\.)\s*", "", r).strip() for r in disambiguated]
+        appearance_order: list[int] = []
+
+        def _lookup_ref_num(single_cite: str) -> int | None:
+            m_c = re.match(r"^(.+?),\s*((?:19|20)\d{2})([a-z]?)$", single_cite.strip())
+            if not m_c:
+                return None
+            raw_lead = re.split(r"[,&]|\bet\s+al\.?\b|\band\b", m_c.group(1))[0].strip().lower()
+            norm_lead = CORPORATE_ALIAS_MAP.get(raw_lead, raw_lead)
+            yr = m_c.group(2)
+            let = m_c.group(3)
+            for idx_r, entry_r in enumerate(raw_refs):
+                if _entry_matches_author_year(entry_r, norm_lead, yr):
+                    if let and f"({yr}{let})" not in entry_r:
+                        continue
+                    if idx_r not in appearance_order:
+                        appearance_order.append(idx_r)
+                    return appearance_order.index(idx_r) + 1
+            return None
+
+        def _replace_paren_with_vancouver(m: re.Match) -> str:
+            inner = m.group(1)
+            parts = [p.strip() for p in inner.split(";") if p.strip()]
+            nums: list[int] = []
+            for p in parts:
+                n = _lookup_ref_num(p)
+                if n is not None and n not in nums:
+                    nums.append(n)
+            if not nums:
+                return m.group(0)
+            return "[" + ", ".join(str(n) for n in nums) + "]"
+
+        body_part = re.sub(
+            r"\(([A-Z][^()]{3,140}?(?:19|20)\d{2}[a-z]?)\)",
+            _replace_paren_with_vancouver,
+            body_part,
+        )
+        # Append any remaining cited entries not yet in appearance_order
+        for idx_r in range(len(raw_refs)):
+            if idx_r not in appearance_order:
+                appearance_order.append(idx_r)
+        disambiguated = [f"{pos + 1}. {raw_refs[orig_idx]}" for pos, orig_idx in enumerate(appearance_order)]
+
     return f"{body_part}\n\n{heading_line}\n" + "\n".join(disambiguated)

@@ -3133,13 +3133,18 @@ export function fitSlidesToTargetCount<
         /outline|learning objectives|agenda/i.test(slides[1].title)
 
     const prefix: T[] = hasOutline ? [cover, slides[1]] : [cover]
-    const body = slides.slice(prefix.length)
-    const remainingSlots = desired - prefix.length
+    const rawBody = slides.slice(prefix.length)
+    const refSlides = rawBody.filter((s) => /^references(?:\s*\(cont\.\))?$/i.test(s.title.trim()))
+    const body = rawBody.filter((s) => !/^references(?:\s*\(cont\.\))?$/i.test(s.title.trim()))
+
+    const reservedRefSlots = Math.min(refSlides.length, Math.max(1, desired - prefix.length - 1))
+    const keptRefSlides = refSlides.slice(0, reservedRefSlots)
+    const remainingSlots = desired - prefix.length - keptRefSlides.length
     if (remainingSlots <= 0 || body.length <= remainingSlots) {
-        return [...prefix, ...body].slice(0, desired)
+        return [...prefix, ...body.slice(0, Math.max(0, remainingSlots)), ...keptRefSlides]
     }
 
-    // Preserve final summary/conclusion slide when we have >= 2 body slots
+    // Preserve final summary/conclusion slide before References when we have >= 2 content slots
     const keepClosing = remainingSlots >= 2 && body.length >= 2
     const closingSlide = keepClosing ? body[body.length - 1] : null
     const pool = keepClosing ? body.slice(0, -1) : body
@@ -3175,7 +3180,9 @@ export function fitSlidesToTargetCount<
         }
     }
 
-    const finalSlides = closingSlide ? [...prefix, ...mergedPool, closingSlide] : [...prefix, ...mergedPool]
+    const finalSlides = closingSlide
+        ? [...prefix, ...mergedPool, closingSlide, ...keptRefSlides]
+        : [...prefix, ...mergedPool, ...keptRefSlides]
     return finalSlides.slice(0, desired)
 }
 
