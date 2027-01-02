@@ -2379,6 +2379,16 @@ class AssignmentSectionExpandView(APIView):
             else "SPECIFIC EXPANSION GOAL: Add 180–280 words of deeper scholarly analysis, physiological/operational mechanisms, concrete Ghanaian hospital/LHIMS/GHS STG examples, and properly formatted in-text citations."
         )
 
+        existing_refs_match = re.search(
+            r"(?:^|\n)##\s*(?:References|Bibliography|Works Cited)[^\n]*\n(.*)$",
+            content,
+            flags=re.IGNORECASE | re.DOTALL,
+        )
+        existing_refs_block = existing_refs_match.group(1).strip() if existing_refs_match else ""
+        if not existing_refs_block:
+            cb_fallback = select_closed_book_sources(programme=programme, topic=topic, course_title="", target_count=6)
+            existing_refs_block = "\n".join(f"- {item['cite_key']} -> {item['entry']}" for item in cb_fallback)
+
         prompt = "\n\n".join([
             f"ASSIGNMENT TOPIC: {topic or 'Health Sciences Academic Assignment'}",
             f"STUDENT PROGRAMME & LEVEL: {programme} ({level}) — {council_code} Ghana Standard",
@@ -2386,9 +2396,10 @@ class AssignmentSectionExpandView(APIView):
             focus_directive,
             "STRICT SECTION EXPANSION RULES:",
             f"1. Output ONLY the expanded body for '{exact_header_line}' (do NOT repeat '{exact_header_line}' itself, do NOT output other sections, and do NOT output a separate References list at the end).",
-            f"2. Use valid {citation_style} in-text citations matching authoritative textbooks, WHO reports, and Ghana MoH/GHS guidelines.",
+            f"2. Cite ONLY from the verified bibliography below using valid {citation_style} in-text tags—never invent external citations or unpaged direct quotes.",
             "3. Preserve any existing markdown tables or '### ' subheadings in this section and enrich them rather than deleting facts.",
             "4. Write in natural, authoritative Ghanaian tertiary academic prose (no robotic filler or buzzwords).",
+            f"VERIFIED PAPER BIBLIOGRAPHY (CITE ONLY THESE):\n{existing_refs_block}",
             f"CURRENT SECTION CONTENT TO EXPAND:\n{existing_section_body or '(Empty section — write a thorough 220–300 word academic section.)'}",
         ])
 

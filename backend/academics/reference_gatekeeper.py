@@ -658,9 +658,7 @@ def enforce_reference_integrity(
                 if n_sub:
                     final_refs.append(fb_fmt)
 
-    if is_vancouver:
-        van_lines = [f"{idx}. {r.replace('*', '')}" for idx, r in enumerate(final_refs, 1)]
-        return f"{body_part}\n\n{heading_line}\n" + "\n".join(van_lines)
+    # Vancouver continues through disambiguation & body [1, 2] re-indexing below
 
     # Sort A-Z by author, year, title
     final_refs.sort(key=_sort_key_apa)
@@ -789,6 +787,6 @@ def enforce_reference_integrity(
         for idx_r in range(len(raw_refs)):
             if idx_r not in appearance_order:
                 appearance_order.append(idx_r)
-        disambiguated = [f"{pos + 1}. {raw_refs[orig_idx]}" for pos, orig_idx in enumerate(appearance_order)]
+        disambiguated = [f"{pos + 1}. {raw_refs[orig_idx].replace('*', '')}" for pos, orig_idx in enumerate(appearance_order)]
 
     return f"{body_part}\n\n{heading_line}\n" + "\n".join(disambiguated)

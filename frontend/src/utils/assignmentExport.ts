@@ -3641,12 +3641,15 @@ export function exportAssignmentPptx(
             )
         }
 
-        const buildBulletXml = (items: string[], sz = 1750) =>
+        const isReferenceSlide = /^references(?:\s*\(cont\.\))?$/i.test(sl.title.trim())
+        const buildBulletXml = (items: string[], sz = isReferenceSlide ? 1380 : 1750) =>
             items
                 .filter((b) => Boolean(b && b.trim() && !/^[|\-:\s]+$/.test(b)))
                 .map(
                     (b) =>
-                        `<a:p><a:pPr algn="l" marL="280000" indent="-280000"><a:lnSpc><a:spcPct val="118000"/></a:lnSpc><a:spcBef><a:spcPts val="1000"/></a:spcBef><a:buChar char="•"/></a:pPr>` +
+                        (isReferenceSlide
+                            ? `<a:p><a:pPr algn="l" marL="340000" indent="-340000"><a:lnSpc><a:spcPct val="115000"/></a:lnSpc><a:spcBef><a:spcPts val="800"/></a:spcBef><a:buNone/></a:pPr>`
+                            : `<a:p><a:pPr algn="l" marL="280000" indent="-280000"><a:lnSpc><a:spcPct val="118000"/></a:lnSpc><a:spcBef><a:spcPts val="1000"/></a:spcBef><a:buChar char="•"/></a:pPr>`) +
                         `<a:r><a:rPr lang="en-GB" sz="${sz}"><a:solidFill><a:srgbClr val="1E293B"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(b)}</a:t></a:r></a:p>`
                 )
                 .join("")
