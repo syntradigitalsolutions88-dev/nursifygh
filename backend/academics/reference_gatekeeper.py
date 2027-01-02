@@ -290,7 +290,11 @@ def select_closed_book_sources(
     target_count: int = 7,
 ) -> list[dict[str, str]]:
     """Select 6-8 verified, domain-matched sources BEFORE LLM generation (Closed-Book Citation Mode)."""
-    ctx = f"{programme} {course_title} {topic}".lower()
+    course_topic_ctx = f"{course_title} {topic}".lower()
+    ctx = course_topic_ctx if any(
+        k in course_topic_ctx
+        for k in ("nurs", "care plan", "nanda", "medical-surgical", "msn", "midwif", "obstet", "obn", "paediatr", "pad", "health information", "him", "bhim", "epidemiol", "biostat")
+    ) else f"{programme} {course_title} {topic}".lower()
     selected: list[dict[str, str]] = []
     seen_keys: set[str] = set()
 
@@ -381,7 +385,7 @@ def enforce_reference_integrity(
     cleaned = re.sub(r"\[(?:Verify|Insert|Check|Citation|Author|Year)[^\]]*\]", "", cleaned, flags=re.IGNORECASE)
     cleaned = strip_unverified_dois(cleaned, verified_pool)
     cleaned = re.sub(r"\s*https?://apps\.who\.int/iris/handle/\S+", "", cleaned, flags=re.IGNORECASE)
-    cleaned = re.sub(r"&(?=[A-Z][A-Za-z]+)", "& ", cleaned)
+    cleaned = re.sub(r"(?<!\bN)&(?=[A-Z][A-Za-z]+)", "& ", cleaned)
     cleaned = re.sub(r"\bWorldHealth\b", "World Health", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"Global strategy on digital health\s*\([^)]+\)\s*2020[^.\n]*", "Global strategy on digital health 2020–2025 (World Health Organization, 2021).", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(
