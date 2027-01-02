@@ -3288,14 +3288,21 @@ export function buildPptxPreviewSlides(
                 .split(/(?<=[.!?])\s+/)
                 .map((s) => s.trim())
                 .filter((s) => s.length > 16)
+            const preserveSlideCitation = (rawS: string, maxLen: number): string => {
+                const citeMatch = rawS.match(/(\([A-Z][^()]{2,55},\s*(?:19|20)\d{2}[a-z]?\)|\[\d+(?:\s*[,–-]\s*\d+)*\])\s*\.?$/)
+                const citeTail = citeMatch ? ` ${citeMatch[1]}` : ""
+                const coreText = citeMatch ? rawS.slice(0, citeMatch.index).trim() : rawS.trim()
+                const condensedCore = condenseFormalSlideBullet(coreText, Math.max(48, maxLen - citeTail.length))
+                return condensedCore ? `${condensedCore}${citeTail}` : ""
+            }
             if (sentences.length >= 2 && blk.kind === "paragraph") {
                 for (const s of sentences.slice(0, 3)) {
-                    const bText = condenseFormalSlideBullet(s, 126)
+                    const bText = preserveSlideCitation(s, 96)
                     if (bText) curBullets.push(bText)
                     if (curBullets.length >= 5) flushSlide()
                 }
             } else {
-                const bText = condenseFormalSlideBullet(blk.text, 128)
+                const bText = preserveSlideCitation(blk.text, 98)
                 if (bText) curBullets.push(bText)
                 if (curBullets.length >= 5) flushSlide()
             }

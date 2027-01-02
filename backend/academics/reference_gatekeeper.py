@@ -293,7 +293,7 @@ def select_closed_book_sources(
     course_topic_ctx = f"{course_title} {topic}".lower()
     ctx = course_topic_ctx if any(
         k in course_topic_ctx
-        for k in ("nurs", "care plan", "nanda", "medical-surgical", "msn", "midwif", "obstet", "obn", "paediatr", "pad", "health information", "him", "bhim", "epidemiol", "biostat")
+        for k in ("nurs", "care plan", "nanda", "medical-surgical", "msn", "midwif", "obstet", "obn", "paediatr", "pediatr", "pad", "health information", "him", "bhim", "epidemiol", "biostat", "pharmacol", "phm", "psychiatr", "mental health", "rpn", "public health", "phn", "idsr", "surveillance")
     ) else f"{programme} {course_title} {topic}".lower()
     selected: list[dict[str, str]] = []
     seen_keys: set[str] = set()
@@ -305,7 +305,36 @@ def select_closed_book_sources(
             selected.append({"cite_key": cite_key, "entry": format_apa7_reference_entry(entry)})
 
     # 1. Programme-tailored core textbooks & Ghanaian statutory anchors
-    if any(k in ctx for k in ("health information", "him", "bhim", "dhims", "lhims", "epidemiol", "biostat", "medical record")):
+    if any(k in ctx for k in ("epidemiol", "biostat", "public health", "phn", "surveillance", "idsr", "disease control", "bhim")):
+        _add("(Bonita et al., 2006)", "Bonita, R., Beaglehole, R., & Kjellström, T. (2006). *Basic epidemiology* (2nd ed.). World Health Organization.")
+        _add("(Celentano & Szklo, 2019)", "Celentano, D. D., & Szklo, M. (2019). *Gordis epidemiology* (6th ed.). Elsevier.")
+        _add("(Pagano & Gauvreau, 2018)", "Pagano, M., & Gauvreau, K. (2018). *Principles of biostatistics* (2nd ed.). CRC Press.")
+        _add("(Ghana Health Service, 2021)", "Ghana Health Service. (2021). *Technical guidelines for integrated disease surveillance and response in Ghana* (3rd ed.). Ghana Health Service Disease Surveillance Department.")
+        _add("(Republic of Ghana, 2012)", "Republic of Ghana. (2012). *Public Health Act, 2012 (Act 851)*. Ghana Publishing Corporation.")
+        _add("(Republic of Ghana, 2013)", "Republic of Ghana. (2013). *Health Professions Regulatory Bodies Act, 2013 (Act 857)*. Ghana Publishing Corporation.")
+        _add("(Ministry of Health, Ghana, 2020)", "Ministry of Health, Ghana. (2020). *National health policy: Ensuring healthy lives for all* (Revised ed.). Government of Ghana.")
+    elif any(k in ctx for k in ("pharmacol", "phm", "drug", "therapeut", "dosage", "antimicrobial")):
+        _add("(Katzung & Vanderah, 2021)", "Katzung, B. G., & Vanderah, T. W. (2021). *Basic & clinical pharmacology* (15th ed.). McGraw-Hill.")
+        _add("(Ministry of Health, Ghana, 2017)", "Ministry of Health, Ghana. (2017). *Standard treatment guidelines* (7th ed.). Ghana National Drugs Programme, Ministry of Health.")
+        _add("(Hinkle & Cheever, 2022)", "Hinkle, J. L., & Cheever, K. H. (2022). *Brunner & Suddarth's textbook of medical-surgical nursing* (15th ed.). Wolters Kluwer.")
+        _add("(Ghana Health Service, 2022)", "Ghana Health Service. (2022). *National guidelines for clinical governance and patient safety in health facilities*. Ghana Health Service Institutional Care Division.")
+        _add("(Republic of Ghana, 2013)", "Republic of Ghana. (2013). *Health Professions Regulatory Bodies Act, 2013 (Act 857)*. Ghana Publishing Corporation.")
+        _add("(World Health Organization, 2021)", "World Health Organization. (2021). *Global patient safety action plan 2021–2030: Towards eliminating avoidable harm in health care*. World Health Organization.")
+    elif any(k in ctx for k in ("psychiatr", "mental health", "rpn", "psycholog")):
+        _add("(Townsend & Morgan, 2021)", "Townsend, M. C., & Morgan, K. I. (2021). *Psychiatric mental health nursing: Concepts of care in evidence-based practice* (10th ed.). F. A. Davis.")
+        _add("(Republic of Ghana, 2012)", "Republic of Ghana. (2012). *Mental Health Act, 2012 (Act 846)*. Ghana Publishing Corporation.")
+        _add("(Republic of Ghana, 2013)", "Republic of Ghana. (2013). *Health Professions Regulatory Bodies Act, 2013 (Act 857)*. Ghana Publishing Corporation.")
+        _add("(Ministry of Health, Ghana, 2017)", "Ministry of Health, Ghana. (2017). *Standard treatment guidelines* (7th ed.). Ghana National Drugs Programme, Ministry of Health.")
+        _add("(Ghana Health Service, 2022)", "Ghana Health Service. (2022). *National guidelines for clinical governance and patient safety in health facilities*. Ghana Health Service Institutional Care Division.")
+        _add("(World Health Organization, 2021)", "World Health Organization. (2021). *Global patient safety action plan 2021–2030: Towards eliminating avoidable harm in health care*. World Health Organization.")
+    elif any(k in ctx for k in ("paediatr", "pediatr", "child health", "neonat", "pad")):
+        _add("(Hockenberry et al., 2022)", "Hockenberry, M. J., Wilson, D., & Rodgers, C. C. (2022). *Wong's essentials of pediatric nursing* (11th ed.). Elsevier.")
+        _add("(Potter et al., 2021)", "Potter, P. A., Perry, A. G., Stockert, P. A., & Hall, A. (2021). *Fundamentals of nursing* (10th ed.). Elsevier.")
+        _add("(Ministry of Health, Ghana, 2017)", "Ministry of Health, Ghana. (2017). *Standard treatment guidelines* (7th ed.). Ghana National Drugs Programme, Ministry of Health.")
+        _add("(Ghana Health Service, 2022)", "Ghana Health Service. (2022). *National guidelines for clinical governance and patient safety in health facilities*. Ghana Health Service Institutional Care Division.")
+        _add("(Republic of Ghana, 2013)", "Republic of Ghana. (2013). *Health Professions Regulatory Bodies Act, 2013 (Act 857)*. Ghana Publishing Corporation.")
+        _add("(World Health Organization, 2021)", "World Health Organization. (2021). *Global patient safety action plan 2021–2030: Towards eliminating avoidable harm in health care*. World Health Organization.")
+    elif any(k in ctx for k in ("health information", "him", "dhims", "lhims", "medical record")):
         _add("(Abdelhak & Hanken, 2020)", "Abdelhak, M., & Hanken, M. A. (2020). *Health information: Management of a strategic resource* (6th ed.). Elsevier.")
         _add("(Republic of Ghana, 2012)", "Republic of Ghana. (2012). *Data Protection Act, 2012 (Act 843)*. Ghana Publishing Corporation.")
         _add("(Republic of Ghana, 2013)", "Republic of Ghana. (2013). *Health Professions Regulatory Bodies Act, 2013 (Act 857)*. Ghana Publishing Corporation.")
@@ -387,6 +416,18 @@ def enforce_reference_integrity(
     cleaned = re.sub(r"\s*https?://apps\.who\.int/iris/handle/\S+", "", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"(?<!\bN)&(?=[A-Z][A-Za-z]+)", "& ", cleaned)
     cleaned = re.sub(r"\bWorldHealth\b", "World Health", cleaned, flags=re.IGNORECASE)
+    ai_cliches = [
+        (r"\bIn the ever-evolving landscape of [^,.;]+,\s*", ""),
+        (r"\bIt is (?:crucial|imperative|paramount|vital) to note that\s+", ""),
+        (r"\bDelving into\b", "Examining"),
+        (r"\bdelve into\b", "examine"),
+        (r"\bserves as a testament to\b", "demonstrates"),
+        (r"\ba testament to\b", "evidence of"),
+        (r"\bpivotal role\b", "central role"),
+    ]
+    for c_pat, c_repl in ai_cliches:
+        cleaned = re.sub(c_pat, c_repl, cleaned)
+
     cleaned = re.sub(r"\$([^$\n]+)\$", lambda m: m.group(1).replace("~", " ").replace("\\times", "×").replace("<=", "≤").replace(">=", "≥").strip(), cleaned)
     cleaned = cleaned.replace("<=", "≤").replace(">=", "≥")
     cleaned = re.sub(r"\bdegC\b", "°C", cleaned)
