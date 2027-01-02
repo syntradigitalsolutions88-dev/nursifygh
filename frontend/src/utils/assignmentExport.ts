@@ -3649,6 +3649,19 @@ export function exportAssignmentPptx(
         }
 
         const isReferenceSlide = /^references(?:\s*\(cont\.\))?$/i.test(sl.title.trim())
+        const buildPptxRuns = (rawLine: string, sz: number) => {
+            const parts = rawLine.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).filter(Boolean)
+            if (parts.length === 0) return ""
+            return parts
+                .map((seg) => {
+                    const isBold = seg.startsWith("**") && seg.endsWith("**") && seg.length > 4
+                    const isItalic = !isBold && seg.startsWith("*") && seg.endsWith("*") && seg.length > 2
+                    const cleanSeg = isBold ? seg.slice(2, -2) : isItalic ? seg.slice(1, -1) : seg.replace(/\*+/g, "")
+                    const styleAttrs = `${isBold ? ' b="1"' : ""}${isItalic ? ' i="1"' : ""}`
+                    return `<a:r><a:rPr lang="en-GB" sz="${sz}"${styleAttrs}><a:solidFill><a:srgbClr val="1E293B"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(cleanSeg)}</a:t></a:r>`
+                })
+                .join("")
+        }
         const buildBulletXml = (items: string[], sz = isReferenceSlide ? 1380 : 1750) =>
             items
                 .filter((b) => Boolean(b && b.trim() && !/^[|\-:\s]+$/.test(b)))
@@ -3657,7 +3670,7 @@ export function exportAssignmentPptx(
                         (isReferenceSlide
                             ? `<a:p><a:pPr algn="l" marL="340000" indent="-340000"><a:lnSpc><a:spcPct val="115000"/></a:lnSpc><a:spcBef><a:spcPts val="800"/></a:spcBef><a:buNone/></a:pPr>`
                             : `<a:p><a:pPr algn="l" marL="280000" indent="-280000"><a:lnSpc><a:spcPct val="118000"/></a:lnSpc><a:spcBef><a:spcPts val="1000"/></a:spcBef><a:buChar char="•"/></a:pPr>`) +
-                        `<a:r><a:rPr lang="en-GB" sz="${sz}"><a:solidFill><a:srgbClr val="1E293B"/></a:solidFill><a:latin typeface="${fontName}"/></a:rPr><a:t>${escapeXml(b)}</a:t></a:r></a:p>`
+                        `${buildPptxRuns(b, sz)}</a:p>`
                 )
                 .join("")
 
