@@ -428,6 +428,13 @@ def enforce_reference_integrity(
     for c_pat, c_repl in ai_cliches:
         cleaned = re.sub(c_pat, c_repl, cleaned)
 
+    # Strip quotation marks around unpaged direct quotes (quotes without p./pp./para.) so lecturers never dock for unpaged verbatim quotes
+    cleaned = re.sub(
+        r'"([^"\n]{12,240})"\s*(\((?:(?!(?:p|pp|para)\.)[^()\n])+?(?:19|20)\d{2}[a-z]?\))',
+        r"\1 \2",
+        cleaned,
+    )
+
     cleaned = re.sub(r"\$([^$\n]+)\$", lambda m: m.group(1).replace("~", " ").replace("\\times", "×").replace("<=", "≤").replace(">=", "≥").strip(), cleaned)
     cleaned = cleaned.replace("<=", "≤").replace(">=", "≥")
     cleaned = re.sub(r"\bdegC\b", "°C", cleaned)
@@ -625,7 +632,12 @@ def enforce_reference_integrity(
             final_refs = vanc_kept
 
     if not is_vancouver and len(final_refs) < 6:
-        candidate_fill = list(pool_entries) + list(CURATED_FALLBACK_SOURCES)
+        is_apa_style = "apa" in (citation_style or "apa").lower()
+        filtered_curated = [
+            src for src in CURATED_FALLBACK_SOURCES
+            if is_apa_style or "american psychological association" not in src.lower()
+        ]
+        candidate_fill = list(pool_entries) + filtered_curated
         for fallback_entry in candidate_fill:
             if len(final_refs) >= 6:
                 break
@@ -788,5 +800,24 @@ def enforce_reference_integrity(
             if idx_r not in appearance_order:
                 appearance_order.append(idx_r)
         disambiguated = [f"{pos + 1}. {raw_refs[orig_idx].replace('*', '')}" for pos, orig_idx in enumerate(appearance_order)]
+
+    if "harvard" in (citation_style or "").lower():
+        # Harvard in-text citations omit the comma between author and year: (Author Year) / (Author et al. Year)
+        body_part = re.sub(
+            r"\(([A-Z][A-Za-z&.,'\-\s]{1,75}?),\s*((?:19|20)\d{2}[a-z]?)(\))",
+            r"(\1 \2\3",
+            body_part,
+        )
+        harvard_refs: list[str] = []
+        for h_ref in disambiguated:
+            m_hr = re.match(r"^([^()]+?)\(((?:19|20)\d{2}[a-z]?)\)\.\s*(.*)$", h_ref)
+            if m_hr:
+                h_auth = m_hr.group(1).strip().replace(" & ", " and ")
+                h_yr = m_hr.group(2)
+                h_rest = m_hr.group(3).strip()
+                harvard_refs.append(f"{h_auth} ({h_yr}) {h_rest}")
+            else:
+                harvard_refs.append(h_ref)
+        disambiguated = harvard_refs
 
     return f"{body_part}\n\n{heading_line}\n" + "\n".join(disambiguated)

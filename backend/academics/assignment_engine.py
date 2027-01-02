@@ -1586,7 +1586,7 @@ class AssignmentGenerateView(APIView):
             content = _sanitize_references_and_citations(_humanize_academic_prose(raw_content), citation_style, verified_pool=verified_pool_entries)
             word_count = len(content.split())
 
-            if has_pro and word_count < int(min_words * 0.58) and "## " in content:
+            if has_pro and word_count < int(min_words * 0.82) and "## " in content:
                 ref_match = re.search(r"(^##\s*(?:\d+\.\s*)?References.*$)", content, flags=re.IGNORECASE | re.MULTILINE | re.DOTALL)
                 refs_block = ref_match.group(1).strip() if ref_match else ""
                 body_without_refs = content[: ref_match.start()].strip() if ref_match else content
