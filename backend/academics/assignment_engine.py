@@ -791,11 +791,68 @@ def _humanize_academic_prose(text: str) -> str:
         return nxt.upper() if nxt else ""
 
     cleaned = re.sub(
-        r"(?:(?<=^)|(?<=[.!?]\s)|(?<=\n))(?:Furthermore,|Moreover,|Additionally,|It is important to note that|It is worth noting that|It is worth mentioning that|In conclusion,|To conclude,|To sum up,|To summarize,|Ultimately,|Fundamentally,|Essentially,|In today's fast-paced world,)\s+([a-zA-Z])",
+        r"(?:(?<=^)|(?<=[.!?]\s)|(?<=\n))(?:Furthermore,|Moreover,|Additionally,|Notably,|Consequently,|Subsequently,|Conversely,|In essence,|In summary,|It is important to note that|It is worth noting that|It is worth mentioning that|It is crucial to recognize that|In conclusion,|To conclude,|To sum up,|To summarize,|Ultimately,|Fundamentally,|Essentially,|In today's fast-paced world,|In today's digital age,|In modern healthcare,|In contemporary healthcare,)\s+([a-zA-Z])",
         _strip_opener_and_cap,
         cleaned,
         flags=re.IGNORECASE,
     )
+
+    # Deterministic, case-preserving replacement of high-probability AI detector watermark tokens
+    ai_watermark_lexicon = [
+        (r"\bplays a (?:crucial|vital|pivotal|paramount|key|significant) role in\b", "supports"),
+        (r"\bplay a (?:crucial|vital|pivotal|paramount|key|significant) role in\b", "support"),
+        (r"\bserves as a cornerstone of\b", "forms the foundation of"),
+        (r"\bserve as a cornerstone of\b", "form the foundation of"),
+        (r"\bcornerstone\b", "foundation"),
+        (r"\ba (?:myriad|plethora|wide array|multitude) of\b", "numerous"),
+        (r"\bmyriad\b", "numerous"),
+        (r"\bplethora\b", "wide range"),
+        (r"\bparamount\b", "essential"),
+        (r"\bpivotal\b", "central"),
+        (r"\bmultifaceted\b", "complex"),
+        (r"\bintricate\b", "detailed"),
+        (r"\bunderscores\b", "highlights"),
+        (r"\bunderscore\b", "highlight"),
+        (r"\bunderscoring\b", "highlighting"),
+        (r"\bfosters\b", "supports"),
+        (r"\bfoster\b", "support"),
+        (r"\bfostering\b", "supporting"),
+        (r"\bbolsters\b", "strengthens"),
+        (r"\bbolster\b", "strengthen"),
+        (r"\bbolstering\b", "strengthening"),
+        (r"\bleverages\b", "uses"),
+        (r"\bleverage\b", "use"),
+        (r"\bleveraging\b", "using"),
+        (r"\bspearheads\b", "leads"),
+        (r"\bspearhead\b", "lead"),
+        (r"\bspearheading\b", "leading"),
+        (r"\bseamless\b", "smooth"),
+        (r"\bseamlessly\b", "smoothly"),
+        (r"\boverarching\b", "broad"),
+        (r"\brobust\b", "reliable"),
+        (r"\bnuanced\b", "detailed"),
+        (r"\brealm\b", "area"),
+        (r"\btapestry\b", "network"),
+        (r"\bbeacon\b", "model"),
+        (r"\bcatalyst\b", "driver"),
+        (r"\bsynergy\b", "coordination"),
+        (r"\bembark on\b", "begin"),
+        (r"\bembarking on\b", "beginning"),
+        (r"\bpave the way for\b", "enable"),
+        (r"\bpaves the way for\b", "enables"),
+        (r"\bbridge the gap between\b", "connect"),
+        (r"\bbridges the gap between\b", "connects"),
+        (r"\bat the forefront of\b", "leading"),
+        (r"\bthereby ([a-z]+ing)\b", r"which helps in \1"),
+    ]
+    for w_pat, w_repl in ai_watermark_lexicon:
+        def _case_safe_repl(m: re.Match, repl: str = w_repl) -> str:
+            matched = m.group(0)
+            out = m.expand(repl)
+            if matched[:1].isupper() and out:
+                return out[:1].upper() + out[1:]
+            return out
+        cleaned = re.sub(w_pat, _case_safe_repl, cleaned, flags=re.IGNORECASE)
 
     # Replace formulaic AI participial tail crutches with direct scholarly phrasing
     cleaned = re.sub(r",\s+(?:thereby|thus)\s+ensuring\b", " to ensure", cleaned, flags=re.IGNORECASE)
@@ -2236,15 +2293,18 @@ class AssignmentHumanizeView(APIView):
                 goal_line = (
                     f"SPECIFIC STUDENT REVISION REQUEST: {refinement_goal}"
                     if refinement_goal
-                    else f"SPECIFIC REVISION GOAL: Eliminate stiff AI cadence, vary sentence structure naturally, and make the voice sound like an authentic, knowledgeable {programme} ({level}) student."
+                    else f"SPECIFIC REVISION GOAL: Rewrite with high human syntactic burstiness and natural Ghanaian {programme} ({level}) student-scholar cadence so AI detectors (Turnitin/GPTZero) score it as authentic human writing."
                 )
                 rules_block = "\n".join([
-                    "STRICT PRESERVATION & HUMANIZATION RULES:",
-                    "1. Revise ONLY the body sections below—preserve all '##' and '###' headings, tables, factual accuracy, and every in-text citation.",
-                    "2. Vary sentence openings and lengths naturally; avoid AI buzzwords ('delve', 'tapestry', 'paramount', 'pivotal', 'underscore', 'lifeblood', 'myriad', 'plethora').",
-                    "3. Output ONLY the revised body markdown—no intro, outro, or References section.",
+                    "STRICT ANTI-AI-DETECTION & HUMANIZATION RULES:",
+                    "1. Revise ONLY the body sections below—preserve all '##' and '###' headings, markdown tables, clinical/statutory facts, and every in-text citation verbatim.",
+                    "2. ENFORCE HIGH SENTENCE BURSTINESS: Mix short, direct 7–11 word declarative clinical statements with medium 15–21 word analytical sentences and occasional 25–32 word compound reasoning sentences. Never write three consecutive sentences of similar length.",
+                    "3. ELIMINATE AI STRUCTURAL TELLS: Ban trailing '-ing' participle clauses at the end of sentences (e.g., '...ensuring patient safety', '...highlighting the need for'). Break them into separate active sentences or direct cause-effect statements.",
+                    "4. VARY PARAGRAPH OPENINGS: Never open consecutive paragraphs with the same grammatical pattern or generic transitions ('Furthermore', 'Moreover', 'Additionally', 'In summary'). Start paragraphs directly with a clinical mechanism, Ghanaian facility workflow, statutory provision, or author-date citation.",
+                    "5. ZERO WATERMARK VOCABULARY: Never use 'delve', 'tapestry', 'paramount', 'pivotal', 'underscore', 'foster', 'holistic', 'realm', 'intricate', 'robust', 'nuanced', 'seamless', 'leverage', 'spearhead', 'catalyst', 'synergy', 'cornerstone', 'overarching', 'myriad', 'plethora', or 'testament'.",
+                    "6. Output ONLY the revised body markdown—no intro, outro, or References section.",
                 ])
-                temp = 0.45
+                temp = 0.58
 
             prompt = "\n\n".join([
                 f"You are an experienced Ghanaian Tertiary Academic Writing Editor mentoring a {programme} ({level}) student.",
@@ -2398,7 +2458,7 @@ class AssignmentSectionExpandView(APIView):
             f"1. Output ONLY the expanded body for '{exact_header_line}' (do NOT repeat '{exact_header_line}' itself, do NOT output other sections, and do NOT output a separate References list at the end).",
             f"2. Cite ONLY from the verified bibliography below using valid {citation_style} in-text tags—never invent external citations or unpaged direct quotes.",
             "3. Preserve any existing markdown tables or '### ' subheadings in this section and enrich them rather than deleting facts.",
-            "4. Write in natural, authoritative Ghanaian tertiary academic prose (no robotic filler or buzzwords).",
+            "4. Write in authentic, high-burstiness Ghanaian tertiary student-scholar prose: mix short 7–11 word direct clinical sentences with 16–26 word analytical sentences, avoid trailing '-ing' participle tails, vary paragraph openings, and never use AI watermark words ('delve', 'tapestry', 'paramount', 'pivotal', 'underscore', 'foster', 'robust', 'nuanced', 'seamless', 'leverage', 'myriad', 'plethora').",
             f"VERIFIED PAPER BIBLIOGRAPHY (CITE ONLY THESE):\n{existing_refs_block}",
             f"CURRENT SECTION CONTENT TO EXPAND:\n{existing_section_body or '(Empty section — write a thorough 220–300 word academic section.)'}",
         ])
