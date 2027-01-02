@@ -383,6 +383,19 @@ def enforce_reference_integrity(
     cleaned = re.sub(r"\s*https?://apps\.who\.int/iris/handle/\S+", "", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"&(?=[A-Z][A-Za-z]+)", "& ", cleaned)
     cleaned = re.sub(r"\bWorldHealth\b", "World Health", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"Global strategy on digital health\s*\([^)]+\)\s*2020[^.\n]*", "Global strategy on digital health 2020–2025 (World Health Organization, 2021).", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(
+        r"National Health Policy\s*\(World\s*Health Organization,\s*2021\)",
+        "National Health Policy (Ministry of Health, Ghana, 2020)",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(
+        r"(?:^|\n)\s*All data-handling practices described comply with[^\n]*The draft correctly references[^\n]*",
+        "",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
 
     # Replace known hallucinated WHO titles with verified WHO publications
     cleaned = re.sub(
@@ -500,7 +513,7 @@ def enforce_reference_integrity(
         (r"(\bstandard\s+operating\s+procedures\s+for\s+health\s+information\s+management\b)(?!\s*\()", r"\1 (Ghana Health Service, 2018)"),
         (r"(\bstandard\s+treatment\s+guidelines\b)(?!\s*\()", r"\1 (Ministry of Health, Ghana, 2017)"),
         (r"(\bnational\s+health\s+policy\b)(?!\s*\()", r"\1 (Ministry of Health, Ghana, 2020)"),
-        (r"(\b(?:global\s+strategy\s+on\s+digital\s+health|who\s+data\s+quality\s+review)\b)(?!\s*\()", r"\1 (World Health Organization, 2021)"),
+        (r"(\b(?:global\s+strategy\s+on\s+digital\s+health(?:\s+2020[–-]2025)?|who\s+data\s+quality\s+review)\b)(?!\s*\()", r"\1 (World Health Organization, 2021)"),
     ]
     for p_pat, p_repl in prose_citation_links:
         if re.search(p_pat, body_part, flags=re.IGNORECASE):
@@ -594,7 +607,7 @@ def enforce_reference_integrity(
                     "651": "Labour Act",
                 }
                 esc_title = re.escape(act_num_to_title[act_n]) if act_n in act_num_to_title else ""
-                title_alt = rf"|{esc_title}(?:,\s*{k[1]}|\s*\({k[1]}\))(?:\s*\(Act\s*{act_n}\))?" if esc_title else ""
+                title_alt = rf"|{esc_title}(?:,\s*{k[1]}|\s*\({k[1]}\))?(?:\s*\(Act\s*{act_n}\))?" if esc_title else ""
                 pat_disamb = re.compile(
                     rf"((?:Act\s+{act_n}\)?{title_alt})\s*\(Republic of Ghana,\s*){k[1]}[a-z]?(\))",
                     flags=re.IGNORECASE,
@@ -640,4 +653,10 @@ def enforce_reference_integrity(
     )
     body_part = re.sub(r"\s+([.,;:])", r"\1", body_part)
 
+    body_part = re.sub(
+        r"Global strategy on digital health\s*\([^)]+\)\s*2020[^.\n]*",
+        "Global strategy on digital health 2020–2025 (World Health Organization, 2021).",
+        body_part,
+        flags=re.IGNORECASE,
+    )
     return f"{body_part}\n\n{heading_line}\n" + "\n".join(disambiguated)

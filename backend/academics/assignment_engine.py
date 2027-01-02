@@ -2226,7 +2226,7 @@ class AssignmentHumanizeView(APIView):
                     "2. Deepen critical appraisal in Sections 3, 4, and 5 using the Evidence Triad: Formal Claim -> Verified Source Mechanism -> Ghanaian Health-System Constraints & Application.",
                     "3. Remove any fabricated percentages, invented ROI numbers, or fictitious agencies; cite ONLY real verified sources from the Vault or DOI list above.",
                     f"4. Calibrate prose to an articulate {programme} ({level}) university student.",
-                    "5. Preserve all '##' and '###' headings and markdown tables cleanly. Output ONLY the revised body markdown.",
+                    "5. Preserve all '##' and '###' headings, markdown tables, and Section 5 (Conclusion & Recommendations) completely—NEVER truncate mid-sentence and NEVER insert meta-commentary like 'The draft correctly references...'. Output ONLY the revised body markdown.",
                 ])
                 temp = 0.22
             else:
@@ -2257,7 +2257,7 @@ class AssignmentHumanizeView(APIView):
             revised_body, _ = _call_deep_research_llm(
                 system_prompt=editor_sys,
                 user_prompt=prompt,
-                max_tokens=3600,
+                max_tokens=5600,
                 temperature=temp,
                 disable_search=True,
             )
@@ -2267,13 +2267,13 @@ class AssignmentHumanizeView(APIView):
                     f"Revise and polish the {programme} ({level}) assignment body below. "
                     f"Goal: {refinement_goal or 'Improve clarity, academic tone, and Ghanaian health-system depth while keeping every heading, table, and in-text citation intact.'}\n"
                     "Output ONLY the revised body markdown (no References section).\n\n"
-                    f"{body_only[:11000]}"
+                    f"{body_only[:16000]}"
                 )
                 revised_body, _ = _call_deep_research_llm(
                     system_prompt=editor_sys,
                     user_prompt=compact_rev_prompt,
-                    max_tokens=3200,
-                    temperature=0.3,
+                    max_tokens=5200,
+                    temperature=0.25,
                     disable_search=True,
                 )
 
