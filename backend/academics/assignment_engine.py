@@ -843,7 +843,9 @@ def _humanize_academic_prose(text: str) -> str:
         (r"\bbridge the gap between\b", "connect"),
         (r"\bbridges the gap between\b", "connects"),
         (r"\bat the forefront of\b", "leading"),
+        (r",\s*thereby ([a-z]+ing)\b", r". This helps in \1"),
         (r"\bthereby ([a-z]+ing)\b", r"which helps in \1"),
+        (r"\bholistic\b", "comprehensive"),
     ]
     for w_pat, w_repl in ai_watermark_lexicon:
         def _case_safe_repl(m: re.Match, repl: str = w_repl) -> str:
