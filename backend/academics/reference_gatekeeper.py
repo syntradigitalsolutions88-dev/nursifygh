@@ -387,6 +387,10 @@ def enforce_reference_integrity(
     cleaned = re.sub(r"\s*https?://apps\.who\.int/iris/handle/\S+", "", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"(?<!\bN)&(?=[A-Z][A-Za-z]+)", "& ", cleaned)
     cleaned = re.sub(r"\bWorldHealth\b", "World Health", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\$([^$\n]+)\$", lambda m: m.group(1).replace("~", " ").replace("\\times", "×").replace("<=", "≤").replace(">=", "≥").strip(), cleaned)
+    cleaned = cleaned.replace("<=", "≤").replace(">=", "≥")
+    cleaned = re.sub(r"\bdegC\b", "°C", cleaned)
+
     cleaned = re.sub(r"Global strategy on digital health\s*\([^)]+\)\s*2020[^.\n]*", "Global strategy on digital health 2020–2025 (World Health Organization, 2021).", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(
         r"National Health Policy\s*\(World\s*Health Organization,\s*2021\)",
@@ -553,6 +557,19 @@ def enforce_reference_integrity(
     cited_pairs = _extract_cited_author_years(body_part)
     cited_only = [r for r in deduped_refs if _entry_is_cited_in_body(r, body_part, cited_pairs)]
     final_refs = cited_only if cited_only else deduped_refs
+
+    # When Closed-Book verified_pool is supplied, prefer canonical vault entries over LLM-rewritten lines
+    if not is_vancouver and pool_entries:
+        canonical_pool_map = {
+            _canonical_ref_key(format_apa7_reference_entry(pe)): format_apa7_reference_entry(pe)
+            for pe in pool_entries
+            if str(pe).strip()
+        }
+        upgraded_refs: list[str] = []
+        for r_item in final_refs:
+            ck = _canonical_ref_key(r_item)
+            upgraded_refs.append(canonical_pool_map.get(ck, r_item))
+        final_refs = upgraded_refs
 
     # Ensure a minimum floor of 6 verified references by linking verified pool/curated sources into the body if under-cited
     if is_vancouver and raw_ref_lines:
