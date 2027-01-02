@@ -1794,8 +1794,19 @@ def _fetch_live_verified_references(query_text: str, limit: int = 5) -> list[dic
         )
         with urllib.request.urlopen(req, timeout=6) as resp:
             payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
+        stop_w = {
+            "develop", "comprehensive", "nursing", "care", "plan", "patient", "admitted",
+            "ward", "with", "acute", "severe", "brief", "clinical", "overview", "table",
+            "discuss", "ghana", "health", "service", "standards", "management", "study",
+            "case", "level", "male", "female", "year", "include", "prioritized", "problem",
+            "scientific", "rationales", "measurable", "evaluations", "governance", "ethical",
+            "documentation", "complicated", "medical", "surgical", "information",
+        }
+        cond_tokens = [w for w in re.findall(r"[a-z]{5,}", q.lower()) if w not in stop_w]
         for item in (payload.get("results") or []):
             title = str(item.get("title") or "").strip()
+            if title and cond_tokens and not any(tok in title.lower() for tok in cond_tokens):
+                continue
             year = int(item.get("publication_year") or 0)
             if not title or year < 2010 or year > 2026:
                 continue

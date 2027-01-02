@@ -505,6 +505,23 @@ export function reconcileExportReferencesAndCitations(markdown: string, citation
     return `${bodyPart}\n\n${headingLine}\n${finalRefs.join("\n")}`
 }
 
+function normalizeClinicalSymbols(raw: string): string {
+    return raw
+        .replace(/\$([^$\n]+)\$/g, (_m, inner: string) =>
+            inner
+                .replace(/~/g, " ")
+                .replace(/\\times/g, "×")
+                .replace(/\\leq|<=/g, "≤")
+                .replace(/\\geq|>=/g, "≥")
+                .replace(/\\pm/g, "±")
+                .replace(/\^\{?([0-9+-]+)\}?/g, "$1")
+                .replace(/\s+/g, " ")
+                .trim()
+        )
+        .replace(/\bdeg\s*C\b/g, "°C")
+        .replace(/&([A-Z])/g, "& $1")
+}
+
 export function cleanAcademicFormalism(raw: string): string {
     let text = (raw || "").trim()
     text = text.replace(/^```[a-zA-Z]*\s*/g, "").replace(/\s*```$/g, "")
@@ -524,6 +541,9 @@ export function cleanAcademicFormalism(raw: string): string {
 
     text = text.replace(/\s*—\s*/g, ", ")
     text = text.replace(/\s+--\s+/g, ", ")
+    text = normalizeClinicalSymbols(text)
+    text = text.replace(/(\|[^\n]+\|)\n\s*\n(\|[^\n]+\|)/g, "$1\n$2")
+    text = text.replace(/(\|[^\n]+\|)\n\s*\n(\|[^\n]+\|)/g, "$1\n$2")
 
     for (const [rx, repl] of TS_CONTRACTION_MAP) {
         text = text.replace(rx, (m) => (m[0] === m[0].toUpperCase() ? repl[0].toUpperCase() + repl.slice(1) : repl))
@@ -804,7 +824,9 @@ function decodeJpegDataUrl(dataUrl?: string): { bytes: Uint8Array; width: number
 }
 
 function toPdfSafe(text: string): string {
-    return text
+    return normalizeClinicalSymbols(text)
+        .replace(/\*\*([^*]+)\*\*/g, "$1")
+        .replace(/\*([^*]+)\*/g, "$1")
         .replace(/[•●▪]/g, "-")
         .replace(/[–—‑]/g, "-")
         .replace(/[‘’]/g, "'")
@@ -814,8 +836,7 @@ function toPdfSafe(text: string): string {
         .replace(/≥/g, ">=")
         .replace(/±/g, "+/-")
         .replace(/×/g, "x")
-        .replace(/°/g, " deg")
-        .replace(/[^\x20-\x7E]/g, " ")
+        .replace(/[^\x20-\x7E\xB0]/g, " ")
 }
 
 function sanitizeExportReferences(markdown: string): string {
