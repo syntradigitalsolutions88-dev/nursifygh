@@ -1388,7 +1388,7 @@ class AssignmentGenerateView(APIView):
                     else f"## 4. Clinical, Technical & {council_code}-Aligned Management (GHS STGs & Standards)"
                 )
             )
-            live_works = _get_cached_live_references(f"{course_context} {raw_sources[:160]}".strip(), limit=6)
+            live_works = _get_cached_live_references(f"{course_title} {topic}".strip(), limit=6)
             verified_pool_entries: list[str] = []
             live_verified_block = ""
             if live_works:
