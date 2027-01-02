@@ -1329,7 +1329,7 @@ class AssignmentGenerateView(APIView):
                     else f"## 4. Clinical, Technical & {council_code}-Aligned Management (GHS STGs & Standards)"
                 )
             )
-            live_works = _get_cached_live_references(f"{data.get('course_title', '')} {topic}", limit=6)
+            live_works = _get_cached_live_references(f"{course_context} {raw_sources[:160]}".strip(), limit=6)
             verified_pool_entries: list[str] = []
             live_verified_block = ""
             if live_works:
@@ -1810,8 +1810,8 @@ class CitationBuildView(APIView):
                 "Author AA, Author BB. Title. Journal/Book. Year;Vol(Issue):Pages.) and provide matching numbered in-text citations [1]."
             ),
             "Harvard Style": (
-                "Format every reference strictly according to Harvard referencing rules (Surname, Initial(s). (Year) Title. Place: Publisher.) "
-                "and provide matching author-date in-text citations (Surname, Year)."
+                "Format every reference strictly according to Harvard referencing rules (Surname, Initial(s). and Surname, Initial(s). (Year) Title. Place: Publisher.) "
+                "and provide matching author-date in-text citations without a comma before the year (Surname Year)."
             ),
             "Chicago Style": (
                 "Format every reference strictly according to Chicago Manual of Style (17th ed., Author-Date) rules "

@@ -93,7 +93,7 @@ function buildCoverMetaLines(meta: AssignmentCoverMeta): string[] {
     const lines: string[] = []
     if (meta.submissionMode === "GROUP") {
         if (meta.groupName.trim()) {
-            lines.push(`GROUP NAME: ${meta.groupName.trim()}`)
+            lines.push(`GROUP NAME: ${escapeXml(meta.groupName.trim())}`)
         }
     } else {
         if (meta.studentName.trim() || allowBlanks) {
@@ -105,7 +105,7 @@ function buildCoverMetaLines(meta: AssignmentCoverMeta): string[] {
     }
 
     if (showProg) {
-        const progPart = [meta.programme.trim(), meta.level.trim() ? `(${meta.level.trim()})` : ""].filter(Boolean).join(" ")
+        const progPart = [meta.programme.trim(), meta.level.trim() ? `(${escapeXml(meta.level.trim())})` : ""].filter(Boolean).join(" ")
         if (progPart) lines.push(`PROGRAMME AND LEVEL: ${progPart}`)
     }
 
@@ -1213,7 +1213,7 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         cy -= 17
     }
     const progLine = cleanAcademicPunctuation(
-        [meta.programme.trim(), meta.level.trim() ? `(${meta.level.trim()})` : ""].filter(Boolean).join(" ")
+        [meta.programme.trim(), meta.level.trim() ? `(${escapeXml(meta.level.trim())})` : ""].filter(Boolean).join(" ")
     )
     if ((meta.coverVisibility?.showProgrammeLevel !== false) && progLine) {
         cy -= 6
@@ -1690,7 +1690,7 @@ export function exportAssignmentPdf(meta: AssignmentCoverMeta, bodyMarkdown: str
         lastOps.push(`/F2 14 Tf 1 0 0 1 ${Math.max(72, (595 - titleW) / 2).toFixed(1)} ${ly.toFixed(1)} Tm (${pageTitle}) Tj`)
         ly -= 22
         if (meta.groupName.trim()) {
-            const grpLine = cleanAcademicPunctuation(`GROUP NAME: ${meta.groupName.trim()}`)
+            const grpLine = cleanAcademicPunctuation(`GROUP NAME: ${escapeXml(meta.groupName.trim())}`)
             const gw = measurePdfTextWidth(grpLine, 11.5, true)
             lastOps.push(`/F2 11.5 Tf 1 0 0 1 ${Math.max(72, (595 - gw) / 2).toFixed(1)} ${ly.toFixed(1)} Tm (${escapePdf(grpLine)}) Tj`)
             ly -= 20
@@ -2032,7 +2032,7 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
             normalizedMembers.forEach((m, idx) => {
                 const prefix = gmSerial ? `${idx + 1}. ` : ""
                 const idxPart = showIdx && m.indexNumber.trim() ? ` - ${m.indexNumber.trim()}` : ""
-                const lineText = `${prefix}${m.name.trim() || "Member"}${idxPart}`
+                const lineText = `${prefix}${escapeXml(m.name.trim() || "Member")}${idxPart}`
                 listBlocks.push(
                     `<w:p><w:pPr><w:jc w:val="${metaAlign}"/><w:spacing w:after="65" w:line="260" w:lineRule="auto"/></w:pPr><w:r><w:rPr>${rFonts}<w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr><w:t xml:space="preserve">${escapeXml(lineText)}</w:t></w:r></w:p>`
                 )
@@ -2072,7 +2072,7 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
     }
 
     if (showProg) {
-        const progVal = [meta.programme.trim(), meta.level.trim() ? `(${meta.level.trim()})` : ""].filter(Boolean).join(" ")
+        const progVal = [meta.programme.trim(), meta.level.trim() ? `(${escapeXml(meta.level.trim())})` : ""].filter(Boolean).join(" ")
         if (progVal) coverBlocks.push(metaRow("PROGRAMME AND LEVEL", progVal))
     }
     if (showLec) {
@@ -2211,7 +2211,7 @@ export function exportAssignmentDocx(meta: AssignmentCoverMeta, bodyMarkdown: st
             centerPara("GROUP MEMBERS", 28, true, 120)
         )
         if (meta.groupName.trim()) {
-            bodyBlocks.push(centerPara(`GROUP NAME: ${meta.groupName.trim()}`, 24, true, 100))
+            bodyBlocks.push(centerPara(`GROUP NAME: ${escapeXml(meta.groupName.trim())}`, 24, true, 100))
         }
         const subCourse = [meta.courseCode, meta.courseTitle].filter(Boolean).join(": ")
         if (subCourse) {
